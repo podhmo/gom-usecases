@@ -428,6 +428,8 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 		"package p\nfunc f() { go x }\n",
 		"package p\nfunc f() { defer x }\n",
 		"package p\nfunc f() { go ) }\n",
+		"package p\nfunc f() { go ( ) }\n",
+		"package p\nfunc f() { defer (( )) }\n",
 		"package p\nfunc f() { switch x++ { case 1: } }\n",
 		"package p\nfunc f() { switch x { case: } }\n",
 		"package p\nvar _ = a[1:2:]\n",

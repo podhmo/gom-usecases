@@ -613,6 +613,7 @@ type ParsedExpr = {
   chan_type: Option (Ptr ParsedChanType),
   call: Option CallWitness,
   ident: Option (Ptr ast.Ident),
+  bad_unparen: Bool,
 }
 
 fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = {
@@ -624,6 +625,7 @@ fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = 
   chan_type = None,
   call = None,
   ident = None,
+  bad_unparen = false,
 }
 
 fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
@@ -649,10 +651,23 @@ fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
       None -> None
     },
     ident = None,
+    bad_unparen = inner.bad_unparen,
   }
 }
 
 fn plain_parsed_expr (x: ast.Expr) -> ParsedExpr = parsed_expr_with_head x CompositeHeadOther
+
+fn bad_parsed_expr (x: ast.Expr) -> ParsedExpr = {
+  expr = x,
+  type_assertion = None,
+  composite_head = CompositeHeadOther,
+  composite_head_pos = token.NoPos,
+  parenthesized = false,
+  chan_type = None,
+  call = None,
+  ident = None,
+  bad_unparen = true,
+}
 
 fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr = {
   expr = ast.ExprIdent ident,
@@ -663,6 +678,7 @@ fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr = {
   chan_type = None,
   call = None,
   ident = Some ident,
+  bad_unparen = false,
 }
 
 fn conditional_parsed_expr (x: ast.Expr) -> ParsedExpr =
@@ -679,6 +695,7 @@ fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
   chan_type = Some (Ptr.make chan_type),
   call = None,
   ident = None,
+  bad_unparen = false,
 }
 
 fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr = {
@@ -690,6 +707,7 @@ fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr = {
   chan_type = None,
   call = Some (CallRoot call),
   ident = None,
+  bad_unparen = false,
 }
 
 fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
@@ -703,7 +721,7 @@ fn parse_binary_expr (p: Ref ParserState) (prec1: Int) -> ParsedExpr = {
 
 fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) (n: Int) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { conditional_parsed_expr (bailout_expr p) } else {
+  if not ok { bad_parsed_expr (bailout_expr p) } else {
     let s = Ref.get p
     let oprec = s.tok.Precedence ()
     if oprec < prec1 { nest_dec_many p (n + 1); x0 } else {
@@ -756,7 +774,7 @@ fn reassoc_chan_tree (p: Ref ParserState) (tree: ParsedChanType) (arrow: token.P
 
 fn parse_unary_expr (p: Ref ParserState) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { conditional_parsed_expr (bailout_expr p) } else {
+  if not ok { bad_parsed_expr (bailout_expr p) } else {
     let x = parse_unary_expr_body p
     nest_dec p
     x
@@ -820,7 +838,7 @@ fn parse_primary_expr (p: Ref ParserState) -> ParsedExpr = {
 
 fn parse_literal_value (p: Ref ParserState) (typ: Option ast.Expr) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { conditional_parsed_expr (bailout_expr p) } else {
+  if not ok { bad_parsed_expr (bailout_expr p) } else {
     let x = parse_literal_value_body p typ
     nest_dec p
     plain_parsed_expr x
@@ -877,7 +895,7 @@ fn composite_lit_suffix_ok (head: CompositeLitHead) (expr_lev: Int) -> Bool = ma
 
 fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { conditional_parsed_expr (bailout_expr p) } else {
+  if not ok { bad_parsed_expr (bailout_expr p) } else {
     let s = Ref.get p
     if s.tok == token.PERIOD {
       next p
@@ -946,6 +964,7 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     chan_type = None,
     call = None,
     ident = None,
+    bad_unparen = false,
   }
 }
 
@@ -1130,10 +1149,7 @@ fn parse_operand (p: Ref ParserState) -> ParsedExpr = {
             error_expected p s.pos "operand"
             advance p is_stmt_start
             let s2 = Ref.get p
-            conditional_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr {
-              from = s.pos,
-              to = s2.pos,
-            })))
+            bad_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s2.pos })))
           }
         }
       }
@@ -2173,7 +2189,7 @@ fn parse_type_annotated (p: Ref ParserState) -> ParsedExpr = match try_ident_or_
     error_expected p s.pos "type"
     advance p is_expr_end
     let s2 = Ref.get p
-    conditional_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s2.pos })))
+    bad_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s2.pos })))
   }
 }
 
@@ -2200,7 +2216,7 @@ fn parse_type_direct_annotated (p: Ref ParserState) -> ParsedExpr = {
     _ -> {
       error_expected p s.pos "type"
       next p
-      conditional_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s.pos })))
+      bad_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s.pos })))
     }
   }
 }
@@ -3161,11 +3177,6 @@ fn call_stmt_boundary (keyword: token.Token) (pos: token.Pos) (call: ParsedCall)
   ast.StmtDefer (Ptr.make (ast.DeferStmt { defer = pos, call = call_ptr_boundary call }))
 }
 
-fn is_bad_expr_root (x: ast.Expr) -> Bool = match x {
-  ast.ExprBad _ -> true
-  _ -> false
-}
-
 fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt = {
   let pos = expect p keyword
   let x = parse_expr_node_annotated p
@@ -3185,7 +3196,7 @@ fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt = {
       if x.parenthesized {
         add_error p (ast.expr_pos x.expr) "expression in ${call_type} must not be parenthesized"
       } else { () }
-      if is_bad_expr_root x.expr { () } else {
+      if x.bad_unparen { () } else {
         add_error p (ast.expr_end x.expr) "expression in ${call_type} must be function call"
       }
       bad_stmt

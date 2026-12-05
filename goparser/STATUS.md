@@ -322,7 +322,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 420 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 422 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -353,7 +353,9 @@ parser-internal absence, and function-type type parameters now match Go's
 diagnostics. Array-length comma recovery now also matches Go. Detailed fit
 notes are in `../docs/sketch/ja/2026-12-05-goparser-array-comma.md`.
 Function-body semicolon/newline recovery is covered in
-`../docs/sketch/ja/2026-12-05-goparser-func-body-semicolon.md`.
+`../docs/sketch/ja/2026-12-05-goparser-func-body-semicolon.md`. Go/defer
+BadExpr suppression now uses an unparenthesized-bad witness rather than decoding
+`ast.ExprBad`; see `../docs/sketch/ja/2026-12-05-goparser-bad-unparen-witness.md`.
 
 ## TODO before calling the experiment complete
 

@@ -9,6 +9,7 @@ import go "go/token"
 //gom:private fn advance_loop (p: Ref ParserState) (pred: token.Token -> Bool) -> Unit
 //gom:private fn assign_stmt (xs: List ast.Expr) (tok_pos: token.Pos) (tok: token.Token) (ys: List ast.Expr) -> ast.Stmt
 //gom:private fn at_comma (p: Ref ParserState) (context: String) (follow: token.Token) -> Bool
+//gom:private fn bad_parsed_expr (x: ast.Expr) -> ParsedExpr
 //gom:private fn bailout_active (bailout: Bailout) -> Bool
 //gom:private fn bailout_expr (p: Ref ParserState) -> ast.Expr
 //gom:private fn bailout_stmt (p: Ref ParserState) -> ast.Stmt
@@ -71,7 +72,6 @@ import go "go/token"
 //gom:private fn init_parser (file: Ptr token.File) (src: String) (mode: Int) -> Ref ParserState
 //gom:private fn interface_field_boundary (field: ParsedInterfaceField) -> Ptr ast.Field
 //gom:private fn is_assign_op (tok: token.Token) -> Bool
-//gom:private fn is_bad_expr_root (x: ast.Expr) -> Bool
 //gom:private fn is_decl_start (tok: token.Token) -> Bool
 //gom:private fn is_expr_end (tok: token.Token) -> Bool
 //gom:private fn is_operand_type_start (tok: token.Token) -> Bool
