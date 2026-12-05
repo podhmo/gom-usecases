@@ -24,6 +24,23 @@ formats `.gom` sources, regenerates generated Go, and runs the test suites.
 Commit all changes produced by the script. `GOM_BIN=/path/to/gom` may be used
 to reuse a locally built latest compiler.
 
+## Oracle diff workflow
+
+For a single parser mismatch, prefer the reusable oracle CLI over creating a
+temporary Go debug program:
+
+```sh
+cd goparser
+go run ./cmd/goparser-oracle -file /path/to/input.go
+printf 'package p\nvar x = 1\n' | go run ./cmd/goparser-oracle -mode parse-comments
+```
+
+The CLI compares the complete `go/ast` after reverse-adapter conversion and
+line-oriented error positions/messages. It prints `-stdlib +gom` structural
+diffs and exits 1 when either differs. Parser oracle tests use the same
+`internal/oraclediff` helper, so test failures should expose the first useful
+field-level diff instead of `%#v` pointer-heavy dumps.
+
 ## Generated artifacts
 
 Generated `.go` and `externs.go` files are committed. Regenerate from the

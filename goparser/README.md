@@ -10,3 +10,19 @@
 2026-12-05 以降、このprojectは `podhmo/gom-usecases` repo内の `goparser/` として
 latest `podhmo/gom` `main` に対してだけ開発・検証する。移行前の履歴と判断は
 `../docs/sketch/ja/2026-12-05-goparser-repository-migration.md` を参照。
+
+## Oracle diff CLI
+
+1件のGo sourceについて、gom parserとstdlib `go/parser`のcomplete AST/error列を比較するには
+repo内で次を実行する。
+
+```sh
+cd goparser
+go run ./cmd/goparser-oracle -file /path/to/input.go
+# stdinでもよい
+printf 'package p\nvar x = 1\n' | go run ./cmd/goparser-oracle -mode parse-comments
+```
+
+一致すればexit 0で `match`、差分があればexit 1で `AST diff` / `error diff` を
+`-stdlib +gom` 形式で出す。modeは `parse-comments`、`declaration-errors`、
+`all-errors`、`package-clause-only`、`imports-only` をcomma区切りで指定できる。
