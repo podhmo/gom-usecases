@@ -322,7 +322,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 469 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 478 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -418,6 +418,10 @@ closed: the after-first parameter-list loop uses the same inserted-comma
 recovery as upstream, and default/`AllErrors` diagnostics plus the recovered
 AST match Go. See
 `../docs/sketch/ja/2026-12-06-goparser-typeparam-list-recovery.md`.
+Empty index recovery now also matches Go: `items[] = false` produces the
+zero-width BadExpr index shape without follow-on EOF cascade diagnostics. The
+seven upstream `.src` parser error-recovery corpus files are oracle-covered.
+See `../docs/sketch/ja/2026-12-06-goparser-empty-index-recovery.md`.
 
 ## TODO before calling the experiment complete
 
