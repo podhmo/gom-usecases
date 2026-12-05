@@ -104,6 +104,14 @@ non-identifier labels and labels in statement contexts that do not allow them.
 Detailed fit notes are in
 `../docs/sketch/ja/2026-12-05-goparser-simple-statement-modernization.md`.
 
+The select communication-clause modernization keeps send, receive-assignment,
+receive-expression, case, and default shapes as parser-internal alternatives.
+Excess LHS arity remains in the internal tree for error recovery, while the
+select boundary lowers the recovered one-expression/two-expression shapes to
+Go-shaped `ast.CommClause`. Additional oracle coverage compares empty `case:`
+recovery with Go. Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-comm-clause-modernization.md`.
+
 ## Progress toward the full experiment
 
 | Area | State | Notes |
