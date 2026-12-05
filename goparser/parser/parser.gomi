@@ -12,6 +12,7 @@ import go "go/token"
 //gom:private fn bailout_active (bailout: Bailout) -> Bool
 //gom:private fn bailout_expr (p: Ref ParserState) -> ast.Expr
 //gom:private fn bailout_stmt (p: Ref ParserState) -> ast.Stmt
+//gom:private fn case_clause_boundary (clause: ParsedCaseClause) -> ast.Stmt
 //gom:private fn chan_dir (value: Int) -> ast.ChanDir
 //gom:private fn classify_comm_assign_lhs (p: Ref ParserState) (xs: ExprList1) -> CommAssignLhs
 //gom:private fn classify_comm_single_lhs (p: Ref ParserState) (xs: ExprList1) -> CommSingleLhs
@@ -91,8 +92,8 @@ import go "go/token"
 //gom:private fn parse_call_args_loop (p: Ref ParserState) (acc: List ast.Expr) (ellipsis: Option token.Pos) -> ( List ast.Expr, Option token.Pos, )
 //gom:private fn parse_call_or_conversion (p: Ref ParserState) (fun: ast.Expr) -> ast.Expr
 //gom:private fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt
-//gom:private fn parse_case_clause (p: Ref ParserState) -> ast.Stmt
-//gom:private fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ast.Stmt) -> List ast.Stmt
+//gom:private fn parse_case_clause (p: Ref ParserState) -> ParsedCaseClause
+//gom:private fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ParsedCaseClause) -> List ParsedCaseClause
 //gom:private fn parse_chan_type (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_classic_for_tail (p: Ref ParserState) (first: Option SimpleStatement) -> ForClassicHeader
 //gom:private fn parse_comm_clause (p: Ref ParserState) -> ParsedCommClause
@@ -233,6 +234,8 @@ import go "go/token"
 //gom:private fn with_field_doc_comment (field: Ptr ast.Field) (doc: Ptr ast.CommentGroup) (comment: Ptr ast.CommentGroup) -> Ptr ast.Field
 //gom:private let max_nest_lev: Int
 //gom:private type Bailout
+//gom:private type CaseDefaultClauseData
+//gom:private type CaseExpressionClauseData
 //gom:private type CommAssignExcessData
 //gom:private type CommAssignLhs
 //gom:private type CommAssignOp
@@ -253,6 +256,7 @@ import go "go/token"
 //gom:private type NamedParam
 //gom:private type ParamPart
 //gom:private type ParameterListRole
+//gom:private type ParsedCaseClause
 //gom:private type ParsedCommClause
 //gom:private type ParsedExpr
 //gom:private type ParserState
