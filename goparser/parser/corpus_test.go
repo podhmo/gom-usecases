@@ -1,6 +1,8 @@
 package parser
 
 import (
+	"fmt"
+	stdast "go/ast"
 	"go/build"
 	stdparser "go/parser"
 	"go/token"
@@ -8,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -83,6 +86,94 @@ func TestParserOracleUpstreamGo2Corpus(t *testing.T) {
 			if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
 				t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
 			}
+		})
+	}
+}
+
+func upstreamShortCorpus(t *testing.T) (valids []string, invalids []string) {
+	t.Helper()
+	goroot := build.Default.GOROOT
+	if goroot == "" {
+		t.Skip("GOROOT is unavailable")
+	}
+	path := filepath.Join(goroot, "src", "go", "parser", "short_test.go")
+	fset := token.NewFileSet()
+	file, err := stdparser.ParseFile(fset, path, nil, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, decl := range file.Decls {
+		gen, ok := decl.(*stdast.GenDecl)
+		if !ok || gen.Tok != token.VAR {
+			continue
+		}
+		for _, spec := range gen.Specs {
+			valueSpec, ok := spec.(*stdast.ValueSpec)
+			if !ok || len(valueSpec.Names) != 1 || len(valueSpec.Values) != 1 {
+				continue
+			}
+			var target *[]string
+			switch valueSpec.Names[0].Name {
+			case "valids":
+				target = &valids
+			case "invalids":
+				target = &invalids
+			default:
+				continue
+			}
+			list, ok := valueSpec.Values[0].(*stdast.CompositeLit)
+			if !ok {
+				t.Fatalf("upstream %s value is %T, want composite literal", valueSpec.Names[0].Name, valueSpec.Values[0])
+			}
+			for _, elt := range list.Elts {
+				lit, ok := elt.(*stdast.BasicLit)
+				if !ok {
+					t.Fatalf("upstream %s element is %T, want string literal", valueSpec.Names[0].Name, elt)
+				}
+				src, err := strconv.Unquote(lit.Value)
+				if err != nil {
+					t.Fatalf("unquote upstream %s element: %v", valueSpec.Names[0].Name, err)
+				}
+				*target = append(*target, src)
+			}
+		}
+	}
+	if len(valids) == 0 || len(invalids) == 0 {
+		t.Fatalf("upstream short corpus extraction failed: %d valids, %d invalids", len(valids), len(invalids))
+	}
+	return valids, invalids
+}
+
+func compareUpstreamShortCorpusEntry(t *testing.T, src string) {
+	t.Helper()
+	mode := int64(DeclarationErrors | AllErrors)
+	got, gomErrs, err := parseGomFileMode(src, mode)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, stdErr := parseStdFileMode(src, mode)
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("file mismatch:\ngot  %#v\nwant %#v", got, want)
+	}
+	if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
+		t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
+	}
+}
+
+func TestParserOracleUpstreamShortValidCorpus(t *testing.T) {
+	valids, _ := upstreamShortCorpus(t)
+	for i, src := range valids {
+		t.Run(fmt.Sprintf("valid%d", i), func(t *testing.T) {
+			compareUpstreamShortCorpusEntry(t, src)
+		})
+	}
+}
+
+func TestParserOracleUpstreamShortInvalidCorpus(t *testing.T) {
+	_, invalids := upstreamShortCorpus(t)
+	for i, src := range invalids {
+		t.Run(fmt.Sprintf("invalid%d", i), func(t *testing.T) {
+			compareUpstreamShortCorpusEntry(t, src)
 		})
 	}
 }
