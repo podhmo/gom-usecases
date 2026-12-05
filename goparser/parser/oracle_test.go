@@ -490,6 +490,7 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 		"package p\nfunc f() { defer g(x = y) }\n",
 		"package p\nvar x = []int{y = z}\n",
 		"package p\nfunc f() { []int{y = z} }\n",
+		"package p\nfunc f() { var items []bool; items[] = false }\n",
 	}
 	for i, src := range cases {
 		t.Run(fmt.Sprintf("less_common%d", i), func(t *testing.T) {
