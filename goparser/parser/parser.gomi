@@ -26,7 +26,8 @@ import go "go/token"
 //gom:private fn comment_go_version (s: ParserState) (lit: String) -> String
 //gom:private fn comment_group_ptr (comment: Option (Ptr ast.CommentGroup)) -> Ptr ast.CommentGroup
 //gom:private fn comment_newline_count_loop (lit: String) (i: Int) (acc: Int) -> Int
-//gom:private fn composite_lit_suffix_ok (x: ast.Expr) (expr_lev: Int) -> Bool
+//gom:private fn composite_lit_suffix_ok (head: CompositeLitHead) (expr_lev: Int) -> Bool
+//gom:private fn conditional_parsed_expr (x: ast.Expr) -> ParsedExpr
 //gom:private fn consume_comment (p: Ref ParserState) -> (Ptr ast.Comment, Int)
 //gom:private fn consume_comment_group (p: Ref ParserState) (n: Int) -> (Ptr ast.CommentGroup, Int)
 //gom:private fn consume_comment_group_loop (p: Ref ParserState) (n: Int) (endline: Int) (acc: List (Ptr ast.Comment)) -> ( List (Ptr ast.Comment), Int, )
@@ -83,6 +84,7 @@ import go "go/token"
 //gom:private fn param_part_type (part: ParamPart) -> ast.Expr
 //gom:private fn parameter_list_boundary (params: ParsedParameterList) -> Ptr ast.FieldList
 //gom:private fn params_to_fields (p: Ref ParserState) (closing: token.Token) (policy: EllipsisPolicy) (pos0: token.Pos) (parts: List ParamPart) -> List (Ptr ast.Field)
+//gom:private fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr
 //gom:private fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
 //gom:private fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident) -> ArrayTypeInstanceShape
 //gom:private fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ast.Expr
@@ -139,14 +141,14 @@ import go "go/token"
 //gom:private fn parse_import_spec_list_loop (p: Ref ParserState) (acc: List ast.Spec) -> List ast.Spec
 //gom:private fn parse_imports_loop (p: Ref ParserState) (acc: List ast.Decl) -> List ast.Decl
 //gom:private fn parse_index_list_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
-//gom:private fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ast.Expr
+//gom:private fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr
 //gom:private fn parse_interface_fields_loop (p: Ref ParserState) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
 //gom:private fn parse_interface_type (p: Ref ParserState) -> ast.Expr
-//gom:private fn parse_literal_value (p: Ref ParserState) (typ: Option ast.Expr) -> ast.Expr
+//gom:private fn parse_literal_value (p: Ref ParserState) (typ: Option ast.Expr) -> ParsedExpr
 //gom:private fn parse_literal_value_body (p: Ref ParserState) (typ: Option ast.Expr) -> ast.Expr
 //gom:private fn parse_map_type (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_method_spec (p: Ref ParserState) -> Ptr ast.Field
-//gom:private fn parse_operand (p: Ref ParserState) -> ast.Expr
+//gom:private fn parse_operand (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_param_decl (p: Ref ParserState) -> Option ParamPart
 //gom:private fn parse_param_parts_after_first_loop (p: Ref ParserState) (closing: token.Token) (acc: List ParamPart) -> List ParamPart
 //gom:private fn parse_param_parts_loop (p: Ref ParserState) (closing: token.Token) (acc: List ParamPart) -> List ParamPart
@@ -179,9 +181,10 @@ import go "go/token"
 //gom:private fn parse_switch_simple (p: Ref ParserState) -> SwitchSimple
 //gom:private fn parse_switch_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_type (p: Ref ParserState) -> ast.Expr
+//gom:private fn parse_type_annotated (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_type_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
 //gom:private fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr
-//gom:private fn parse_type_direct (p: Ref ParserState) -> ast.Expr
+//gom:private fn parse_type_direct_annotated (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_type_instance (p: Ref ParserState) (typ: ast.Expr) -> ast.Expr
 //gom:private fn parse_type_name (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_type_or_type_set (p: Ref ParserState) -> ast.Expr
@@ -199,8 +202,8 @@ import go "go/token"
 //gom:private fn parse_value_spec_list_loop (p: Ref ParserState) (keyword: token.Token) (acc: List ast.Spec) -> List ast.Spec
 //gom:private fn parse_value_tail (p: Ref ParserState) (keyword: token.Token) -> ValueSpecTail
 //gom:private fn parsed_expr_values (xs: List ParsedExpr) -> List ast.Expr
+//gom:private fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr
 //gom:private fn parser_errors (s: ParserState) -> List ParseError
-//gom:private fn parser_unparen (x: ast.Expr) -> ast.Expr
 //gom:private fn plain_parsed_expr (x: ast.Expr) -> ParsedExpr
 //gom:private fn quoted_token_string (tok: token.Token) -> String
 //gom:private fn range_assign_op_opt (tok: token.Token) -> Option RangeAssignOp
@@ -231,7 +234,9 @@ import go "go/token"
 //gom:private fn switch_simple_stmt (simple: SwitchSimple) -> ast.Stmt
 //gom:private fn take_same_type_params (parts: List NamedParam) (typ: ast.Expr) (names_rev: List (Ptr ast.Ident)) -> ( List (Ptr ast.Ident), List NamedParam, )
 //gom:private fn try_ident_or_type (p: Ref ParserState) -> Option ast.Expr
-//gom:private fn try_ident_or_type_body (p: Ref ParserState) -> Option ast.Expr
+//gom:private fn try_ident_or_type_annotated (p: Ref ParserState) -> Option ParsedExpr
+//gom:private fn try_ident_or_type_body (p: Ref ParserState) -> Option ParsedExpr
+//gom:private fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr
 //gom:private fn type_param_suffix_start (tok: token.Token) -> Bool
 //gom:private fn type_switch_assertion_expr (assertion: TypeSwitchAssertion) -> ast.Expr
 //gom:private fn type_switch_assertion_opt (x: ParsedExpr) -> Option TypeSwitchAssertion
@@ -256,6 +261,7 @@ import go "go/token"
 //gom:private type CommSingleExcessData
 //gom:private type CommSingleLhs
 //gom:private type CommStatement
+//gom:private type CompositeLitHead
 //gom:private type EllipsisDiagnosticState
 //gom:private type EllipsisPolicy
 //gom:private type ExprList1
