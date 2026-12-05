@@ -329,7 +329,9 @@ absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
 shared array-type-vs-type-instance ambiguity before AST lowering, with field
-tag absence represented as `Option` internally.
+tag absence represented as `Option` internally. Function declarations now keep
+receiver, type-parameter, and body presence as `Option` until the boundary,
+avoiding a provisional nil-type-parameter `FuncType` copy.
 
 ## TODO before calling the experiment complete
 
