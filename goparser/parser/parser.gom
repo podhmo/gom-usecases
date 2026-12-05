@@ -565,18 +565,13 @@ type TypeAssertion = {
 // receive from an expression or re-associate into a channel type. Keep the
 // channel direction and nested channel root as syntax instead of decoding
 // ast.ChanType again.
-type DirectedChanTypeData = {
-  begin: token.Pos,
-  arrow: token.Pos,
-  value: ast.Expr,
-  value_chan: Option (Ptr ParsedChanType),
-}
+type ChanTypeValue =
+  | ChanValueExpr ast.Expr
+  | ChanValueNested (Ptr ParsedChanType)
 
-type BothChanTypeData = {
-  begin: token.Pos,
-  value: ast.Expr,
-  value_chan: Option (Ptr ParsedChanType),
-}
+type DirectedChanTypeData = { begin: token.Pos, arrow: token.Pos, value: ChanTypeValue }
+
+type BothChanTypeData = { begin: token.Pos, value: ChanTypeValue }
 
 type ParsedChanType =
   | ParsedChanSend DirectedChanTypeData
@@ -778,6 +773,11 @@ fn parsed_expr_chan_type_opt (x: ParsedExpr) -> Option (Ptr ParsedChanType) = ma
   _ -> None
 }
 
+fn parsed_expr_chan_type_value (x: ParsedExpr) -> ChanTypeValue = match parsed_expr_chan_type_opt x {
+  Some chan_type -> ChanValueNested chan_type
+  None -> ChanValueExpr x.expr
+}
+
 fn parsed_expr_call_opt (x: ParsedExpr) -> Option CallWitness = match x.root_witness {
   ExprRootCall witness -> Some witness
   _ -> None
@@ -840,27 +840,58 @@ type ChanReassocEnd =
   | ChanReassocEndSend token.Pos
   | ChanReassocEndOther
 
-type ChanReassocResult = { ast_node: ast.ChanType, tree: ParsedChanType, end: ChanReassocEnd }
+type ChanReassocResult = { tree: ParsedChanType, end: ChanReassocEnd }
 
-fn reassoc_recv_result (arrow: token.Pos) (value: ast.Expr) (value_chan: Option (Ptr ParsedChanType)) (end: ChanReassocEnd) -> ChanReassocResult = {
-  ast_node = ast.ChanType { begin = arrow, arrow = arrow, dir = chan_dir 2, value = value },
-  tree = ParsedChanRecv { begin = arrow, arrow = arrow, value = value, value_chan = value_chan },
+fn parsed_chan_type_boundary (tree: ParsedChanType) -> ast.Expr = match tree {
+  ParsedChanSend data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = data.arrow,
+      dir = chan_dir 1,
+      value = match data.value {
+        ChanValueExpr x -> x
+        ChanValueNested child -> parsed_chan_type_boundary (Ptr.get child)
+      },
+    }))
+  ParsedChanRecv data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = data.arrow,
+      dir = chan_dir 2,
+      value = match data.value {
+        ChanValueExpr x -> x
+        ChanValueNested child -> parsed_chan_type_boundary (Ptr.get child)
+      },
+    }))
+  ParsedChanBoth data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = token.NoPos,
+      dir = chan_dir 3,
+      value = match data.value {
+        ChanValueExpr x -> x
+        ChanValueNested child -> parsed_chan_type_boundary (Ptr.get child)
+      },
+    }))
+}
+
+fn reassoc_recv_result (arrow: token.Pos) (value: ChanTypeValue) (end: ChanReassocEnd) -> ChanReassocResult = {
+  tree = ParsedChanRecv { begin = arrow, arrow = arrow, value = value },
   end = end,
 }
 
 fn reassoc_chan_tree (p: Ref ParserState) (tree: ParsedChanType) (arrow: token.Pos) -> ChanReassocResult = match tree {
-  ParsedChanBoth data -> reassoc_recv_result arrow data.value data.value_chan ChanReassocEndOther
+  ParsedChanBoth data -> reassoc_recv_result arrow data.value ChanReassocEndOther
   ParsedChanRecv data -> {
     error_expected p data.arrow (quoted_token_string token.CHAN)
-    reassoc_recv_result arrow data.value data.value_chan ChanReassocEndOther
+    reassoc_recv_result arrow data.value ChanReassocEndOther
   }
-  ParsedChanSend data -> match data.value_chan {
-    Some child_ptr -> {
+  ParsedChanSend data -> match data.value {
+    ChanValueNested child_ptr -> {
       let child = reassoc_chan_tree p (Ptr.get child_ptr) data.arrow
-      let child_expr = ast.ExprChanType (Ptr.make child.ast_node)
-      reassoc_recv_result arrow child_expr (Some (Ptr.make child.tree)) child.end
+      reassoc_recv_result arrow (ChanValueNested (Ptr.make child.tree)) child.end
     }
-    None -> reassoc_recv_result arrow data.value None (ChanReassocEndSend data.arrow)
+    ChanValueExpr _ -> reassoc_recv_result arrow data.value (ChanReassocEndSend data.arrow)
   }
 }
 
@@ -886,7 +917,7 @@ fn parse_unary_expr_body (p: Ref ParserState) -> ParsedExpr = {
           ChanReassocEndSend final_arrow -> error_expected p final_arrow "channel type"
           ChanReassocEndOther -> ()
         }
-        chan_parsed_expr (ast.ExprChanType (Ptr.make result.ast_node)) result.tree
+        chan_parsed_expr (parsed_chan_type_boundary result.tree) result.tree
       }
       None ->
         plain_parsed_expr (ast.ExprUnary (Ptr.make (ast.UnaryExpr {
@@ -1495,57 +1526,21 @@ fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
       let arrow = s1.pos
       next p
       let value = parse_type_annotated p
-      let expr =
-        ast.ExprChanType (Ptr.make (ast.ChanType {
-          begin = pos,
-          arrow = arrow,
-          dir = chan_dir 1,
-          value = value.expr,
-        }))
-      (chan_parsed_expr
-        expr
-        (ParsedChanSend {
-          begin = pos,
-          arrow = arrow,
-          value = value.expr,
-          value_chan = parsed_expr_chan_type_opt value,
-        }))
+      let tree =
+        ParsedChanSend { begin = pos, arrow = arrow, value = parsed_expr_chan_type_value value }
+      chan_parsed_expr (parsed_chan_type_boundary tree) tree
     } else {
       let value = parse_type_annotated p
-      let expr =
-        ast.ExprChanType (Ptr.make (ast.ChanType {
-          begin = pos,
-          arrow = token.NoPos,
-          dir = chan_dir 3,
-          value = value.expr,
-        }))
-      (chan_parsed_expr
-        expr
-        (ParsedChanBoth {
-          begin = pos,
-          value = value.expr,
-          value_chan = parsed_expr_chan_type_opt value,
-        }))
+      let tree = ParsedChanBoth { begin = pos, value = parsed_expr_chan_type_value value }
+      chan_parsed_expr (parsed_chan_type_boundary tree) tree
     }
   } else {
     let arrow = expect p token.ARROW
     let _chan = expect p token.CHAN
     let value = parse_type_annotated p
-    let expr =
-      ast.ExprChanType (Ptr.make (ast.ChanType {
-        begin = pos,
-        arrow = arrow,
-        dir = chan_dir 2,
-        value = value.expr,
-      }))
-    (chan_parsed_expr
-      expr
-      (ParsedChanRecv {
-        begin = pos,
-        arrow = arrow,
-        value = value.expr,
-        value_chan = parsed_expr_chan_type_opt value,
-      }))
+    let tree =
+      ParsedChanRecv { begin = pos, arrow = arrow, value = parsed_expr_chan_type_value value }
+    chan_parsed_expr (parsed_chan_type_boundary tree) tree
   }
 }
 
