@@ -1738,9 +1738,18 @@ fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> Par
   if s.tok == token.TILDE {
     ParamNamed name (ParamRegularType (embedded_elem_boundary (parse_embedded_elem p)))
   } else {
-    if is_type_start s.tok { ParamNamed name (ParamRegularType (parse_type_or_type_set p)) } else {
-      if s.tok == token.ELLIPSIS { ParamNamed name (parse_ellipsis_type p) } else {
-        ParamNameOnly name
+    if s.tok == token.LBRACK {
+      match parse_array_field_or_type_instance p name {
+        ArrayTypeNamed param_name typ ->
+          ParamNamed param_name (param_regular_type_with_tail p true typ)
+        TypeInstanceOnly typ ->
+          ParamTypeOnly (param_regular_type_with_tail p true (type_instance_tree_boundary typ))
+      }
+    } else {
+      if is_type_start s.tok { ParamNamed name (ParamRegularType (parse_type_or_type_set p)) } else {
+        if s.tok == token.ELLIPSIS { ParamNamed name (parse_ellipsis_type p) } else {
+          ParamNameOnly name
+        }
       }
     }
   }
