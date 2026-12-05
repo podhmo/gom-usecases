@@ -576,6 +576,16 @@ type ParsedChanType =
   | ParsedChanRecv DirectedChanTypeData
   | ParsedChanBoth BothChanTypeData
 
+// Calls are needed as a root witness for go/defer. Keep source argument
+// presence as a list and ellipsis as Option internally; NoPos is boundary-only.
+type ParsedCall = {
+  fun: ast.Expr,
+  lparen: token.Pos,
+  args: List ast.Expr,
+  ellipsis: Option token.Pos,
+  rparen: token.Pos,
+}
+
 // Composite literal suffix eligibility depends on the root shape of the
 // expression before `{`. Keep that shape as a witness instead of unparenthesizing
 // and decoding the Go-shaped AST again. Conditional shapes are valid only when
@@ -597,6 +607,7 @@ type ParsedExpr = {
   composite_head_pos: token.Pos,
   composite_paren: Bool,
   chan_type: Option (Ptr ParsedChanType),
+  call: Option ParsedCall,
 }
 
 fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = {
@@ -606,6 +617,7 @@ fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = 
   composite_head_pos = token.NoPos,
   composite_paren = false,
   chan_type = None,
+  call = None,
 }
 
 fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
@@ -622,6 +634,7 @@ fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
     composite_head_pos = head_pos,
     composite_paren = true,
     chan_type = None,
+    call = None,
   }
 }
 
@@ -639,6 +652,17 @@ fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
   composite_head_pos = token.NoPos,
   composite_paren = false,
   chan_type = Some (Ptr.make chan_type),
+  call = None,
+}
+
+fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr = {
+  expr = x,
+  type_assertion = None,
+  composite_head = CompositeHeadOther,
+  composite_head_pos = token.NoPos,
+  composite_paren = false,
+  chan_type = None,
+  call = Some call,
 }
 
 fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
@@ -853,10 +877,7 @@ fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> Pa
         parse_primary_tail_count p (parse_index_or_slice p x0.expr) (n + 1)
       } else {
         if s.tok == token.LPAREN {
-          (parse_primary_tail_count
-            p
-            (plain_parsed_expr (parse_call_or_conversion p x0.expr))
-            (n + 1))
+          parse_primary_tail_count p (parse_call_or_conversion_annotated p x0.expr) (n + 1)
         } else {
           if s.tok == token.LBRACE && composite_lit_suffix_ok x0.composite_head s.expr_lev {
             if x0.composite_paren {
@@ -896,6 +917,7 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     composite_head_pos = token.NoPos,
     composite_paren = false,
     chan_type = None,
+    call = None,
   }
 }
 
@@ -984,23 +1006,29 @@ fn parse_call_args_loop (p: Ref ParserState) (acc: List ast.Expr) (ellipsis: Opt
   }
 }
 
-fn parse_call_or_conversion (p: Ref ParserState) (fun: ast.Expr) -> ast.Expr = {
-  let lparen = expect p token.LPAREN
-  expr_level_inc p
-  let (args, ellipsis0) = parse_call_args_loop p [] None
-  expr_level_dec p
-  let rparen = expect p token.RPAREN
-  let ellipsis = match ellipsis0 {
+fn call_ptr_boundary (call: ParsedCall) -> Ptr ast.CallExpr = {
+  let ellipsis = match call.ellipsis {
     Some pos -> pos
     None -> token.NoPos
   }
-  ast.ExprCall (Ptr.make (ast.CallExpr {
-    fun = fun,
-    lparen = lparen,
-    args = slice_of_list args,
+  Ptr.make (ast.CallExpr {
+    fun = call.fun,
+    lparen = call.lparen,
+    args = slice_of_list call.args,
     ellipsis = ellipsis,
-    rparen = rparen,
-  }))
+    rparen = call.rparen,
+  })
+}
+
+fn parse_call_or_conversion_annotated (p: Ref ParserState) (fun: ast.Expr) -> ParsedExpr = {
+  let lparen = expect p token.LPAREN
+  expr_level_inc p
+  let (args, ellipsis) = parse_call_args_loop p [] None
+  expr_level_dec p
+  let rparen = expect p token.RPAREN
+  let call =
+    ParsedCall { fun = fun, lparen = lparen, args = args, ellipsis = ellipsis, rparen = rparen }
+  call_parsed_expr (ast.ExprCall (call_ptr_boundary call)) call
 }
 
 fn is_operand_type_start (tok: token.Token) -> Bool =
@@ -3045,21 +3073,18 @@ fn parse_select_stmt (p: Ref ParserState) -> ast.Stmt = {
   ast.StmtSelect (Ptr.make (ast.SelectStmt { select_ = pos, body = body }))
 }
 
-fn expr_call_opt (x: ast.Expr) -> Option (Ptr ast.CallExpr) = match x {
-  ast.ExprCall call -> Some call
-  _ -> None
-}
-
 fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt = {
   let pos = expect p keyword
-  let x = parse_expr_node p
+  let x = parse_expr_node_annotated p
   ignore expect_semi p
-  match expr_call_opt x {
+  match x.call {
     Some call -> if keyword == token.GO {
-      ast.StmtGo (Ptr.make (ast.GoStmt { go_ = pos, call = call }))
-    } else { ast.StmtDefer (Ptr.make (ast.DeferStmt { defer = pos, call = call })) }
+      ast.StmtGo (Ptr.make (ast.GoStmt { go_ = pos, call = call_ptr_boundary call }))
+    } else {
+      ast.StmtDefer (Ptr.make (ast.DeferStmt { defer = pos, call = call_ptr_boundary call }))
+    }
     None -> {
-      add_error p (ast.expr_end x) "expression must be function call"
+      add_error p (ast.expr_end x.expr) "expression must be function call"
       ast.StmtBad (Ptr.make (ast.BadStmt { from = pos, to = pos }))
     }
   }
