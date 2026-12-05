@@ -283,8 +283,13 @@ missing if conditions, newline-before-block if headers, select send/receive
 expression-count recovery, array-length commas, empty or misplaced type
 parameters, 3-index slice missing indices, and semicolon/newline before function
 bodies.
-A complete audit of any remaining
-less-common error paths remains unimplemented.
+The upstream short-test audit is now complete for the syntax-parser scope:
+all 100 valid and 66 invalid programs from GOROOT `go/parser/short_test.go`
+are compared by complete recovered AST and exact error position/message
+sequences under `DeclarationErrors | AllErrors`. That audit exposed missing
+`exprLev` increments inside index expressions and array lengths; bracketed
+subexpressions now follow upstream behavior, so composite literals nested in
+brackets parse correctly in control clauses.
 
 ## Parser idiomatic refactor (stage 2)
 
@@ -443,17 +448,17 @@ zero-width BadExpr index shape without follow-on EOF cascade diagnostics. The
 seven upstream `.src` parser error-recovery corpus files are oracle-covered.
 See `../docs/sketch/ja/2026-12-06-goparser-empty-index-recovery.md`.
 
-## TODO before calling the experiment complete
+## Experiment completeness audit
 
-The supported AST surface has passed its final Go-oracle audit. Remaining work is the optional parser rewrite below; object-resolution compatibility remains intentionally outside the syntax-tree adapter.
+The supported AST surface has passed its final Go-oracle audit. Object-resolution compatibility remains intentionally outside the syntax-tree adapter. The parser rewrite has also reached its audited scope: milestones 1-4 are complete, and milestone 5 is a standing boundary constraint whose current inventory is documented below rather than a remaining implementation task.
 
-Parser rewrite milestones, if the AST experiment proceeds that far:
+Parser rewrite milestones:
 
-1. Done: inventory which parts of `go/scanner`, `go/parser`, and `go/token` are required rather than assuming a full port.
-2. Done: port scanner primitives needed by the parser, with Go oracle tests for positions, literals, comments, errors, semicolon insertion, and real Go corpus files; `token.Token`/`token.Pos`/`token.File` initially remain narrow Go interop dependencies.
-3. Port parser grammar coverage incrementally: declarations, expressions, statements, comments, then error recovery.
-4. Compare parser output against `go/parser` through the reverse adapter using preorder position sequences and selected structural fields.
-5. Keep mutation-heavy or FileSet-heavy behavior in adapters unless the core representation can express it idiomatically.
+1. Done: inventory which parts of `go/scanner`, `go/parser`, and `go/token` are required rather than assuming a full port. Evidence: the dependency inventory above.
+2. Done: scanner primitives needed by the parser are oracle-covered for positions, literals, comments, errors, semicolon insertion, line directives, malformed input, and real Go corpus files. Evidence: `scanner/oracle_test.go`; `token.Token`/`token.Pos`/`token.File` remain narrow Go interop dependencies.
+3. Done for the audited syntax-parser scope: declarations, expressions, statements, comments, generics, parser modes, nesting bailout, and error recovery. Evidence: the handwritten valid/error oracle cases in `parser/oracle_test.go`, all 100 valid and 66 invalid programs extracted from upstream `go/parser/short_test.go`, all 15 upstream `.go2` files under the upstream error-test mode, all 7 upstream `.src` error-corpus files, and 24 valid real GOROOT files with one intentionally invalid fixture skipped in `parser/corpus_test.go`. This is a claim about the current upstream grammar/error corpora in scope, not a claim that every future upstream regression test is mirrored verbatim.
+4. Done: parser output is compared against `go/parser` through the reverse adapter. The implemented oracle is stronger than the original preorder/selected-field plan: valid, recovered, truncated, mode-matrix, corpus, and `ParseExpr` outputs compare complete `go/ast` trees with `reflect.DeepEqual`, and invalid inputs also compare exact error positions and messages.
+5. Ongoing boundary constraint: mutation-heavy or FileSet-heavy behavior stays outside the idiomatic core unless the core representation can express it idiomatically. Current inventory: the `.gom` scanner/parser API receives a caller-owned `token.File` rather than a `token.FileSet`; scanner/parser state mutation is local `Ref` state; the only shared mutable Go object required by the core is the narrow `token.File` line table through `AddLine`/`AddLineColumnInfo`; object-resolution fields (`Obj`, `Scope`, `Unresolved`) are dropped explicitly at the adapter boundary; FileSet-dependent printing, comment maps, and import sorting live in `adapter/compat.go`; `ParseDir`, `Trace`, resolver/object resolution, `token.FileSet` internals, and exact mutable `scanner.Scanner`/`scanner.ErrorList` compatibility remain outside this layer. This constraint is satisfied when those ownership boundaries stay explicit; it does not require eliminating local parser/scanner `Ref` state or the narrow `token.File` dependency.
 
 Resolved design decisions:
 
