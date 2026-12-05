@@ -14,7 +14,7 @@ The current layer prioritizes an idiomatic Gom core:
 - nullable syntax positions use `Option` where the core representation can express them
 - position dispatch and traversal are exhaustive matches over those sums
 - filtering and package merging operate on typed alternatives rather than `Go.Any` type switches
-- Go compatibility is separated into `experiments/goast/adapter`; it converts syntax trees between the Gom core and `go/ast` with reflection at the boundary
+- Go compatibility is separated into `goparser/adapter`; it converts syntax trees between the Gom core and `go/ast` with reflection at the boundary
 
 The exact drop-in `go/ast` interface shims from stage 1 are intentionally not
 part of this layer. They are recoverable from the base branch and will be
@@ -70,20 +70,20 @@ literals, constructors, unique record field names, and builtin `Option` /
 `Result` constructors. ADT constructor metadata overlays are unit-aggregated
 and multi-line formatted, so the earlier duplicate registration and huge-line
 readability issues are no longer present. Detailed fit notes are in
-`docs/sketch/ja/2026-12-04-goast-main-update-recheck.md`.
+`../docs/sketch/ja/2026-12-04-goast-main-update-recheck.md`.
 
 The 2026-12-05 wave84-91 refresh regenerates artifacts with module-root-stable
 `//line` paths and simplifies parser interface management with durable
 `//gom:private type T` claims. `Mode` alias spelling now survives `gom info`
 regeneration, and owner-aware field inspection reaches the correct implementation
 declaration in the goast AST. Detailed fit notes are in
-`docs/sketch/ja/2026-12-05-goast-main91-recheck.md`.
+`../docs/sketch/ja/2026-12-05-goast-main91-recheck.md`.
 
 The type-switch guard modernization represents switch guards as a
 parser-internal tree before lowering them to Go-shaped `SwitchStmt` /
 `TypeSwitchStmt` boundaries. Bare and assigned type-switch guards no longer
 need fake statement decoding in the switch control flow. Detailed fit notes are
-in `docs/sketch/ja/2026-12-05-goast-type-switch-modernization.md`.
+in `../docs/sketch/ja/2026-12-05-goast-type-switch-modernization.md`.
 
 ## Progress toward the full experiment
 
@@ -122,7 +122,7 @@ it when `SkipObjectResolution` is unset.
 
 The first oracle for the scanner compares `(pos, tok, lit)` sequences and error
 positions/messages with Go's scanner over the same `token.File` line-table
-implementation. The initial `experiments/goast/scanner` port now passes that
+implementation. The initial `goparser/scanner` port now passes that
 oracle for handwritten operator/literal/comment cases, malformed-input cases,
 CR stripping, line directives, invalid UTF-8/UTF-16 BOM input, `ScanComments`
 disabled scanning, and 25 non-test files up to 100KiB from GOROOT's `go/ast`,
@@ -132,7 +132,7 @@ than this value-oriented core. Parser output should reuse the existing adapter
 oracle: `go/parser` output converted with `FromGoNode` and compared by preorder
 order, `Pos`/`End`, and exported syntax fields.
 
-The first `experiments/goast/parser` increment now covers the package clause,
+The first `goparser/parser` increment now covers the package clause,
 single and parenthesized import declarations, const/var declarations, simple
 non-generic type declarations and aliases, qualified and instantiated type
 names, array/pointer/map/channel/parenthesized types, struct types with named

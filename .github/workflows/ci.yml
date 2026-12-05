@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  goparser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: goparser/go.mod
+          cache-dependency-path: goparser/go.sum
+      - name: sync latest gom and run goparser checks
+        run: sh scripts/check-goparser.sh
+      - name: verify generated files and latest sync are committed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff --stat
+            git diff -- . ':(exclude)go.sum' | sed -n '1,240p'
+            echo "latest gom sync or generated artifacts are not committed" >&2
+            exit 1
+          fi

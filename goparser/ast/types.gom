@@ -73,7 +73,6 @@ type Decl =
   | DeclGen (Ptr GenDecl)
   | DeclFunc (Ptr FuncDecl)
 
-
 // Node is the typed union of every AST node kind. Category sums stay nested
 // so expression/statement/declaration APIs can remain precise.
 type Node =
@@ -88,10 +87,7 @@ type Node =
   | NodeFile (Ptr File)
   | NodePackage (Ptr Package)
 
-type Comment = {
-  slash: token.Pos,
-  text: String,
-}
+type Comment = { slash: token.Pos, text: String }
 
 type CommentGroup = {
   list: Go.Slice (Ptr Comment),
@@ -108,39 +104,17 @@ type Field = {
   comment: Ptr CommentGroup,
 }
 
-type FieldList = {
-  opening: token.Pos,
-  list: Go.Slice (Ptr Field),
-  closing: token.Pos,
-}
+type FieldList = { opening: token.Pos, list: Go.Slice (Ptr Field), closing: token.Pos }
 
-type BadExpr = {
-  from: token.Pos,
-  to: token.Pos,
-}
+type BadExpr = { from: token.Pos, to: token.Pos }
 
-type Ident = {
-  name_pos: token.Pos,
-  name: String,
-  obj: Ptr Object,
-}
+type Ident = { name_pos: token.Pos, name: String, obj: Ptr Object }
 
-type Ellipsis = {
-  ellipsis: token.Pos,
-  elt: Option Expr,
-}
+type Ellipsis = { ellipsis: token.Pos, elt: Option Expr }
 
-type BasicLit = {
-  value_pos: token.Pos,
-  value_end: token.Pos,
-  kind: token.Token,
-  value: String,
-}
+type BasicLit = { value_pos: token.Pos, value_end: token.Pos, kind: token.Token, value: String }
 
-type FuncLit = {
-  type_: Ptr FuncType,
-  body: Ptr BlockStmt,
-}
+type FuncLit = { type_: Ptr FuncType, body: Ptr BlockStmt }
 
 type CompositeLit = {
   type_: Option Expr,
@@ -150,30 +124,13 @@ type CompositeLit = {
   incomplete: Bool,
 }
 
-type ParenExpr = {
-  lparen: token.Pos,
-  x: Expr,
-  rparen: token.Pos,
-}
+type ParenExpr = { lparen: token.Pos, x: Expr, rparen: token.Pos }
 
-type SelectorExpr = {
-  x: Expr,
-  sel: Ptr Ident,
-}
+type SelectorExpr = { x: Expr, sel: Ptr Ident }
 
-type IndexExpr = {
-  x: Expr,
-  lbrack: token.Pos,
-  index: Expr,
-  rbrack: token.Pos,
-}
+type IndexExpr = { x: Expr, lbrack: token.Pos, index: Expr, rbrack: token.Pos }
 
-type IndexListExpr = {
-  x: Expr,
-  lbrack: token.Pos,
-  indices: Go.Slice Expr,
-  rbrack: token.Pos,
-}
+type IndexListExpr = { x: Expr, lbrack: token.Pos, indices: Go.Slice Expr, rbrack: token.Pos }
 
 type SliceExpr = {
   x: Expr,
@@ -185,12 +142,7 @@ type SliceExpr = {
   rbrack: token.Pos,
 }
 
-type TypeAssertExpr = {
-  x: Expr,
-  lparen: token.Pos,
-  type_: Option Expr,
-  rparen: token.Pos,
-}
+type TypeAssertExpr = { x: Expr, lparen: token.Pos, type_: Option Expr, rparen: token.Pos }
 
 type CallExpr = {
   fun: Expr,
@@ -200,41 +152,17 @@ type CallExpr = {
   rparen: token.Pos,
 }
 
-type StarExpr = {
-  star: token.Pos,
-  x: Expr,
-}
+type StarExpr = { star: token.Pos, x: Expr }
 
-type UnaryExpr = {
-  op_pos: token.Pos,
-  op: token.Token,
-  x: Expr,
-}
+type UnaryExpr = { op_pos: token.Pos, op: token.Token, x: Expr }
 
-type BinaryExpr = {
-  x: Expr,
-  op_pos: token.Pos,
-  op: token.Token,
-  y: Expr,
-}
+type BinaryExpr = { x: Expr, op_pos: token.Pos, op: token.Token, y: Expr }
 
-type KeyValueExpr = {
-  key: Expr,
-  colon: token.Pos,
-  value: Expr,
-}
+type KeyValueExpr = { key: Expr, colon: token.Pos, value: Expr }
 
-type ArrayType = {
-  lbrack: token.Pos,
-  len: Option Expr,
-  elt: Expr,
-}
+type ArrayType = { lbrack: token.Pos, len: Option Expr, elt: Expr }
 
-type StructType = {
-  struct: token.Pos,
-  fields: Ptr FieldList,
-  incomplete: Bool,
-}
+type StructType = { struct: token.Pos, fields: Ptr FieldList, incomplete: Bool }
 
 type FuncType = {
   func: token.Pos,
@@ -243,29 +171,13 @@ type FuncType = {
   results: Ptr FieldList,
 }
 
-type InterfaceType = {
-  interface: token.Pos,
-  methods: Ptr FieldList,
-  incomplete: Bool,
-}
+type InterfaceType = { interface: token.Pos, methods: Ptr FieldList, incomplete: Bool }
 
-type MapType = {
-  map: token.Pos,
-  key: Expr,
-  value: Expr,
-}
+type MapType = { map: token.Pos, key: Expr, value: Expr }
 
-type ChanType = {
-  begin: token.Pos,
-  arrow: token.Pos,
-  dir: ChanDir,
-  value: Expr,
-}
+type ChanType = { begin: token.Pos, arrow: token.Pos, dir: ChanDir, value: Expr }
 
-type BadStmt = {
-  from: token.Pos,
-  to: token.Pos,
-}
+type BadStmt = { from: token.Pos, to: token.Pos }
 
 type DeclStmt = {
   decl: Decl,
@@ -274,16 +186,9 @@ type DeclStmt = {
   gom_node: Bool,
 }
 
-type EmptyStmt = {
-  semicolon: token.Pos,
-  implicit: Bool,
-}
+type EmptyStmt = { semicolon: token.Pos, implicit: Bool }
 
-type LabeledStmt = {
-  label: Ptr Ident,
-  colon: token.Pos,
-  stmt: Stmt,
-}
+type LabeledStmt = { label: Ptr Ident, colon: token.Pos, stmt: Stmt }
 
 type ExprStmt = {
   x: Expr,
@@ -291,51 +196,21 @@ type ExprStmt = {
   gom_node: Bool,
 }
 
-type SendStmt = {
-  chan: Expr,
-  arrow: token.Pos,
-  value: Expr,
-}
+type SendStmt = { chan: Expr, arrow: token.Pos, value: Expr }
 
-type IncDecStmt = {
-  x: Expr,
-  tok_pos: token.Pos,
-  tok: token.Token,
-}
+type IncDecStmt = { x: Expr, tok_pos: token.Pos, tok: token.Token }
 
-type AssignStmt = {
-  lhs: Go.Slice Expr,
-  tok_pos: token.Pos,
-  tok: token.Token,
-  rhs: Go.Slice Expr,
-}
+type AssignStmt = { lhs: Go.Slice Expr, tok_pos: token.Pos, tok: token.Token, rhs: Go.Slice Expr }
 
-type GoStmt = {
-  go_: token.Pos,
-  call: Ptr CallExpr,
-}
+type GoStmt = { go_: token.Pos, call: Ptr CallExpr }
 
-type DeferStmt = {
-  defer: token.Pos,
-  call: Ptr CallExpr,
-}
+type DeferStmt = { defer: token.Pos, call: Ptr CallExpr }
 
-type ReturnStmt = {
-  return: token.Pos,
-  results: Go.Slice Expr,
-}
+type ReturnStmt = { return: token.Pos, results: Go.Slice Expr }
 
-type BranchStmt = {
-  tok_pos: token.Pos,
-  tok: token.Token,
-  label: Ptr Ident,
-}
+type BranchStmt = { tok_pos: token.Pos, tok: token.Token, label: Ptr Ident }
 
-type BlockStmt = {
-  lbrace: token.Pos,
-  list: Go.Slice Stmt,
-  rbrace: token.Pos,
-}
+type BlockStmt = { lbrace: token.Pos, list: Go.Slice Stmt, rbrace: token.Pos }
 
 type IfStmt = {
   if_: token.Pos,
@@ -345,38 +220,15 @@ type IfStmt = {
   else_: Option Stmt,
 }
 
-type CaseClause = {
-  case: token.Pos,
-  list: Go.Slice Expr,
-  colon: token.Pos,
-  body: Go.Slice Stmt,
-}
+type CaseClause = { case: token.Pos, list: Go.Slice Expr, colon: token.Pos, body: Go.Slice Stmt }
 
-type SwitchStmt = {
-  switch: token.Pos,
-  init: Option Stmt,
-  tag: Option Expr,
-  body: Ptr BlockStmt,
-}
+type SwitchStmt = { switch: token.Pos, init: Option Stmt, tag: Option Expr, body: Ptr BlockStmt }
 
-type TypeSwitchStmt = {
-  switch: token.Pos,
-  init: Option Stmt,
-  assign: Stmt,
-  body: Ptr BlockStmt,
-}
+type TypeSwitchStmt = { switch: token.Pos, init: Option Stmt, assign: Stmt, body: Ptr BlockStmt }
 
-type CommClause = {
-  case: token.Pos,
-  comm: Option Stmt,
-  colon: token.Pos,
-  body: Go.Slice Stmt,
-}
+type CommClause = { case: token.Pos, comm: Option Stmt, colon: token.Pos, body: Go.Slice Stmt }
 
-type SelectStmt = {
-  select_: token.Pos,
-  body: Ptr BlockStmt,
-}
+type SelectStmt = { select_: token.Pos, body: Ptr BlockStmt }
 
 type ForStmt = {
   for_: token.Pos,
@@ -422,10 +274,7 @@ type TypeSpec = {
   comment: Ptr CommentGroup,
 }
 
-type BadDecl = {
-  from: token.Pos,
-  to: token.Pos,
-}
+type BadDecl = { from: token.Pos, to: token.Pos }
 
 type GenDecl = {
   doc: Ptr CommentGroup,
@@ -465,11 +314,7 @@ type Package = {
   files: Go.Map String (Ptr File),
 }
 
-type AstScope = {
-  outer: Ptr AstScope,
-  objects: Go.Map String (Ptr Object),
-}
-
+type AstScope = { outer: Ptr AstScope, objects: Go.Map String (Ptr Object) }
 
 // ObjectDecl is the closed set of declaration-like nodes recorded by Object
 // in go/ast. None represents the absent declaration case.
@@ -483,23 +328,8 @@ type ObjectDecl =
   | ObjectDeclAssign (Ptr AssignStmt)
   | ObjectDeclScope (Ptr AstScope)
 
-type Object = {
-  kind: ObjKind,
-  name: String,
-  decl: Option ObjectDecl,
-  data: Go.Any,
-  type_: Go.Any,
-}
+type Object = { kind: ObjKind, name: String, decl: Option ObjectDecl, data: Go.Any, type_: Go.Any }
 
-type Directive = {
-  tool: String,
-  name: String,
-  args: String,
-  slash: token.Pos,
-  args_pos: token.Pos,
-}
+type Directive = { tool: String, name: String, args: String, slash: token.Pos, args_pos: token.Pos }
 
-type DirectiveArg = {
-  arg: String,
-  pos: token.Pos,
-}
+type DirectiveArg = { arg: String, pos: token.Pos }

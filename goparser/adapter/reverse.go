@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"reflect"
 
-	gomast "github.com/podhmo/gom/experiments/goast/ast"
+	gomast "github.com/podhmo/gom-usecases/goparser/ast"
 	"github.com/podhmo/gom/rt"
 	"github.com/podhmo/gom/stdlib/option"
 	stdast "go/ast"

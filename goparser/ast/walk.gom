@@ -5,8 +5,7 @@ package ast
 // transparent-alias restriction while keeping the traversal fully typed.
 type Visitor = { visit: Option Node -> Option Visitor }
 
-fn next_visitor (v: Visitor) (node: Node) -> Option Visitor =
-  v.visit (Some node)
+fn next_visitor (v: Visitor) (node: Node) -> Option Visitor = v.visit (Some node)
 
 fn finish_visit (v: Visitor) -> Unit = { ignore v.visit None; () }
 

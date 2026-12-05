@@ -1302,132 +1302,132 @@ func gomShowInit_Decl() {
 //line ast/types.gom:74
 var _ = func() bool { gomShowInit_Decl(); return true }()
 
-//line ast/types.gom:79
+//line ast/types.gom:78
 type Node interface{ isNode() }
 
-//line ast/types.gom:80
+//line ast/types.gom:79
 type Node_NodeComment struct {
-//line ast/types.gom:80
+//line ast/types.gom:79
 	V0 *Comment
-//line ast/types.gom:80
+//line ast/types.gom:79
 }
 
-//line ast/types.gom:80
+//line ast/types.gom:79
 func (Node_NodeComment) isNode() {}
 
-//line ast/types.gom:81
+//line ast/types.gom:80
 type Node_NodeCommentGroup struct {
-//line ast/types.gom:81
+//line ast/types.gom:80
 	V0 *CommentGroup
-//line ast/types.gom:81
+//line ast/types.gom:80
 }
 
-//line ast/types.gom:81
+//line ast/types.gom:80
 func (Node_NodeCommentGroup) isNode() {}
 
-//line ast/types.gom:82
+//line ast/types.gom:81
 type Node_NodeField struct {
-//line ast/types.gom:82
+//line ast/types.gom:81
 	V0 *Field
-//line ast/types.gom:82
+//line ast/types.gom:81
 }
 
-//line ast/types.gom:82
+//line ast/types.gom:81
 func (Node_NodeField) isNode() {}
 
-//line ast/types.gom:83
+//line ast/types.gom:82
 type Node_NodeFieldList struct {
-//line ast/types.gom:83
+//line ast/types.gom:82
 	V0 *FieldList
-//line ast/types.gom:83
+//line ast/types.gom:82
 }
 
-//line ast/types.gom:83
+//line ast/types.gom:82
 func (Node_NodeFieldList) isNode() {}
 
-//line ast/types.gom:84
+//line ast/types.gom:83
 type Node_NodeExpr struct {
-//line ast/types.gom:84
+//line ast/types.gom:83
 	V0 Expr
-//line ast/types.gom:84
+//line ast/types.gom:83
 }
 
-//line ast/types.gom:84
+//line ast/types.gom:83
 func (Node_NodeExpr) isNode() {}
 
-//line ast/types.gom:85
+//line ast/types.gom:84
 type Node_NodeStmt struct {
-//line ast/types.gom:85
+//line ast/types.gom:84
 	V0 Stmt
-//line ast/types.gom:85
+//line ast/types.gom:84
 }
 
-//line ast/types.gom:85
+//line ast/types.gom:84
 func (Node_NodeStmt) isNode() {}
 
-//line ast/types.gom:86
+//line ast/types.gom:85
 type Node_NodeSpec struct {
-//line ast/types.gom:86
+//line ast/types.gom:85
 	V0 Spec
-//line ast/types.gom:86
+//line ast/types.gom:85
 }
 
-//line ast/types.gom:86
+//line ast/types.gom:85
 func (Node_NodeSpec) isNode() {}
 
-//line ast/types.gom:87
+//line ast/types.gom:86
 type Node_NodeDecl struct {
-//line ast/types.gom:87
+//line ast/types.gom:86
 	V0 Decl
-//line ast/types.gom:87
+//line ast/types.gom:86
 }
 
-//line ast/types.gom:87
+//line ast/types.gom:86
 func (Node_NodeDecl) isNode() {}
 
-//line ast/types.gom:88
+//line ast/types.gom:87
 type Node_NodeFile struct {
-//line ast/types.gom:88
+//line ast/types.gom:87
 	V0 *File
-//line ast/types.gom:88
+//line ast/types.gom:87
 }
 
-//line ast/types.gom:88
+//line ast/types.gom:87
 func (Node_NodeFile) isNode() {}
 
-//line ast/types.gom:89
+//line ast/types.gom:88
 type Node_NodePackage struct {
-//line ast/types.gom:89
+//line ast/types.gom:88
 	V0 *Package
-//line ast/types.gom:89
+//line ast/types.gom:88
 }
 
-//line ast/types.gom:89
+//line ast/types.gom:88
 func (Node_NodePackage) isNode() {}
 
-//line ast/types.gom:89
+//line ast/types.gom:88
 func gomShowInit_Node() {
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeComment](), "NodeComment", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeCommentGroup](), "NodeCommentGroup", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeField](), "NodeField", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeFieldList](), "NodeFieldList", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeExpr](), "NodeExpr", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeStmt](), "NodeStmt", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeSpec](), "NodeSpec", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeDecl](), "NodeDecl", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodeFile](), "NodeFile", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterShowVariant(rt.TypeOf[Node_NodePackage](), "NodePackage", "")
-//line ast/types.gom:89
+//line ast/types.gom:88
 	_ = rt.RegisterADT(
 		rt.TypeOf[Node](),
 		0,
@@ -1552,1381 +1552,1381 @@ func gomShowInit_Node() {
 			},
 		},
 	)
-//line ast/types.gom:89
+//line ast/types.gom:88
 }
 
-//line ast/types.gom:89
+//line ast/types.gom:88
 var _ = func() bool { gomShowInit_Node(); return true }()
 
-//line ast/types.gom:91
+//line ast/types.gom:90
 type Comment struct {
-//line ast/types.gom:92
+//line ast/types.gom:90
 	Slash token.Pos
-//line ast/types.gom:93
+//line ast/types.gom:90
 	Text string
-//line ast/types.gom:91
+//line ast/types.gom:90
 }
 
-//line ast/types.gom:91
+//line ast/types.gom:90
 func gomShowInit_Comment() {
-//line ast/types.gom:91
+//line ast/types.gom:90
 	_ = rt.RegisterShowRecord(rt.TypeOf[Comment](), false, "slash", "text")
-//line ast/types.gom:91
+//line ast/types.gom:90
 }
 
-//line ast/types.gom:91
+//line ast/types.gom:90
 var _ = func() bool { gomShowInit_Comment(); return true }()
 
-//line ast/types.gom:96
+//line ast/types.gom:92
 type CommentGroup struct {
-//line ast/types.gom:97
+//line ast/types.gom:93
 	List []*Comment
-//line ast/types.gom:100
+//line ast/types.gom:96
 	GomNode bool
-//line ast/types.gom:96
+//line ast/types.gom:92
 }
 
-//line ast/types.gom:96
+//line ast/types.gom:92
 func gomShowInit_CommentGroup() {
-//line ast/types.gom:96
+//line ast/types.gom:92
 	_ = rt.RegisterShowRecord(rt.TypeOf[CommentGroup](), false, "list", "gom_node")
-//line ast/types.gom:96
+//line ast/types.gom:92
 }
 
-//line ast/types.gom:96
+//line ast/types.gom:92
 var _ = func() bool { gomShowInit_CommentGroup(); return true }()
 
-//line ast/types.gom:103
+//line ast/types.gom:99
 type Field struct {
-//line ast/types.gom:104
+//line ast/types.gom:100
 	Doc *CommentGroup
-//line ast/types.gom:105
+//line ast/types.gom:101
 	Names []*Ident
-//line ast/types.gom:106
+//line ast/types.gom:102
 	Type Expr
-//line ast/types.gom:107
+//line ast/types.gom:103
 	Tag *BasicLit
-//line ast/types.gom:108
+//line ast/types.gom:104
 	Comment *CommentGroup
-//line ast/types.gom:103
+//line ast/types.gom:99
 }
 
-//line ast/types.gom:103
+//line ast/types.gom:99
 func gomShowInit_Field() {
-//line ast/types.gom:103
+//line ast/types.gom:99
 	_ = rt.RegisterShowRecord(rt.TypeOf[Field](), false, "doc", "names", "type_", "tag", "comment")
-//line ast/types.gom:103
+//line ast/types.gom:99
 }
 
-//line ast/types.gom:103
+//line ast/types.gom:99
 var _ = func() bool { gomShowInit_Field(); return true }()
 
-//line ast/types.gom:111
+//line ast/types.gom:107
 type FieldList struct {
-//line ast/types.gom:112
+//line ast/types.gom:107
 	Opening token.Pos
-//line ast/types.gom:113
+//line ast/types.gom:107
 	List []*Field
-//line ast/types.gom:114
+//line ast/types.gom:107
 	Closing token.Pos
-//line ast/types.gom:111
+//line ast/types.gom:107
 }
 
-//line ast/types.gom:111
+//line ast/types.gom:107
 func gomShowInit_FieldList() {
-//line ast/types.gom:111
+//line ast/types.gom:107
 	_ = rt.RegisterShowRecord(rt.TypeOf[FieldList](), false, "opening", "list", "closing")
-//line ast/types.gom:111
+//line ast/types.gom:107
 }
 
-//line ast/types.gom:111
+//line ast/types.gom:107
 var _ = func() bool { gomShowInit_FieldList(); return true }()
 
-//line ast/types.gom:117
+//line ast/types.gom:109
 type BadExpr struct {
-//line ast/types.gom:118
+//line ast/types.gom:109
 	From token.Pos
-//line ast/types.gom:119
+//line ast/types.gom:109
 	To token.Pos
-//line ast/types.gom:117
+//line ast/types.gom:109
 }
 
-//line ast/types.gom:117
+//line ast/types.gom:109
 func gomShowInit_BadExpr() {
-//line ast/types.gom:117
+//line ast/types.gom:109
 	_ = rt.RegisterShowRecord(rt.TypeOf[BadExpr](), false, "from", "to")
-//line ast/types.gom:117
+//line ast/types.gom:109
 }
 
-//line ast/types.gom:117
+//line ast/types.gom:109
 var _ = func() bool { gomShowInit_BadExpr(); return true }()
 
-//line ast/types.gom:122
+//line ast/types.gom:111
 type Ident struct {
-//line ast/types.gom:123
+//line ast/types.gom:111
 	NamePos token.Pos
-//line ast/types.gom:124
+//line ast/types.gom:111
 	Name string
-//line ast/types.gom:125
+//line ast/types.gom:111
 	Obj *Object
-//line ast/types.gom:122
+//line ast/types.gom:111
 }
 
-//line ast/types.gom:122
+//line ast/types.gom:111
 func gomShowInit_Ident() {
-//line ast/types.gom:122
+//line ast/types.gom:111
 	_ = rt.RegisterShowRecord(rt.TypeOf[Ident](), false, "name_pos", "name", "obj")
-//line ast/types.gom:122
+//line ast/types.gom:111
 }
 
-//line ast/types.gom:122
+//line ast/types.gom:111
 var _ = func() bool { gomShowInit_Ident(); return true }()
 
-//line ast/types.gom:128
+//line ast/types.gom:113
 type Ellipsis struct {
-//line ast/types.gom:129
+//line ast/types.gom:113
 	Ellipsis token.Pos
-//line ast/types.gom:130
+//line ast/types.gom:113
 	Elt option.Option[Expr]
-//line ast/types.gom:128
+//line ast/types.gom:113
 }
 
-//line ast/types.gom:128
+//line ast/types.gom:113
 func gomShowInit_Ellipsis() {
-//line ast/types.gom:128
+//line ast/types.gom:113
 	_ = rt.RegisterShowRecord(rt.TypeOf[Ellipsis](), false, "ellipsis", "elt")
-//line ast/types.gom:128
+//line ast/types.gom:113
 }
 
-//line ast/types.gom:128
+//line ast/types.gom:113
 var _ = func() bool { gomShowInit_Ellipsis(); return true }()
 
-//line ast/types.gom:133
+//line ast/types.gom:115
 type BasicLit struct {
-//line ast/types.gom:134
+//line ast/types.gom:115
 	ValuePos token.Pos
-//line ast/types.gom:135
+//line ast/types.gom:115
 	ValueEnd token.Pos
-//line ast/types.gom:136
+//line ast/types.gom:115
 	Kind token.Token
-//line ast/types.gom:137
+//line ast/types.gom:115
 	Value string
-//line ast/types.gom:133
+//line ast/types.gom:115
 }
 
-//line ast/types.gom:133
+//line ast/types.gom:115
 func gomShowInit_BasicLit() {
-//line ast/types.gom:133
+//line ast/types.gom:115
 	_ = rt.RegisterShowRecord(rt.TypeOf[BasicLit](), false, "value_pos", "value_end", "kind", "value")
-//line ast/types.gom:133
+//line ast/types.gom:115
 }
 
-//line ast/types.gom:133
+//line ast/types.gom:115
 var _ = func() bool { gomShowInit_BasicLit(); return true }()
 
-//line ast/types.gom:140
+//line ast/types.gom:117
 type FuncLit struct {
-//line ast/types.gom:141
+//line ast/types.gom:117
 	Type *FuncType
-//line ast/types.gom:142
+//line ast/types.gom:117
 	Body *BlockStmt
-//line ast/types.gom:140
+//line ast/types.gom:117
 }
 
-//line ast/types.gom:140
+//line ast/types.gom:117
 func gomShowInit_FuncLit() {
-//line ast/types.gom:140
+//line ast/types.gom:117
 	_ = rt.RegisterShowRecord(rt.TypeOf[FuncLit](), false, "type_", "body")
-//line ast/types.gom:140
+//line ast/types.gom:117
 }
 
-//line ast/types.gom:140
+//line ast/types.gom:117
 var _ = func() bool { gomShowInit_FuncLit(); return true }()
 
-//line ast/types.gom:145
+//line ast/types.gom:119
 type CompositeLit struct {
-//line ast/types.gom:146
+//line ast/types.gom:120
 	Type option.Option[Expr]
-//line ast/types.gom:147
+//line ast/types.gom:121
 	Lbrace token.Pos
-//line ast/types.gom:148
+//line ast/types.gom:122
 	Elts []Expr
-//line ast/types.gom:149
+//line ast/types.gom:123
 	Rbrace token.Pos
-//line ast/types.gom:150
+//line ast/types.gom:124
 	Incomplete bool
-//line ast/types.gom:145
+//line ast/types.gom:119
 }
 
-//line ast/types.gom:145
+//line ast/types.gom:119
 func gomShowInit_CompositeLit() {
-//line ast/types.gom:145
+//line ast/types.gom:119
 	_ = rt.RegisterShowRecord(rt.TypeOf[CompositeLit](), false, "type_", "lbrace", "elts", "rbrace", "incomplete")
-//line ast/types.gom:145
+//line ast/types.gom:119
 }
 
-//line ast/types.gom:145
+//line ast/types.gom:119
 var _ = func() bool { gomShowInit_CompositeLit(); return true }()
 
-//line ast/types.gom:153
+//line ast/types.gom:127
 type ParenExpr struct {
-//line ast/types.gom:154
+//line ast/types.gom:127
 	Lparen token.Pos
-//line ast/types.gom:155
+//line ast/types.gom:127
 	X Expr
-//line ast/types.gom:156
+//line ast/types.gom:127
 	Rparen token.Pos
-//line ast/types.gom:153
+//line ast/types.gom:127
 }
 
-//line ast/types.gom:153
+//line ast/types.gom:127
 func gomShowInit_ParenExpr() {
-//line ast/types.gom:153
+//line ast/types.gom:127
 	_ = rt.RegisterShowRecord(rt.TypeOf[ParenExpr](), false, "lparen", "x", "rparen")
-//line ast/types.gom:153
+//line ast/types.gom:127
 }
 
-//line ast/types.gom:153
+//line ast/types.gom:127
 var _ = func() bool { gomShowInit_ParenExpr(); return true }()
 
-//line ast/types.gom:159
+//line ast/types.gom:129
 type SelectorExpr struct {
-//line ast/types.gom:160
+//line ast/types.gom:129
 	X Expr
-//line ast/types.gom:161
+//line ast/types.gom:129
 	Sel *Ident
-//line ast/types.gom:159
+//line ast/types.gom:129
 }
 
-//line ast/types.gom:159
+//line ast/types.gom:129
 func gomShowInit_SelectorExpr() {
-//line ast/types.gom:159
+//line ast/types.gom:129
 	_ = rt.RegisterShowRecord(rt.TypeOf[SelectorExpr](), false, "x", "sel")
-//line ast/types.gom:159
+//line ast/types.gom:129
 }
 
-//line ast/types.gom:159
+//line ast/types.gom:129
 var _ = func() bool { gomShowInit_SelectorExpr(); return true }()
 
-//line ast/types.gom:164
+//line ast/types.gom:131
 type IndexExpr struct {
-//line ast/types.gom:165
+//line ast/types.gom:131
 	X Expr
-//line ast/types.gom:166
+//line ast/types.gom:131
 	Lbrack token.Pos
-//line ast/types.gom:167
+//line ast/types.gom:131
 	Index Expr
-//line ast/types.gom:168
+//line ast/types.gom:131
 	Rbrack token.Pos
-//line ast/types.gom:164
+//line ast/types.gom:131
 }
 
-//line ast/types.gom:164
+//line ast/types.gom:131
 func gomShowInit_IndexExpr() {
-//line ast/types.gom:164
+//line ast/types.gom:131
 	_ = rt.RegisterShowRecord(rt.TypeOf[IndexExpr](), false, "x", "lbrack", "index", "rbrack")
-//line ast/types.gom:164
+//line ast/types.gom:131
 }
 
-//line ast/types.gom:164
+//line ast/types.gom:131
 var _ = func() bool { gomShowInit_IndexExpr(); return true }()
 
-//line ast/types.gom:171
+//line ast/types.gom:133
 type IndexListExpr struct {
-//line ast/types.gom:172
+//line ast/types.gom:133
 	X Expr
-//line ast/types.gom:173
+//line ast/types.gom:133
 	Lbrack token.Pos
-//line ast/types.gom:174
+//line ast/types.gom:133
 	Indices []Expr
-//line ast/types.gom:175
+//line ast/types.gom:133
 	Rbrack token.Pos
-//line ast/types.gom:171
+//line ast/types.gom:133
 }
 
-//line ast/types.gom:171
+//line ast/types.gom:133
 func gomShowInit_IndexListExpr() {
-//line ast/types.gom:171
+//line ast/types.gom:133
 	_ = rt.RegisterShowRecord(rt.TypeOf[IndexListExpr](), false, "x", "lbrack", "indices", "rbrack")
-//line ast/types.gom:171
+//line ast/types.gom:133
 }
 
-//line ast/types.gom:171
+//line ast/types.gom:133
 var _ = func() bool { gomShowInit_IndexListExpr(); return true }()
 
-//line ast/types.gom:178
+//line ast/types.gom:135
 type SliceExpr struct {
-//line ast/types.gom:179
+//line ast/types.gom:136
 	X Expr
-//line ast/types.gom:180
+//line ast/types.gom:137
 	Lbrack token.Pos
-//line ast/types.gom:181
+//line ast/types.gom:138
 	Low option.Option[Expr]
-//line ast/types.gom:182
+//line ast/types.gom:139
 	High option.Option[Expr]
-//line ast/types.gom:183
+//line ast/types.gom:140
 	Max option.Option[Expr]
-//line ast/types.gom:184
+//line ast/types.gom:141
 	Slice3 bool
-//line ast/types.gom:185
+//line ast/types.gom:142
 	Rbrack token.Pos
-//line ast/types.gom:178
+//line ast/types.gom:135
 }
 
-//line ast/types.gom:178
+//line ast/types.gom:135
 func gomShowInit_SliceExpr() {
-//line ast/types.gom:178
+//line ast/types.gom:135
 	_ = rt.RegisterShowRecord(rt.TypeOf[SliceExpr](), false, "x", "lbrack", "low", "high", "max", "slice3", "rbrack")
-//line ast/types.gom:178
+//line ast/types.gom:135
 }
 
-//line ast/types.gom:178
+//line ast/types.gom:135
 var _ = func() bool { gomShowInit_SliceExpr(); return true }()
 
-//line ast/types.gom:188
+//line ast/types.gom:145
 type TypeAssertExpr struct {
-//line ast/types.gom:189
+//line ast/types.gom:145
 	X Expr
-//line ast/types.gom:190
+//line ast/types.gom:145
 	Lparen token.Pos
-//line ast/types.gom:191
+//line ast/types.gom:145
 	Type option.Option[Expr]
-//line ast/types.gom:192
+//line ast/types.gom:145
 	Rparen token.Pos
-//line ast/types.gom:188
+//line ast/types.gom:145
 }
 
-//line ast/types.gom:188
+//line ast/types.gom:145
 func gomShowInit_TypeAssertExpr() {
-//line ast/types.gom:188
+//line ast/types.gom:145
 	_ = rt.RegisterShowRecord(rt.TypeOf[TypeAssertExpr](), false, "x", "lparen", "type_", "rparen")
-//line ast/types.gom:188
+//line ast/types.gom:145
 }
 
-//line ast/types.gom:188
+//line ast/types.gom:145
 var _ = func() bool { gomShowInit_TypeAssertExpr(); return true }()
 
-//line ast/types.gom:195
+//line ast/types.gom:147
 type CallExpr struct {
-//line ast/types.gom:196
+//line ast/types.gom:148
 	Fun Expr
-//line ast/types.gom:197
+//line ast/types.gom:149
 	Lparen token.Pos
-//line ast/types.gom:198
+//line ast/types.gom:150
 	Args []Expr
-//line ast/types.gom:199
+//line ast/types.gom:151
 	Ellipsis token.Pos
-//line ast/types.gom:200
+//line ast/types.gom:152
 	Rparen token.Pos
-//line ast/types.gom:195
+//line ast/types.gom:147
 }
 
-//line ast/types.gom:195
+//line ast/types.gom:147
 func gomShowInit_CallExpr() {
-//line ast/types.gom:195
+//line ast/types.gom:147
 	_ = rt.RegisterShowRecord(rt.TypeOf[CallExpr](), false, "fun", "lparen", "args", "ellipsis", "rparen")
-//line ast/types.gom:195
+//line ast/types.gom:147
 }
 
-//line ast/types.gom:195
+//line ast/types.gom:147
 var _ = func() bool { gomShowInit_CallExpr(); return true }()
 
-//line ast/types.gom:203
+//line ast/types.gom:155
 type StarExpr struct {
-//line ast/types.gom:204
+//line ast/types.gom:155
 	Star token.Pos
-//line ast/types.gom:205
+//line ast/types.gom:155
 	X Expr
-//line ast/types.gom:203
+//line ast/types.gom:155
 }
 
-//line ast/types.gom:203
+//line ast/types.gom:155
 func gomShowInit_StarExpr() {
-//line ast/types.gom:203
+//line ast/types.gom:155
 	_ = rt.RegisterShowRecord(rt.TypeOf[StarExpr](), false, "star", "x")
-//line ast/types.gom:203
+//line ast/types.gom:155
 }
 
-//line ast/types.gom:203
+//line ast/types.gom:155
 var _ = func() bool { gomShowInit_StarExpr(); return true }()
 
-//line ast/types.gom:208
+//line ast/types.gom:157
 type UnaryExpr struct {
-//line ast/types.gom:209
+//line ast/types.gom:157
 	OpPos token.Pos
-//line ast/types.gom:210
+//line ast/types.gom:157
 	Op token.Token
-//line ast/types.gom:211
+//line ast/types.gom:157
 	X Expr
-//line ast/types.gom:208
+//line ast/types.gom:157
 }
 
-//line ast/types.gom:208
+//line ast/types.gom:157
 func gomShowInit_UnaryExpr() {
-//line ast/types.gom:208
+//line ast/types.gom:157
 	_ = rt.RegisterShowRecord(rt.TypeOf[UnaryExpr](), false, "op_pos", "op", "x")
-//line ast/types.gom:208
+//line ast/types.gom:157
 }
 
-//line ast/types.gom:208
+//line ast/types.gom:157
 var _ = func() bool { gomShowInit_UnaryExpr(); return true }()
 
-//line ast/types.gom:214
+//line ast/types.gom:159
 type BinaryExpr struct {
-//line ast/types.gom:215
+//line ast/types.gom:159
 	X Expr
-//line ast/types.gom:216
+//line ast/types.gom:159
 	OpPos token.Pos
-//line ast/types.gom:217
+//line ast/types.gom:159
 	Op token.Token
-//line ast/types.gom:218
+//line ast/types.gom:159
 	Y Expr
-//line ast/types.gom:214
+//line ast/types.gom:159
 }
 
-//line ast/types.gom:214
+//line ast/types.gom:159
 func gomShowInit_BinaryExpr() {
-//line ast/types.gom:214
+//line ast/types.gom:159
 	_ = rt.RegisterShowRecord(rt.TypeOf[BinaryExpr](), false, "x", "op_pos", "op", "y")
-//line ast/types.gom:214
+//line ast/types.gom:159
 }
 
-//line ast/types.gom:214
+//line ast/types.gom:159
 var _ = func() bool { gomShowInit_BinaryExpr(); return true }()
 
-//line ast/types.gom:221
+//line ast/types.gom:161
 type KeyValueExpr struct {
-//line ast/types.gom:222
+//line ast/types.gom:161
 	Key Expr
-//line ast/types.gom:223
+//line ast/types.gom:161
 	Colon token.Pos
-//line ast/types.gom:224
+//line ast/types.gom:161
 	Value Expr
-//line ast/types.gom:221
+//line ast/types.gom:161
 }
 
-//line ast/types.gom:221
+//line ast/types.gom:161
 func gomShowInit_KeyValueExpr() {
-//line ast/types.gom:221
+//line ast/types.gom:161
 	_ = rt.RegisterShowRecord(rt.TypeOf[KeyValueExpr](), false, "key", "colon", "value")
-//line ast/types.gom:221
+//line ast/types.gom:161
 }
 
-//line ast/types.gom:221
+//line ast/types.gom:161
 var _ = func() bool { gomShowInit_KeyValueExpr(); return true }()
 
-//line ast/types.gom:227
+//line ast/types.gom:163
 type ArrayType struct {
-//line ast/types.gom:228
+//line ast/types.gom:163
 	Lbrack token.Pos
-//line ast/types.gom:229
+//line ast/types.gom:163
 	Len option.Option[Expr]
-//line ast/types.gom:230
+//line ast/types.gom:163
 	Elt Expr
-//line ast/types.gom:227
+//line ast/types.gom:163
 }
 
-//line ast/types.gom:227
+//line ast/types.gom:163
 func gomShowInit_ArrayType() {
-//line ast/types.gom:227
+//line ast/types.gom:163
 	_ = rt.RegisterShowRecord(rt.TypeOf[ArrayType](), false, "lbrack", "len", "elt")
-//line ast/types.gom:227
+//line ast/types.gom:163
 }
 
-//line ast/types.gom:227
+//line ast/types.gom:163
 var _ = func() bool { gomShowInit_ArrayType(); return true }()
 
-//line ast/types.gom:233
+//line ast/types.gom:165
 type StructType struct {
-//line ast/types.gom:234
+//line ast/types.gom:165
 	Struct token.Pos
-//line ast/types.gom:235
+//line ast/types.gom:165
 	Fields *FieldList
-//line ast/types.gom:236
+//line ast/types.gom:165
 	Incomplete bool
-//line ast/types.gom:233
+//line ast/types.gom:165
 }
 
-//line ast/types.gom:233
+//line ast/types.gom:165
 func gomShowInit_StructType() {
-//line ast/types.gom:233
+//line ast/types.gom:165
 	_ = rt.RegisterShowRecord(rt.TypeOf[StructType](), false, "struct", "fields", "incomplete")
-//line ast/types.gom:233
+//line ast/types.gom:165
 }
 
-//line ast/types.gom:233
+//line ast/types.gom:165
 var _ = func() bool { gomShowInit_StructType(); return true }()
 
-//line ast/types.gom:239
+//line ast/types.gom:167
 type FuncType struct {
-//line ast/types.gom:240
+//line ast/types.gom:168
 	Func token.Pos
-//line ast/types.gom:241
+//line ast/types.gom:169
 	TypeParams *FieldList
-//line ast/types.gom:242
+//line ast/types.gom:170
 	Params *FieldList
-//line ast/types.gom:243
+//line ast/types.gom:171
 	Results *FieldList
-//line ast/types.gom:239
+//line ast/types.gom:167
 }
 
-//line ast/types.gom:239
+//line ast/types.gom:167
 func gomShowInit_FuncType() {
-//line ast/types.gom:239
+//line ast/types.gom:167
 	_ = rt.RegisterShowRecord(rt.TypeOf[FuncType](), false, "func", "type_params", "params", "results")
-//line ast/types.gom:239
+//line ast/types.gom:167
 }
 
-//line ast/types.gom:239
+//line ast/types.gom:167
 var _ = func() bool { gomShowInit_FuncType(); return true }()
 
-//line ast/types.gom:246
+//line ast/types.gom:174
 type InterfaceType struct {
-//line ast/types.gom:247
+//line ast/types.gom:174
 	Interface token.Pos
-//line ast/types.gom:248
+//line ast/types.gom:174
 	Methods *FieldList
-//line ast/types.gom:249
+//line ast/types.gom:174
 	Incomplete bool
-//line ast/types.gom:246
+//line ast/types.gom:174
 }
 
-//line ast/types.gom:246
+//line ast/types.gom:174
 func gomShowInit_InterfaceType() {
-//line ast/types.gom:246
+//line ast/types.gom:174
 	_ = rt.RegisterShowRecord(rt.TypeOf[InterfaceType](), false, "interface", "methods", "incomplete")
-//line ast/types.gom:246
+//line ast/types.gom:174
 }
 
-//line ast/types.gom:246
+//line ast/types.gom:174
 var _ = func() bool { gomShowInit_InterfaceType(); return true }()
 
-//line ast/types.gom:252
+//line ast/types.gom:176
 type MapType struct {
-//line ast/types.gom:253
+//line ast/types.gom:176
 	Map token.Pos
-//line ast/types.gom:254
+//line ast/types.gom:176
 	Key Expr
-//line ast/types.gom:255
+//line ast/types.gom:176
 	Value Expr
-//line ast/types.gom:252
+//line ast/types.gom:176
 }
 
-//line ast/types.gom:252
+//line ast/types.gom:176
 func gomShowInit_MapType() {
-//line ast/types.gom:252
+//line ast/types.gom:176
 	_ = rt.RegisterShowRecord(rt.TypeOf[MapType](), false, "map", "key", "value")
-//line ast/types.gom:252
+//line ast/types.gom:176
 }
 
-//line ast/types.gom:252
+//line ast/types.gom:176
 var _ = func() bool { gomShowInit_MapType(); return true }()
 
-//line ast/types.gom:258
+//line ast/types.gom:178
 type ChanType struct {
-//line ast/types.gom:259
+//line ast/types.gom:178
 	Begin token.Pos
-//line ast/types.gom:260
+//line ast/types.gom:178
 	Arrow token.Pos
-//line ast/types.gom:261
+//line ast/types.gom:178
 	Dir ChanDir
-//line ast/types.gom:262
+//line ast/types.gom:178
 	Value Expr
-//line ast/types.gom:258
+//line ast/types.gom:178
 }
 
-//line ast/types.gom:258
+//line ast/types.gom:178
 func gomShowInit_ChanType() {
-//line ast/types.gom:258
+//line ast/types.gom:178
 	_ = rt.RegisterShowRecord(rt.TypeOf[ChanType](), false, "begin", "arrow", "dir", "value")
-//line ast/types.gom:258
+//line ast/types.gom:178
 }
 
-//line ast/types.gom:258
+//line ast/types.gom:178
 var _ = func() bool { gomShowInit_ChanType(); return true }()
 
-//line ast/types.gom:265
+//line ast/types.gom:180
 type BadStmt struct {
-//line ast/types.gom:266
+//line ast/types.gom:180
 	From token.Pos
-//line ast/types.gom:267
+//line ast/types.gom:180
 	To token.Pos
-//line ast/types.gom:265
+//line ast/types.gom:180
 }
 
-//line ast/types.gom:265
+//line ast/types.gom:180
 func gomShowInit_BadStmt() {
-//line ast/types.gom:265
+//line ast/types.gom:180
 	_ = rt.RegisterShowRecord(rt.TypeOf[BadStmt](), false, "from", "to")
-//line ast/types.gom:265
+//line ast/types.gom:180
 }
 
-//line ast/types.gom:265
+//line ast/types.gom:180
 var _ = func() bool { gomShowInit_BadStmt(); return true }()
 
-//line ast/types.gom:270
+//line ast/types.gom:182
 type DeclStmt struct {
-//line ast/types.gom:271
+//line ast/types.gom:183
 	Decl Decl
-//line ast/types.gom:274
+//line ast/types.gom:186
 	GomNode bool
-//line ast/types.gom:270
+//line ast/types.gom:182
 }
 
-//line ast/types.gom:270
+//line ast/types.gom:182
 func gomShowInit_DeclStmt() {
-//line ast/types.gom:270
+//line ast/types.gom:182
 	_ = rt.RegisterShowRecord(rt.TypeOf[DeclStmt](), false, "decl", "gom_node")
-//line ast/types.gom:270
+//line ast/types.gom:182
 }
 
-//line ast/types.gom:270
+//line ast/types.gom:182
 var _ = func() bool { gomShowInit_DeclStmt(); return true }()
 
-//line ast/types.gom:277
+//line ast/types.gom:189
 type EmptyStmt struct {
-//line ast/types.gom:278
+//line ast/types.gom:189
 	Semicolon token.Pos
-//line ast/types.gom:279
+//line ast/types.gom:189
 	Implicit bool
-//line ast/types.gom:277
+//line ast/types.gom:189
 }
 
-//line ast/types.gom:277
+//line ast/types.gom:189
 func gomShowInit_EmptyStmt() {
-//line ast/types.gom:277
+//line ast/types.gom:189
 	_ = rt.RegisterShowRecord(rt.TypeOf[EmptyStmt](), false, "semicolon", "implicit")
-//line ast/types.gom:277
+//line ast/types.gom:189
 }
 
-//line ast/types.gom:277
+//line ast/types.gom:189
 var _ = func() bool { gomShowInit_EmptyStmt(); return true }()
 
-//line ast/types.gom:282
+//line ast/types.gom:191
 type LabeledStmt struct {
-//line ast/types.gom:283
+//line ast/types.gom:191
 	Label *Ident
-//line ast/types.gom:284
+//line ast/types.gom:191
 	Colon token.Pos
-//line ast/types.gom:285
+//line ast/types.gom:191
 	Stmt Stmt
-//line ast/types.gom:282
+//line ast/types.gom:191
 }
 
-//line ast/types.gom:282
+//line ast/types.gom:191
 func gomShowInit_LabeledStmt() {
-//line ast/types.gom:282
+//line ast/types.gom:191
 	_ = rt.RegisterShowRecord(rt.TypeOf[LabeledStmt](), false, "label", "colon", "stmt")
-//line ast/types.gom:282
+//line ast/types.gom:191
 }
 
-//line ast/types.gom:282
+//line ast/types.gom:191
 var _ = func() bool { gomShowInit_LabeledStmt(); return true }()
 
-//line ast/types.gom:288
+//line ast/types.gom:193
 type ExprStmt struct {
-//line ast/types.gom:289
+//line ast/types.gom:194
 	X Expr
-//line ast/types.gom:291
+//line ast/types.gom:196
 	GomNode bool
-//line ast/types.gom:288
+//line ast/types.gom:193
 }
 
-//line ast/types.gom:288
+//line ast/types.gom:193
 func gomShowInit_ExprStmt() {
-//line ast/types.gom:288
+//line ast/types.gom:193
 	_ = rt.RegisterShowRecord(rt.TypeOf[ExprStmt](), false, "x", "gom_node")
-//line ast/types.gom:288
+//line ast/types.gom:193
 }
 
-//line ast/types.gom:288
+//line ast/types.gom:193
 var _ = func() bool { gomShowInit_ExprStmt(); return true }()
 
-//line ast/types.gom:294
+//line ast/types.gom:199
 type SendStmt struct {
-//line ast/types.gom:295
+//line ast/types.gom:199
 	Chan Expr
-//line ast/types.gom:296
+//line ast/types.gom:199
 	Arrow token.Pos
-//line ast/types.gom:297
+//line ast/types.gom:199
 	Value Expr
-//line ast/types.gom:294
+//line ast/types.gom:199
 }
 
-//line ast/types.gom:294
+//line ast/types.gom:199
 func gomShowInit_SendStmt() {
-//line ast/types.gom:294
+//line ast/types.gom:199
 	_ = rt.RegisterShowRecord(rt.TypeOf[SendStmt](), false, "chan", "arrow", "value")
-//line ast/types.gom:294
+//line ast/types.gom:199
 }
 
-//line ast/types.gom:294
+//line ast/types.gom:199
 var _ = func() bool { gomShowInit_SendStmt(); return true }()
 
-//line ast/types.gom:300
+//line ast/types.gom:201
 type IncDecStmt struct {
-//line ast/types.gom:301
+//line ast/types.gom:201
 	X Expr
-//line ast/types.gom:302
+//line ast/types.gom:201
 	TokPos token.Pos
-//line ast/types.gom:303
+//line ast/types.gom:201
 	Tok token.Token
-//line ast/types.gom:300
+//line ast/types.gom:201
 }
 
-//line ast/types.gom:300
+//line ast/types.gom:201
 func gomShowInit_IncDecStmt() {
-//line ast/types.gom:300
+//line ast/types.gom:201
 	_ = rt.RegisterShowRecord(rt.TypeOf[IncDecStmt](), false, "x", "tok_pos", "tok")
-//line ast/types.gom:300
+//line ast/types.gom:201
 }
 
-//line ast/types.gom:300
+//line ast/types.gom:201
 var _ = func() bool { gomShowInit_IncDecStmt(); return true }()
 
-//line ast/types.gom:306
+//line ast/types.gom:203
 type AssignStmt struct {
-//line ast/types.gom:307
+//line ast/types.gom:203
 	Lhs []Expr
-//line ast/types.gom:308
+//line ast/types.gom:203
 	TokPos token.Pos
-//line ast/types.gom:309
+//line ast/types.gom:203
 	Tok token.Token
-//line ast/types.gom:310
+//line ast/types.gom:203
 	Rhs []Expr
-//line ast/types.gom:306
+//line ast/types.gom:203
 }
 
-//line ast/types.gom:306
+//line ast/types.gom:203
 func gomShowInit_AssignStmt() {
-//line ast/types.gom:306
+//line ast/types.gom:203
 	_ = rt.RegisterShowRecord(rt.TypeOf[AssignStmt](), false, "lhs", "tok_pos", "tok", "rhs")
-//line ast/types.gom:306
+//line ast/types.gom:203
 }
 
-//line ast/types.gom:306
+//line ast/types.gom:203
 var _ = func() bool { gomShowInit_AssignStmt(); return true }()
 
-//line ast/types.gom:313
+//line ast/types.gom:205
 type GoStmt struct {
-//line ast/types.gom:314
+//line ast/types.gom:205
 	Go token.Pos
-//line ast/types.gom:315
+//line ast/types.gom:205
 	Call *CallExpr
-//line ast/types.gom:313
+//line ast/types.gom:205
 }
 
-//line ast/types.gom:313
+//line ast/types.gom:205
 func gomShowInit_GoStmt() {
-//line ast/types.gom:313
+//line ast/types.gom:205
 	_ = rt.RegisterShowRecord(rt.TypeOf[GoStmt](), false, "go_", "call")
-//line ast/types.gom:313
+//line ast/types.gom:205
 }
 
-//line ast/types.gom:313
+//line ast/types.gom:205
 var _ = func() bool { gomShowInit_GoStmt(); return true }()
 
-//line ast/types.gom:318
+//line ast/types.gom:207
 type DeferStmt struct {
-//line ast/types.gom:319
+//line ast/types.gom:207
 	Defer token.Pos
-//line ast/types.gom:320
+//line ast/types.gom:207
 	Call *CallExpr
-//line ast/types.gom:318
+//line ast/types.gom:207
 }
 
-//line ast/types.gom:318
+//line ast/types.gom:207
 func gomShowInit_DeferStmt() {
-//line ast/types.gom:318
+//line ast/types.gom:207
 	_ = rt.RegisterShowRecord(rt.TypeOf[DeferStmt](), false, "defer", "call")
-//line ast/types.gom:318
+//line ast/types.gom:207
 }
 
-//line ast/types.gom:318
+//line ast/types.gom:207
 var _ = func() bool { gomShowInit_DeferStmt(); return true }()
 
-//line ast/types.gom:323
+//line ast/types.gom:209
 type ReturnStmt struct {
-//line ast/types.gom:324
+//line ast/types.gom:209
 	Return token.Pos
-//line ast/types.gom:325
+//line ast/types.gom:209
 	Results []Expr
-//line ast/types.gom:323
+//line ast/types.gom:209
 }
 
-//line ast/types.gom:323
+//line ast/types.gom:209
 func gomShowInit_ReturnStmt() {
-//line ast/types.gom:323
+//line ast/types.gom:209
 	_ = rt.RegisterShowRecord(rt.TypeOf[ReturnStmt](), false, "return", "results")
-//line ast/types.gom:323
+//line ast/types.gom:209
 }
 
-//line ast/types.gom:323
+//line ast/types.gom:209
 var _ = func() bool { gomShowInit_ReturnStmt(); return true }()
 
-//line ast/types.gom:328
+//line ast/types.gom:211
 type BranchStmt struct {
-//line ast/types.gom:329
+//line ast/types.gom:211
 	TokPos token.Pos
-//line ast/types.gom:330
+//line ast/types.gom:211
 	Tok token.Token
-//line ast/types.gom:331
+//line ast/types.gom:211
 	Label *Ident
-//line ast/types.gom:328
+//line ast/types.gom:211
 }
 
-//line ast/types.gom:328
+//line ast/types.gom:211
 func gomShowInit_BranchStmt() {
-//line ast/types.gom:328
+//line ast/types.gom:211
 	_ = rt.RegisterShowRecord(rt.TypeOf[BranchStmt](), false, "tok_pos", "tok", "label")
-//line ast/types.gom:328
+//line ast/types.gom:211
 }
 
-//line ast/types.gom:328
+//line ast/types.gom:211
 var _ = func() bool { gomShowInit_BranchStmt(); return true }()
 
-//line ast/types.gom:334
+//line ast/types.gom:213
 type BlockStmt struct {
-//line ast/types.gom:335
+//line ast/types.gom:213
 	Lbrace token.Pos
-//line ast/types.gom:336
+//line ast/types.gom:213
 	List []Stmt
-//line ast/types.gom:337
+//line ast/types.gom:213
 	Rbrace token.Pos
-//line ast/types.gom:334
+//line ast/types.gom:213
 }
 
-//line ast/types.gom:334
+//line ast/types.gom:213
 func gomShowInit_BlockStmt() {
-//line ast/types.gom:334
+//line ast/types.gom:213
 	_ = rt.RegisterShowRecord(rt.TypeOf[BlockStmt](), false, "lbrace", "list", "rbrace")
-//line ast/types.gom:334
+//line ast/types.gom:213
 }
 
-//line ast/types.gom:334
+//line ast/types.gom:213
 var _ = func() bool { gomShowInit_BlockStmt(); return true }()
 
-//line ast/types.gom:340
+//line ast/types.gom:215
 type IfStmt struct {
-//line ast/types.gom:341
+//line ast/types.gom:216
 	If token.Pos
-//line ast/types.gom:342
+//line ast/types.gom:217
 	Init option.Option[Stmt]
-//line ast/types.gom:343
+//line ast/types.gom:218
 	Cond Expr
-//line ast/types.gom:344
+//line ast/types.gom:219
 	Body *BlockStmt
-//line ast/types.gom:345
+//line ast/types.gom:220
 	Else option.Option[Stmt]
-//line ast/types.gom:340
+//line ast/types.gom:215
 }
 
-//line ast/types.gom:340
+//line ast/types.gom:215
 func gomShowInit_IfStmt() {
-//line ast/types.gom:340
+//line ast/types.gom:215
 	_ = rt.RegisterShowRecord(rt.TypeOf[IfStmt](), false, "if_", "init", "cond", "body", "else_")
-//line ast/types.gom:340
+//line ast/types.gom:215
 }
 
-//line ast/types.gom:340
+//line ast/types.gom:215
 var _ = func() bool { gomShowInit_IfStmt(); return true }()
 
-//line ast/types.gom:348
+//line ast/types.gom:223
 type CaseClause struct {
-//line ast/types.gom:349
+//line ast/types.gom:223
 	Case token.Pos
-//line ast/types.gom:350
+//line ast/types.gom:223
 	List []Expr
-//line ast/types.gom:351
+//line ast/types.gom:223
 	Colon token.Pos
-//line ast/types.gom:352
+//line ast/types.gom:223
 	Body []Stmt
-//line ast/types.gom:348
+//line ast/types.gom:223
 }
 
-//line ast/types.gom:348
+//line ast/types.gom:223
 func gomShowInit_CaseClause() {
-//line ast/types.gom:348
+//line ast/types.gom:223
 	_ = rt.RegisterShowRecord(rt.TypeOf[CaseClause](), false, "case", "list", "colon", "body")
-//line ast/types.gom:348
+//line ast/types.gom:223
 }
 
-//line ast/types.gom:348
+//line ast/types.gom:223
 var _ = func() bool { gomShowInit_CaseClause(); return true }()
 
-//line ast/types.gom:355
+//line ast/types.gom:225
 type SwitchStmt struct {
-//line ast/types.gom:356
+//line ast/types.gom:225
 	Switch token.Pos
-//line ast/types.gom:357
+//line ast/types.gom:225
 	Init option.Option[Stmt]
-//line ast/types.gom:358
+//line ast/types.gom:225
 	Tag option.Option[Expr]
-//line ast/types.gom:359
+//line ast/types.gom:225
 	Body *BlockStmt
-//line ast/types.gom:355
+//line ast/types.gom:225
 }
 
-//line ast/types.gom:355
+//line ast/types.gom:225
 func gomShowInit_SwitchStmt() {
-//line ast/types.gom:355
+//line ast/types.gom:225
 	_ = rt.RegisterShowRecord(rt.TypeOf[SwitchStmt](), false, "switch", "init", "tag", "body")
-//line ast/types.gom:355
+//line ast/types.gom:225
 }
 
-//line ast/types.gom:355
+//line ast/types.gom:225
 var _ = func() bool { gomShowInit_SwitchStmt(); return true }()
 
-//line ast/types.gom:362
+//line ast/types.gom:227
 type TypeSwitchStmt struct {
-//line ast/types.gom:363
+//line ast/types.gom:227
 	Switch token.Pos
-//line ast/types.gom:364
+//line ast/types.gom:227
 	Init option.Option[Stmt]
-//line ast/types.gom:365
+//line ast/types.gom:227
 	Assign Stmt
-//line ast/types.gom:366
+//line ast/types.gom:227
 	Body *BlockStmt
-//line ast/types.gom:362
+//line ast/types.gom:227
 }
 
-//line ast/types.gom:362
+//line ast/types.gom:227
 func gomShowInit_TypeSwitchStmt() {
-//line ast/types.gom:362
+//line ast/types.gom:227
 	_ = rt.RegisterShowRecord(rt.TypeOf[TypeSwitchStmt](), false, "switch", "init", "assign", "body")
-//line ast/types.gom:362
+//line ast/types.gom:227
 }
 
-//line ast/types.gom:362
+//line ast/types.gom:227
 var _ = func() bool { gomShowInit_TypeSwitchStmt(); return true }()
 
-//line ast/types.gom:369
+//line ast/types.gom:229
 type CommClause struct {
-//line ast/types.gom:370
+//line ast/types.gom:229
 	Case token.Pos
-//line ast/types.gom:371
+//line ast/types.gom:229
 	Comm option.Option[Stmt]
-//line ast/types.gom:372
+//line ast/types.gom:229
 	Colon token.Pos
-//line ast/types.gom:373
+//line ast/types.gom:229
 	Body []Stmt
-//line ast/types.gom:369
+//line ast/types.gom:229
 }
 
-//line ast/types.gom:369
+//line ast/types.gom:229
 func gomShowInit_CommClause() {
-//line ast/types.gom:369
+//line ast/types.gom:229
 	_ = rt.RegisterShowRecord(rt.TypeOf[CommClause](), false, "case", "comm", "colon", "body")
-//line ast/types.gom:369
+//line ast/types.gom:229
 }
 
-//line ast/types.gom:369
+//line ast/types.gom:229
 var _ = func() bool { gomShowInit_CommClause(); return true }()
 
-//line ast/types.gom:376
+//line ast/types.gom:231
 type SelectStmt struct {
-//line ast/types.gom:377
+//line ast/types.gom:231
 	Select token.Pos
-//line ast/types.gom:378
+//line ast/types.gom:231
 	Body *BlockStmt
-//line ast/types.gom:376
+//line ast/types.gom:231
 }
 
-//line ast/types.gom:376
+//line ast/types.gom:231
 func gomShowInit_SelectStmt() {
-//line ast/types.gom:376
+//line ast/types.gom:231
 	_ = rt.RegisterShowRecord(rt.TypeOf[SelectStmt](), false, "select_", "body")
-//line ast/types.gom:376
+//line ast/types.gom:231
 }
 
-//line ast/types.gom:376
+//line ast/types.gom:231
 var _ = func() bool { gomShowInit_SelectStmt(); return true }()
 
-//line ast/types.gom:381
+//line ast/types.gom:233
 type ForStmt struct {
-//line ast/types.gom:382
+//line ast/types.gom:234
 	For token.Pos
-//line ast/types.gom:383
+//line ast/types.gom:235
 	Init option.Option[Stmt]
-//line ast/types.gom:384
+//line ast/types.gom:236
 	Cond option.Option[Expr]
-//line ast/types.gom:385
+//line ast/types.gom:237
 	Post option.Option[Stmt]
-//line ast/types.gom:386
+//line ast/types.gom:238
 	Body *BlockStmt
-//line ast/types.gom:381
+//line ast/types.gom:233
 }
 
-//line ast/types.gom:381
+//line ast/types.gom:233
 func gomShowInit_ForStmt() {
-//line ast/types.gom:381
+//line ast/types.gom:233
 	_ = rt.RegisterShowRecord(rt.TypeOf[ForStmt](), false, "for_", "init", "cond", "post", "body")
-//line ast/types.gom:381
+//line ast/types.gom:233
 }
 
-//line ast/types.gom:381
+//line ast/types.gom:233
 var _ = func() bool { gomShowInit_ForStmt(); return true }()
 
-//line ast/types.gom:389
+//line ast/types.gom:241
 type RangeStmt struct {
-//line ast/types.gom:390
+//line ast/types.gom:242
 	For token.Pos
-//line ast/types.gom:391
+//line ast/types.gom:243
 	Key option.Option[Expr]
-//line ast/types.gom:392
+//line ast/types.gom:244
 	Value option.Option[Expr]
-//line ast/types.gom:393
+//line ast/types.gom:245
 	TokPos token.Pos
-//line ast/types.gom:394
+//line ast/types.gom:246
 	Tok token.Token
-//line ast/types.gom:395
+//line ast/types.gom:247
 	Range token.Pos
-//line ast/types.gom:396
+//line ast/types.gom:248
 	X Expr
-//line ast/types.gom:397
+//line ast/types.gom:249
 	Body *BlockStmt
-//line ast/types.gom:389
+//line ast/types.gom:241
 }
 
-//line ast/types.gom:389
+//line ast/types.gom:241
 func gomShowInit_RangeStmt() {
-//line ast/types.gom:389
+//line ast/types.gom:241
 	_ = rt.RegisterShowRecord(rt.TypeOf[RangeStmt](), false, "for_", "key", "value", "tok_pos", "tok", "range", "x", "body")
-//line ast/types.gom:389
+//line ast/types.gom:241
 }
 
-//line ast/types.gom:389
+//line ast/types.gom:241
 var _ = func() bool { gomShowInit_RangeStmt(); return true }()
 
-//line ast/types.gom:400
+//line ast/types.gom:252
 type ImportSpec struct {
-//line ast/types.gom:401
+//line ast/types.gom:253
 	Doc *CommentGroup
-//line ast/types.gom:402
+//line ast/types.gom:254
 	Name *Ident
-//line ast/types.gom:403
+//line ast/types.gom:255
 	Path *BasicLit
-//line ast/types.gom:404
+//line ast/types.gom:256
 	Comment *CommentGroup
-//line ast/types.gom:405
+//line ast/types.gom:257
 	EndPos token.Pos
-//line ast/types.gom:400
+//line ast/types.gom:252
 }
 
-//line ast/types.gom:400
+//line ast/types.gom:252
 func gomShowInit_ImportSpec() {
-//line ast/types.gom:400
+//line ast/types.gom:252
 	_ = rt.RegisterShowRecord(rt.TypeOf[ImportSpec](), false, "doc", "name", "path", "comment", "end_pos")
-//line ast/types.gom:400
+//line ast/types.gom:252
 }
 
-//line ast/types.gom:400
+//line ast/types.gom:252
 var _ = func() bool { gomShowInit_ImportSpec(); return true }()
 
-//line ast/types.gom:408
+//line ast/types.gom:260
 type ValueSpec struct {
-//line ast/types.gom:409
+//line ast/types.gom:261
 	Doc *CommentGroup
-//line ast/types.gom:410
+//line ast/types.gom:262
 	Names []*Ident
-//line ast/types.gom:411
+//line ast/types.gom:263
 	Type option.Option[Expr]
-//line ast/types.gom:412
+//line ast/types.gom:264
 	Values []Expr
-//line ast/types.gom:413
+//line ast/types.gom:265
 	Comment *CommentGroup
-//line ast/types.gom:408
+//line ast/types.gom:260
 }
 
-//line ast/types.gom:408
+//line ast/types.gom:260
 func gomShowInit_ValueSpec() {
-//line ast/types.gom:408
+//line ast/types.gom:260
 	_ = rt.RegisterShowRecord(rt.TypeOf[ValueSpec](), false, "doc", "names", "type_", "values", "comment")
-//line ast/types.gom:408
+//line ast/types.gom:260
 }
 
-//line ast/types.gom:408
+//line ast/types.gom:260
 var _ = func() bool { gomShowInit_ValueSpec(); return true }()
 
-//line ast/types.gom:416
+//line ast/types.gom:268
 type TypeSpec struct {
-//line ast/types.gom:417
+//line ast/types.gom:269
 	Doc *CommentGroup
-//line ast/types.gom:418
+//line ast/types.gom:270
 	Name *Ident
-//line ast/types.gom:419
+//line ast/types.gom:271
 	TypeParams *FieldList
-//line ast/types.gom:420
+//line ast/types.gom:272
 	Assign token.Pos
-//line ast/types.gom:421
+//line ast/types.gom:273
 	Type Expr
-//line ast/types.gom:422
+//line ast/types.gom:274
 	Comment *CommentGroup
-//line ast/types.gom:416
+//line ast/types.gom:268
 }
 
-//line ast/types.gom:416
+//line ast/types.gom:268
 func gomShowInit_TypeSpec() {
-//line ast/types.gom:416
+//line ast/types.gom:268
 	_ = rt.RegisterShowRecord(rt.TypeOf[TypeSpec](), false, "doc", "name", "type_params", "assign", "type_", "comment")
-//line ast/types.gom:416
+//line ast/types.gom:268
 }
 
-//line ast/types.gom:416
+//line ast/types.gom:268
 var _ = func() bool { gomShowInit_TypeSpec(); return true }()
 
-//line ast/types.gom:425
+//line ast/types.gom:277
 type BadDecl struct {
-//line ast/types.gom:426
+//line ast/types.gom:277
 	From token.Pos
-//line ast/types.gom:427
+//line ast/types.gom:277
 	To token.Pos
-//line ast/types.gom:425
+//line ast/types.gom:277
 }
 
-//line ast/types.gom:425
+//line ast/types.gom:277
 func gomShowInit_BadDecl() {
-//line ast/types.gom:425
+//line ast/types.gom:277
 	_ = rt.RegisterShowRecord(rt.TypeOf[BadDecl](), false, "from", "to")
-//line ast/types.gom:425
+//line ast/types.gom:277
 }
 
-//line ast/types.gom:425
+//line ast/types.gom:277
 var _ = func() bool { gomShowInit_BadDecl(); return true }()
 
-//line ast/types.gom:430
+//line ast/types.gom:279
 type GenDecl struct {
-//line ast/types.gom:431
+//line ast/types.gom:280
 	Doc *CommentGroup
-//line ast/types.gom:432
+//line ast/types.gom:281
 	TokPos token.Pos
-//line ast/types.gom:433
+//line ast/types.gom:282
 	Tok token.Token
-//line ast/types.gom:434
+//line ast/types.gom:283
 	Lparen token.Pos
-//line ast/types.gom:435
+//line ast/types.gom:284
 	Specs []Spec
-//line ast/types.gom:436
+//line ast/types.gom:285
 	Rparen token.Pos
-//line ast/types.gom:430
+//line ast/types.gom:279
 }
 
-//line ast/types.gom:430
+//line ast/types.gom:279
 func gomShowInit_GenDecl() {
-//line ast/types.gom:430
+//line ast/types.gom:279
 	_ = rt.RegisterShowRecord(rt.TypeOf[GenDecl](), false, "doc", "tok_pos", "tok", "lparen", "specs", "rparen")
-//line ast/types.gom:430
+//line ast/types.gom:279
 }
 
-//line ast/types.gom:430
+//line ast/types.gom:279
 var _ = func() bool { gomShowInit_GenDecl(); return true }()
 
-//line ast/types.gom:439
+//line ast/types.gom:288
 type FuncDecl struct {
-//line ast/types.gom:440
+//line ast/types.gom:289
 	Doc *CommentGroup
-//line ast/types.gom:441
+//line ast/types.gom:290
 	Recv *FieldList
-//line ast/types.gom:442
+//line ast/types.gom:291
 	Name *Ident
-//line ast/types.gom:443
+//line ast/types.gom:292
 	Type *FuncType
-//line ast/types.gom:444
+//line ast/types.gom:293
 	Body *BlockStmt
-//line ast/types.gom:439
+//line ast/types.gom:288
 }
 
-//line ast/types.gom:439
+//line ast/types.gom:288
 func gomShowInit_FuncDecl() {
-//line ast/types.gom:439
+//line ast/types.gom:288
 	_ = rt.RegisterShowRecord(rt.TypeOf[FuncDecl](), false, "doc", "recv", "name", "type_", "body")
-//line ast/types.gom:439
+//line ast/types.gom:288
 }
 
-//line ast/types.gom:439
+//line ast/types.gom:288
 var _ = func() bool { gomShowInit_FuncDecl(); return true }()
 
-//line ast/types.gom:447
+//line ast/types.gom:296
 type File struct {
-//line ast/types.gom:448
+//line ast/types.gom:297
 	Doc *CommentGroup
-//line ast/types.gom:449
+//line ast/types.gom:298
 	Package token.Pos
-//line ast/types.gom:450
+//line ast/types.gom:299
 	Name *Ident
-//line ast/types.gom:451
+//line ast/types.gom:300
 	Decls []Decl
-//line ast/types.gom:452
+//line ast/types.gom:301
 	FileStart token.Pos
-//line ast/types.gom:453
+//line ast/types.gom:302
 	FileEnd token.Pos
-//line ast/types.gom:454
+//line ast/types.gom:303
 	Scope *AstScope
-//line ast/types.gom:455
+//line ast/types.gom:304
 	Imports []*ImportSpec
-//line ast/types.gom:456
+//line ast/types.gom:305
 	Unresolved []*Ident
-//line ast/types.gom:457
+//line ast/types.gom:306
 	Comments []*CommentGroup
-//line ast/types.gom:458
+//line ast/types.gom:307
 	GoVersion string
-//line ast/types.gom:447
+//line ast/types.gom:296
 }
 
-//line ast/types.gom:447
+//line ast/types.gom:296
 func gomShowInit_File() {
-//line ast/types.gom:447
+//line ast/types.gom:296
 	_ = rt.RegisterShowRecord(rt.TypeOf[File](), false, "doc", "package_", "name", "decls", "file_start", "file_end", "scope", "imports", "unresolved", "comments", "go_version")
-//line ast/types.gom:447
+//line ast/types.gom:296
 }
 
-//line ast/types.gom:447
+//line ast/types.gom:296
 var _ = func() bool { gomShowInit_File(); return true }()
 
-//line ast/types.gom:461
+//line ast/types.gom:310
 type Package struct {
-//line ast/types.gom:462
+//line ast/types.gom:311
 	Name string
-//line ast/types.gom:463
+//line ast/types.gom:312
 	Scope *AstScope
-//line ast/types.gom:464
+//line ast/types.gom:313
 	Imports map[string]*Object
-//line ast/types.gom:465
+//line ast/types.gom:314
 	Files map[string]*File
-//line ast/types.gom:461
+//line ast/types.gom:310
 }
 
-//line ast/types.gom:461
+//line ast/types.gom:310
 func gomShowInit_Package() {
-//line ast/types.gom:461
+//line ast/types.gom:310
 	_ = rt.RegisterShowRecord(rt.TypeOf[Package](), false, "name", "scope", "imports", "files")
-//line ast/types.gom:461
+//line ast/types.gom:310
 }
 
-//line ast/types.gom:461
+//line ast/types.gom:310
 var _ = func() bool { gomShowInit_Package(); return true }()
 
-//line ast/types.gom:468
+//line ast/types.gom:317
 type AstScope struct {
-//line ast/types.gom:469
+//line ast/types.gom:317
 	Outer *AstScope
-//line ast/types.gom:470
+//line ast/types.gom:317
 	Objects map[string]*Object
-//line ast/types.gom:468
+//line ast/types.gom:317
 }
 
-//line ast/types.gom:468
+//line ast/types.gom:317
 func gomShowInit_AstScope() {
-//line ast/types.gom:468
+//line ast/types.gom:317
 	_ = rt.RegisterShowRecord(rt.TypeOf[AstScope](), false, "outer", "objects")
-//line ast/types.gom:468
+//line ast/types.gom:317
 }
 
-//line ast/types.gom:468
+//line ast/types.gom:317
 var _ = func() bool { gomShowInit_AstScope(); return true }()
 
-//line ast/types.gom:476
+//line ast/types.gom:321
 type ObjectDecl interface{ isObjectDecl() }
 
-//line ast/types.gom:477
+//line ast/types.gom:322
 type ObjectDecl_ObjectDeclField struct {
-//line ast/types.gom:477
+//line ast/types.gom:322
 	V0 *Field
-//line ast/types.gom:477
+//line ast/types.gom:322
 }
 
-//line ast/types.gom:477
+//line ast/types.gom:322
 func (ObjectDecl_ObjectDeclField) isObjectDecl() {}
 
-//line ast/types.gom:478
+//line ast/types.gom:323
 type ObjectDecl_ObjectDeclImport struct {
-//line ast/types.gom:478
+//line ast/types.gom:323
 	V0 *ImportSpec
-//line ast/types.gom:478
+//line ast/types.gom:323
 }
 
-//line ast/types.gom:478
+//line ast/types.gom:323
 func (ObjectDecl_ObjectDeclImport) isObjectDecl() {}
 
-//line ast/types.gom:479
+//line ast/types.gom:324
 type ObjectDecl_ObjectDeclValue struct {
-//line ast/types.gom:479
+//line ast/types.gom:324
 	V0 *ValueSpec
-//line ast/types.gom:479
+//line ast/types.gom:324
 }
 
-//line ast/types.gom:479
+//line ast/types.gom:324
 func (ObjectDecl_ObjectDeclValue) isObjectDecl() {}
 
-//line ast/types.gom:480
+//line ast/types.gom:325
 type ObjectDecl_ObjectDeclType struct {
-//line ast/types.gom:480
+//line ast/types.gom:325
 	V0 *TypeSpec
-//line ast/types.gom:480
+//line ast/types.gom:325
 }
 
-//line ast/types.gom:480
+//line ast/types.gom:325
 func (ObjectDecl_ObjectDeclType) isObjectDecl() {}
 
-//line ast/types.gom:481
+//line ast/types.gom:326
 type ObjectDecl_ObjectDeclFunc struct {
-//line ast/types.gom:481
+//line ast/types.gom:326
 	V0 *FuncDecl
-//line ast/types.gom:481
+//line ast/types.gom:326
 }
 
-//line ast/types.gom:481
+//line ast/types.gom:326
 func (ObjectDecl_ObjectDeclFunc) isObjectDecl() {}
 
-//line ast/types.gom:482
+//line ast/types.gom:327
 type ObjectDecl_ObjectDeclLabeled struct {
-//line ast/types.gom:482
+//line ast/types.gom:327
 	V0 *LabeledStmt
-//line ast/types.gom:482
+//line ast/types.gom:327
 }
 
-//line ast/types.gom:482
+//line ast/types.gom:327
 func (ObjectDecl_ObjectDeclLabeled) isObjectDecl() {}
 
-//line ast/types.gom:483
+//line ast/types.gom:328
 type ObjectDecl_ObjectDeclAssign struct {
-//line ast/types.gom:483
+//line ast/types.gom:328
 	V0 *AssignStmt
-//line ast/types.gom:483
+//line ast/types.gom:328
 }
 
-//line ast/types.gom:483
+//line ast/types.gom:328
 func (ObjectDecl_ObjectDeclAssign) isObjectDecl() {}
 
-//line ast/types.gom:484
+//line ast/types.gom:329
 type ObjectDecl_ObjectDeclScope struct {
-//line ast/types.gom:484
+//line ast/types.gom:329
 	V0 *AstScope
-//line ast/types.gom:484
+//line ast/types.gom:329
 }
 
-//line ast/types.gom:484
+//line ast/types.gom:329
 func (ObjectDecl_ObjectDeclScope) isObjectDecl() {}
 
-//line ast/types.gom:484
+//line ast/types.gom:329
 func gomShowInit_ObjectDecl() {
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterShowVariant(rt.TypeOf[ObjectDecl_ObjectDeclField](), "ObjectDeclField", "")
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterShowVariant(rt.TypeOf[ObjectDecl_ObjectDeclImport](), "ObjectDeclImport", "")
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterShowVariant(rt.TypeOf[ObjectDecl_ObjectDeclValue](), "ObjectDeclValue", "")
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterShowVariant(rt.TypeOf[ObjectDecl_ObjectDeclType](), "ObjectDeclType", "")
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterShowVariant(rt.TypeOf[ObjectDecl_ObjectDeclFunc](), "ObjectDeclFunc", "")
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterShowVariant(rt.TypeOf[ObjectDecl_ObjectDeclLabeled](), "ObjectDeclLabeled", "")
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterShowVariant(rt.TypeOf[ObjectDecl_ObjectDeclAssign](), "ObjectDeclAssign", "")
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterShowVariant(rt.TypeOf[ObjectDecl_ObjectDeclScope](), "ObjectDeclScope", "")
-//line ast/types.gom:484
+//line ast/types.gom:329
 	_ = rt.RegisterADT(
 		rt.TypeOf[ObjectDecl](),
 		0,
@@ -3027,77 +3027,77 @@ func gomShowInit_ObjectDecl() {
 			},
 		},
 	)
-//line ast/types.gom:484
+//line ast/types.gom:329
 }
 
-//line ast/types.gom:484
+//line ast/types.gom:329
 var _ = func() bool { gomShowInit_ObjectDecl(); return true }()
 
-//line ast/types.gom:486
+//line ast/types.gom:331
 type Object struct {
-//line ast/types.gom:487
+//line ast/types.gom:331
 	Kind ObjKind
-//line ast/types.gom:488
+//line ast/types.gom:331
 	Name string
-//line ast/types.gom:489
+//line ast/types.gom:331
 	Decl option.Option[ObjectDecl]
-//line ast/types.gom:490
+//line ast/types.gom:331
 	Data any
-//line ast/types.gom:491
+//line ast/types.gom:331
 	Type any
-//line ast/types.gom:486
+//line ast/types.gom:331
 }
 
-//line ast/types.gom:486
+//line ast/types.gom:331
 func gomShowInit_Object() {
-//line ast/types.gom:486
+//line ast/types.gom:331
 	_ = rt.RegisterShowRecord(rt.TypeOf[Object](), false, "kind", "name", "decl", "data", "type_")
-//line ast/types.gom:486
+//line ast/types.gom:331
 }
 
-//line ast/types.gom:486
+//line ast/types.gom:331
 var _ = func() bool { gomShowInit_Object(); return true }()
 
-//line ast/types.gom:494
+//line ast/types.gom:333
 type Directive struct {
-//line ast/types.gom:495
+//line ast/types.gom:333
 	Tool string
-//line ast/types.gom:496
+//line ast/types.gom:333
 	Name string
-//line ast/types.gom:497
+//line ast/types.gom:333
 	Args string
-//line ast/types.gom:498
+//line ast/types.gom:333
 	Slash token.Pos
-//line ast/types.gom:499
+//line ast/types.gom:333
 	ArgsPos token.Pos
-//line ast/types.gom:494
+//line ast/types.gom:333
 }
 
-//line ast/types.gom:494
+//line ast/types.gom:333
 func gomShowInit_Directive() {
-//line ast/types.gom:494
+//line ast/types.gom:333
 	_ = rt.RegisterShowRecord(rt.TypeOf[Directive](), false, "tool", "name", "args", "slash", "args_pos")
-//line ast/types.gom:494
+//line ast/types.gom:333
 }
 
-//line ast/types.gom:494
+//line ast/types.gom:333
 var _ = func() bool { gomShowInit_Directive(); return true }()
 
-//line ast/types.gom:502
+//line ast/types.gom:335
 type DirectiveArg struct {
-//line ast/types.gom:503
+//line ast/types.gom:335
 	Arg string
-//line ast/types.gom:504
+//line ast/types.gom:335
 	Pos token.Pos
-//line ast/types.gom:502
+//line ast/types.gom:335
 }
 
-//line ast/types.gom:502
+//line ast/types.gom:335
 func gomShowInit_DirectiveArg() {
-//line ast/types.gom:502
+//line ast/types.gom:335
 	_ = rt.RegisterShowRecord(rt.TypeOf[DirectiveArg](), false, "arg", "pos")
-//line ast/types.gom:502
+//line ast/types.gom:335
 }
 
-//line ast/types.gom:502
+//line ast/types.gom:335
 var _ = func() bool { gomShowInit_DirectiveArg(); return true }()

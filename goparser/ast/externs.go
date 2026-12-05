@@ -7,55 +7,55 @@ import (
 	list "github.com/podhmo/gom/stdlib/list"
 )
 
-//line ast/externs.gom:6
+//line ast/externs.gom:5
 func sliceOfList[A any](xs list.List[A]) []A {
-//line ast/externs.gom:6
+//line ast/externs.gom:5
 	tmp1 := list.IsEmpty[A](xs)
-//line ast/externs.gom:6
+//line ast/externs.gom:5
 	if tmp1 {
-//line ast/externs.gom:7
+//line ast/externs.gom:6
 		z := rt.Nil[[]A]()
-//line ast/externs.gom:8
+//line ast/externs.gom:7
 		return z
-//line ast/externs.gom:6
+//line ast/externs.gom:5
 	} else {
-//line ast/externs.gom:9
+//line ast/externs.gom:8
 		return xs.ToSlice()
-//line ast/externs.gom:6
+//line ast/externs.gom:5
 	}
-//line ast/externs.gom:6
+//line ast/externs.gom:5
 }
 
-//line ast/externs.gom:11
+//line ast/externs.gom:10
 func sliceAppend[A any](xs []A, x A) []A {
-//line ast/externs.gom:11
+//line ast/externs.gom:10
 	return rt.SliceAppend[A](xs, x)
-//line ast/externs.gom:11
+//line ast/externs.gom:10
 }
 
-//line ast/externs.gom:13
+//line ast/externs.gom:12
 func mapStringEntries[A any](m map[string]A) list.List[rt.Tuple2[string, A]] {
-//line ast/externs.gom:13
+//line ast/externs.gom:12
 	tmp2 := rt.MapToList[string, A](m)
-//line ast/externs.gom:13
+//line ast/externs.gom:12
 	return list.FromSlice(tmp2)
-//line ast/externs.gom:13
+//line ast/externs.gom:12
 }
 
-//line ast/externs.gom:16
+//line ast/externs.gom:15
 var _ func(string) string = trimLeftSpace
 
-//line ast/externs.gom:19
+//line ast/externs.gom:18
 var _ func(string) string = trimRightSpace
 
-//line ast/externs.gom:22
+//line ast/externs.gom:21
 var _ func(string) int64 = indexSpace
 
-//line ast/externs.gom:25
+//line ast/externs.gom:24
 var _ func(string) rt.Tuple2[string, bool] = quotedPrefix
 
-//line ast/externs.gom:28
+//line ast/externs.gom:27
 var _ func(string) string = unquote
 
-//line ast/externs.gom:31
+//line ast/externs.gom:30
 var _ func(string) bool = startsUnicodeSpace

@@ -1,7 +1,7 @@
 package parser
 
-import "github.com/podhmo/gom/experiments/goast/ast"
-import "github.com/podhmo/gom/experiments/goast/scanner"
+import "github.com/podhmo/gom-usecases/goparser/ast"
+import "github.com/podhmo/gom-usecases/goparser/scanner"
 import go "go/token"
 import "str"
 

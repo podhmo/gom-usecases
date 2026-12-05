@@ -302,7 +302,7 @@ func TestPreorderVisitsParentBeforeChildren(t *testing.T) {
 //line ast/basic_test.gom:36
 	tmp47 := list.List[string]{"binary", "x", "y"}
 //line ast/basic_test.gom:36
-	testutil.AssertEq(t, gomEq12a7242b6(labels, tmp47), gomShow12a7242b6(labels), gomShow12a7242b6(tmp47), labels, tmp47)
+	testutil.AssertEq(t, gomEq16cd81148(labels, tmp47), gomShow16cd81148(labels), gomShow16cd81148(tmp47), labels, tmp47)
 //line ast/basic_test.gom:31
 }
 
@@ -653,7 +653,7 @@ func TestPackagePreorderUsesSortedFilenames(t *testing.T) {
 //line ast/basic_test.gom:121
 	tmp132 := list.List[token.Pos]{tmp129, tmp130, tmp131}
 //line ast/basic_test.gom:121
-	testutil.AssertEq(t, gomEq22a7242b6(positions, tmp132), gomShow22a7242b6(positions), gomShow22a7242b6(tmp132), positions, tmp132)
+	testutil.AssertEq(t, gomEq26cd81148(positions, tmp132), gomShow26cd81148(positions), gomShow26cd81148(tmp132), positions, tmp132)
 //line ast/basic_test.gom:108
 }
 
@@ -851,7 +851,7 @@ func TestGeneratedDetectorOnlyAcceptsExactMarker(t *testing.T) {
 }
 
 //line ast/basic_test.gom:36
-func gomEq12a7242b6(a, b list.List[string]) bool {
+func gomEq16cd81148(a, b list.List[string]) bool {
 //line ast/basic_test.gom:36
 	if len(a) != len(b) {
 //line ast/basic_test.gom:36
@@ -874,7 +874,7 @@ func gomEq12a7242b6(a, b list.List[string]) bool {
 }
 
 //line ast/basic_test.gom:121
-func gomEq22a7242b6(a, b list.List[token.Pos]) bool {
+func gomEq26cd81148(a, b list.List[token.Pos]) bool {
 //line ast/basic_test.gom:121
 	if len(a) != len(b) {
 //line ast/basic_test.gom:121
@@ -897,7 +897,7 @@ func gomEq22a7242b6(a, b list.List[token.Pos]) bool {
 }
 
 //line ast/basic_test.gom:36
-func gomShow12a7242b6(v list.List[string]) string {
+func gomShow16cd81148(v list.List[string]) string {
 //line ast/basic_test.gom:36
 	var sb strings.Builder
 //line ast/basic_test.gom:36
@@ -922,7 +922,7 @@ func gomShow12a7242b6(v list.List[string]) string {
 }
 
 //line ast/basic_test.gom:121
-func gomShow22a7242b6(v list.List[token.Pos]) string {
+func gomShow26cd81148(v list.List[token.Pos]) string {
 //line ast/basic_test.gom:121
 	var sb strings.Builder
 //line ast/basic_test.gom:121

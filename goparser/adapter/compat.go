@@ -5,7 +5,7 @@ import (
 	"io"
 	"os"
 
-	gomast "github.com/podhmo/gom/experiments/goast/ast"
+	gomast "github.com/podhmo/gom-usecases/goparser/ast"
 	stdast "go/ast"
 	"go/token"
 )

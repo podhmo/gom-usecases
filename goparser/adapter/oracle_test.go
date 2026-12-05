@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	gomast "github.com/podhmo/gom/experiments/goast/ast"
+	gomast "github.com/podhmo/gom-usecases/goparser/ast"
 )
 
 func concreteNodeName(v reflect.Value) string {

@@ -2,7 +2,6 @@ package ast
 
 // Small Go-boundary helpers for operations that stay project-local adapters.
 // They intentionally carry no AST logic; the port's behavior lives in .gom.
-
 fn slice_of_list (xs: List a) -> Go.Slice a = if List.is_empty xs {
   let z: Go.Slice a = Go.nil ()
   z

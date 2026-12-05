@@ -1,7 +1,7 @@
 package adapter
 
 import (
-	gomast "github.com/podhmo/gom/experiments/goast/ast"
+	gomast "github.com/podhmo/gom-usecases/goparser/ast"
 	"github.com/podhmo/gom/stdlib/option"
 	stdast "go/ast"
 	"go/token"

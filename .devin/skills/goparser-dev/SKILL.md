@@ -1,0 +1,43 @@
+---
+name: goparser-dev
+description: Operational knowledge for the goparser use-case project in gom-usecases — latest-only Gom toolchain sync, generated artifact refresh, oracle tests, and documentation layout. Use when editing or validating goparser.
+---
+
+# goparser development
+
+`goparser/` rewrites Go's scanner / AST / parser in Gom. The Go standard
+library is the oracle. The main purpose is to measure Gom language, compiler,
+stdlib, and Go-interop fit; preserving exact upstream API compatibility is
+secondary.
+
+## Latest-only sync
+
+This repository supports only latest `podhmo/gom` `main`. From the repo root:
+
+```sh
+sh scripts/check-goparser.sh
+```
+
+The script updates `goparser/go.mod` to the current `main` pseudo-version,
+copies embedded `gom-agent-guide` and `idiomatic-gom` into `.devin/skills`,
+formats `.gom` sources, regenerates generated Go, and runs the test suites.
+Commit all changes produced by the script. `GOM_BIN=/path/to/gom` may be used
+to reuse a locally built latest compiler.
+
+## Generated artifacts
+
+Generated `.go` and `externs.go` files are committed. Regenerate from the
+`goparser/` module directory through the script rather than invoking the
+compiler from another working directory.
+
+`.gomi` files are interface boundaries. Internal implementation types should
+use durable `//gom:private type T` claims; functions and values still require
+exact private claims and must be regenerated with `gom info` when signatures
+change.
+
+## Documentation
+
+Observations about feature sufficiency, missing features, bugs, workarounds,
+and things that worked well belong in `docs/sketch/ja/`. Historical memos use
+the original `goast` name; that is intentional because they record the
+pre-migration experiment.

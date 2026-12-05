@@ -3,7 +3,7 @@
 package parser
 
 import (
-	ast "github.com/podhmo/gom/experiments/goast/ast"
+	ast "github.com/podhmo/gom-usecases/goparser/ast"
 	rt "github.com/podhmo/gom/rt"
 	list "github.com/podhmo/gom/stdlib/list"
 	option "github.com/podhmo/gom/stdlib/option"

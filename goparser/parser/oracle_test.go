@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/podhmo/gom/experiments/goast/adapter"
-	gomast "github.com/podhmo/gom/experiments/goast/ast"
+	"github.com/podhmo/gom-usecases/goparser/adapter"
+	gomast "github.com/podhmo/gom-usecases/goparser/ast"
 	"github.com/podhmo/gom/stdlib/option"
 )
 

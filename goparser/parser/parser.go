@@ -3,8 +3,8 @@
 package parser
 
 import (
-	ast "github.com/podhmo/gom/experiments/goast/ast"
-	scanner "github.com/podhmo/gom/experiments/goast/scanner"
+	ast "github.com/podhmo/gom-usecases/goparser/ast"
+	scanner "github.com/podhmo/gom-usecases/goparser/scanner"
 	rt "github.com/podhmo/gom/rt"
 	list_ "github.com/podhmo/gom/stdlib/list"
 	option "github.com/podhmo/gom/stdlib/option"
@@ -3834,7 +3834,7 @@ func reassocChanNode(p *parserState, typ ast.ChanType, arrow token.Pos) rt.Tuple
 //line parser/parser.gom:535
 		default:
 //line parser/parser.gom:532
-			panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", typ.Value))
+			panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", typ.Value))
 //line parser/parser.gom:533
 		}
 //line parser/parser.gom:531
@@ -4092,7 +4092,7 @@ func parseUnaryExprBody(p *parserState) ast.Expr {
 //line parser/parser.gom:557
 		default:
 //line parser/parser.gom:553
-			panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", x))
+			panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", x))
 //line parser/parser.gom:554
 		}
 //line parser/parser.gom:549
@@ -4487,7 +4487,7 @@ func parserUnparen(x ast.Expr) ast.Expr {
 //line parser/parser.gom:636
 		default:
 //line parser/parser.gom:634
-			panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", x))
+			panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", x))
 //line parser/parser.gom:635
 		}
 //line parser/parser.gom:634
@@ -4596,7 +4596,7 @@ func compositeLitSuffixOk(x ast.Expr, exprLev int64) bool {
 //line parser/parser.gom:648
 	default:
 //line parser/parser.gom:639
-		panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", tmp336))
+		panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", tmp336))
 //line parser/parser.gom:640
 	}
 //line parser/parser.gom:639
@@ -6880,7 +6880,7 @@ func sanitizeEllipsisType(p *parserState, typ ast.Expr, index, count int64, poli
 //line parser/parser.gom:1248
 	default:
 //line parser/parser.gom:1231
-		panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", typ))
+		panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", typ))
 //line parser/parser.gom:1232
 	}
 //line parser/parser.gom:1228
@@ -7313,7 +7313,7 @@ func paramsToFields(p *parserState, closing token.Token, policy ellipsisPolicy, 
 //line parser/parser.gom:1340
 			tmp712 := option.Option[token.Pos](option.Option_None[token.Pos]{})
 //line parser/parser.gom:1340
-			tmp713 = !gomEq1C838e761(errPos, tmp712)
+			tmp713 = !gomEq10266b7df(errPos, tmp712)
 //line parser/parser.gom:1340
 		} else {
 //line parser/parser.gom:1340
@@ -9072,7 +9072,7 @@ func exprIdentOpt(x ast.Expr) option.Option[*ast.Ident] {
 //line parser/parser.gom:1807
 	default:
 //line parser/parser.gom:1805
-		panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", x))
+		panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", x))
 //line parser/parser.gom:1806
 	}
 //line parser/parser.gom:1805
@@ -9580,7 +9580,7 @@ func stmtIsLabeled(stmt ast.Stmt) bool {
 //line parser/parser.gom:1918
 	default:
 //line parser/parser.gom:1916
-		panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Stmt", stmt))
+		panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Stmt", stmt))
 //line parser/parser.gom:1917
 	}
 //line parser/parser.gom:1916
@@ -9677,7 +9677,7 @@ func stmtFoundName(stmt ast.Stmt) string {
 //line parser/parser.gom:1923
 	default:
 //line parser/parser.gom:1921
-		panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Stmt", stmt))
+		panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Stmt", stmt))
 //line parser/parser.gom:1922
 	}
 //line parser/parser.gom:1921
@@ -10182,7 +10182,7 @@ func makeExpr(p *parserState, stmtOpt option.Option[ast.Stmt], want string) opti
 //line parser/parser.gom:1937
 		default:
 //line parser/parser.gom:1928
-			panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Stmt", tmp1026))
+			panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Stmt", tmp1026))
 //line parser/parser.gom:1929
 		}
 //line parser/parser.gom:1927
@@ -11069,7 +11069,7 @@ func typeSwitchAssertionOpt(x ast.Expr) option.Option[typeSwitchAssertion] {
 //line parser/parser.gom:2192
 	default:
 //line parser/parser.gom:2184
-		panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", x))
+		panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", x))
 //line parser/parser.gom:2185
 	}
 //line parser/parser.gom:2184
@@ -11968,7 +11968,7 @@ func exprCallOpt(x ast.Expr) option.Option[*ast.CallExpr] {
 //line parser/parser.gom:2436
 	default:
 //line parser/parser.gom:2434
-		panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", x))
+		panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", x))
 //line parser/parser.gom:2435
 	}
 //line parser/parser.gom:2434
@@ -13076,7 +13076,7 @@ func isTypeElem(x ast.Expr) bool {
 //line parser/parser.gom:2680
 		default:
 //line parser/parser.gom:2674
-			panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", x))
+			panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", x))
 //line parser/parser.gom:2675
 		}
 //line parser/parser.gom:2674
@@ -13311,7 +13311,7 @@ func extractName(x ast.Expr, force bool) typeNameExtraction {
 //line parser/parser.gom:2732
 		default:
 //line parser/parser.gom:2717
-			panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", cx.Fun))
+			panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", cx.Fun))
 //line parser/parser.gom:2718
 		}
 //line parser/parser.gom:2693
@@ -13453,7 +13453,7 @@ func extractName(x ast.Expr, force bool) typeNameExtraction {
 //line parser/parser.gom:2703
 			default:
 //line parser/parser.gom:2697
-				panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", bx.X))
+				panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", bx.X))
 //line parser/parser.gom:2698
 			}
 //line parser/parser.gom:2696
@@ -13547,7 +13547,7 @@ func extractName(x ast.Expr, force bool) typeNameExtraction {
 //line parser/parser.gom:2735
 	default:
 //line parser/parser.gom:2692
-		panic(rt.InvalidVariant("github.com/podhmo/gom/experiments/goast/ast.Expr", x))
+		panic(rt.InvalidVariant("github.com/podhmo/gom-usecases/goparser/ast.Expr", x))
 //line parser/parser.gom:2693
 	}
 //line parser/parser.gom:2692
@@ -14483,7 +14483,7 @@ func ParseFile(file *token.File, src string, mode int64) ParseResult {
 }
 
 //line parser/parser.gom:1340
-func gomEq1C838e761(a, b option.Option[token.Pos]) bool {
+func gomEq10266b7df(a, b option.Option[token.Pos]) bool {
 //line parser/parser.gom:1340
 	if a == nil || b == nil {
 //line parser/parser.gom:1340

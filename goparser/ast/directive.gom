@@ -1,33 +1,30 @@
 package ast
 
-import go "strings"
 import go "go/token"
 import "str"
+import go "strings"
 
 fn byte_is_alnum (b: Byte) -> Bool = {
   let n = Go.conv b : Int
-  (97 <= n && n <= 122) || (48 <= n && n <= 57)
+  97 <= n && n <= 122 || 48 <= n && n <= 57
 }
 
-fn byte_at_is_alnum (s: String) (i: Int) -> Bool =
-  match str.get i s {
-    Some b -> byte_is_alnum b
-    None -> false
-  }
+fn byte_at_is_alnum (s: String) (i: Int) -> Bool = match str.get i s {
+  Some b -> byte_is_alnum b
+  None -> false
+}
 
 fn pos_plus_bytes (p: token.Pos) (n: Int) -> token.Pos = p + (Go.conv n : token.Pos)
 
-fn directive_prefix_chars_ok (s: String) (i: Int) (colon: Int) -> Bool =
-  if i > colon + 1 { true } else {
+fn directive_prefix_chars_ok (s: String) (i: Int) (colon: Int) -> Bool = if i > colon + 1 { true } else {
   if i == colon { directive_prefix_chars_ok s (i + 1) colon } else {
     byte_at_is_alnum s i && directive_prefix_chars_ok s (i + 1) colon
-  }}
+  }
+}
 
 fn parse_directive_impl (pos: token.Pos) (c: String) -> Option Directive = {
   let len_c = str.length c
-  if len_c < 3 || not (strings.HasPrefix (c, "//")) || not (byte_at_is_alnum c 2) {
-    None
-  } else {
+  if len_c < 3 || not (strings.HasPrefix (c, "//")) || not (byte_at_is_alnum c 2) { None } else {
     let rest = str.slice 2 len_c c
     let colon = strings.Index (rest, ":")
     if colon <= 0 || colon + 1 >= str.length rest || not (directive_prefix_chars_ok rest 0 colon) {
@@ -40,7 +37,7 @@ fn parse_directive_impl (pos: token.Pos) (c: String) -> Option Directive = {
       let name = str.slice 0 name_len after_colon
       let after_name0 = str.slice name_len (str.length after_colon) after_colon
       let after_name = trim_left_space after_name0
-      let skipped = (str.length after_name0) - (str.length after_name)
+      let skipped = str.length after_name0 - str.length after_name
       let args_pos = pos_plus_bytes pos (2 + colon + 1 + name_len + skipped)
       let args = trim_right_space after_name
       Some (Directive { tool = tool, name = name, args = args, slash = pos, args_pos = args_pos })
@@ -58,23 +55,19 @@ fn (d: Ptr Directive) directive_end () -> token.Pos = {
 }
 
 fn invalid_quote_error (tool: String) (name: String) (rest: String) -> String =
-  "invalid quoted string in //${tool}:${name}: ${rest}"
+  "invalid quoted string in //${tool}:${name}: ${rest}";
 
 fn parse_args_rec (tool: String) (name: String) (input: String) (pos: token.Pos) (acc: List DirectiveArg) -> Result (List DirectiveArg) String = {
   let trimmed = trim_left_space input
-  let pos2 = pos_plus_bytes pos ((str.length input) - (str.length trimmed))
-  if str.length trimmed == 0 {
-    Ok (List.rev acc)
-  } else {
+  let pos2 = pos_plus_bytes pos (str.length input - str.length trimmed)
+  if str.length trimmed == 0 { Ok (List.rev acc) } else {
     match str.get 0 trimmed {
       None -> Ok (List.rev acc)
       Some b -> {
         let n = Go.conv b : Int
         if n == 96 || n == 34 {
           let (q, ok) = quoted_prefix trimmed
-          if not ok {
-            Err (invalid_quote_error tool name trimmed)
-          } else {
+          if not ok { Err (invalid_quote_error tool name trimmed) } else {
             let qlen = str.length q
             let arg = unquote (str.slice 0 qlen trimmed)
             let rest = str.slice qlen (str.length trimmed) trimmed
