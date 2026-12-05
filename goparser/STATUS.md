@@ -112,6 +112,15 @@ Go-shaped `ast.CommClause`. Additional oracle coverage compares empty `case:`
 recovery with Go. Detailed fit notes are in
 `../docs/sketch/ja/2026-12-05-goparser-comm-clause-modernization.md`.
 
+The control-flow guard modernization removes the remaining `make_expr` fake
+AST decode for if conditions, for conditions, and switch tags. Headers keep
+`SimpleStatement` values internally, extract valid guard expressions directly,
+and lower only real init/post statements to Go-shaped AST boundaries. Switch
+construction now uses nested exhaustive matches instead of re-decoding a
+non-type-switch guard. Additional oracle coverage compares inc-dec, send, and
+switch guard recovery with Go. Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-control-flow-guard-modernization.md`.
+
 ## Progress toward the full experiment
 
 | Area | State | Notes |
