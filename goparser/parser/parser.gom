@@ -950,21 +950,43 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
 }
 
 fn parse_slice_tail (p: Ref ParserState) (x: ast.Expr) (lbrack: token.Pos) (low: Option ast.Expr) -> ast.Expr = {
+  let first_colon = (Ref.get p).pos
   next p
   let s0 = Ref.get p
-  let high = if s0.tok != token.COLON && s0.tok != token.RBRACK && s0.tok != token.EOF {
+  let high0 = if s0.tok != token.COLON && s0.tok != token.RBRACK && s0.tok != token.EOF {
     Some (parse_expr_node p)
   } else { None }
   let s1 = Ref.get p
-  let (max, slice3) = if s1.tok == token.COLON {
+  let (max0, slice3, second_colon) = if s1.tok == token.COLON {
+    let colon1 = s1.pos
     next p
     let s2 = Ref.get p
     let max_expr = if s2.tok != token.COLON && s2.tok != token.RBRACK && s2.tok != token.EOF {
       Some (parse_expr_node p)
     } else { None }
-    (max_expr, true)
-  } else { (None, false) }
+    (max_expr, true, Some colon1)
+  } else { (None, false, None) }
   let rbrack = expect p token.RBRACK
+  let high = match second_colon {
+    Some colon1 -> match high0 {
+      Some _ -> high0
+      None -> {
+        add_error p first_colon "middle index required in 3-index slice"
+        Some (ast.ExprBad (Ptr.make (ast.BadExpr { from = first_colon + 1, to = colon1 })))
+      }
+    }
+    None -> high0
+  }
+  let max = match second_colon {
+    Some colon1 -> match max0 {
+      Some _ -> max0
+      None -> {
+        add_error p colon1 "final index required in 3-index slice"
+        Some (ast.ExprBad (Ptr.make (ast.BadExpr { from = colon1 + 1, to = rbrack })))
+      }
+    }
+    None -> max0
+  }
   ast.ExprSlice (Ptr.make (ast.SliceExpr {
     x = x,
     lbrack = lbrack,
