@@ -271,9 +271,8 @@ expressions`, `at most 2 expressions`, empty/missing-comma type argument lists,
 assignment expressions in if/for/switch guards, `=` in a type-switch guard,
 missing if conditions, newline-before-block if headers, and select send/receive
 expression-count recovery. The remaining known diagnostic gaps are array-length
-trailing commas, empty type-parameter lists, type parameters on function types
-or interface methods, missing middle/final indices in 3-index slices,
-parenthesized types in composite literals, parenthesized/non-call expressions
+trailing commas, empty type-parameter lists, type parameters on function types,
+missing middle/final indices in 3-index slices, parenthesized/non-call expressions
 in `go`/`defer`, and unexpected semicolon or newline before a function body.
 A complete audit of those and any other
 less-common error paths remains unimplemented.
@@ -324,7 +323,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 396 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 397 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -339,7 +338,9 @@ reassociation now carries direction and nested channel roots as parser-internal
 witnesses instead of decoding `ast.ChanType` direction integers again. Interface
 fields now separate method specs from embedded type elements before creating
 Go-shaped `ast.Field`; this also fixed union tails after identifier-starting
-embedded types in a separate behavior commit. Detailed fit notes are in
+embedded types in a separate behavior commit; the same interface work also
+restored the `interface method must have no type parameters` diagnostic.
+Detailed fit notes are in
 `../docs/sketch/ja/2026-12-05-goparser-interface-field-modernization.md`.
 
 ## TODO before calling the experiment complete

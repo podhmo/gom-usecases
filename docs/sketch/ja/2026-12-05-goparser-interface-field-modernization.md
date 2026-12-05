@@ -71,16 +71,20 @@ so the member returned to the draft public surface
 手動対応が必要だった。durable type claimは有効だが、引数の内部型を変えるhelperではexact claim更新が
 依然としてoperation上の負担になる。
 
-## 残るgap
+## interface method type parameterのbehavior fix
 
-`interface{ M[T any](x T) }` のようなinterface method type parameterについて、upstreamは
-`interface method must have no type parameters` を出すが、gom portはまだembedded instantiated type側へ
-寄せる。このgapはSTATUS.mdの既存項目どおり残っている。今回の `InterfaceMethod` /
-`InterfaceEmbedded` 分離はこの修正を入れる足場にはなるが、type parameter listのerror recoveryまで
-今回のscopeには入れていない。
+`interface{ M[T any](x T) }` はupstreamでは `interface method must have no type parameters` になるが、
+gom portはembedded instantiated typeとして扱っていた。`[` の最初のexpressionが単なるidentで、
+その後ろがCOMMA/RBRACK以外ならgeneric methodのtype parameter listとみなすupstream heuristicをportし、
+既存の `parse_type_parameters_after_first` でrecoveryしてから同じdiagnosticを出すようにした。
+recovered ASTとposition/messageをoracle比較するcaseを追加し、397 run / 0 failed / 1 skippedになった。
+type parameter list自体はGo ASTのmethod typeへは残さず、従来どおり `type_params = Go.nil ()` の
+boundary表現に落とす。
+
+## 残るgap
 
 ## 検証
 
 repo rootで `sh scripts/check-goparser.sh` を実行し、latest `podhmo/gom` mainとの同期、
 `gom fmt`、generated Go再生成、`gom test ast scanner parser`、`go test ./...` まで通った。
-最終結果は396 run / 0 failed / 1 skipped。
+最終結果は397 run / 0 failed / 1 skipped。
