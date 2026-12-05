@@ -1636,13 +1636,24 @@ fn is_type_start (tok: token.Token) -> Bool =
   || tok == token.INTERFACE
   || tok == token.LPAREN
 
-fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr = {
+type ArrayFieldArgs = { args: List ast.Expr, trailing_comma: Option token.Pos }
+
+fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> ArrayFieldArgs = {
   let s0 = Ref.get p
-  if s0.tok == token.RBRACK || s0.tok == token.EOF { List.rev acc } else {
+  if s0.tok == token.RBRACK || s0.tok == token.EOF {
+    { args = List.rev acc, trailing_comma = None }
+  } else {
     let arg = parse_rhs p
     let acc2 = [arg, ..acc]
     let s1 = Ref.get p
-    if s1.tok == token.COMMA { next p; parse_array_field_args_loop p acc2 } else { List.rev acc2 }
+    if s1.tok == token.COMMA {
+      let comma = s1.pos
+      next p
+      let s2 = Ref.get p
+      if s2.tok == token.RBRACK { { args = List.rev acc2, trailing_comma = Some comma } } else {
+        parse_array_field_args_loop p acc2
+      }
+    } else { { args = List.rev acc2, trailing_comma = None } }
   }
 }
 
@@ -1679,10 +1690,10 @@ type ParsedStructField = {
 
 fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident) -> ArrayTypeInstanceShape = {
   let lbrack = expect p token.LBRACK
-  let args = parse_array_field_args_loop p []
+  let parsed_args = parse_array_field_args_loop p []
   let rbrack = expect p token.RBRACK
   let s = Ref.get p
-  match args {
+  match parsed_args.args {
     [] -> {
       let elt = parse_type p
       (ArrayTypeNamed
@@ -1690,6 +1701,10 @@ fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident)
         (ast.ExprArrayType (Ptr.make (ast.ArrayType { lbrack = lbrack, len = None, elt = elt }))))
     }
     [len] -> if is_type_start s.tok {
+      match parsed_args.trailing_comma {
+        Some comma -> add_error p comma "unexpected comma; expecting ]"
+        None -> ()
+      }
       let elt = parse_type p
       (ArrayTypeNamed
         name
@@ -1697,7 +1712,13 @@ fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident)
     } else {
       TypeInstanceOnly { x = TypeNameIdent name, lbrack = lbrack, args = [len], rbrack = rbrack }
     }
-    _ -> TypeInstanceOnly { x = TypeNameIdent name, lbrack = lbrack, args = args, rbrack = rbrack }
+    _ ->
+      TypeInstanceOnly {
+        x = TypeNameIdent name,
+        lbrack = lbrack,
+        args = parsed_args.args,
+        rbrack = rbrack,
+      }
   }
 }
 
