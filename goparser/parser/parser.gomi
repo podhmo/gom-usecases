@@ -14,6 +14,7 @@ import go "go/token"
 //gom:private fn bailout_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn case_clause_boundary (clause: ParsedCaseClause) -> ast.Stmt
 //gom:private fn chan_dir (value: Int) -> ast.ChanDir
+//gom:private fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr
 //gom:private fn classify_comm_assign_lhs (p: Ref ParserState) (xs: ExprList1) -> CommAssignLhs
 //gom:private fn classify_comm_single_lhs (p: Ref ParserState) (xs: ExprList1) -> CommSingleLhs
 //gom:private fn classify_range_lhs (xs: ExprList1) -> RangeLhs
@@ -101,7 +102,7 @@ import go "go/token"
 //gom:private fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt
 //gom:private fn parse_case_clause (p: Ref ParserState) -> ParsedCaseClause
 //gom:private fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ParsedCaseClause) -> List ParsedCaseClause
-//gom:private fn parse_chan_type (p: Ref ParserState) -> ast.Expr
+//gom:private fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_classic_for_tail (p: Ref ParserState) (first: Option SimpleStatement) -> ForClassicHeader
 //gom:private fn parse_comm_clause (p: Ref ParserState) -> ParsedCommClause
 //gom:private fn parse_comm_clause_list_loop (p: Ref ParserState) (acc: List ParsedCommClause) -> List ParsedCommClause
@@ -210,7 +211,8 @@ import go "go/token"
 //gom:private fn range_assign_op_token (op: RangeAssignOp) -> token.Token
 //gom:private fn range_assignment_boundary (assignment: Option RangeAssignment) -> (token.Pos, token.Token)
 //gom:private fn range_excess_last (excess: RangeExcessLhs) -> ast.Expr
-//gom:private fn reassoc_chan_node (p: Ref ParserState) (typ: ast.ChanType) (arrow: token.Pos) -> ( ast.ChanType, Int, token.Pos, )
+//gom:private fn reassoc_chan_tree (p: Ref ParserState) (tree: ParsedChanType) (arrow: token.Pos) -> ChanReassocResult
+//gom:private fn reassoc_recv_result (arrow: token.Pos) (value: ast.Expr) (value_chan: Option (Ptr ParsedChanType)) (end: ChanReassocEnd) -> ChanReassocResult
 //gom:private fn same_type (x: ast.Expr) (y: ast.Expr) -> Bool
 //gom:private fn sanitize_ellipsis_loop (p: Ref ParserState) (parts: List ParamPart) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) (acc: List ParamPart) -> List ParamPart
 //gom:private fn sanitize_ellipsis_type (p: Ref ParserState) (typ: ast.Expr) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) -> ( ast.Expr, EllipsisDiagnosticState, )
@@ -249,8 +251,11 @@ import go "go/token"
 //gom:private let max_nest_lev: Int
 //gom:private type ArrayTypeInstanceShape
 //gom:private type Bailout
+//gom:private type BothChanTypeData
 //gom:private type CaseDefaultClauseData
 //gom:private type CaseExpressionClauseData
+//gom:private type ChanReassocEnd
+//gom:private type ChanReassocResult
 //gom:private type CommAssignExcessData
 //gom:private type CommAssignLhs
 //gom:private type CommAssignOp
@@ -262,6 +267,7 @@ import go "go/token"
 //gom:private type CommSingleLhs
 //gom:private type CommStatement
 //gom:private type CompositeLitHead
+//gom:private type DirectedChanTypeData
 //gom:private type EllipsisDiagnosticState
 //gom:private type EllipsisPolicy
 //gom:private type ExprList1
@@ -276,6 +282,7 @@ import go "go/token"
 //gom:private type ParameterListData
 //gom:private type ParameterListRole
 //gom:private type ParsedCaseClause
+//gom:private type ParsedChanType
 //gom:private type ParsedCommClause
 //gom:private type ParsedExpr
 //gom:private type ParsedFuncDecl
