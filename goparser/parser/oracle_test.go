@@ -348,6 +348,10 @@ func TestParserTypeAndParameterRecovery(t *testing.T) {
 		"package p\nconst x = 1 2\n",
 		"package p\nfunc f(a 1) {}\n",
 		"package p\nvar x = []int{1 2}\n",
+		"package p\nvar x = (T){A: 1}\n",
+		"package p\nvar x = ((T)){A: 1}\n",
+		"package p\nvar x = ([]int){1}\n",
+		"package p\nfunc f() { if (struct{A int}){A: 1}.ok { y() } }\n",
 		"package p\nvar x = (1\nvar y = 2\n",
 	}
 	for i, src := range cases {

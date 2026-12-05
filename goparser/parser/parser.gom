@@ -570,12 +570,32 @@ type ParsedExpr = {
   expr: ast.Expr,
   type_assertion: Option TypeAssertion,
   composite_head: CompositeLitHead,
+  composite_head_pos: token.Pos,
+  composite_paren: Bool,
 }
 
 fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = {
   expr = x,
   type_assertion = None,
   composite_head = head,
+  composite_head_pos = token.NoPos,
+  composite_paren = false,
+}
+
+fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
+  let head_pos = if inner.composite_paren { inner.composite_head_pos } else {
+    match inner.composite_head {
+      CompositeHeadOther -> token.NoPos
+      _ -> ast.expr_pos inner.expr
+    }
+  }
+  {
+    expr = x,
+    type_assertion = None,
+    composite_head = inner.composite_head,
+    composite_head_pos = head_pos,
+    composite_paren = true,
+  }
 }
 
 fn plain_parsed_expr (x: ast.Expr) -> ParsedExpr = parsed_expr_with_head x CompositeHeadOther
@@ -792,6 +812,9 @@ fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> Pa
             (n + 1))
         } else {
           if s.tok == token.LBRACE && composite_lit_suffix_ok x0.composite_head s.expr_lev {
+            if x0.composite_paren {
+              add_error p x0.composite_head_pos "cannot parenthesize type in composite literal"
+            } else { () }
             parse_primary_tail_count p (parse_literal_value p (Some x0.expr)) (n + 1)
           } else { nest_dec_many p (n + 1); x0 }
         }
@@ -823,6 +846,8 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     expr = expr,
     type_assertion = Some { x = x, lparen = lparen, type_arg = type_arg, rparen = rparen },
     composite_head = CompositeHeadOther,
+    composite_head_pos = token.NoPos,
+    composite_paren = false,
   }
 }
 
@@ -973,7 +998,7 @@ fn parse_operand (p: Ref ParserState) -> ParsedExpr = {
               x = inner.expr,
               rparen = rparen,
             }))
-          parsed_expr_with_head paren inner.composite_head
+          parenthesized_parsed_expr paren inner
         } else {
           if is_operand_type_start s.tok { parse_type_annotated p } else {
             error_expected p s.pos "operand"
@@ -1924,7 +1949,7 @@ fn parse_type_direct_annotated (p: Ref ParserState) -> ParsedExpr = {
       let rparen = expect p token.RPAREN
       let paren =
         ast.ExprParen (Ptr.make (ast.ParenExpr { lparen = lparen, x = inner.expr, rparen = rparen }))
-      parsed_expr_with_head paren inner.composite_head
+      parenthesized_parsed_expr paren inner
     }
     _ -> {
       error_expected p s.pos "type"
