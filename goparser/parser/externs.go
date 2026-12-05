@@ -254,6 +254,28 @@ var _ = rt.RegisterADTConstructors(
 
 //line parser/externs.gom:9
 var _ = rt.RegisterADTConstructors(
+	rt.TypeOf[option.Option[paramType]](),
+	rt.ADTConstructor{
+		Name:      "None",
+		Type:      rt.TypeOf[option.Option_None[paramType]](),
+		Construct: func(args ...any) any { return option.Option_None[paramType]{} },
+	},
+	rt.ADTConstructor{
+		Name: "Some",
+		Type: rt.TypeOf[option.Option_Some[paramType]](),
+		Fields: []rt.ADTFieldSchema{
+			{},
+		},
+		Construct: func(args ...any) any {
+			return option.Option_Some[paramType]{
+				V0: args[0].(paramType),
+			}
+		},
+	},
+)
+
+//line parser/externs.gom:9
+var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[parsedExpr]](),
 	rt.ADTConstructor{
 		Name:      "None",

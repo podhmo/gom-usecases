@@ -346,8 +346,10 @@ Go/defer call checking now consumes a root call witness rather than decoding
 `ast.ExprCall`; parenthesized call recovery and go/defer diagnostic text now
 match Go. Identifier-root recognition for labels and interface method type
 parameters now uses an identifier witness instead of decoding `ast.ExprIdent`.
+Parameter ellipsis validation now keeps regular and ellipsis types as a
+parser-internal sum until the AST boundary instead of decoding `ast.ExprEllipsis`.
 Detailed fit notes are in
-`../docs/sketch/ja/2026-12-05-goparser-ident-witness.md`.
+`../docs/sketch/ja/2026-12-05-goparser-param-ellipsis.md`.
 
 ## TODO before calling the experiment complete
 
