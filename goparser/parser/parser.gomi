@@ -86,6 +86,7 @@ import go "go/token"
 //gom:private fn is_type_start (tok: token.Token) -> Bool
 //gom:private fn line_for (p: Ref ParserState) (pos: token.Pos) -> Int
 //gom:private fn make_field (names: List (Ptr ast.Ident)) (typ: ast.Expr) -> Ptr ast.Field
+//gom:private fn make_type_param_call_arg (x: ParsedExpr) -> TypeParamCallArg
 //gom:private fn may_start_expr (tok: token.Token) -> Bool
 //gom:private fn mode_has (mode: Int) (bit: Int) -> Bool
 //gom:private fn named_struct_shape (names: List (Ptr ast.Ident)) (typ: ast.Expr) -> StructFieldShape
@@ -258,7 +259,6 @@ import go "go/token"
 //gom:private fn type_instance_tree_boundary (data: TypeInstanceTree) -> ast.Expr
 //gom:private fn type_name_shape_boundary (shape: TypeNameShape) -> ast.Expr
 //gom:private fn type_name_tree_boundary (x: TypeNameTree) -> ast.Expr
-//gom:private fn type_param_call_arg (x: ParsedExpr) -> TypeParamCallArg
 //gom:private fn type_param_shape_type_elem (shape: TypeParamShape) -> Bool
 //gom:private fn type_param_suffix_start (tok: token.Token) -> Bool
 //gom:private fn type_switch_assertion_expr (assertion: TypeSwitchAssertion) -> ast.Expr
