@@ -391,6 +391,7 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 		"package p\nfunc f() { select { case: } }\n",
 		"package p\nimport\n",
 		"package p\nimport alias\n",
+		"package p\nimport 123\n",
 		"package p\nfunc f() { 1: x() }\n",
 		"package p\nfunc f() { if x: x() { } }\n",
 		"package p\nfunc f() { if x++ { } }\n",
