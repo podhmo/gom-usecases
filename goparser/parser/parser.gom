@@ -931,10 +931,7 @@ fn parse_expr_list1 (p: Ref ParserState) -> ExprList1 = {
   { first = first, rest = rest }
 }
 
-fn parsed_expr_values (xs: List ParsedExpr) -> List ast.Expr = match xs {
-  [] -> []
-  [x, ..rest] -> [x.expr, ..parsed_expr_values rest]
-}
+fn parsed_expr_values (xs: List ParsedExpr) -> List ast.Expr = xs |> List.map (fn x -> x.expr)
 
 fn expr_list1_to_list (xs: ExprList1) -> List ast.Expr = [
   xs.first.expr,
