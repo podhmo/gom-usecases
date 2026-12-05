@@ -394,7 +394,9 @@ instead of a stale module-proxy `@main`; see
 `../docs/sketch/ja/2026-12-05-goparser-expr-root-witness.md`.
 Channel type reassociation now rewrites only the parser-internal nested tree:
 `ChanTypeValue` closes ordinary leaf expressions from nested channel roots, and
-`parsed_chan_type_boundary` is the single Go-shaped AST lowering point. The
+`parsed_chan_type_boundary` is the single Go-shaped AST lowering point. Type
+assertions likewise construct `TypeAssertion` first and create the Go-shaped
+`type_ = None` representation only through `type_assertion_boundary`. The
 broader eager-expression audit is recorded in
 `../docs/sketch/ja/2026-12-05-goparser-eager-expr-boundary.md`.
 
