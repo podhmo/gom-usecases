@@ -262,6 +262,8 @@ import go "go/token"
 //gom:private fn try_ident_or_type (p: Ref ParserState) -> Option ast.Expr
 //gom:private fn try_ident_or_type_annotated (p: Ref ParserState) -> Option ParsedExpr
 //gom:private fn try_ident_or_type_body (p: Ref ParserState) -> Option ParsedExpr
+//gom:private fn type_assertion_boundary (assertion: TypeAssertion) -> ast.Expr
+//gom:private fn type_assertion_type_boundary (type_arg: TypeAssertTypeArg) -> Option ast.Expr
 //gom:private fn type_elem_parsed_expr (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr
 //gom:private fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr
 //gom:private fn type_instance_tree_boundary (data: TypeInstanceTree) -> ast.Expr
