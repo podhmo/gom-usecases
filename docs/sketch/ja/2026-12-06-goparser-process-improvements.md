@@ -60,7 +60,13 @@ printf 'package p\nvar x = \n' | go run ./cmd/goparser-oracle
 
 いずれもpassed / `match`。invalidな recovered inputでもstdlibとgomのerror列・ASTが一致するcaseではexit 0になることを確認した。
 
-最終検証はrepo rootで `sh scripts/check-goparser.sh` を実行して記録する。
+最終検証はrepo rootで次を実行した。
+
+```sh
+GOM_BIN=/home/ubuntu/repos/gom-usecases/.tmp-latest-gom/gom GOM_MODULE_REF=15957dda784860a1f712d38cbc0359da10bff123 sh scripts/check-goparser.sh
+```
+
+結果は `gom test` 707 run / 0 failed / 1 skipped / warnings 0、`go test ./...` passed。`go test` には新規の `cmd/goparser-oracle` と `internal/oraclediff` も含まれる。scriptによる追加差分はなかった。
 
 ## 残りのprocess改善
 
