@@ -1069,30 +1069,32 @@ fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> Pa
 fn parse_primary_tail (p: Ref ParserState) (x0: ParsedExpr) -> ParsedExpr =
   parse_primary_tail_count p x0 0
 
+fn type_assertion_type_boundary (type_arg: TypeAssertTypeArg) -> Option ast.Expr = match type_arg {
+  TypeAssertConcreteType typ -> Some typ
+  TypeAssertTypeKeyword _ -> None
+}
+
+fn type_assertion_boundary (assertion: TypeAssertion) -> ast.Expr =
+  ast.ExprTypeAssert (Ptr.make (ast.TypeAssertExpr {
+    x = assertion.x,
+    lparen = assertion.lparen,
+    type_ = type_assertion_type_boundary assertion.type_arg,
+    rparen = assertion.rparen,
+  }))
+
 fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
   let lparen = expect p token.LPAREN
   let s = Ref.get p
-  let (typ, type_arg) = if s.tok == token.TYPE {
+  let type_arg = if s.tok == token.TYPE {
     let type_pos = s.pos
     next p
-    (None, TypeAssertTypeKeyword type_pos)
-  } else { let concrete = parse_type p; (Some concrete, TypeAssertConcreteType concrete) }
+    TypeAssertTypeKeyword type_pos
+  } else { TypeAssertConcreteType (parse_type p) }
   let rparen = expect p token.RPAREN
-  let expr =
-    ast.ExprTypeAssert (Ptr.make (ast.TypeAssertExpr {
-      x = x,
-      lparen = lparen,
-      type_ = typ,
-      rparen = rparen,
-    }))
+  let assertion = TypeAssertion { x = x, lparen = lparen, type_arg = type_arg, rparen = rparen }
   {
-    expr = expr,
-    root_witness = ExprRootTypeAssertion {
-      x = x,
-      lparen = lparen,
-      type_arg = type_arg,
-      rparen = rparen,
-    },
+    expr = type_assertion_boundary assertion,
+    root_witness = ExprRootTypeAssertion assertion,
     composite_head = CompositeHeadUnparenthesized CompositeHeadOther,
     type_param_shape = TypeShapeOther false,
   }
@@ -3062,12 +3064,12 @@ fn type_switch_assertion_opt (x: ParsedExpr) -> Option TypeSwitchAssertion = mat
 }
 
 fn type_switch_assertion_expr (assertion: TypeSwitchAssertion) -> ast.Expr =
-  ast.ExprTypeAssert (Ptr.make (ast.TypeAssertExpr {
+  type_assertion_boundary {
     x = assertion.x,
     lparen = assertion.lparen,
-    type_ = None,
+    type_arg = TypeAssertTypeKeyword assertion.type_pos,
     rparen = assertion.rparen,
-  }))
+  }
 
 type SwitchAssignOp =
   | SwitchOpAssign
