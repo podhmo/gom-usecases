@@ -121,6 +121,14 @@ non-type-switch guard. Additional oracle coverage compares inc-dec, send, and
 switch guard recovery with Go. Detailed fit notes are in
 `../docs/sketch/ja/2026-12-05-goparser-control-flow-guard-modernization.md`.
 
+The switch case-clause modernization distinguishes `case ExpressionList` from
+`default` as parser-internal alternatives instead of using an empty expression
+list as the internal default representation. Case expression lists keep the
+nonempty `ExprList1` invariant, while the switch boundary alone lowers default
+to the Go-shaped empty `ast.CaseClause.list`. Additional oracle coverage
+compares empty switch `case:` recovery with Go. Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-case-clause-modernization.md`.
+
 ## Progress toward the full experiment
 
 | Area | State | Notes |

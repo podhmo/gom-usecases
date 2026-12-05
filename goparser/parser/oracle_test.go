@@ -392,6 +392,7 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 		"package p\nfunc f() { if x++ { } }\n",
 		"package p\nfunc f() { if ch <- x { } }\n",
 		"package p\nfunc f() { switch x++ { case 1: } }\n",
+		"package p\nfunc f() { switch x { case: } }\n",
 		"package p\ntype X T[]\n",
 		"package p\ntype X T[int string]\n",
 		"package p\ntype X T[int\nstring]\n",

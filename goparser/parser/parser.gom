@@ -2317,24 +2317,57 @@ fn parse_for_stmt (p: Ref ParserState) -> ast.Stmt = {
   }
 }
 
-fn parse_case_clause (p: Ref ParserState) -> ast.Stmt = {
-  let s0 = Ref.get p
-  let pos = s0.pos
-  let list = if s0.tok == token.CASE { next p; parse_expr_list p } else {
-    ignore expect p token.DEFAULT
-    []
-  }
-  let colon = expect p token.COLON
-  let body = parse_stmt_list_loop p []
-  ast.StmtCaseClause (Ptr.make (ast.CaseClause {
-    case = pos,
-    list = slice_of_list list,
-    colon = colon,
-    body = slice_of_list body,
-  }))
+// Switch case clauses distinguish a case expression list from default. The
+// parser keeps that distinction as a sum rather than using an empty expression
+// list as the internal representation of default.
+type CaseExpressionClauseData = {
+  case: token.Pos,
+  list: ExprList1,
+  colon: token.Pos,
+  body: List ast.Stmt,
 }
 
-fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ast.Stmt) -> List ast.Stmt = {
+type CaseDefaultClauseData = { case: token.Pos, colon: token.Pos, body: List ast.Stmt }
+
+type ParsedCaseClause =
+  | ParsedCaseExpressions CaseExpressionClauseData
+  | ParsedCaseDefault CaseDefaultClauseData
+
+fn case_clause_boundary (clause: ParsedCaseClause) -> ast.Stmt = match clause {
+  ParsedCaseExpressions data ->
+    ast.StmtCaseClause (Ptr.make (ast.CaseClause {
+      case = data.case,
+      list = slice_of_list (expr_list1_to_list data.list),
+      colon = data.colon,
+      body = slice_of_list data.body,
+    }))
+  ParsedCaseDefault data ->
+    ast.StmtCaseClause (Ptr.make (ast.CaseClause {
+      case = data.case,
+      list = slice_of_list [],
+      colon = data.colon,
+      body = slice_of_list data.body,
+    }))
+}
+
+fn parse_case_clause (p: Ref ParserState) -> ParsedCaseClause = {
+  let s0 = Ref.get p
+  let pos = s0.pos
+  if s0.tok == token.CASE {
+    next p
+    let list = parse_expr_list1 p
+    let colon = expect p token.COLON
+    let body = parse_stmt_list_loop p []
+    ParsedCaseExpressions { case = pos, list = list, colon = colon, body = body }
+  } else {
+    ignore expect p token.DEFAULT
+    let colon = expect p token.COLON
+    let body = parse_stmt_list_loop p []
+    ParsedCaseDefault { case = pos, colon = colon, body = body }
+  }
+}
+
+fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ParsedCaseClause) -> List ParsedCaseClause = {
   let s = Ref.get p
   if s.tok == token.CASE || s.tok == token.DEFAULT {
     parse_case_clause_list_loop p [parse_case_clause p, ..acc]
@@ -2507,8 +2540,9 @@ fn parse_switch_stmt (p: Ref ParserState) -> ast.Stmt = {
   let clauses = parse_case_clause_list_loop p []
   let rbrace = expect p token.RBRACE
   ignore expect_semi p
+  let clause_stmts = clauses |> List.map case_clause_boundary
   let body =
-    Ptr.make (ast.BlockStmt { lbrace = lbrace, list = slice_of_list clauses, rbrace = rbrace })
+    Ptr.make (ast.BlockStmt { lbrace = lbrace, list = slice_of_list clause_stmts, rbrace = rbrace })
   match header.guard {
     Some simple -> match simple {
       SwitchTypeGuardStmt guard ->
