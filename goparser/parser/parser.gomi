@@ -52,7 +52,7 @@ import go "go/token"
 //gom:private fn expr_list1_to_list (xs: ExprList1) -> List ast.Expr
 //gom:private fn extract_name (x: ast.Expr) (force: Bool) -> TypeNameExtraction
 //gom:private fn finish_array_type (p: Ref ParserState) (lbrack: token.Pos) (len: Option ast.Expr) -> ast.Expr
-//gom:private fn finish_struct_field (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (names: List (Ptr ast.Ident)) (typ: ast.Expr) -> Ptr ast.Field
+//gom:private fn finish_struct_field (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (shape: StructFieldShape) -> ParsedStructField
 //gom:private fn first_expr (xs: List ast.Expr) -> ast.Expr
 //gom:private fn first_expr_report (p: Ref ParserState) (xs: List ast.Expr) -> ast.Expr
 //gom:private fn first_two_exprs_report (p: Ref ParserState) (xs: List ast.Expr) -> List ast.Expr
@@ -72,6 +72,7 @@ import go "go/token"
 //gom:private fn make_field (names: List (Ptr ast.Ident)) (typ: ast.Expr) -> Ptr ast.Field
 //gom:private fn may_start_expr (tok: token.Token) -> Bool
 //gom:private fn mode_has (mode: Int) (bit: Int) -> Bool
+//gom:private fn named_struct_shape (names: List (Ptr ast.Ident)) (typ: ast.Expr) -> StructFieldShape
 //gom:private fn nest_dec (p: Ref ParserState) -> Unit
 //gom:private fn nest_dec_many (p: Ref ParserState) (n: Int) -> Unit
 //gom:private fn nest_enter (p: Ref ParserState) -> Bool
@@ -82,7 +83,7 @@ import go "go/token"
 //gom:private fn parameter_list_boundary (params: ParsedParameterList) -> Ptr ast.FieldList
 //gom:private fn params_to_fields (p: Ref ParserState) (closing: token.Token) (policy: EllipsisPolicy) (pos0: token.Pos) (parts: List ParamPart) -> List (Ptr ast.Field)
 //gom:private fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
-//gom:private fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident) -> ( Option (Ptr ast.Ident), ast.Expr, )
+//gom:private fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident) -> ArrayTypeInstanceShape
 //gom:private fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ast.Expr
 //gom:private fn parse_array_type (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_array_type_after_open (p: Ref ParserState) (lbrack: token.Pos) -> ast.Expr
@@ -115,7 +116,7 @@ import go "go/token"
 //gom:private fn parse_expr_node (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_expr_node_annotated (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_field_names_tail (p: Ref ParserState) (acc: List (Ptr ast.Ident)) -> List (Ptr ast.Ident)
-//gom:private fn parse_field_tag (p: Ref ParserState) -> Ptr ast.BasicLit
+//gom:private fn parse_field_tag (p: Ref ParserState) -> Option (Ptr ast.BasicLit)
 //gom:private fn parse_for_header (p: Ref ParserState) -> ForHeader
 //gom:private fn parse_for_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_func_decl (p: Ref ParserState) -> ast.Decl
@@ -168,8 +169,8 @@ import go "go/token"
 //gom:private fn parse_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_stmt_body (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_stmt_list_loop (p: Ref ParserState) (acc: List ast.Stmt) -> List ast.Stmt
-//gom:private fn parse_struct_field_decl (p: Ref ParserState) -> Ptr ast.Field
-//gom:private fn parse_struct_fields_loop (p: Ref ParserState) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
+//gom:private fn parse_struct_field_decl (p: Ref ParserState) -> ParsedStructField
+//gom:private fn parse_struct_fields_loop (p: Ref ParserState) (acc: List ParsedStructField) -> List ParsedStructField
 //gom:private fn parse_struct_type (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_switch_assign_rhs (p: Ref ParserState) (xs: ExprList1) (tok_pos: token.Pos) (tok: token.Token) -> SwitchSimple
 //gom:private fn parse_switch_header (p: Ref ParserState) -> SwitchHeader
@@ -223,6 +224,7 @@ import go "go/token"
 //gom:private fn simple_statement_pos (stmt: SimpleStatement) -> token.Pos
 //gom:private fn slice_of_list (xs: List a) -> Go.Slice a
 //gom:private fn stmt_is_labeled (stmt: ast.Stmt) -> Bool
+//gom:private fn struct_field_boundary (field: ParsedStructField) -> Ptr ast.Field
 //gom:private fn switch_assign_op_opt (tok: token.Token) -> Option SwitchAssignOp
 //gom:private fn switch_assign_op_token (op: SwitchAssignOp) -> token.Token
 //gom:private fn switch_simple_stmt (simple: SwitchSimple) -> ast.Stmt
@@ -239,6 +241,7 @@ import go "go/token"
 //gom:private fn value_spec_tail_boundary (tail: ValueSpecTail) -> (Option ast.Expr, List ast.Expr)
 //gom:private fn with_field_doc_comment (field: Ptr ast.Field) (doc: Ptr ast.CommentGroup) (comment: Ptr ast.CommentGroup) -> Ptr ast.Field
 //gom:private let max_nest_lev: Int
+//gom:private type ArrayTypeInstanceShape
 //gom:private type Bailout
 //gom:private type CaseDefaultClauseData
 //gom:private type CaseExpressionClauseData
@@ -271,6 +274,7 @@ import go "go/token"
 //gom:private type ParsedImportName
 //gom:private type ParsedImportPath
 //gom:private type ParsedParameterList
+//gom:private type ParsedStructField
 //gom:private type ParserState
 //gom:private type RangeAssignOp
 //gom:private type RangeAssignment
@@ -289,6 +293,8 @@ import go "go/token"
 //gom:private type SimpleStatement
 //gom:private type SimpleStmtMode
 //gom:private type SimpleStmtStart
+//gom:private type StructFieldShape
+//gom:private type StructNamedFieldData
 //gom:private type SwitchAssignOp
 //gom:private type SwitchHeader
 //gom:private type SwitchSimple
@@ -310,16 +316,16 @@ type ParseExprResult = { expr: Option ast.Expr, errors: List ParseError }
 
 type alias Mode = Int
 
-let package_clause_only: Mode
+let package_clause_only: Int
 
-let imports_only: Mode
+let imports_only: Int
 
-let parse_comments: Mode
+let parse_comments: Int
 
-let declaration_errors: Mode
+let declaration_errors: Int
 
-let all_errors: Mode
+let all_errors: Int
 
-fn parse_expr (file: Ptr token.File) (src: String) (mode: Mode) -> ParseExprResult
+fn parse_expr (file: Ptr token.File) (src: String) (mode: Int) -> ParseExprResult
 
-fn parse_file (file: Ptr token.File) (src: String) (mode: Mode) -> ParseResult
+fn parse_file (file: Ptr token.File) (src: String) (mode: Int) -> ParseResult

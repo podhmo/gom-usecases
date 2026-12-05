@@ -34,6 +34,28 @@ var _ func(string) string = goBuildVersion
 
 //line parser/externs.gom:9
 var _ = rt.RegisterADTConstructors(
+	rt.TypeOf[option.Option[*ast.BasicLit]](),
+	rt.ADTConstructor{
+		Name:      "None",
+		Type:      rt.TypeOf[option.Option_None[*ast.BasicLit]](),
+		Construct: func(args ...any) any { return option.Option_None[*ast.BasicLit]{} },
+	},
+	rt.ADTConstructor{
+		Name: "Some",
+		Type: rt.TypeOf[option.Option_Some[*ast.BasicLit]](),
+		Fields: []rt.ADTFieldSchema{
+			{},
+		},
+		Construct: func(args ...any) any {
+			return option.Option_Some[*ast.BasicLit]{
+				V0: args[0].(*ast.BasicLit),
+			}
+		},
+	},
+)
+
+//line parser/externs.gom:9
+var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[*ast.CallExpr]](),
 	rt.ADTConstructor{
 		Name:      "None",
