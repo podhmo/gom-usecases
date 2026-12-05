@@ -554,9 +554,28 @@ type TypeAssertion = {
   rparen: token.Pos,
 }
 
-// type_assertion is Some only when expr itself is the corresponding root
-// TypeAssertExpr. Any enclosing unary, binary, selector, call, index, or
-// parenthesized expression clears the witness.
+// Channel types are ambiguous with unary receive: a leading `<-` may either
+// receive from an expression or re-associate into a channel type. Keep the
+// channel direction and nested channel root as syntax instead of decoding
+// ast.ChanType again.
+type DirectedChanTypeData = {
+  begin: token.Pos,
+  arrow: token.Pos,
+  value: ast.Expr,
+  value_chan: Option (Ptr ParsedChanType),
+}
+
+type BothChanTypeData = {
+  begin: token.Pos,
+  value: ast.Expr,
+  value_chan: Option (Ptr ParsedChanType),
+}
+
+type ParsedChanType =
+  | ParsedChanSend DirectedChanTypeData
+  | ParsedChanRecv DirectedChanTypeData
+  | ParsedChanBoth BothChanTypeData
+
 // Composite literal suffix eligibility depends on the root shape of the
 // expression before `{`. Keep that shape as a witness instead of unparenthesizing
 // and decoding the Go-shaped AST again. Conditional shapes are valid only when
@@ -566,12 +585,18 @@ type CompositeLitHead =
   | CompositeHeadType
   | CompositeHeadOther
 
+// type_assertion is Some only when expr itself is the corresponding root
+// TypeAssertExpr. Any enclosing unary, binary, selector, call, index, or
+// parenthesized expression clears the witness. chan_type follows the same
+// root-only rule, since parentheses or unary operators make the AST node no
+// longer a channel type root.
 type ParsedExpr = {
   expr: ast.Expr,
   type_assertion: Option TypeAssertion,
   composite_head: CompositeLitHead,
   composite_head_pos: token.Pos,
   composite_paren: Bool,
+  chan_type: Option (Ptr ParsedChanType),
 }
 
 fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = {
@@ -580,6 +605,7 @@ fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = 
   composite_head = head,
   composite_head_pos = token.NoPos,
   composite_paren = false,
+  chan_type = None,
 }
 
 fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
@@ -595,6 +621,7 @@ fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
     composite_head = inner.composite_head,
     composite_head_pos = head_pos,
     composite_paren = true,
+    chan_type = None,
   }
 }
 
@@ -604,6 +631,15 @@ fn conditional_parsed_expr (x: ast.Expr) -> ParsedExpr =
   parsed_expr_with_head x CompositeHeadConditional
 
 fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr = parsed_expr_with_head x CompositeHeadType
+
+fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
+  expr = x,
+  type_assertion = None,
+  composite_head = CompositeHeadOther,
+  composite_head_pos = token.NoPos,
+  composite_paren = false,
+  chan_type = Some (Ptr.make chan_type),
+}
 
 fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
 
@@ -639,24 +675,32 @@ fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) (n
 fn parse_binary_tail (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) -> ParsedExpr =
   parse_binary_tail_count p prec1 x0 0
 
-fn reassoc_chan_node (p: Ref ParserState) (typ: ast.ChanType) (arrow: token.Pos) -> (
-  ast.ChanType,
-  Int,
-  token.Pos,
-) = {
-  if typ.dir.value == 2 { error_expected p typ.arrow (quoted_token_string token.CHAN) } else { () }
-  let dir = typ.dir.value
-  let arrow2 = typ.arrow
-  let base = { typ with begin = arrow, arrow = arrow, dir = chan_dir 2 }
-  if dir == 1 {
-    match typ.value {
-      ast.ExprChanType child -> {
-        let (child2, d2, a2) = reassoc_chan_node p (Ptr.get child) arrow2
-        ({ base with value = ast.ExprChanType (Ptr.make child2) }, d2, a2)
-      }
-      _ -> (base, dir, arrow2)
+type ChanReassocEnd =
+  | ChanReassocEndSend token.Pos
+  | ChanReassocEndOther
+
+type ChanReassocResult = { ast_node: ast.ChanType, tree: ParsedChanType, end: ChanReassocEnd }
+
+fn reassoc_recv_result (arrow: token.Pos) (value: ast.Expr) (value_chan: Option (Ptr ParsedChanType)) (end: ChanReassocEnd) -> ChanReassocResult = {
+  ast_node = ast.ChanType { begin = arrow, arrow = arrow, dir = chan_dir 2, value = value },
+  tree = ParsedChanRecv { begin = arrow, arrow = arrow, value = value, value_chan = value_chan },
+  end = end,
+}
+
+fn reassoc_chan_tree (p: Ref ParserState) (tree: ParsedChanType) (arrow: token.Pos) -> ChanReassocResult = match tree {
+  ParsedChanBoth data -> reassoc_recv_result arrow data.value data.value_chan ChanReassocEndOther
+  ParsedChanRecv data -> {
+    error_expected p data.arrow (quoted_token_string token.CHAN)
+    reassoc_recv_result arrow data.value data.value_chan ChanReassocEndOther
+  }
+  ParsedChanSend data -> match data.value_chan {
+    Some child_ptr -> {
+      let child = reassoc_chan_tree p (Ptr.get child_ptr) data.arrow
+      let child_expr = ast.ExprChanType (Ptr.make child.ast_node)
+      reassoc_recv_result arrow child_expr (Some (Ptr.make child.tree)) child.end
     }
-  } else { (base, dir, arrow2) }
+    None -> reassoc_recv_result arrow data.value None (ChanReassocEndSend data.arrow)
+  }
 }
 
 fn parse_unary_expr (p: Ref ParserState) -> ParsedExpr = {
@@ -674,13 +718,16 @@ fn parse_unary_expr_body (p: Ref ParserState) -> ParsedExpr = {
     let arrow = s.pos
     next p
     let x = parse_unary_expr p
-    match x.expr {
-      ast.ExprChanType ct -> {
-        let (rebuilt, final_dir, final_arrow) = reassoc_chan_node p (Ptr.get ct) arrow
-        if final_dir == 1 { error_expected p final_arrow "channel type" } else { () }
-        plain_parsed_expr (ast.ExprChanType (Ptr.make rebuilt))
+    match x.chan_type {
+      Some chan_ptr -> {
+        let result = reassoc_chan_tree p (Ptr.get chan_ptr) arrow
+        match result.end {
+          ChanReassocEndSend final_arrow -> error_expected p final_arrow "channel type"
+          ChanReassocEndOther -> ()
+        }
+        chan_parsed_expr (ast.ExprChanType (Ptr.make result.ast_node)) result.tree
       }
-      _ ->
+      None ->
         plain_parsed_expr (ast.ExprUnary (Ptr.make (ast.UnaryExpr {
           op_pos = arrow,
           op = token.ARROW,
@@ -848,6 +895,7 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     composite_head = CompositeHeadOther,
     composite_head_pos = token.NoPos,
     composite_paren = false,
+    chan_type = None,
   }
 }
 
@@ -1144,7 +1192,7 @@ fn parse_map_type (p: Ref ParserState) -> ast.Expr = {
 
 fn chan_dir (value: Int) -> ast.ChanDir = Go.conv value : ast.ChanDir
 
-fn parse_chan_type (p: Ref ParserState) -> ast.Expr = {
+fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
   let s0 = Ref.get p
   let pos = s0.pos
   if s0.tok == token.CHAN {
@@ -1153,32 +1201,54 @@ fn parse_chan_type (p: Ref ParserState) -> ast.Expr = {
     if s1.tok == token.ARROW {
       let arrow = s1.pos
       next p
-      let value = parse_type p
-      ast.ExprChanType (Ptr.make (ast.ChanType {
-        begin = pos,
-        arrow = arrow,
-        dir = chan_dir 1,
-        value = value,
-      }))
+      let value = parse_type_annotated p
+      let expr =
+        ast.ExprChanType (Ptr.make (ast.ChanType {
+          begin = pos,
+          arrow = arrow,
+          dir = chan_dir 1,
+          value = value.expr,
+        }))
+      (chan_parsed_expr
+        expr
+        (ParsedChanSend {
+          begin = pos,
+          arrow = arrow,
+          value = value.expr,
+          value_chan = value.chan_type,
+        }))
     } else {
-      let value = parse_type p
-      ast.ExprChanType (Ptr.make (ast.ChanType {
-        begin = pos,
-        arrow = token.NoPos,
-        dir = chan_dir 3,
-        value = value,
-      }))
+      let value = parse_type_annotated p
+      let expr =
+        ast.ExprChanType (Ptr.make (ast.ChanType {
+          begin = pos,
+          arrow = token.NoPos,
+          dir = chan_dir 3,
+          value = value.expr,
+        }))
+      (chan_parsed_expr
+        expr
+        (ParsedChanBoth { begin = pos, value = value.expr, value_chan = value.chan_type }))
     }
   } else {
     let arrow = expect p token.ARROW
     let _chan = expect p token.CHAN
-    let value = parse_type p
-    ast.ExprChanType (Ptr.make (ast.ChanType {
-      begin = pos,
-      arrow = arrow,
-      dir = chan_dir 2,
-      value = value,
-    }))
+    let value = parse_type_annotated p
+    let expr =
+      ast.ExprChanType (Ptr.make (ast.ChanType {
+        begin = pos,
+        arrow = arrow,
+        dir = chan_dir 2,
+        value = value.expr,
+      }))
+    (chan_parsed_expr
+      expr
+      (ParsedChanRecv {
+        begin = pos,
+        arrow = arrow,
+        value = value.expr,
+        value_chan = value.chan_type,
+      }))
   }
 }
 
@@ -1941,7 +2011,7 @@ fn parse_type_direct_annotated (p: Ref ParserState) -> ParsedExpr = {
     t if t == token.FUNC -> plain_parsed_expr (ast.ExprFuncType (parse_func_type_node p))
     t if t == token.STRUCT -> type_head_parsed_expr (parse_struct_type p)
     t if t == token.INTERFACE -> plain_parsed_expr (parse_interface_type p)
-    t if t == token.CHAN || t == token.ARROW -> plain_parsed_expr (parse_chan_type p)
+    t if t == token.CHAN || t == token.ARROW -> parse_chan_type_annotated p
     t if t == token.LPAREN -> {
       let lparen = s.pos
       next p
