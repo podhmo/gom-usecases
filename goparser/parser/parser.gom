@@ -1757,48 +1757,60 @@ fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> Par
 
 fn parse_param_decl (p: Ref ParserState) (type_sets_ok: Bool) -> Option ParamPart = {
   let s0 = Ref.get p
-  if s0.tok == token.IDENT {
-    let name = parse_ident p
-    let s1 = Ref.get p
-    if s1.tok == token.PERIOD {
-      let shape = parse_qualified_ident_shape p (Some name)
-      Some (ParamTypeOnly ((param_regular_type_with_tail
-        p
-        type_sets_ok
-        (type_name_shape_boundary shape))))
-    } else {
-      if s1.tok == token.LBRACK {
-        match parse_array_field_or_type_instance p name {
-          ArrayTypeNamed param_name typ ->
-            Some (ParamNamed param_name (param_regular_type_with_tail p type_sets_ok typ))
-          TypeInstanceOnly typ ->
-            Some (ParamTypeOnly ((param_regular_type_with_tail
-              p
-              type_sets_ok
-              (type_instance_tree_boundary typ))))
-        }
+  if type_sets_ok && s0.tok == token.TILDE {
+    Some (ParamTypeOnly (ParamRegularType (embedded_elem_boundary (parse_embedded_elem p))))
+  } else {
+    if s0.tok == token.IDENT {
+      let name = parse_ident p
+      let s1 = Ref.get p
+      if s1.tok == token.PERIOD {
+        let shape = parse_qualified_ident_shape p (Some name)
+        Some (ParamTypeOnly ((param_regular_type_with_tail
+          p
+          type_sets_ok
+          (type_name_shape_boundary shape))))
       } else {
-        if s1.tok == token.TILDE {
-          Some (ParamNamed name (ParamRegularType (embedded_elem_boundary (parse_embedded_elem p))))
+        if s1.tok == token.LBRACK {
+          match parse_array_field_or_type_instance p name {
+            ArrayTypeNamed param_name typ ->
+              Some (ParamNamed param_name (param_regular_type_with_tail p type_sets_ok typ))
+            TypeInstanceOnly typ ->
+              Some (ParamTypeOnly ((param_regular_type_with_tail
+                p
+                type_sets_ok
+                (type_instance_tree_boundary typ))))
+          }
         } else {
-          if is_type_start s1.tok {
-            Some (ParamNamed name (ParamRegularType (parse_type_or_type_set p)))
+          if s1.tok == token.TILDE {
+            Some ((ParamNamed
+              name
+              (ParamRegularType (embedded_elem_boundary (parse_embedded_elem p)))))
           } else {
-            if s1.tok == token.ELLIPSIS { Some (ParamNamed name (parse_ellipsis_type p)) } else {
-              Some (ParamNameOnly name)
+            if type_sets_ok && s1.tok == token.OR {
+              let root = EmbeddedTermType (EmbeddedTypeRootName (TypeNameOnly (TypeNameIdent name)))
+              let union = parse_embedded_elem_tail p root
+              Some (ParamTypeOnly (ParamRegularType (embedded_elem_boundary union)))
+            } else {
+              if is_type_start s1.tok {
+                Some (ParamNamed name (ParamRegularType (parse_type_or_type_set p)))
+              } else {
+                if s1.tok == token.ELLIPSIS { Some (ParamNamed name (parse_ellipsis_type p)) } else {
+                  Some (ParamNameOnly name)
+                }
+              }
             }
           }
         }
       }
-    }
-  } else {
-    if s0.tok == token.ELLIPSIS { Some (ParamTypeOnly (parse_ellipsis_type p)) } else {
-      if is_type_start s0.tok {
-        Some (ParamTypeOnly (param_regular_type_with_tail p type_sets_ok (parse_type p)))
-      } else {
-        error_expected p s0.pos (quoted_token_string token.RPAREN)
-        advance p is_expr_end
-        None
+    } else {
+      if s0.tok == token.ELLIPSIS { Some (ParamTypeOnly (parse_ellipsis_type p)) } else {
+        if is_type_start s0.tok {
+          Some (ParamTypeOnly (param_regular_type_with_tail p type_sets_ok (parse_type p)))
+        } else {
+          error_expected p s0.pos (quoted_token_string token.RPAREN)
+          advance p is_expr_end
+          None
+        }
       }
     }
   }

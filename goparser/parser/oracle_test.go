@@ -494,6 +494,8 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 		"package p\nfunc f() { []int{y = z} }\n",
 		"package p\nfunc f() { var items []bool; items[] = false }\n",
 		"package p\ntype t [t [0]]t\n",
+		"package p\ntype _[_ t, ~t] t\n",
+		"package p\ntype _[_ t|t, t |t] t\n",
 	}
 	for i, src := range cases {
 		t.Run(fmt.Sprintf("less_common%d", i), func(t *testing.T) {
