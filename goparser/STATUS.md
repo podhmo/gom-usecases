@@ -272,8 +272,8 @@ assignment expressions in if/for/switch guards, `=` in a type-switch guard,
 missing if conditions, newline-before-block if headers, and select send/receive
 expression-count recovery. The remaining known diagnostic gaps are array-length
 trailing commas, empty type-parameter lists, type parameters on function types,
-missing middle/final indices in 3-index slices, parenthesized/non-call expressions
-in `go`/`defer`, and unexpected semicolon or newline before a function body.
+missing middle/final indices in 3-index slices, and unexpected semicolon or
+newline before a function body.
 A complete audit of those and any other
 less-common error paths remains unimplemented.
 
@@ -323,7 +323,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 397 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 405 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -342,8 +342,10 @@ embedded types in a separate behavior commit; the same interface work also
 restored the `interface method must have no type parameters` diagnostic.
 Generic declarations now distinguish parenthesized groups from single specs
 before the Go-shaped `ast.GenDecl` boundary creates `NoPos` parentheses.
-Detailed fit notes are in
-`../docs/sketch/ja/2026-12-05-goparser-gen-decl-modernization.md`.
+Go/defer call checking now consumes a root call witness rather than decoding
+`ast.ExprCall`; parenthesized call recovery and go/defer diagnostic text now
+match Go. Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-call-witness.md`.
 
 ## TODO before calling the experiment complete
 

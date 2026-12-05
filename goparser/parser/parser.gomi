@@ -12,6 +12,9 @@ import go "go/token"
 //gom:private fn bailout_active (bailout: Bailout) -> Bool
 //gom:private fn bailout_expr (p: Ref ParserState) -> ast.Expr
 //gom:private fn bailout_stmt (p: Ref ParserState) -> ast.Stmt
+//gom:private fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr
+//gom:private fn call_ptr_boundary (call: ParsedCall) -> Ptr ast.CallExpr
+//gom:private fn call_stmt_boundary (keyword: token.Token) (pos: token.Pos) (call: ParsedCall) -> ast.Stmt
 //gom:private fn case_clause_boundary (clause: ParsedCaseClause) -> ast.Stmt
 //gom:private fn chan_dir (value: Int) -> ast.ChanDir
 //gom:private fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr
@@ -45,7 +48,6 @@ import go "go/token"
 //gom:private fn expect2 (p: Ref ParserState) (tok: token.Token) -> token.Pos
 //gom:private fn expect_closing (p: Ref ParserState) (tok: token.Token) (context: String) -> token.Pos
 //gom:private fn expect_semi (p: Ref ParserState) -> Ptr ast.CommentGroup
-//gom:private fn expr_call_opt (x: ast.Expr) -> Option (Ptr ast.CallExpr)
 //gom:private fn expr_ident_opt (x: ast.Expr) -> Option (Ptr ast.Ident)
 //gom:private fn expr_level_dec (p: Ref ParserState) -> Unit
 //gom:private fn expr_level_inc (p: Ref ParserState) -> Unit
@@ -69,6 +71,7 @@ import go "go/token"
 //gom:private fn init_parser (file: Ptr token.File) (src: String) (mode: Int) -> Ref ParserState
 //gom:private fn interface_field_boundary (field: ParsedInterfaceField) -> Ptr ast.Field
 //gom:private fn is_assign_op (tok: token.Token) -> Bool
+//gom:private fn is_bad_expr_root (x: ast.Expr) -> Bool
 //gom:private fn is_decl_start (tok: token.Token) -> Bool
 //gom:private fn is_expr_end (tok: token.Token) -> Bool
 //gom:private fn is_operand_type_start (tok: token.Token) -> Bool
@@ -102,7 +105,7 @@ import go "go/token"
 //gom:private fn parse_body_decls_loop (p: Ref ParserState) (prev: token.Token) (acc: List ast.Decl) -> List ast.Decl
 //gom:private fn parse_branch_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_call_args_loop (p: Ref ParserState) (acc: List ast.Expr) (ellipsis: Option token.Pos) -> ( List ast.Expr, Option token.Pos, )
-//gom:private fn parse_call_or_conversion (p: Ref ParserState) (fun: ast.Expr) -> ast.Expr
+//gom:private fn parse_call_or_conversion_annotated (p: Ref ParserState) (fun: ast.Expr) -> ParsedExpr
 //gom:private fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt
 //gom:private fn parse_case_clause (p: Ref ParserState) -> ParsedCaseClause
 //gom:private fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ParsedCaseClause) -> List ParsedCaseClause
@@ -255,6 +258,7 @@ import go "go/token"
 //gom:private type ArrayTypeInstanceShape
 //gom:private type Bailout
 //gom:private type BothChanTypeData
+//gom:private type CallWitness
 //gom:private type CaseDefaultClauseData
 //gom:private type CaseExpressionClauseData
 //gom:private type ChanReassocEnd
@@ -288,6 +292,7 @@ import go "go/token"
 //gom:private type ParamPart
 //gom:private type ParameterListData
 //gom:private type ParameterListRole
+//gom:private type ParsedCall
 //gom:private type ParsedCaseClause
 //gom:private type ParsedChanType
 //gom:private type ParsedCommClause
