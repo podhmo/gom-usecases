@@ -1,6 +1,10 @@
 package main
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/podhmo/gom-usecases/goparser/parser"
+)
 
 func TestCompareSourceMatch(t *testing.T) {
 	astDiff, errorDiff, err := compareSource("package p\nvar x = 1\n", 0)
@@ -27,8 +31,9 @@ func TestParseMode(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got != 4|16|32 {
-		t.Fatalf("mode = %d, want %d", got, 4|16|32)
+	want := parser.ParseComments | parser.DeclarationErrors | parser.AllErrors
+	if got != want {
+		t.Fatalf("mode = %d, want %d", got, want)
 	}
 	if _, err := parseMode("unknown"); err == nil {
 		t.Fatalf("expected unknown mode error")
