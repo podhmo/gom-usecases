@@ -362,6 +362,9 @@ Type-parameter extraction now uses a compressed parser-internal expression-shape
 witness rather than decoding `ast.Expr`; upstream array-length-vs-type-parameter
 heuristic cases are oracle-covered. See
 `../docs/sketch/ja/2026-12-05-goparser-typeparam-witness.md`.
+Composite literal head positions are now parser-internal `Option` positions
+instead of `token.NoPos` sentinels; see
+`../docs/sketch/ja/2026-12-05-goparser-composite-pos-option.md`.
 
 ## TODO before calling the experiment complete
 
