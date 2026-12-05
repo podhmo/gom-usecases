@@ -14,6 +14,7 @@ import go "go/token"
 //gom:private fn bailout_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr
 //gom:private fn call_ptr_boundary (call: ParsedCall) -> Ptr ast.CallExpr
+//gom:private fn call_stmt_boundary (keyword: token.Token) (pos: token.Pos) (call: ParsedCall) -> ast.Stmt
 //gom:private fn case_clause_boundary (clause: ParsedCaseClause) -> ast.Stmt
 //gom:private fn chan_dir (value: Int) -> ast.ChanDir
 //gom:private fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr
@@ -70,6 +71,7 @@ import go "go/token"
 //gom:private fn init_parser (file: Ptr token.File) (src: String) (mode: Int) -> Ref ParserState
 //gom:private fn interface_field_boundary (field: ParsedInterfaceField) -> Ptr ast.Field
 //gom:private fn is_assign_op (tok: token.Token) -> Bool
+//gom:private fn is_bad_expr_root (x: ast.Expr) -> Bool
 //gom:private fn is_decl_start (tok: token.Token) -> Bool
 //gom:private fn is_expr_end (tok: token.Token) -> Bool
 //gom:private fn is_operand_type_start (tok: token.Token) -> Bool
