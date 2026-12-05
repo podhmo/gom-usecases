@@ -642,15 +642,18 @@ fn parenthesized_composite_head (witness: CompositeHeadWitness) (pos: token.Pos)
   CompositeHeadParenType head_pos -> CompositeHeadParenType head_pos
 }
 
-type TypeParamCallArg = { expr: ast.Expr, type_elem: Bool }
+type TypeElemWitness =
+  | TypeElemDefinitely
+  | TypeElemAmbiguous
+
+type TypeParamCallArg = { expr: ast.Expr, type_elem: TypeElemWitness }
 
 type TypeParamBinaryShape = {
   x_shape: Ptr TypeParamShape,
-  x_type_elem: Bool,
   op_pos: token.Pos,
   op: token.Token,
   y: ast.Expr,
-  y_type_elem: Bool,
+  y_type_elem: TypeElemWitness,
 }
 
 type TypeParamCallShape = {
@@ -669,13 +672,26 @@ type TypeParamShape =
   | TypeShapeIdent (Ptr ast.Ident)
   | TypeShapeBinary TypeParamBinaryShape
   | TypeShapeCall TypeParamCallShape
-  | TypeShapeOther Bool
+  | TypeShapeTypeElement
+  | TypeShapeOther
 
-fn type_param_shape_type_elem (shape: TypeParamShape) -> Bool = match shape {
-  TypeShapeIdent _ -> false
-  TypeShapeBinary data -> data.x_type_elem || data.y_type_elem
-  TypeShapeCall _ -> false
-  TypeShapeOther type_elem -> type_elem
+fn type_elem_witness_or (x: TypeElemWitness) (y: TypeElemWitness) -> TypeElemWitness = match x {
+  TypeElemDefinitely -> TypeElemDefinitely
+  TypeElemAmbiguous -> y
+}
+
+fn type_elem_is_definitely (witness: TypeElemWitness) -> Bool = match witness {
+  TypeElemDefinitely -> true
+  TypeElemAmbiguous -> false
+}
+
+fn type_param_shape_type_elem (shape: TypeParamShape) -> TypeElemWitness = match shape {
+  TypeShapeIdent _ -> TypeElemAmbiguous
+  TypeShapeBinary data ->
+    type_elem_witness_or (type_param_shape_type_elem (Ptr.get data.x_shape)) data.y_type_elem
+  TypeShapeCall _ -> TypeElemAmbiguous
+  TypeShapeTypeElement -> TypeElemDefinitely
+  TypeShapeOther -> TypeElemAmbiguous
 }
 
 // Root witnesses are mutually exclusive even though several consumers need
@@ -706,10 +722,10 @@ fn parsed_expr_shape (x: ast.Expr) (head: CompositeLitHead) (shape: TypeParamSha
 }
 
 fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr =
-  parsed_expr_shape x head (TypeShapeOther false)
+  parsed_expr_shape x head TypeShapeOther
 
 fn type_elem_parsed_expr (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr =
-  parsed_expr_shape x head (TypeShapeOther true)
+  parsed_expr_shape x head TypeShapeTypeElement
 
 fn parenthesized_root_witness (witness: ExprRootWitness) -> ExprRootWitness = match witness {
   ExprRootCall call ->
@@ -730,7 +746,10 @@ fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
     expr = x,
     root_witness = parenthesized_root_witness inner.root_witness,
     composite_head = head,
-    type_param_shape = TypeShapeOther (type_param_shape_type_elem inner.type_param_shape),
+    type_param_shape = match type_param_shape_type_elem inner.type_param_shape {
+      TypeElemDefinitely -> TypeShapeTypeElement
+      TypeElemAmbiguous -> TypeShapeOther
+    },
   }
 }
 
@@ -740,7 +759,7 @@ fn bad_parsed_expr (x: ast.Expr) -> ParsedExpr = {
   expr = x,
   root_witness = ExprRootBadUnparen,
   composite_head = CompositeHeadUnparenthesized CompositeHeadOther,
-  type_param_shape = TypeShapeOther false,
+  type_param_shape = TypeShapeOther,
 }
 
 fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr = {
@@ -759,7 +778,7 @@ fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
   expr = x,
   root_witness = ExprRootChanType (Ptr.make chan_type),
   composite_head = CompositeHeadUnparenthesized CompositeHeadOther,
-  type_param_shape = TypeShapeOther true,
+  type_param_shape = TypeShapeTypeElement,
 }
 
 fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) (shape: TypeParamShape) -> ParsedExpr = {
@@ -849,7 +868,6 @@ fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) (n
       let shape =
         TypeShapeBinary {
           x_shape = Ptr.make x0.type_param_shape,
-          x_type_elem = type_param_shape_type_elem x0.type_param_shape,
           op_pos = op_pos,
           op = op,
           y = y.expr,
@@ -969,7 +987,8 @@ fn parse_unary_expr_body (p: Ref ParserState) -> ParsedExpr = {
           op = op,
           x = (parse_unary_expr p).expr,
         }))
-      parsed_expr_shape unary CompositeHeadOther (TypeShapeOther (op == token.TILDE))
+      let unary_shape = if op == token.TILDE { TypeShapeTypeElement } else { TypeShapeOther }
+      parsed_expr_shape unary CompositeHeadOther unary_shape
     } else {
       if s.tok == token.MUL {
         let star = s.pos
@@ -1123,7 +1142,7 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     expr = type_assertion_boundary assertion,
     root_witness = ExprRootTypeAssertion assertion,
     composite_head = CompositeHeadUnparenthesized CompositeHeadOther,
-    type_param_shape = TypeShapeOther false,
+    type_param_shape = TypeShapeOther,
   }
 }
 
@@ -3818,7 +3837,7 @@ fn extract_type_name_shape (shape: TypeParamShape) (force: Bool) -> Option TypeN
   TypeShapeIdent name -> Some { name = name, typ = None }
   TypeShapeBinary data -> if data.op == token.MUL {
     match Ptr.get data.x_shape {
-      TypeShapeIdent name -> if force || data.y_type_elem {
+      TypeShapeIdent name -> if force || type_elem_is_definitely data.y_type_elem {
         Some {
           name = name,
           typ = Some (ast.ExprStar (Ptr.make (ast.StarExpr { star = data.op_pos, x = data.y }))),
@@ -3828,7 +3847,9 @@ fn extract_type_name_shape (shape: TypeParamShape) (force: Bool) -> Option TypeN
     }
   } else {
     if data.op == token.OR {
-      match extract_type_name_shape (Ptr.get data.x_shape) (force || data.y_type_elem) {
+      match (extract_type_name_shape
+        (Ptr.get data.x_shape)
+        (force || type_elem_is_definitely data.y_type_elem)) {
         Some split -> match split.typ {
           Some lhs ->
             Some {
@@ -3850,7 +3871,7 @@ fn extract_type_name_shape (shape: TypeParamShape) (force: Bool) -> Option TypeN
     Some name -> match data.ellipsis {
       Some _ -> None
       None -> match data.args {
-        [arg] -> if force || arg.type_elem {
+        [arg] -> if force || type_elem_is_definitely arg.type_elem {
           Some {
             name = name,
             typ = Some (ast.ExprParen (Ptr.make (ast.ParenExpr {
@@ -3865,7 +3886,8 @@ fn extract_type_name_shape (shape: TypeParamShape) (force: Bool) -> Option TypeN
     }
     None -> None
   }
-  TypeShapeOther _ -> None
+  TypeShapeTypeElement -> None
+  TypeShapeOther -> None
 }
 
 fn extract_name (x: ParsedExpr) (force: Bool) -> TypeNameExtraction = match (extract_type_name_shape

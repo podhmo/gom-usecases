@@ -270,12 +270,14 @@ import go "go/token"
 //gom:private fn try_ident_or_type_body (p: Ref ParserState) -> Option ParsedExpr
 //gom:private fn type_assertion_boundary (assertion: TypeAssertion) -> ast.Expr
 //gom:private fn type_assertion_type_boundary (type_arg: TypeAssertTypeArg) -> Option ast.Expr
+//gom:private fn type_elem_is_definitely (witness: TypeElemWitness) -> Bool
 //gom:private fn type_elem_parsed_expr (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr
+//gom:private fn type_elem_witness_or (x: TypeElemWitness) (y: TypeElemWitness) -> TypeElemWitness
 //gom:private fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr
 //gom:private fn type_instance_tree_boundary (data: TypeInstanceTree) -> ast.Expr
 //gom:private fn type_name_shape_boundary (shape: TypeNameShape) -> ast.Expr
 //gom:private fn type_name_tree_boundary (x: TypeNameTree) -> ast.Expr
-//gom:private fn type_param_shape_type_elem (shape: TypeParamShape) -> Bool
+//gom:private fn type_param_shape_type_elem (shape: TypeParamShape) -> TypeElemWitness
 //gom:private fn type_param_suffix_start (tok: token.Token) -> Bool
 //gom:private fn type_set_tail_type (p: Ref ParserState) (type_sets_ok: Bool) (typ: ast.Expr) -> ast.Expr
 //gom:private fn type_switch_assertion_expr (assertion: TypeSwitchAssertion) -> ast.Expr
@@ -373,6 +375,7 @@ import go "go/token"
 //gom:private type SyncState
 //gom:private type TypeAssertTypeArg
 //gom:private type TypeAssertion
+//gom:private type TypeElemWitness
 //gom:private type TypeInstanceTree
 //gom:private type TypeNameExtraction
 //gom:private type TypeNameShape
