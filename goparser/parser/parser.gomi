@@ -43,6 +43,7 @@ import go "go/token"
 //gom:private fn distribute_param_types_loop (p: Ref ParserState) (rev_parts: List ParamPart) (current: Option ParamType) (err_pos: Option token.Pos) (acc: List NamedParam) -> (List NamedParam, Option token.Pos)
 //gom:private fn drain_scan_errors (p: Ref ParserState) -> Unit
 //gom:private fn drain_scan_errors_loop (xs: List scanner.ScanError) (acc: List ParseError) -> List ParseError
+//gom:private fn effective_tok_prec (s: ParserState) -> (token.Token, Int)
 //gom:private fn ellipsis_permitted (policy: EllipsisPolicy) -> Bool
 //gom:private fn embedded_bad_term (p: Ref ParserState) (pos: token.Pos) -> EmbeddedTypeElem
 //gom:private fn embedded_elem_boundary (x: EmbeddedTypeElem) -> ast.Expr
@@ -131,8 +132,9 @@ import go "go/token"
 //gom:private fn parse_embedded_elem_tail (p: Ref ParserState) (x0: EmbeddedTypeElem) -> EmbeddedTypeElem
 //gom:private fn parse_embedded_term (p: Ref ParserState) -> EmbeddedTypeElem
 //gom:private fn parse_error_less (a: ParseError) (b: ParseError) -> Bool
-//gom:private fn parse_expr_list (p: Ref ParserState) -> List ast.Expr
 //gom:private fn parse_expr_list1 (p: Ref ParserState) -> ExprList1
+//gom:private fn parse_expr_list1_context (p: Ref ParserState) (context: RhsContext) -> ExprList1
+//gom:private fn parse_expr_list_context (p: Ref ParserState) (context: RhsContext) -> List ast.Expr
 //gom:private fn parse_expr_list_tail_loop (p: Ref ParserState) (acc: List ParsedExpr) -> List ParsedExpr
 //gom:private fn parse_expr_node (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_expr_node_annotated (p: Ref ParserState) -> ParsedExpr
@@ -180,6 +182,8 @@ import go "go/token"
 //gom:private fn parse_qualified_ident_shape (p: Ref ParserState) (ident0: Option (Ptr ast.Ident)) -> TypeNameShape
 //gom:private fn parse_range_or_simple (p: Ref ParserState) -> RangeOrSimple
 //gom:private fn parse_return_stmt (p: Ref ParserState) -> ast.Stmt
+//gom:private fn parse_rhs (p: Ref ParserState) -> ast.Expr
+//gom:private fn parse_rhs_annotated (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_select_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_simple_nonassign (p: Ref ParserState) (xs: ExprList1) (mode: SimpleStmtMode) -> SimpleStatement
 //gom:private fn parse_simple_start (p: Ref ParserState) -> SimpleStmtStart
@@ -237,6 +241,7 @@ import go "go/token"
 //gom:private fn range_excess_last (excess: RangeExcessLhs) -> ast.Expr
 //gom:private fn reassoc_chan_tree (p: Ref ParserState) (tree: ParsedChanType) (arrow: token.Pos) -> ChanReassocResult
 //gom:private fn reassoc_recv_result (arrow: token.Pos) (value: ChanTypeValue) (end: ChanReassocEnd) -> ChanReassocResult
+//gom:private fn rhs_context_set (p: Ref ParserState) (context: RhsContext) -> Unit
 //gom:private fn same_type (x: ParamType) (y: ParamType) -> Bool
 //gom:private fn sanitize_ellipsis_loop (p: Ref ParserState) (parts: List ParamPart) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) (acc: List ParamPart) -> List ParamPart
 //gom:private fn sanitize_ellipsis_type (p: Ref ParserState) (typ: ParamType) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) -> (ParamType, EllipsisDiagnosticState)
@@ -347,6 +352,7 @@ import go "go/token"
 //gom:private type RangeExcessLhs
 //gom:private type RangeLhs
 //gom:private type RangeOrSimple
+//gom:private type RhsContext
 //gom:private type SimpleAssignmentData
 //gom:private type SimpleBadLabelData
 //gom:private type SimpleIncDecData

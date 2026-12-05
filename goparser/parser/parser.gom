@@ -43,6 +43,10 @@ type SyncState =
   | SyncUnset
   | SyncAt token.Pos Int
 
+type RhsContext =
+  | RhsContextOutside
+  | RhsContextInside
+
 type ParserState = {
   file: Ptr token.File,
   sc: Ref scanner.ScannerState,
@@ -60,6 +64,7 @@ type ParserState = {
   lead_comment: Option (Ptr ast.CommentGroup),
   line_comment: Option (Ptr ast.CommentGroup),
   sync_state: SyncState,
+  rhs_context: RhsContext,
   top: Bool,
   go_version: String,
 }
@@ -291,6 +296,7 @@ fn init_parser (file: Ptr token.File) (src: String) (mode: Mode) -> Ref ParserSt
       lead_comment = None,
       line_comment = None,
       sync_state = SyncUnset,
+      rhs_context = RhsContextOutside,
       top = true,
       go_version = "",
     }
@@ -797,6 +803,29 @@ fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated
 
 fn parse_expr_node_annotated (p: Ref ParserState) -> ParsedExpr = parse_binary_expr p 1
 
+fn rhs_context_set (p: Ref ParserState) (context: RhsContext) -> Unit = {
+  let s = Ref.get p
+  Ref.set p { s with rhs_context = context }
+}
+
+fn parse_rhs_annotated (p: Ref ParserState) -> ParsedExpr = {
+  let old = (Ref.get p).rhs_context
+  rhs_context_set p RhsContextInside
+  let x = parse_expr_node_annotated p
+  rhs_context_set p old
+  x
+}
+
+fn parse_rhs (p: Ref ParserState) -> ast.Expr = (parse_rhs_annotated p).expr
+
+fn effective_tok_prec (s: ParserState) -> (token.Token, Int) = {
+  let tok = match s.rhs_context {
+    RhsContextInside -> if s.tok == token.ASSIGN { token.EQL } else { s.tok }
+    RhsContextOutside -> s.tok
+  }
+  (tok, tok.Precedence ())
+}
+
 fn parse_binary_expr (p: Ref ParserState) (prec1: Int) -> ParsedExpr = {
   let x0 = parse_unary_expr p
   parse_binary_tail p prec1 x0
@@ -806,11 +835,9 @@ fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) (n
   let ok = nest_enter p
   if not ok { bad_parsed_expr (bailout_expr p) } else {
     let s = Ref.get p
-    let oprec = s.tok.Precedence ()
+    let (op, oprec) = effective_tok_prec s
     if oprec < prec1 { nest_dec_many p (n + 1); x0 } else {
-      let op_pos = s.pos
-      let op = s.tok
-      next p
+      let op_pos = expect p op
       let y = parse_binary_expr p (oprec + 1)
       let x1 =
         ast.ExprBinary (Ptr.make (ast.BinaryExpr {
@@ -1105,7 +1132,7 @@ fn parse_slice_tail (p: Ref ParserState) (x: ast.Expr) (lbrack: token.Pos) (low:
   next p
   let s0 = Ref.get p
   let high0 = if s0.tok != token.COLON && s0.tok != token.RBRACK && s0.tok != token.EOF {
-    Some (parse_expr_node p)
+    Some (parse_rhs p)
   } else { None }
   let s1 = Ref.get p
   let (max0, slice3, second_colon) = if s1.tok == token.COLON {
@@ -1113,7 +1140,7 @@ fn parse_slice_tail (p: Ref ParserState) (x: ast.Expr) (lbrack: token.Pos) (low:
     next p
     let s2 = Ref.get p
     let max_expr = if s2.tok != token.COLON && s2.tok != token.RBRACK && s2.tok != token.EOF {
-      Some (parse_expr_node p)
+      Some (parse_rhs p)
     } else { None }
     (max_expr, true, Some colon1)
   } else { (None, false, None) }
@@ -1164,7 +1191,7 @@ fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
   let lbrack = expect p token.LBRACK
   let s0 = Ref.get p
   if s0.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack None) } else {
-    let first = parse_expr_node p
+    let first = parse_rhs p
     let s1 = Ref.get p
     if s1.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack (Some first)) } else {
       if s1.tok == token.COMMA {
@@ -1195,7 +1222,7 @@ fn parse_call_args_loop (p: Ref ParserState) (acc: List ParsedExpr) (ellipsis: O
 ) = {
   let s0 = Ref.get p
   if s0.tok == token.RPAREN || s0.tok == token.EOF { (List.rev acc, ellipsis) } else {
-    let arg = parse_expr_node_annotated p
+    let arg = parse_rhs_annotated p
     let s1 = Ref.get p
     let ellipsis1 = if s1.tok == token.ELLIPSIS { let pos = s1.pos; next p; Some pos } else {
       ellipsis
@@ -1286,7 +1313,7 @@ fn parse_operand (p: Ref ParserState) -> ParsedExpr = {
           let lparen = s.pos
           next p
           expr_level_inc p
-          let inner = parse_expr_node_annotated p
+          let inner = parse_rhs_annotated p
           expr_level_dec p
           let rparen = expect p token.RPAREN
           let paren =
@@ -1333,7 +1360,16 @@ fn expr_list1_to_list (xs: ExprList1) -> List ast.Expr = [
   ..parsed_expr_values xs.rest,
 ]
 
-fn parse_expr_list (p: Ref ParserState) -> List ast.Expr = expr_list1_to_list (parse_expr_list1 p)
+fn parse_expr_list1_context (p: Ref ParserState) (context: RhsContext) -> ExprList1 = {
+  let old = (Ref.get p).rhs_context
+  rhs_context_set p context
+  let xs = parse_expr_list1 p
+  rhs_context_set p old
+  xs
+}
+
+fn parse_expr_list_context (p: Ref ParserState) (context: RhsContext) -> List ast.Expr =
+  expr_list1_to_list (parse_expr_list1_context p context)
 
 fn parse_ident_list_loop (p: Ref ParserState) (acc: List (Ptr ast.Ident)) -> List (Ptr ast.Ident) = {
   let x = parse_ident p
@@ -1493,7 +1529,7 @@ fn parse_array_type_after_open (p: Ref ParserState) (lbrack: token.Pos) -> ast.E
     let pos = s0.pos
     next p
     Some (ast.ExprEllipsis (Ptr.make (ast.Ellipsis { ellipsis = pos, elt = None })))
-  } else { if s0.tok != token.RBRACK { Some (parse_expr_node p) } else { None } }
+  } else { if s0.tok != token.RBRACK { Some (parse_rhs p) } else { None } }
   finish_array_type p lbrack len
 }
 
@@ -1591,7 +1627,7 @@ fn is_type_start (tok: token.Token) -> Bool =
 fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr = {
   let s0 = Ref.get p
   if s0.tok == token.RBRACK || s0.tok == token.EOF { List.rev acc } else {
-    let arg = parse_expr_node p
+    let arg = parse_rhs p
     let acc2 = [arg, ..acc]
     let s1 = Ref.get p
     if s1.tok == token.COMMA { next p; parse_array_field_args_loop p acc2 } else { List.rev acc2 }
@@ -2647,7 +2683,7 @@ fn simple_assignment_statement (lhs: ExprList1) (tok_pos: token.Pos) (tok: token
   SimpleAssignment { lhs = lhs, tok_pos = tok_pos, tok = tok, rhs = rhs }
 
 fn parse_plain_assign_rhs (p: Ref ParserState) (xs: ExprList1) (tok_pos: token.Pos) (tok: token.Token) -> SimpleStatement = {
-  let ys = parse_expr_list1 p
+  let ys = parse_expr_list1_context p RhsContextInside
   simple_assignment_statement xs tok_pos tok ys
 }
 
@@ -2691,7 +2727,7 @@ fn parse_simple_nonassign (p: Ref ParserState) (xs: ExprList1) (mode: SimpleStmt
     if s1.tok == token.ARROW {
       let arrow = s1.pos
       next p
-      SimpleSend { chan = x, arrow = arrow, value = parse_expr_node p }
+      SimpleSend { chan = x, arrow = arrow, value = parse_rhs p }
     } else {
       if s1.tok == token.INC || s1.tok == token.DEC {
         let tok_pos = s1.pos
@@ -2704,7 +2740,7 @@ fn parse_simple_nonassign (p: Ref ParserState) (xs: ExprList1) (mode: SimpleStmt
 }
 
 fn parse_simple_start (p: Ref ParserState) -> SimpleStmtStart = {
-  let xs = parse_expr_list1 p
+  let xs = parse_expr_list1_context p RhsContextOutside
   let s0 = Ref.get p
   if is_assign_op s0.tok {
     let tok_pos = s0.pos
@@ -2731,7 +2767,7 @@ fn parse_range_or_simple (p: Ref ParserState) -> RangeOrSimple = {
         Some op -> if sr.tok == token.RANGE {
           let range_pos = sr.pos
           next p
-          let x = parse_expr_node p
+          let x = parse_rhs p
           ParsedRangeClause (RangeClause {
             binding = (RangeAssigned
               (RangeAssignment { tok_pos = tok_pos, op = op })
@@ -2930,7 +2966,7 @@ fn parse_for_header (p: Ref ParserState) -> ForHeader = {
       if sh0.tok == token.RANGE {
         let range_pos = sh0.pos
         next p
-        let x = parse_expr_node p
+        let x = parse_rhs p
         ForRange (RangeClause { binding = RangeBare, range_pos = range_pos, x = x })
       } else {
         match parse_range_or_simple p {
@@ -3019,7 +3055,7 @@ fn parse_case_clause (p: Ref ParserState) -> ParsedCaseClause = {
   let pos = s0.pos
   if s0.tok == token.CASE {
     next p
-    let list = parse_expr_list1 p
+    let list = parse_expr_list1_context p RhsContextInside
     let colon = expect p token.COLON
     let body = parse_stmt_list_loop p []
     ParsedCaseExpressions { case = pos, list = list, colon = colon, body = body }
@@ -3128,7 +3164,7 @@ fn switch_simple_stmt (simple: SwitchSimple) -> ast.Stmt = match simple {
 }
 
 fn parse_switch_assign_rhs (p: Ref ParserState) (xs: ExprList1) (tok_pos: token.Pos) (tok: token.Token) -> SwitchSimple = {
-  let ys = parse_expr_list1 p
+  let ys = parse_expr_list1_context p RhsContextInside
   match ys.rest {
     [] -> match xs.rest {
       [] -> match switch_assign_op_opt tok {
@@ -3373,20 +3409,20 @@ fn parse_comm_clause (p: Ref ParserState) -> ParsedCommClause = {
   let pos = s0.pos
   if s0.tok == token.CASE {
     next p
-    let lhs = parse_expr_list1 p
+    let lhs = parse_expr_list1_context p RhsContextOutside
     let s1 = Ref.get p
     let comm = if s1.tok == token.ARROW {
       let comm_lhs = classify_comm_single_lhs p lhs
       let arrow = s1.pos
       next p
-      CommSend { lhs = comm_lhs, arrow = arrow, value = parse_expr_node p }
+      CommSend { lhs = comm_lhs, arrow = arrow, value = parse_rhs p }
     } else {
       match comm_assign_op_opt s1.tok {
         Some op -> {
           let comm_lhs = classify_comm_assign_lhs p lhs
           let tok_pos = s1.pos
           next p
-          CommRecvAssign { lhs = comm_lhs, tok_pos = tok_pos, op = op, rhs = parse_expr_node p }
+          CommRecvAssign { lhs = comm_lhs, tok_pos = tok_pos, op = op, rhs = parse_rhs p }
         }
         None -> CommRecvExpr (classify_comm_single_lhs p lhs)
       }
@@ -3428,7 +3464,7 @@ fn call_stmt_boundary (keyword: token.Token) (pos: token.Pos) (call: ParsedCall)
 
 fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt = {
   let pos = expect p keyword
-  let x = parse_expr_node_annotated p
+  let x = parse_rhs_annotated p
   ignore expect_semi p
   let call_type = if keyword == token.GO { "go" } else { "defer" }
   let keyword_len = if keyword == token.GO { 2 } else { 5 }
@@ -3457,7 +3493,7 @@ fn parse_return_stmt (p: Ref ParserState) -> ast.Stmt = {
   let pos = expect p token.RETURN
   let s = Ref.get p
   let results = if s.tok == token.SEMICOLON || s.tok == token.RBRACE { [] } else {
-    parse_expr_list p
+    parse_expr_list_context p RhsContextInside
   }
   ignore expect_semi p
   ast.StmtReturn (Ptr.make (ast.ReturnStmt { return = pos, results = slice_of_list results }))
@@ -3577,7 +3613,7 @@ fn parse_value_initializer_opt (p: Ref ParserState) (typ: Option ast.Expr) -> Va
   let s = Ref.get p
   if s.tok == token.ASSIGN {
     next p
-    ValueSpecInitializer { typ = typ, values = parse_expr_list1 p }
+    ValueSpecInitializer { typ = typ, values = parse_expr_list1_context p RhsContextInside }
   } else { ValueSpecNoInitializer typ }
 }
 
@@ -4013,7 +4049,7 @@ fn parser_errors (s: ParserState) -> List ParseError =
 
 fn parse_expr (file: Ptr token.File) (src: String) (mode: Mode) -> ParseExprResult = {
   let p = init_parser file src mode
-  let expr = parse_expr_node p
+  let expr = parse_rhs p
   let s0 = Ref.get p
   if s0.tok == token.SEMICOLON && s0.lit == "\n" { next p } else { () }
   ignore expect p token.EOF
