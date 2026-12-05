@@ -323,7 +323,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 405 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 408 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -344,8 +344,10 @@ Generic declarations now distinguish parenthesized groups from single specs
 before the Go-shaped `ast.GenDecl` boundary creates `NoPos` parentheses.
 Go/defer call checking now consumes a root call witness rather than decoding
 `ast.ExprCall`; parenthesized call recovery and go/defer diagnostic text now
-match Go. Detailed fit notes are in
-`../docs/sketch/ja/2026-12-05-goparser-call-witness.md`.
+match Go. Identifier-root recognition for labels and interface method type
+parameters now uses an identifier witness instead of decoding `ast.ExprIdent`.
+Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-ident-witness.md`.
 
 ## TODO before calling the experiment complete
 
