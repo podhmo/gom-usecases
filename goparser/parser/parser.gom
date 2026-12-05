@@ -1307,39 +1307,106 @@ fn pack_index_expr (x: ast.Expr) (lbrack: token.Pos) (args: List ast.Expr) (rbra
     }))
 }
 
-fn parse_type_instance (p: Ref ParserState) (typ: ast.Expr) -> ast.Expr = {
+// Qualified type names and type instances share a small parser-internal tree.
+// In particular, a type instance root is always a qualified or unqualified type
+// name in the grammar paths that use these functions. Keep that invariant here
+// and create selector/index AST nodes only at the Go-shaped boundary.
+type TypeNameTree =
+  | TypeNameIdent (Ptr ast.Ident)
+  | TypeNameQualified (Ptr ast.Ident) (Ptr ast.Ident)
+
+type TypeInstanceTree = {
+  x: TypeNameTree,
+  lbrack: token.Pos,
+  args: List ast.Expr,
+  rbrack: token.Pos,
+}
+
+type TypeNameShape =
+  | TypeNameOnly TypeNameTree
+  | TypeNameInstance TypeInstanceTree
+
+fn type_name_tree_boundary (x: TypeNameTree) -> ast.Expr = match x {
+  TypeNameIdent ident -> ast.ExprIdent ident
+  TypeNameQualified pkg sel ->
+    ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = ast.ExprIdent pkg, sel = sel }))
+}
+
+fn type_instance_tree_boundary (data: TypeInstanceTree) -> ast.Expr = {
+  let x = type_name_tree_boundary data.x
+  match data.args {
+    [] ->
+      ast.ExprIndex (Ptr.make (ast.IndexExpr {
+        x = x,
+        lbrack = data.lbrack,
+        index = ast.ExprBad (Ptr.make (ast.BadExpr { from = data.lbrack + 1, to = data.rbrack })),
+        rbrack = data.rbrack,
+      }))
+    _ -> pack_index_expr x data.lbrack data.args data.rbrack
+  }
+}
+
+fn type_name_shape_boundary (shape: TypeNameShape) -> ast.Expr = match shape {
+  TypeNameOnly x -> type_name_tree_boundary x
+  TypeNameInstance data -> type_instance_tree_boundary data
+}
+
+// Interface embedded elements and type-set terms are small syntax trees while
+// they are being combined with `|`. Type-name roots stay in TypeNameShape;
+// other type syntax is already lowered because it has no type-instance root
+// ambiguity of its own.
+type EmbeddedUnionData = { x: EmbeddedTypeElem, op_pos: token.Pos, y: EmbeddedTypeElem }
+
+type EmbeddedTypeElem =
+  | EmbeddedTermTypeName TypeNameShape
+  | EmbeddedTermType ast.Expr
+  | EmbeddedTermTilde token.Pos ast.Expr
+  | EmbeddedTypeUnion (Ptr EmbeddedUnionData)
+
+fn embedded_elem_boundary (x: EmbeddedTypeElem) -> ast.Expr = match x {
+  EmbeddedTermTypeName shape -> type_name_shape_boundary shape
+  EmbeddedTermType typ -> typ
+  EmbeddedTermTilde op_pos typ ->
+    ast.ExprUnary (Ptr.make (ast.UnaryExpr { op_pos = op_pos, op = token.TILDE, x = typ }))
+  EmbeddedTypeUnion union_ptr -> {
+    let union = Ptr.get union_ptr
+    ast.ExprBinary (Ptr.make (ast.BinaryExpr {
+      x = embedded_elem_boundary union.x,
+      op_pos = union.op_pos,
+      op = token.OR,
+      y = embedded_elem_boundary union.y,
+    }))
+  }
+}
+
+fn parse_type_instance_tree (p: Ref ParserState) (x: TypeNameTree) -> TypeInstanceTree = {
   let lbrack = expect p token.LBRACK
   expr_level_inc p
   let args = parse_type_args_loop p []
   expr_level_dec p
   let rbrack = expect_closing p token.RBRACK "type argument list"
-  if List.length args == 0 {
-    error_expected p rbrack "type argument list"
-    ast.ExprIndex (Ptr.make (ast.IndexExpr {
-      x = typ,
-      lbrack = lbrack,
-      index = ast.ExprBad (Ptr.make (ast.BadExpr { from = lbrack + 1, to = rbrack })),
-      rbrack = rbrack,
-    }))
-  } else { pack_index_expr typ lbrack args rbrack }
+  if List.length args == 0 { error_expected p rbrack "type argument list" } else { () }
+  { x = x, lbrack = lbrack, args = args, rbrack = rbrack }
 }
 
-fn parse_qualified_ident (p: Ref ParserState) (ident0: Option (Ptr ast.Ident)) -> ast.Expr = {
+fn parse_type_name_tree (p: Ref ParserState) (ident0: Option (Ptr ast.Ident)) -> TypeNameTree = {
   let ident = match ident0 {
     Some existing -> existing
     None -> parse_ident p
   }
   let s = Ref.get p
-  let typ = if s.tok == token.PERIOD {
-    next p
-    let sel = parse_ident p
-    ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = ast.ExprIdent ident, sel = sel }))
-  } else { ast.ExprIdent ident }
-  let s1 = Ref.get p
-  if s1.tok == token.LBRACK { parse_type_instance p typ } else { typ }
+  if s.tok == token.PERIOD { next p; let sel = parse_ident p; TypeNameQualified ident sel } else {
+    TypeNameIdent ident
+  }
 }
 
-fn parse_type_name (p: Ref ParserState) -> ast.Expr = parse_qualified_ident p None
+fn parse_qualified_ident_shape (p: Ref ParserState) (ident0: Option (Ptr ast.Ident)) -> TypeNameShape = {
+  let x = parse_type_name_tree p ident0
+  let s = Ref.get p
+  if s.tok == token.LBRACK { TypeNameInstance (parse_type_instance_tree p x) } else {
+    TypeNameOnly x
+  }
+}
 
 fn finish_array_type (p: Ref ParserState) (lbrack: token.Pos) (len: Option ast.Expr) -> ast.Expr = {
   let s = Ref.get p
@@ -1497,16 +1564,23 @@ fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List
 // two outcomes closed instead of encoding them as Option plus a type.
 type ArrayTypeInstanceShape =
   | ArrayTypeNamed (Ptr ast.Ident) ast.Expr
-  | TypeInstanceOnly ast.Expr
+  | TypeInstanceOnly TypeInstanceTree
 
 // Struct fields are ambiguous while they are being parsed. In particular,
 // `name [T]` may start an array type for a named field or an embedded type
 // instance. Keep named/embedded/invalid shapes closed until the AST boundary.
 type StructNamedFieldData = { names: List (Ptr ast.Ident), typ: ast.Expr }
 
+// Struct embedded types accept only a type name/instance, optionally behind
+// one pointer. Parentheses are invalid and are recovered away while parsing,
+// so they do not appear in this internal shape.
+type StructEmbeddedType =
+  | StructEmbeddedTypeName TypeNameShape
+  | StructEmbeddedStar token.Pos TypeNameShape
+
 type StructFieldShape =
   | StructNamedField StructNamedFieldData
-  | StructEmbeddedField ast.Expr
+  | StructEmbeddedField StructEmbeddedType
   | StructInvalidField ast.Expr
 
 type ParsedStructField = {
@@ -1534,26 +1608,25 @@ fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident)
         name
         (ast.ExprArrayType (Ptr.make (ast.ArrayType { lbrack = lbrack, len = Some len, elt = elt }))))
     } else {
-      TypeInstanceOnly (ast.ExprIndex (Ptr.make (ast.IndexExpr {
-        x = ast.ExprIdent name,
-        lbrack = lbrack,
-        index = len,
-        rbrack = rbrack,
-      })))
+      TypeInstanceOnly { x = TypeNameIdent name, lbrack = lbrack, args = [len], rbrack = rbrack }
     }
-    _ -> TypeInstanceOnly (pack_index_expr (ast.ExprIdent name) lbrack args rbrack)
+    _ -> TypeInstanceOnly { x = TypeNameIdent name, lbrack = lbrack, args = args, rbrack = rbrack }
   }
 }
 
 fn parse_type_or_type_set (p: Ref ParserState) -> ast.Expr = {
   let typ = parse_type p
   let s = Ref.get p
-  if s.tok == token.OR { parse_embedded_elem_tail p typ } else { typ }
+  if s.tok == token.OR {
+    embedded_elem_boundary (parse_embedded_elem_tail p (EmbeddedTermType typ))
+  } else { typ }
 }
 
 fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> ParamPart = {
   let s = Ref.get p
-  if s.tok == token.TILDE { ParamNamed name (ParamRegularType (parse_embedded_elem p)) } else {
+  if s.tok == token.TILDE {
+    ParamNamed name (ParamRegularType (embedded_elem_boundary (parse_embedded_elem p)))
+  } else {
     if is_type_start s.tok { ParamNamed name (ParamRegularType (parse_type_or_type_set p)) } else {
       if s.tok == token.ELLIPSIS { ParamNamed name (parse_ellipsis_type p) } else {
         ParamNameOnly name
@@ -1568,22 +1641,18 @@ fn parse_param_decl (p: Ref ParserState) -> Option ParamPart = {
     let name = parse_ident p
     let s1 = Ref.get p
     if s1.tok == token.PERIOD {
-      next p
-      let sel = parse_ident p
-      let typ0 =
-        ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = ast.ExprIdent name, sel = sel }))
-      let s2 = Ref.get p
-      let typ = if s2.tok == token.LBRACK { parse_type_instance p typ0 } else { typ0 }
-      Some (ParamTypeOnly (ParamRegularType typ))
+      let shape = parse_qualified_ident_shape p (Some name)
+      Some (ParamTypeOnly (ParamRegularType (type_name_shape_boundary shape)))
     } else {
       if s1.tok == token.LBRACK {
         match parse_array_field_or_type_instance p name {
           ArrayTypeNamed param_name typ -> Some (ParamNamed param_name (ParamRegularType typ))
-          TypeInstanceOnly typ -> Some (ParamTypeOnly (ParamRegularType typ))
+          TypeInstanceOnly typ ->
+            Some (ParamTypeOnly (ParamRegularType (type_instance_tree_boundary typ)))
         }
       } else {
         if s1.tok == token.TILDE {
-          Some (ParamNamed name (ParamRegularType (parse_embedded_elem p)))
+          Some (ParamNamed name (ParamRegularType (embedded_elem_boundary (parse_embedded_elem p))))
         } else {
           if is_type_start s1.tok {
             Some (ParamNamed name (ParamRegularType (parse_type_or_type_set p)))
@@ -1984,6 +2053,12 @@ fn finish_struct_field (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (shape: 
   { doc = doc, shape = shape, tag = tag, comment = comment }
 }
 
+fn struct_embedded_type_boundary (embedded: StructEmbeddedType) -> ast.Expr = match embedded {
+  StructEmbeddedTypeName shape -> type_name_shape_boundary shape
+  StructEmbeddedStar star shape ->
+    ast.ExprStar (Ptr.make (ast.StarExpr { star = star, x = type_name_shape_boundary shape }))
+}
+
 fn struct_field_boundary (field: ParsedStructField) -> Ptr ast.Field = {
   let names = match field.shape {
     StructNamedField data -> data.names
@@ -1991,7 +2066,7 @@ fn struct_field_boundary (field: ParsedStructField) -> Ptr ast.Field = {
   }
   let typ = match field.shape {
     StructNamedField data -> data.typ
-    StructEmbeddedField embedded -> embedded
+    StructEmbeddedField embedded -> struct_embedded_type_boundary embedded
     StructInvalidField invalid -> invalid
   }
   let tag = match field.tag {
@@ -2018,25 +2093,26 @@ fn parse_struct_field_decl (p: Ref ParserState) -> ParsedStructField = {
       finish_struct_field p doc (named_struct_shape names (parse_type p))
     } else {
       if s1.tok == token.PERIOD {
-        next p
-        let sel = parse_ident p
-        let typ0 =
-          ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = ast.ExprIdent first, sel = sel }))
-        let s2 = Ref.get p
-        let typ = if s2.tok == token.LBRACK { parse_type_instance p typ0 } else { typ0 }
-        finish_struct_field p doc (StructEmbeddedField typ)
+        let shape = parse_qualified_ident_shape p (Some first)
+        finish_struct_field p doc (StructEmbeddedField (StructEmbeddedTypeName shape))
       } else {
         if s1.tok == token.LBRACK {
           let array_shape = parse_array_field_or_type_instance p first
           let shape = match array_shape {
             ArrayTypeNamed name typ -> named_struct_shape [name] typ
-            TypeInstanceOnly typ -> StructEmbeddedField typ
+            TypeInstanceOnly typ ->
+              StructEmbeddedField (StructEmbeddedTypeName (TypeNameInstance typ))
           }
           finish_struct_field p doc shape
         } else {
           if is_type_start s1.tok {
             finish_struct_field p doc (named_struct_shape [first] (parse_type p))
-          } else { finish_struct_field p doc (StructEmbeddedField (ast.ExprIdent first)) }
+          } else {
+            (finish_struct_field
+              p
+              doc
+              (StructEmbeddedField (StructEmbeddedTypeName (TypeNameOnly (TypeNameIdent first)))))
+          }
         }
       }
     }
@@ -2045,29 +2121,28 @@ fn parse_struct_field_decl (p: Ref ParserState) -> ParsedStructField = {
       let star = s0.pos
       next p
       let s1 = Ref.get p
-      let base = if s1.tok == token.LPAREN {
+      let base_shape = if s1.tok == token.LPAREN {
         add_error p s1.pos "cannot parenthesize embedded type"
         next p
-        let typ = parse_qualified_ident p None
+        let shape = parse_qualified_ident_shape p None
         let s2 = Ref.get p
         if s2.tok == token.RPAREN { next p } else { () }
-        typ
-      } else { parse_qualified_ident p None }
-      let star_type = ast.ExprStar (Ptr.make (ast.StarExpr { star = star, x = base }))
-      finish_struct_field p doc (StructEmbeddedField star_type)
+        shape
+      } else { parse_qualified_ident_shape p None }
+      finish_struct_field p doc (StructEmbeddedField (StructEmbeddedStar star base_shape))
     } else {
       if s0.tok == token.LPAREN {
         add_error p s0.pos "cannot parenthesize embedded type"
         next p
         let s1 = Ref.get p
-        let typ = if s1.tok == token.MUL {
+        let embedded = if s1.tok == token.MUL {
           let star = s1.pos
           next p
-          ast.ExprStar (Ptr.make (ast.StarExpr { star = star, x = parse_qualified_ident p None }))
-        } else { parse_qualified_ident p None }
+          StructEmbeddedStar star (parse_qualified_ident_shape p None)
+        } else { StructEmbeddedTypeName (parse_qualified_ident_shape p None) }
         let s2 = Ref.get p
         if s2.tok == token.RPAREN { next p } else { () }
-        finish_struct_field p doc (StructEmbeddedField typ)
+        finish_struct_field p doc (StructEmbeddedField embedded)
       } else {
         error_expected p s0.pos "field name or embedded type"
         advance p is_expr_end
@@ -2115,7 +2190,7 @@ type InterfaceMethodSpec = {
 
 type InterfaceElementShape =
   | InterfaceMethod InterfaceMethodSpec
-  | InterfaceEmbedded ast.Expr
+  | InterfaceEmbedded EmbeddedTypeElem
 
 type ParsedInterfaceField = {
   doc: Ptr ast.CommentGroup,
@@ -2123,13 +2198,13 @@ type ParsedInterfaceField = {
   comment: Ptr ast.CommentGroup,
 }
 
-fn finish_interface_type_instance (p: Ref ParserState) (typ: ast.Expr) (lbrack: token.Pos) (first: ast.Expr) -> ast.Expr = {
+fn finish_interface_type_instance (p: Ref ParserState) (x: TypeNameTree) (lbrack: token.Pos) (first: ast.Expr) -> TypeInstanceTree = {
   let args = if at_comma p "type argument list" token.RBRACK {
     next p
     parse_type_args_loop p [first]
   } else { [first] }
   let rbrack = expect_closing p token.RBRACK "type argument list"
-  pack_index_expr typ lbrack args rbrack
+  { x = x, lbrack = lbrack, args = args, rbrack = rbrack }
 }
 
 fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape = {
@@ -2141,13 +2216,8 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
     InterfaceMethod { name = ident, params = params, results = results }
   } else {
     if s0.tok == token.PERIOD {
-      next p
-      let sel = parse_ident p
-      let typ0 =
-        ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = ast.ExprIdent ident, sel = sel }))
-      let s1 = Ref.get p
-      let typ = if s1.tok == token.LBRACK { parse_type_instance p typ0 } else { typ0 }
-      InterfaceEmbedded typ
+      let shape = parse_qualified_ident_shape p (Some ident)
+      InterfaceEmbedded (EmbeddedTermTypeName shape)
     } else {
       if s0.tok == token.LBRACK {
         let lbrack = expect p token.LBRACK
@@ -2163,12 +2233,20 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
             let results = parse_parameters p ParameterListResults
             InterfaceMethod { name = ident, params = params, results = results }
           } else {
-            InterfaceEmbedded (finish_interface_type_instance p (ast.ExprIdent ident) lbrack x.expr)
+            InterfaceEmbedded (EmbeddedTermTypeName (TypeNameInstance ((finish_interface_type_instance
+              p
+              (TypeNameIdent ident)
+              lbrack
+              x.expr))))
           }
           None ->
-            InterfaceEmbedded (finish_interface_type_instance p (ast.ExprIdent ident) lbrack x.expr)
+            InterfaceEmbedded (EmbeddedTermTypeName (TypeNameInstance ((finish_interface_type_instance
+              p
+              (TypeNameIdent ident)
+              lbrack
+              x.expr))))
         }
-      } else { InterfaceEmbedded (ast.ExprIdent ident) }
+      } else { InterfaceEmbedded (EmbeddedTermTypeName (TypeNameOnly (TypeNameIdent ident))) }
     }
   }
 }
@@ -2196,44 +2274,54 @@ fn interface_field_boundary (field: ParsedInterfaceField) -> Ptr ast.Field = mat
     Ptr.make (ast.Field {
       doc = field.doc,
       names = slice_of_list [],
-      type_ = typ,
+      type_ = embedded_elem_boundary typ,
       tag = Go.nil (),
       comment = field.comment,
     })
 }
 
-fn parse_embedded_elem_tail (p: Ref ParserState) (x0: ast.Expr) -> ast.Expr = {
+fn parse_embedded_elem_tail (p: Ref ParserState) (x0: EmbeddedTypeElem) -> EmbeddedTypeElem = {
   let s = Ref.get p
   if s.tok == token.OR {
     let op_pos = s.pos
     next p
     let y = parse_embedded_term p
-    (parse_embedded_elem_tail
-      p
-      (ast.ExprBinary (Ptr.make (ast.BinaryExpr { x = x0, op_pos = op_pos, op = token.OR, y = y }))))
+    let x = EmbeddedTypeUnion (Ptr.make (EmbeddedUnionData { x = x0, op_pos = op_pos, y = y }))
+    parse_embedded_elem_tail p x
   } else { x0 }
 }
 
-fn parse_embedded_term (p: Ref ParserState) -> ast.Expr = {
+fn embedded_bad_term (p: Ref ParserState) (pos: token.Pos) -> EmbeddedTypeElem = {
+  error_expected p pos "~ term or type"
+  advance p is_expr_end
   let s = Ref.get p
-  if s.tok == token.TILDE {
-    let op_pos = s.pos
-    next p
-    ast.ExprUnary (Ptr.make (ast.UnaryExpr { op_pos = op_pos, op = token.TILDE, x = parse_type p }))
-  } else {
-    match try_ident_or_type p {
-      Some typ -> typ
-      None -> {
-        error_expected p s.pos "~ term or type"
-        advance p is_expr_end
-        let s2 = Ref.get p
-        ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s2.pos }))
+  EmbeddedTermType (ast.ExprBad (Ptr.make (ast.BadExpr { from = pos, to = s.pos })))
+}
+
+fn parse_embedded_term (p: Ref ParserState) -> EmbeddedTypeElem = {
+  let s = Ref.get p
+  if s.tok == token.TILDE { let op_pos = s.pos; next p; EmbeddedTermTilde op_pos (parse_type p) } else {
+    let parsed = if s.tok == token.IDENT {
+      let ok = nest_enter p
+      if not ok { None } else {
+        let x = EmbeddedTermTypeName (parse_qualified_ident_shape p None)
+        nest_dec p
+        Some x
       }
+    } else {
+      match try_ident_or_type p {
+        Some typ -> Some (EmbeddedTermType typ)
+        None -> None
+      }
+    }
+    match parsed {
+      Some x -> x
+      None -> embedded_bad_term p s.pos
     }
   }
 }
 
-fn parse_embedded_elem (p: Ref ParserState) -> ast.Expr = {
+fn parse_embedded_elem (p: Ref ParserState) -> EmbeddedTypeElem = {
   let x = parse_embedded_term p
   parse_embedded_elem_tail p x
 }
@@ -2288,7 +2376,8 @@ fn parse_type_annotated (p: Ref ParserState) -> ParsedExpr = match try_ident_or_
 fn parse_type_direct_annotated (p: Ref ParserState) -> ParsedExpr = {
   let s = Ref.get p
   match s.tok {
-    t if t == token.IDENT -> conditional_parsed_expr (parse_type_name p)
+    t if t == token.IDENT ->
+      conditional_parsed_expr (type_name_shape_boundary (parse_qualified_ident_shape p None))
     t if t == token.LBRACK -> type_head_parsed_expr (parse_array_type p)
     t if t == token.MUL -> plain_parsed_expr (parse_pointer_type p)
     t if t == token.MAP -> type_head_parsed_expr (parse_map_type p)

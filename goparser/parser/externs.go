@@ -210,6 +210,28 @@ var _ = rt.RegisterADTConstructors(
 
 //line parser/externs.gom:9
 var _ = rt.RegisterADTConstructors(
+	rt.TypeOf[option.Option[embeddedTypeElem]](),
+	rt.ADTConstructor{
+		Name:      "None",
+		Type:      rt.TypeOf[option.Option_None[embeddedTypeElem]](),
+		Construct: func(args ...any) any { return option.Option_None[embeddedTypeElem]{} },
+	},
+	rt.ADTConstructor{
+		Name: "Some",
+		Type: rt.TypeOf[option.Option_Some[embeddedTypeElem]](),
+		Fields: []rt.ADTFieldSchema{
+			{},
+		},
+		Construct: func(args ...any) any {
+			return option.Option_Some[embeddedTypeElem]{
+				V0: args[0].(embeddedTypeElem),
+			}
+		},
+	},
+)
+
+//line parser/externs.gom:9
+var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[ifSemicolon]](),
 	rt.ADTConstructor{
 		Name:      "None",
