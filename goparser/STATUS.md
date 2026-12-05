@@ -322,7 +322,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 442 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 446 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -377,6 +377,11 @@ at the Go-shaped boundary. Struct/interface embedded malformed type-argument
 oracle coverage now distinguishes unqualified `T[]` array recovery from
 qualified `pkg.T[]` type-instance diagnostics. See
 `../docs/sketch/ja/2026-12-05-goparser-type-instance-tree.md`.
+Composite literal heads now keep root parenthesization and required type-like
+head positions as a closed witness rather than parallel Bool/Option fields.
+Interface embedded terms and type-set roots also carry qualified type-instance
+roots through tilde and union parsing before AST lowering. See
+`../docs/sketch/ja/2026-12-05-goparser-root-witnesses.md`.
 
 ## TODO before calling the experiment complete
 
