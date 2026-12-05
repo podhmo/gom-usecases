@@ -331,6 +331,7 @@ import go "go/token"
 //gom:private type SwitchAssignOp
 //gom:private type SwitchHeader
 //gom:private type SwitchSimple
+//gom:private type SyncState
 //gom:private type TypeAssertTypeArg
 //gom:private type TypeAssertion
 //gom:private type TypeNameExtraction
