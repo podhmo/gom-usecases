@@ -46,6 +46,7 @@ import go "go/token"
 //gom:private fn ellipsis_permitted (policy: EllipsisPolicy) -> Bool
 //gom:private fn embedded_bad_term (p: Ref ParserState) (pos: token.Pos) -> EmbeddedTypeElem
 //gom:private fn embedded_elem_boundary (x: EmbeddedTypeElem) -> ast.Expr
+//gom:private fn embedded_type_root_boundary (x: EmbeddedTypeRoot) -> ast.Expr
 //gom:private fn empty_file (file: Ptr token.File) -> Ptr ast.File
 //gom:private fn end_pos (p: Ref ParserState) -> token.Pos
 //gom:private fn error_expected (p: Ref ParserState) (pos: token.Pos) (msg: String) -> Unit
@@ -203,6 +204,7 @@ import go "go/token"
 //gom:private fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> ParamPart
 //gom:private fn parse_type_parameters (p: Ref ParserState) -> Option (Ptr ast.FieldList)
 //gom:private fn parse_type_parameters_after_first (p: Ref ParserState) (lbrack: token.Pos) (first: Ptr ast.Ident) -> Ptr ast.FieldList
+//gom:private fn parse_type_root (p: Ref ParserState) -> EmbeddedTypeRoot
 //gom:private fn parse_type_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) -> ast.Spec
 //gom:private fn parse_type_spec_body (p: Ref ParserState) (name: Ptr ast.Ident) -> TypeSpecParts
 //gom:private fn parse_type_spec_list_loop (p: Ref ParserState) (acc: List ast.Spec) -> List ast.Spec
@@ -291,6 +293,7 @@ import go "go/token"
 //gom:private type EllipsisPolicy
 //gom:private type EllipsisTypeData
 //gom:private type EmbeddedTypeElem
+//gom:private type EmbeddedTypeRoot
 //gom:private type EmbeddedUnionData
 //gom:private type ExprList1
 //gom:private type ForClassicHeader

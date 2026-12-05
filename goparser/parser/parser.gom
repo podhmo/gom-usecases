@@ -1368,21 +1368,32 @@ fn type_name_shape_boundary (shape: TypeNameShape) -> ast.Expr = match shape {
 
 // Interface embedded elements and type-set terms are small syntax trees while
 // they are being combined with `|`. Type-name roots stay in TypeNameShape;
-// other type syntax is already lowered because it has no type-instance root
-// ambiguity of its own.
+// other type syntax is lowered at the root boundary because it has no
+// type-instance root ambiguity of its own.
 type EmbeddedUnionData = { x: EmbeddedTypeElem, op_pos: token.Pos, y: EmbeddedTypeElem }
 
+type EmbeddedTypeRoot =
+  | EmbeddedTypeRootName TypeNameShape
+  | EmbeddedTypeRootOther ast.Expr
+
 type EmbeddedTypeElem =
-  | EmbeddedTermTypeName TypeNameShape
-  | EmbeddedTermType ast.Expr
-  | EmbeddedTermTilde token.Pos ast.Expr
+  | EmbeddedTermType EmbeddedTypeRoot
+  | EmbeddedTermTilde token.Pos EmbeddedTypeRoot
   | EmbeddedTypeUnion (Ptr EmbeddedUnionData)
 
+fn embedded_type_root_boundary (x: EmbeddedTypeRoot) -> ast.Expr = match x {
+  EmbeddedTypeRootName shape -> type_name_shape_boundary shape
+  EmbeddedTypeRootOther typ -> typ
+}
+
 fn embedded_elem_boundary (x: EmbeddedTypeElem) -> ast.Expr = match x {
-  EmbeddedTermTypeName shape -> type_name_shape_boundary shape
-  EmbeddedTermType typ -> typ
-  EmbeddedTermTilde op_pos typ ->
-    ast.ExprUnary (Ptr.make (ast.UnaryExpr { op_pos = op_pos, op = token.TILDE, x = typ }))
+  EmbeddedTermType root -> embedded_type_root_boundary root
+  EmbeddedTermTilde op_pos root ->
+    ast.ExprUnary (Ptr.make (ast.UnaryExpr {
+      op_pos = op_pos,
+      op = token.TILDE,
+      x = embedded_type_root_boundary root,
+    }))
   EmbeddedTypeUnion union_ptr -> {
     let union = Ptr.get union_ptr
     ast.ExprBinary (Ptr.make (ast.BinaryExpr {
@@ -1629,12 +1640,24 @@ fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident)
   }
 }
 
+fn parse_type_root (p: Ref ParserState) -> EmbeddedTypeRoot = {
+  let s = Ref.get p
+  if s.tok == token.IDENT {
+    let ok = nest_enter p
+    if not ok { EmbeddedTypeRootOther (parse_type p) } else {
+      let shape = parse_qualified_ident_shape p None
+      nest_dec p
+      EmbeddedTypeRootName shape
+    }
+  } else { EmbeddedTypeRootOther (parse_type p) }
+}
+
 fn parse_type_or_type_set (p: Ref ParserState) -> ast.Expr = {
-  let typ = parse_type p
+  let root = parse_type_root p
   let s = Ref.get p
   if s.tok == token.OR {
-    embedded_elem_boundary (parse_embedded_elem_tail p (EmbeddedTermType typ))
-  } else { typ }
+    embedded_elem_boundary (parse_embedded_elem_tail p (EmbeddedTermType root))
+  } else { embedded_type_root_boundary root }
 }
 
 fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> ParamPart = {
@@ -2232,7 +2255,7 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
   } else {
     if s0.tok == token.PERIOD {
       let shape = parse_qualified_ident_shape p (Some ident)
-      InterfaceEmbedded (EmbeddedTermTypeName shape)
+      InterfaceEmbedded (EmbeddedTermType (EmbeddedTypeRootName shape))
     } else {
       if s0.tok == token.LBRACK {
         let lbrack = expect p token.LBRACK
@@ -2248,20 +2271,22 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
             let results = parse_parameters p ParameterListResults
             InterfaceMethod { name = ident, params = params, results = results }
           } else {
-            InterfaceEmbedded (EmbeddedTermTypeName (TypeNameInstance ((finish_interface_type_instance
+            InterfaceEmbedded (EmbeddedTermType (EmbeddedTypeRootName (TypeNameInstance ((finish_interface_type_instance
               p
               (TypeNameIdent ident)
               lbrack
-              x.expr))))
+              x.expr)))))
           }
           None ->
-            InterfaceEmbedded (EmbeddedTermTypeName (TypeNameInstance ((finish_interface_type_instance
+            InterfaceEmbedded (EmbeddedTermType (EmbeddedTypeRootName (TypeNameInstance ((finish_interface_type_instance
               p
               (TypeNameIdent ident)
               lbrack
-              x.expr))))
+              x.expr)))))
         }
-      } else { InterfaceEmbedded (EmbeddedTermTypeName (TypeNameOnly (TypeNameIdent ident))) }
+      } else {
+        InterfaceEmbedded (EmbeddedTermType (EmbeddedTypeRootName (TypeNameOnly (TypeNameIdent ident))))
+      }
     }
   }
 }
@@ -2310,22 +2335,29 @@ fn embedded_bad_term (p: Ref ParserState) (pos: token.Pos) -> EmbeddedTypeElem =
   error_expected p pos "~ term or type"
   advance p is_expr_end
   let s = Ref.get p
-  EmbeddedTermType (ast.ExprBad (Ptr.make (ast.BadExpr { from = pos, to = s.pos })))
+  EmbeddedTermType (EmbeddedTypeRootOther (ast.ExprBad (Ptr.make (ast.BadExpr {
+    from = pos,
+    to = s.pos,
+  }))))
 }
 
 fn parse_embedded_term (p: Ref ParserState) -> EmbeddedTypeElem = {
   let s = Ref.get p
-  if s.tok == token.TILDE { let op_pos = s.pos; next p; EmbeddedTermTilde op_pos (parse_type p) } else {
+  if s.tok == token.TILDE {
+    let op_pos = s.pos
+    next p
+    EmbeddedTermTilde op_pos (parse_type_root p)
+  } else {
     let parsed = if s.tok == token.IDENT {
       let ok = nest_enter p
       if not ok { None } else {
-        let x = EmbeddedTermTypeName (parse_qualified_ident_shape p None)
+        let x = EmbeddedTermType (EmbeddedTypeRootName (parse_qualified_ident_shape p None))
         nest_dec p
         Some x
       }
     } else {
       match try_ident_or_type p {
-        Some typ -> Some (EmbeddedTermType typ)
+        Some typ -> Some (EmbeddedTermType (EmbeddedTypeRootOther typ))
         None -> None
       }
     }
