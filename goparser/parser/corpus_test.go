@@ -178,6 +178,126 @@ func TestParserOracleUpstreamShortInvalidCorpus(t *testing.T) {
 	}
 }
 
+func TestParserOracleUpstreamRegressionCases(t *testing.T) {
+	commentGroupsSrc := `
+package p /* 1a */ /* 1b */      /* 1c */ // 1d
+/* 2a
+*/
+// 2b
+const pi = 3.1415
+/* 3a */ // 3b
+/* 3c */ const e = 2.7182
+
+// Example from go.dev/issue/3139
+func ExampleCount() {
+	fmt.Println(strings.Count("cheese", "e"))
+	fmt.Println(strings.Count("five", "")) // before & after each rune
+	// Output:
+	// 3
+	// 5
+}
+`
+	leadLineFieldsSrc := `
+package p
+type T struct {
+	/* F1 lead comment */
+	//
+	F1 int  /* F1 */ // line comment
+	// F2 lead
+	// comment
+	F2 int  // F2 line comment
+	// f3 lead comment
+	f3 int  // f3 line comment
+
+	f4 int   /* not a line comment */ ;
+        f5 int ; // f5 line comment
+	f6 int ; /* f6 line comment */
+	f7 int ; /*f7a*/ /*f7b*/ //f7c
+}
+`
+	fileStartEndSrc := `// Copyright
+
+//+build tag
+
+// Package p doc comment.
+package p
+
+var lastDecl int
+
+/* end of file */
+`
+	lineDirectiveCommentSrc := `package main
+func test() {
+//line a:15:1
+	//
+}
+`
+	bothLineLeadSrc := `package test
+
+var _ int; /* line comment */
+// Doc comment
+func _() {}
+
+var _ int; /* line comment */
+// Some comment
+
+func _() {}
+`
+	stringlit := "`abc\r\n`"
+	basicLitEndSrc := `package p
+
+import ` + stringlit + ` ;
+
+type _ struct{ x int ` + stringlit + ` }
+
+const _ = ` + stringlit + ` ;
+`
+	cases := []struct {
+		name string
+		src  string
+		mode int64
+	}{
+		{"incomplete selection at eof", "package p; var _ = fmt.", 0},
+		{"incomplete selection before decl", "package p; var _ = fmt.\ntype X int", 0},
+		{"empty statement compact", "package p; func f() {;}", 0},
+		{"empty labeled statement", "package p; func f() {L:}", 0},
+		{"empty labeled semicolon", "package p; func f() {L:;}", 0},
+		{"empty labeled newline", "package p; func f() {L:\n}", 0},
+		{"empty labeled newline semicolon", "package p; func f() {L:\n;}", 0},
+		{"empty statement spaced", "package p; func f() { ; }", 0},
+		{"empty labeled spaced", "package p; func f() { L: }", 0},
+		{"empty labeled spaced semicolon", "package p; func f() { L: ; }", 0},
+		{"empty labeled spaced newline", "package p; func f() { L: \n}", 0},
+		{"empty labeled spaced newline semicolon", "package p; func f() { L: \n; }", 0},
+		{"comment groups", commentGroupsSrc, ParseComments},
+		{"lead and line field comments", leadLineFieldsSrc, ParseComments},
+		{"file start end positions", fileStartEndSrc, 0},
+		{"last line comment", "package main\ntype x int // comment\n", ParseComments},
+		{"range position bare", "package p; func _() { for range x {} }", 0},
+		{"range position assign", "package p; func _() { for i = range x {} }", 0},
+		{"range position define", "package p; func _() { for i := range x {} }", 0},
+		{"range position pair assign", "package p; func _() { for k, v = range x {} }", 0},
+		{"range position pair define", "package p; func _() { for k, v := range x {} }", 0},
+		{"line overflow line only", "package p\n//line :9223372036854775806\n\n//", ParseComments},
+		{"line overflow column", "package p\n//line :1:9223372036854775806\n\n//", ParseComments},
+		{"line overflow file", "package p\n//line file:9223372036854775806\n\n//", ParseComments},
+		{"unterminated struct end", "package p; func f() { var x struct", 0},
+		{"type parameter paren constraint", "package p; type X[A (B),] struct{}", ParseComments},
+		{"empty file", "", 0},
+		{"package keyword only", "package ", 0},
+		{"package clause no newline", "package p", 0},
+		{"missing package clause", "type T int", 0},
+		{"comment group with line directive", lineDirectiveCommentSrc, ParseComments},
+		{"both line and lead comments", bothLineLeadSrc, ParseComments},
+		{"basic literal end with carriage return", basicLitEndSrc, ParseComments},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			compareParserMode(t, tc.src, tc.mode)
+		})
+	}
+}
+
 func TestParserOracleRealGoCorpus(t *testing.T) {
 	goroot := build.Default.GOROOT
 	if goroot == "" {
