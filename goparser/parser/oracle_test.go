@@ -190,6 +190,8 @@ func TestParserOraclePackageAndImports(t *testing.T) {
 		"package p\ntype Pair[T any, U comparable] struct { left T; right U }\n",
 		"package p\ntype Set[T ~int | ~string] map[T]bool\n",
 		"package p\ntype Alias[T any] = []T\n",
+		"package p\ntype T [x, y any] int\n",
+		"package p\ntype T [x any, y any] int\n",
 		"package p\nfunc Identity[T any](x T) T { return x }\n",
 		"package p\ntype Ptrs[T *int | *string] struct { v T }\n",
 		"package p\ntype Parens[T (int)] struct { v T }\n",
@@ -371,6 +373,7 @@ func TestParserTypeAndParameterRecovery(t *testing.T) {
 		"package p\ntype T[P, any] int\n",
 		"package p\ntype T[P ...int] int\n",
 		"package p\ntype T[P, Q] int\n",
+		"package p\ntype T [x = y]int\n",
 		"package p\nfunc f[]() {}\n",
 		"package p\ntype F func[P any]()\n",
 		"package p\nvar f = func[P any]() {}\n",
@@ -583,6 +586,10 @@ func TestParserDeclarationErrorsMode(t *testing.T) {
 			compareParserMode(t, src, tc.mode)
 		})
 	}
+}
+
+func TestParserTypeParamListRecoveryAllErrors(t *testing.T) {
+	compareParserMode(t, "package p\ntype T [x = y]int\n", AllErrors)
 }
 
 func TestParserAllErrorsMode(t *testing.T) {
