@@ -73,6 +73,7 @@ import go "go/token"
 //gom:private fn go_build_version (lit: String) -> String
 //gom:private fn group_named_params_loop (parts: List NamedParam) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
 //gom:private fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr
+//gom:private fn if_header_boundary (p: Ref ParserState) (header: IfHeaderShape) -> (Option ast.Stmt, ast.Expr)
 //gom:private fn import_name_boundary (name: ParsedImportName) -> Ptr ast.Ident
 //gom:private fn import_path_boundary (path: ParsedImportPath) -> Ptr ast.BasicLit
 //gom:private fn init_parser (file: Ptr token.File) (src: String) (mode: Int) -> Ref ParserState
@@ -147,7 +148,7 @@ import go "go/token"
 //gom:private fn parse_ident (p: Ref ParserState) -> Ptr ast.Ident
 //gom:private fn parse_ident_list (p: Ref ParserState) -> List (Ptr ast.Ident)
 //gom:private fn parse_ident_list_loop (p: Ref ParserState) (acc: List (Ptr ast.Ident)) -> List (Ptr ast.Ident)
-//gom:private fn parse_if_header (p: Ref ParserState) -> (Option ast.Stmt, ast.Expr)
+//gom:private fn parse_if_header (p: Ref ParserState) -> IfHeaderShape
 //gom:private fn parse_if_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_if_stmt_body (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_import_name (p: Ref ParserState) -> ParsedImportName
@@ -301,6 +302,7 @@ import go "go/token"
 //gom:private type GenDeclGroupData
 //gom:private type GenDeclShape
 //gom:private type IfHeaderParts
+//gom:private type IfHeaderShape
 //gom:private type IfSemicolon
 //gom:private type ImportLocalName
 //gom:private type ImportStringPath
