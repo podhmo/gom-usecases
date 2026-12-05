@@ -644,7 +644,7 @@ type ParsedExpr = {
   expr: ast.Expr,
   type_assertion: Option TypeAssertion,
   composite_head: CompositeLitHead,
-  composite_head_pos: token.Pos,
+  composite_head_pos: Option token.Pos,
   parenthesized: Bool,
   chan_type: Option (Ptr ParsedChanType),
   call: Option CallWitness,
@@ -657,7 +657,7 @@ fn parsed_expr_shape (x: ast.Expr) (head: CompositeLitHead) (shape: TypeParamSha
   expr = x,
   type_assertion = None,
   composite_head = head,
-  composite_head_pos = token.NoPos,
+  composite_head_pos = None,
   parenthesized = false,
   chan_type = None,
   call = None,
@@ -675,8 +675,8 @@ fn type_elem_parsed_expr (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr =
 fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
   let head_pos = if inner.parenthesized { inner.composite_head_pos } else {
     match inner.composite_head {
-      CompositeHeadOther -> token.NoPos
-      _ -> ast.expr_pos inner.expr
+      CompositeHeadOther -> None
+      _ -> Some (ast.expr_pos inner.expr)
     }
   }
   {
@@ -706,7 +706,7 @@ fn bad_parsed_expr (x: ast.Expr) -> ParsedExpr = {
   expr = x,
   type_assertion = None,
   composite_head = CompositeHeadOther,
-  composite_head_pos = token.NoPos,
+  composite_head_pos = None,
   parenthesized = false,
   chan_type = None,
   call = None,
@@ -719,7 +719,7 @@ fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr = {
   expr = ast.ExprIdent ident,
   type_assertion = None,
   composite_head = CompositeHeadConditional,
-  composite_head_pos = token.NoPos,
+  composite_head_pos = None,
   parenthesized = false,
   chan_type = None,
   call = None,
@@ -737,7 +737,7 @@ fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
   expr = x,
   type_assertion = None,
   composite_head = CompositeHeadOther,
-  composite_head_pos = token.NoPos,
+  composite_head_pos = None,
   parenthesized = false,
   chan_type = Some (Ptr.make chan_type),
   call = None,
@@ -750,7 +750,7 @@ fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) (shape: TypeParamShape) -> 
   expr = x,
   type_assertion = None,
   composite_head = CompositeHeadOther,
-  composite_head_pos = token.NoPos,
+  composite_head_pos = None,
   parenthesized = false,
   chan_type = None,
   call = Some (CallRoot call),
@@ -986,7 +986,11 @@ fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> Pa
         } else {
           if s.tok == token.LBRACE && composite_lit_suffix_ok x0.composite_head s.expr_lev {
             if x0.parenthesized {
-              add_error p x0.composite_head_pos "cannot parenthesize type in composite literal"
+              match x0.composite_head_pos {
+                Some head_pos ->
+                  add_error p head_pos "cannot parenthesize type in composite literal"
+                None -> ()
+              }
             } else { () }
             parse_primary_tail_count p (parse_literal_value p (Some x0.expr)) (n + 1)
           } else { nest_dec_many p (n + 1); x0 }
@@ -1019,7 +1023,7 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     expr = expr,
     type_assertion = Some { x = x, lparen = lparen, type_arg = type_arg, rparen = rparen },
     composite_head = CompositeHeadOther,
-    composite_head_pos = token.NoPos,
+    composite_head_pos = None,
     parenthesized = false,
     chan_type = None,
     call = None,
