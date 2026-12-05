@@ -399,6 +399,10 @@ assertions likewise construct `TypeAssertion` first and create the Go-shaped
 `type_ = None` representation only through `type_assertion_boundary`. The
 broader eager-expression audit is recorded in
 `../docs/sketch/ja/2026-12-05-goparser-eager-expr-boundary.md`.
+A remaining behavior gap is upstream `parser.inRhs`: RHS parsing must reinterpret
+`=` as an erroneous equality expression in selected RHS contexts. The gap is
+documented, but not yet implemented, in
+`../docs/sketch/ja/2026-12-05-goparser-inrhs-gap.md`.
 
 ## TODO before calling the experiment complete
 
