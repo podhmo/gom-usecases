@@ -107,4 +107,10 @@ full matrixを最初からdynamic実行しなかったのは、1caseでも30万b
 cd goparser && go test ./parser -run '^TestParserDepthArrayOracle$' -count=1 -v
 ```
 
-結果はPASS。最終的なrepo-level検証はPR作成前に `sh scripts/check-goparser.sh` で実施する。
+結果はPASS。最終検証はrepo rootで次を実行した。
+
+```sh
+GOM_BIN=/home/ubuntu/repos/gom-usecases/.tmp-latest-gom/gom GOM_MODULE_REF=15957dda784860a1f712d38cbc0359da10bff123 sh scripts/check-goparser.sh
+```
+
+upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime pseudo-versionは `v0.0.0-20261205210035-15957dda7848` である。結果は `gom test` 707 run / 0 failed / 1 skipped / warnings 0、`go test ./...` passed。skipは従来どおり意図的にinvalidなreal corpus fixtureである。今回の追加で `gom test` 側は3件増えたが、`.gom` implementationには差分がない。
