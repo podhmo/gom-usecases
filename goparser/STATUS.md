@@ -322,7 +322,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 446 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 469 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -407,11 +407,17 @@ assignment token is consumed as an erroneous equality operator through
 Go. Composite literal elements do not newly enter RHS, matching upstream
 `parseValue`; they only inherit the surrounding context. See
 `../docs/sketch/ja/2026-12-06-goparser-rhs-context.md`.
-The latest upstream-toolchain recheck also confirmed that contradictory
-`.gomi` private/public claims now produce W0006, while the root dependency
-closure issue where a public interface type references a private type remains
-unfixed. The same note records a separate remaining type-parameter-list
-recovery gap exposed by `type T [x = y]int`.
+The latest upstream-toolchain recheck against `podhmo/gom` `343144db` confirmed
+that contradictory `.gomi` private/public claims still produce W0006, while the
+root dependency closure issue where a public interface type references a
+private type remains unfixed; upstream has accepted suppression/repair design
+directions but not implemented them yet. See
+`../docs/sketch/ja/2026-12-06-goparser-main343144-recheck.md`.
+The type-parameter-list recovery gap exposed by `type T [x = y]int` is now
+closed: the after-first parameter-list loop uses the same inserted-comma
+recovery as upstream, and default/`AllErrors` diagnostics plus the recovered
+AST match Go. See
+`../docs/sketch/ja/2026-12-06-goparser-typeparam-list-recovery.md`.
 
 ## TODO before calling the experiment complete
 
