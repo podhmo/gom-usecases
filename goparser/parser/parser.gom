@@ -2503,54 +2503,174 @@ fn parse_switch_stmt (p: Ref ParserState) -> ast.Stmt = {
   }
 }
 
-fn parse_comm_clause (p: Ref ParserState) -> ast.Stmt = {
-  let s0 = Ref.get p
-  let pos = s0.pos
-  let comm = if s0.tok == token.CASE {
-    next p
-    let lhs = parse_expr_list p
-    let s1 = Ref.get p
-    if s1.tok == token.ARROW {
-      let chan = first_expr_report p lhs
-      let arrow = s1.pos
-      next p
-      Some (ast.StmtSend (Ptr.make (ast.SendStmt {
-        chan = chan,
-        arrow = arrow,
-        value = parse_expr_node p,
-      })))
-    } else {
-      if s1.tok == token.ASSIGN || s1.tok == token.DEFINE {
-        let recv_lhs = first_two_exprs_report p lhs
-        let tok_pos = s1.pos
-        let tok = s1.tok
-        next p
-        let rhs = parse_expr_node p
-        Some (ast.StmtAssign (Ptr.make (ast.AssignStmt {
-          lhs = slice_of_list recv_lhs,
-          tok_pos = tok_pos,
-          tok = tok,
-          rhs = slice_of_list [rhs],
-        })))
-      } else {
-        Some (ast.StmtExprStmt (Ptr.make (ast.ExprStmt {
-          x = first_expr_report p lhs,
-          gom_node = false,
-        })))
-      }
-    }
-  } else { ignore expect p token.DEFAULT; None }
-  let colon = expect p token.COLON
-  let body = parse_stmt_list_loop p []
-  ast.StmtCommClause (Ptr.make (ast.CommClause {
-    case = pos,
-    comm = comm,
-    colon = colon,
-    body = slice_of_list body,
-  }))
+// Select communication clauses have their own statement grammar: a case comm
+// is either a send, a receive assignment, or a receive expression. Keep those
+// alternatives and their invalid LHS arity as parser data until the select
+// boundary instead of eagerly manufacturing ast.SendStmt / ast.AssignStmt /
+// ast.ExprStmt while parsing.
+type CommSingleExcessData = { first: ast.Expr, second: ast.Expr, rest: List ast.Expr }
+
+type CommSingleLhs =
+  | CommSingle ast.Expr
+  | CommSingleExcess CommSingleExcessData
+
+type CommAssignExcessData = {
+  first: ast.Expr,
+  second: ast.Expr,
+  third: ast.Expr,
+  rest: List ast.Expr,
 }
 
-fn parse_comm_clause_list_loop (p: Ref ParserState) (acc: List ast.Stmt) -> List ast.Stmt = {
+type CommAssignLhs =
+  | CommAssignOne ast.Expr
+  | CommAssignPair ast.Expr ast.Expr
+  | CommAssignExcess CommAssignExcessData
+
+type CommAssignOp =
+  | CommOpAssign
+  | CommOpDefine
+
+type CommSendData = { lhs: CommSingleLhs, arrow: token.Pos, value: ast.Expr }
+
+type CommRecvAssignData = {
+  lhs: CommAssignLhs,
+  tok_pos: token.Pos,
+  op: CommAssignOp,
+  rhs: ast.Expr,
+}
+
+type CommStatement =
+  | CommSend CommSendData
+  | CommRecvAssign CommRecvAssignData
+  | CommRecvExpr CommSingleLhs
+
+type CommCaseClauseData = {
+  case: token.Pos,
+  comm: CommStatement,
+  colon: token.Pos,
+  body: List ast.Stmt,
+}
+
+type CommDefaultClauseData = { case: token.Pos, colon: token.Pos, body: List ast.Stmt }
+
+type ParsedCommClause =
+  | CommCaseClause CommCaseClauseData
+  | CommDefaultClause CommDefaultClauseData
+
+fn classify_comm_single_lhs (p: Ref ParserState) (xs: ExprList1) -> CommSingleLhs = match xs.rest {
+  [] -> CommSingle xs.first.expr
+  [second, ..rest] -> {
+    let first = xs.first.expr
+    error_expected p (ast.expr_pos first) "1 expression"
+    CommSingleExcess { first = first, second = second.expr, rest = parsed_expr_values rest }
+  }
+}
+
+fn classify_comm_assign_lhs (p: Ref ParserState) (xs: ExprList1) -> CommAssignLhs = match xs.rest {
+  [] -> CommAssignOne xs.first.expr
+  [second] -> CommAssignPair xs.first.expr second.expr
+  [second, third, ..rest] -> {
+    let first = xs.first.expr
+    error_expected p (ast.expr_pos first) "1 or 2 expressions"
+    CommAssignExcess {
+      first = first,
+      second = second.expr,
+      third = third.expr,
+      rest = parsed_expr_values rest,
+    }
+  }
+}
+
+fn comm_assign_op_opt (tok: token.Token) -> Option CommAssignOp = if tok == token.ASSIGN {
+  Some CommOpAssign
+} else { if tok == token.DEFINE { Some CommOpDefine } else { None } }
+
+fn comm_assign_op_token (op: CommAssignOp) -> token.Token = match op {
+  CommOpAssign -> token.ASSIGN
+  CommOpDefine -> token.DEFINE
+}
+
+fn comm_single_expr (lhs: CommSingleLhs) -> ast.Expr = match lhs {
+  CommSingle x -> x
+  CommSingleExcess excess -> excess.first
+}
+
+fn comm_assign_lhs_exprs (lhs: CommAssignLhs) -> List ast.Expr = match lhs {
+  CommAssignOne x -> [x]
+  CommAssignPair x0 x1 -> [x0, x1]
+  CommAssignExcess excess -> [excess.first, excess.second]
+}
+
+fn comm_statement_boundary (comm: CommStatement) -> ast.Stmt = match comm {
+  CommSend send_stmt ->
+    ast.StmtSend (Ptr.make (ast.SendStmt {
+      chan = comm_single_expr send_stmt.lhs,
+      arrow = send_stmt.arrow,
+      value = send_stmt.value,
+    }))
+  CommRecvAssign assignment ->
+    ast.StmtAssign (Ptr.make (ast.AssignStmt {
+      lhs = slice_of_list (comm_assign_lhs_exprs assignment.lhs),
+      tok_pos = assignment.tok_pos,
+      tok = comm_assign_op_token assignment.op,
+      rhs = slice_of_list [assignment.rhs],
+    }))
+  CommRecvExpr lhs ->
+    ast.StmtExprStmt (Ptr.make (ast.ExprStmt { x = comm_single_expr lhs, gom_node = false }))
+}
+
+fn comm_clause_boundary (clause: ParsedCommClause) -> ast.Stmt = match clause {
+  CommCaseClause data ->
+    ast.StmtCommClause (Ptr.make (ast.CommClause {
+      case = data.case,
+      comm = Some (comm_statement_boundary data.comm),
+      colon = data.colon,
+      body = slice_of_list data.body,
+    }))
+  CommDefaultClause data ->
+    ast.StmtCommClause (Ptr.make (ast.CommClause {
+      case = data.case,
+      comm = None,
+      colon = data.colon,
+      body = slice_of_list data.body,
+    }))
+}
+
+fn parse_comm_clause (p: Ref ParserState) -> ParsedCommClause = {
+  let s0 = Ref.get p
+  let pos = s0.pos
+  if s0.tok == token.CASE {
+    next p
+    let lhs = parse_expr_list1 p
+    let s1 = Ref.get p
+    let comm = if s1.tok == token.ARROW {
+      let comm_lhs = classify_comm_single_lhs p lhs
+      let arrow = s1.pos
+      next p
+      CommSend { lhs = comm_lhs, arrow = arrow, value = parse_expr_node p }
+    } else {
+      match comm_assign_op_opt s1.tok {
+        Some op -> {
+          let comm_lhs = classify_comm_assign_lhs p lhs
+          let tok_pos = s1.pos
+          next p
+          CommRecvAssign { lhs = comm_lhs, tok_pos = tok_pos, op = op, rhs = parse_expr_node p }
+        }
+        None -> CommRecvExpr (classify_comm_single_lhs p lhs)
+      }
+    }
+    let colon = expect p token.COLON
+    let body = parse_stmt_list_loop p []
+    CommCaseClause { case = pos, comm = comm, colon = colon, body = body }
+  } else {
+    ignore expect p token.DEFAULT
+    let colon = expect p token.COLON
+    let body = parse_stmt_list_loop p []
+    CommDefaultClause { case = pos, colon = colon, body = body }
+  }
+}
+
+fn parse_comm_clause_list_loop (p: Ref ParserState) (acc: List ParsedCommClause) -> List ParsedCommClause = {
   let s = Ref.get p
   if s.tok == token.CASE || s.tok == token.DEFAULT {
     parse_comm_clause_list_loop p [parse_comm_clause p, ..acc]
@@ -2563,8 +2683,9 @@ fn parse_select_stmt (p: Ref ParserState) -> ast.Stmt = {
   let clauses = parse_comm_clause_list_loop p []
   let rbrace = expect p token.RBRACE
   ignore expect_semi p
+  let clause_stmts = clauses |> List.map comm_clause_boundary
   let body =
-    Ptr.make (ast.BlockStmt { lbrace = lbrace, list = slice_of_list clauses, rbrace = rbrace })
+    Ptr.make (ast.BlockStmt { lbrace = lbrace, list = slice_of_list clause_stmts, rbrace = rbrace })
   ast.StmtSelect (Ptr.make (ast.SelectStmt { select_ = pos, body = body }))
 }
 
