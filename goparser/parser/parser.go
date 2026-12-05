@@ -16608,522 +16608,554 @@ func parseFuncDecl(p *parserState) parsedFuncDecl {
 //line parser/parser.gom:3671
 	s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3672
-	tmp1865 := rt.Equal(s1.Tok, token.LBRACE)
+	tmp1867 := rt.Equal(s1.Tok, token.LBRACE)
 //line parser/parser.gom:3672
 	var body option.Option[*ast.BlockStmt]
 //line parser/parser.gom:3672
-	if tmp1865 {
-//line parser/parser.gom:3672
-		tmp1866 := parseBody(p)
-//line parser/parser.gom:3672
-		body = option.Option_Some[*ast.BlockStmt]{V0: tmp1866}
+	if tmp1867 {
+//line parser/parser.gom:3673
+		body0 := parseBody(p)
+//line parser/parser.gom:3674
+		expectSemi(p)
+//line parser/parser.gom:3675
+		body = option.Option_Some[*ast.BlockStmt]{V0: body0}
 //line parser/parser.gom:3672
 	} else {
-//line parser/parser.gom:3672
-		body = option.Option_None[*ast.BlockStmt]{}
+//line parser/parser.gom:3677
+		tmp1865 := rt.Equal(s1.Tok, token.SEMICOLON)
+//line parser/parser.gom:3677
+		if tmp1865 {
+//line parser/parser.gom:3678
+			next(p)
+//line parser/parser.gom:3679
+			s2 := rt.RefGet[parserState](p)
+//line parser/parser.gom:3680
+			tmp1866 := rt.Equal(s2.Tok, token.LBRACE)
+//line parser/parser.gom:3680
+			if tmp1866 {
+//line parser/parser.gom:3681
+				addError(p, s2.Pos, "unexpected semicolon or newline before {")
+//line parser/parser.gom:3682
+				body01 := parseBody(p)
+//line parser/parser.gom:3683
+				expectSemi(p)
+//line parser/parser.gom:3684
+				body = option.Option_Some[*ast.BlockStmt]{V0: body01}
+//line parser/parser.gom:3680
+			} else {
+//line parser/parser.gom:3685
+				body = option.Option_None[*ast.BlockStmt]{}
+//line parser/parser.gom:3680
+			}
+//line parser/parser.gom:3677
+		} else {
+//line parser/parser.gom:3686
+			expectSemi(p)
+//line parser/parser.gom:3686
+			body = option.Option_None[*ast.BlockStmt]{}
+//line parser/parser.gom:3677
+		}
 //line parser/parser.gom:3672
 	}
-//line parser/parser.gom:3673
-	expectSemi(p)
-//line parser/parser.gom:3674
+//line parser/parser.gom:3688
 	return parsedFuncDecl{Doc: doc, FuncPos: pos, Recv: recv, Name: name, TypeParams: typeParams, Params: params, Results: results, Body: body}
 //line parser/parser.gom:3659
 }
 
-//line parser/parser.gom:3686
+//line parser/parser.gom:3700
 func parseDecl(p *parserState) ast.Decl {
-//line parser/parser.gom:3687
+//line parser/parser.gom:3701
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3688
-	tmp1874 := rt.Equal(s.Tok, token.IMPORT)
-//line parser/parser.gom:3688
-	if tmp1874 {
-//line parser/parser.gom:3688
+//line parser/parser.gom:3702
+	tmp1875 := rt.Equal(s.Tok, token.IMPORT)
+//line parser/parser.gom:3702
+	if tmp1875 {
+//line parser/parser.gom:3702
 		return parseGenImport(p)
-//line parser/parser.gom:3688
+//line parser/parser.gom:3702
 	} else {
-//line parser/parser.gom:3689
-		tmp1872 := rt.Equal(s.Tok, token.CONST)
-//line parser/parser.gom:3689
-		var tmp1873 bool
-//line parser/parser.gom:3689
-		if tmp1872 {
-//line parser/parser.gom:3689
-			tmp1873 = true
-//line parser/parser.gom:3689
-		} else {
-//line parser/parser.gom:3689
-			tmp1873 = rt.Equal(s.Tok, token.VAR)
-//line parser/parser.gom:3689
-		}
-//line parser/parser.gom:3689
-		if tmp1873 {
-//line parser/parser.gom:3689
-			return parseGenValue(p, s.Tok)
-//line parser/parser.gom:3689
-		} else {
-//line parser/parser.gom:3690
-			tmp1871 := rt.Equal(s.Tok, token.TYPE)
-//line parser/parser.gom:3690
-			if tmp1871 {
-//line parser/parser.gom:3690
-				return parseGenType(p)
-//line parser/parser.gom:3690
-			} else {
-//line parser/parser.gom:3691
-				tmp1869 := rt.Equal(s.Tok, token.FUNC)
-//line parser/parser.gom:3691
-				if tmp1869 {
-//line parser/parser.gom:3691
-					tmp1870 := parseFuncDecl(p)
-//line parser/parser.gom:3691
-					return funcDeclBoundary(tmp1870)
-//line parser/parser.gom:3691
-				} else {
-//line parser/parser.gom:3692
-					errorExpected(p, s.Pos, "declaration")
-//line parser/parser.gom:3693
-					advance(p, isDeclStart)
-//line parser/parser.gom:3694
-					s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3695
-					tmp1867 := ast.BadDecl{From: s.Pos, To: s2.Pos}
-//line parser/parser.gom:3695
-					tmp1868 := rt.PtrMake[ast.BadDecl](tmp1867)
-//line parser/parser.gom:3695
-					return ast.Decl_DeclBad{V0: tmp1868}
-//line parser/parser.gom:3691
-				}
-//line parser/parser.gom:3690
-			}
-//line parser/parser.gom:3689
-		}
-//line parser/parser.gom:3688
-	}
-//line parser/parser.gom:3686
-}
-
-//line parser/parser.gom:3702
-func parseImportsLoop(p *parserState, acc list_.List[ast.Decl]) list_.List[ast.Decl] {
-//line parser/parser.gom:3702
-	for {
 //line parser/parser.gom:3703
-		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3704
-		tmp1875 := rt.Equal(s.Tok, token.IMPORT)
-//line parser/parser.gom:3704
-		if tmp1875 {
-//line parser/parser.gom:3704
-			tmp1876 := parseGenImport(p)
-//line parser/parser.gom:3704
-			tmp1877 := append(list_.List[ast.Decl]{tmp1876}, acc...)
-//line parser/parser.gom:3704
-			acc = tmp1877
-//line parser/parser.gom:3704
-			continue
-//line parser/parser.gom:3704
+		tmp1873 := rt.Equal(s.Tok, token.CONST)
+//line parser/parser.gom:3703
+		var tmp1874 bool
+//line parser/parser.gom:3703
+		if tmp1873 {
+//line parser/parser.gom:3703
+			tmp1874 = true
+//line parser/parser.gom:3703
 		} else {
+//line parser/parser.gom:3703
+			tmp1874 = rt.Equal(s.Tok, token.VAR)
+//line parser/parser.gom:3703
+		}
+//line parser/parser.gom:3703
+		if tmp1874 {
+//line parser/parser.gom:3703
+			return parseGenValue(p, s.Tok)
+//line parser/parser.gom:3703
+		} else {
+//line parser/parser.gom:3704
+			tmp1872 := rt.Equal(s.Tok, token.TYPE)
+//line parser/parser.gom:3704
+			if tmp1872 {
+//line parser/parser.gom:3704
+				return parseGenType(p)
+//line parser/parser.gom:3704
+			} else {
 //line parser/parser.gom:3705
-			return list_.Rev[ast.Decl](acc)
-//line parser/parser.gom:3704
-		}
-//line parser/parser.gom:3702
-	}
-//line parser/parser.gom:3702
-}
-
-//line parser/parser.gom:3709
-func parseBodyDeclsLoop(p *parserState, prev token.Token, acc list_.List[ast.Decl]) list_.List[ast.Decl] {
-//line parser/parser.gom:3709
-	for {
-//line parser/parser.gom:3710
-		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3711
-		tmp1882 := rt.Equal(s.Tok, token.EOF)
-//line parser/parser.gom:3711
-		if tmp1882 {
-//line parser/parser.gom:3711
-			return list_.Rev[ast.Decl](acc)
-//line parser/parser.gom:3711
-		} else {
-//line parser/parser.gom:3712
-			tmp1878 := rt.Equal(s.Tok, token.IMPORT)
-//line parser/parser.gom:3712
-			var tmp1879 bool
-//line parser/parser.gom:3712
-			if tmp1878 {
-//line parser/parser.gom:3712
-				tmp1879 = !rt.Equal(prev, token.IMPORT)
-//line parser/parser.gom:3712
-			} else {
-//line parser/parser.gom:3712
-				tmp1879 = false
-//line parser/parser.gom:3712
-			}
-//line parser/parser.gom:3712
-			if tmp1879 {
-//line parser/parser.gom:3713
-				addError(p, s.Pos, "imports must appear before other declarations")
-//line parser/parser.gom:3712
-			} else {
-//line parser/parser.gom:3714
-				_ = struct{}{}
-//line parser/parser.gom:3712
-			}
-//line parser/parser.gom:3715
-			tmp1880 := parseDecl(p)
-//line parser/parser.gom:3715
-			tmp1881 := append(list_.List[ast.Decl]{tmp1880}, acc...)
-//line parser/parser.gom:3715
-			prev, acc = s.Tok, tmp1881
-//line parser/parser.gom:3715
-			continue
-//line parser/parser.gom:3711
-		}
-//line parser/parser.gom:3709
-	}
-//line parser/parser.gom:3709
-}
-
-//line parser/parser.gom:3719
-func parseErrorLess(a, b ParseError) bool {
-//line parser/parser.gom:3719
-	tmp1901 := a.Pos.Filename
-//line parser/parser.gom:3719
-	tmp1902 := b.Pos.Filename
-//line parser/parser.gom:3719
-	tmp1903 := tmp1901 != tmp1902
-//line parser/parser.gom:3719
-	if tmp1903 {
-//line parser/parser.gom:3720
-		tmp1904 := a.Pos.Filename
-//line parser/parser.gom:3720
-		tmp1905 := b.Pos.Filename
-//line parser/parser.gom:3720
-		return tmp1904 < tmp1905
-//line parser/parser.gom:3719
-	} else {
-//line parser/parser.gom:3722
-		tmp1892 := a.Pos.Line
-//line parser/parser.gom:3722
-		tmp1893 := int64(tmp1892)
-//line parser/parser.gom:3722
-		tmp1894 := b.Pos.Line
-//line parser/parser.gom:3722
-		tmp1895 := int64(tmp1894)
-//line parser/parser.gom:3722
-		tmp1896 := tmp1893 != tmp1895
-//line parser/parser.gom:3722
-		if tmp1896 {
-//line parser/parser.gom:3722
-			tmp1897 := a.Pos.Line
-//line parser/parser.gom:3722
-			tmp1898 := int64(tmp1897)
-//line parser/parser.gom:3722
-			tmp1899 := b.Pos.Line
-//line parser/parser.gom:3722
-			tmp1900 := int64(tmp1899)
-//line parser/parser.gom:3722
-			return tmp1898 < tmp1900
-//line parser/parser.gom:3722
-		} else {
-//line parser/parser.gom:3723
-			tmp1883 := a.Pos.Column
-//line parser/parser.gom:3723
-			tmp1884 := int64(tmp1883)
-//line parser/parser.gom:3723
-			tmp1885 := b.Pos.Column
-//line parser/parser.gom:3723
-			tmp1886 := int64(tmp1885)
-//line parser/parser.gom:3723
-			tmp1887 := tmp1884 != tmp1886
-//line parser/parser.gom:3723
-			if tmp1887 {
-//line parser/parser.gom:3723
-				tmp1888 := a.Pos.Column
-//line parser/parser.gom:3723
-				tmp1889 := int64(tmp1888)
-//line parser/parser.gom:3723
-				tmp1890 := b.Pos.Column
-//line parser/parser.gom:3723
-				tmp1891 := int64(tmp1890)
-//line parser/parser.gom:3723
-				return tmp1889 < tmp1891
-//line parser/parser.gom:3723
-			} else {
-//line parser/parser.gom:3723
-				return a.Message < b.Message
-//line parser/parser.gom:3723
-			}
-//line parser/parser.gom:3722
-		}
-//line parser/parser.gom:3719
-	}
-//line parser/parser.gom:3719
-}
-
-//line parser/parser.gom:3727
-func parserErrors(s parserState) list_.List[ParseError] {
-//line parser/parser.gom:3728
-	tmp1906 := parseErrorLess
-//line parser/parser.gom:3728
-	tmp1907 := list_.Rev[ParseError](s.ErrorsRev)
-//line parser/parser.gom:3728
-	return list_.SortBy[ParseError](tmp1906, tmp1907)
-//line parser/parser.gom:3727
-}
-
-//line parser/parser.gom:3730
-func ParseExpr(file *token.File, src string, mode int64) ParseExprResult {
-//line parser/parser.gom:3731
-	p := initParser(file, src, mode)
-//line parser/parser.gom:3732
-	expr := parseExprNode(p)
-//line parser/parser.gom:3733
-	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3734
-	tmp1908 := rt.Equal(s0.Tok, token.SEMICOLON)
-//line parser/parser.gom:3734
-	var tmp1909 bool
-//line parser/parser.gom:3734
-	if tmp1908 {
-//line parser/parser.gom:3734
-		tmp1909 = s0.Lit == "\n"
-//line parser/parser.gom:3734
-	} else {
-//line parser/parser.gom:3734
-		tmp1909 = false
-//line parser/parser.gom:3734
-	}
-//line parser/parser.gom:3734
-	if tmp1909 {
-//line parser/parser.gom:3734
-		next(p)
-//line parser/parser.gom:3734
-	} else {
-//line parser/parser.gom:3734
-		_ = struct{}{}
-//line parser/parser.gom:3734
-	}
-//line parser/parser.gom:3735
-	expect(p, token.EOF)
-//line parser/parser.gom:3736
-	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3737
-	tmp1910 := bailoutActive(s.Bailout)
-//line parser/parser.gom:3737
-	var resultExpr option.Option[ast.Expr]
-//line parser/parser.gom:3737
-	if tmp1910 {
-//line parser/parser.gom:3737
-		resultExpr = option.Option_None[ast.Expr]{}
-//line parser/parser.gom:3737
-	} else {
-//line parser/parser.gom:3737
-		resultExpr = option.Option_Some[ast.Expr]{V0: expr}
-//line parser/parser.gom:3737
-	}
-//line parser/parser.gom:3738
-	tmp1911 := parserErrors(s)
-//line parser/parser.gom:3738
-	return ParseExprResult{Expr: resultExpr, Errors: tmp1911}
-//line parser/parser.gom:3730
-}
-
-//line parser/parser.gom:3741
-func emptyFile(file *token.File) *ast.File {
-//line parser/parser.gom:3743
-	tmp1912 := rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:3745
-	tmp1913 := rt.Nil[*ast.Object]()
-//line parser/parser.gom:3745
-	tmp1914 := ast.Ident{NamePos: token.NoPos, Name: "", Obj: tmp1913}
-//line parser/parser.gom:3745
-	tmp1915 := rt.PtrMake[ast.Ident](tmp1914)
-//line parser/parser.gom:3746
-	tmp1916 := list_.List[ast.Decl]{}
-//line parser/parser.gom:3746
-	tmp1917 := sliceOfList[ast.Decl](tmp1916)
-//line parser/parser.gom:3747
-	tmp1918 := file.Base()
-//line parser/parser.gom:3747
-	tmp1919 := int64(tmp1918)
-//line parser/parser.gom:3747
-	tmp1920 := token.Pos(tmp1919)
-//line parser/parser.gom:3748
-	tmp1921 := file.End()
-//line parser/parser.gom:3749
-	tmp1922 := rt.Nil[*ast.AstScope]()
-//line parser/parser.gom:3750
-	tmp1923 := list_.List[*ast.ImportSpec]{}
-//line parser/parser.gom:3750
-	tmp1924 := sliceOfList[*ast.ImportSpec](tmp1923)
-//line parser/parser.gom:3751
-	tmp1925 := rt.Nil[[]*ast.Ident]()
-//line parser/parser.gom:3752
-	tmp1926 := list_.List[*ast.CommentGroup]{}
-//line parser/parser.gom:3752
-	tmp1927 := sliceOfList[*ast.CommentGroup](tmp1926)
-//line parser/parser.gom:3742
-	tmp1928 := ast.File{Doc: tmp1912, Package: token.NoPos, Name: tmp1915, Decls: tmp1917, FileStart: tmp1920, FileEnd: tmp1921, Scope: tmp1922, Imports: tmp1924, Unresolved: tmp1925, Comments: tmp1927, GoVersion: ""}
-//line parser/parser.gom:3742
-	return rt.PtrMake[ast.File](tmp1928)
-//line parser/parser.gom:3741
-}
-
-//line parser/parser.gom:3756
-func ParseFile(file *token.File, src string, mode int64) ParseResult {
-//line parser/parser.gom:3757
-	p := initParser(file, src, mode)
-//line parser/parser.gom:3758
-	sInitial := rt.RefGet[parserState](p)
-//line parser/parser.gom:3759
-	tmp1954 := list_.Length[ParseError](sInitial.ErrorsRev)
-//line parser/parser.gom:3759
-	tmp1955 := tmp1954 != 0
-//line parser/parser.gom:3759
-	if tmp1955 {
-//line parser/parser.gom:3760
-		tmp1956 := emptyFile(file)
-//line parser/parser.gom:3760
-		tmp1957 := parserErrors(sInitial)
-//line parser/parser.gom:3760
-		return ParseResult{File: tmp1956, Errors: tmp1957}
-//line parser/parser.gom:3759
-	} else {
-//line parser/parser.gom:3762
-		tmp1929 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3762
-		doc := commentGroupPtr(tmp1929.LeadComment)
-//line parser/parser.gom:3763
-		packagePos := expect(p, token.PACKAGE)
-//line parser/parser.gom:3764
-		name := parseIdent(p)
-//line parser/parser.gom:3765
-		sName := rt.RefGet[parserState](p)
-//line parser/parser.gom:3766
-		tmp1930 := rt.PtrGet[ast.Ident](name)
-//line parser/parser.gom:3766
-		tmp1931 := tmp1930.Name == "_"
-//line parser/parser.gom:3766
-		var tmp1932 bool
-//line parser/parser.gom:3766
-		if tmp1931 {
-//line parser/parser.gom:3766
-			tmp1932 = modeHas(mode, DeclarationErrors)
-//line parser/parser.gom:3766
-		} else {
-//line parser/parser.gom:3766
-			tmp1932 = false
-//line parser/parser.gom:3766
-		}
-//line parser/parser.gom:3766
-		if tmp1932 {
-//line parser/parser.gom:3767
-			addError(p, sName.Pos, "invalid package name _")
-//line parser/parser.gom:3766
-		} else {
-//line parser/parser.gom:3768
-			_ = struct{}{}
-//line parser/parser.gom:3766
-		}
-//line parser/parser.gom:3769
-		expectSemi(p)
-//line parser/parser.gom:3770
-		sClause := rt.RefGet[parserState](p)
-//line parser/parser.gom:3771
-		tmp1950 := list_.Length[ParseError](sClause.ErrorsRev)
-//line parser/parser.gom:3771
-		tmp1951 := tmp1950 != 0
-//line parser/parser.gom:3771
-		if tmp1951 {
-//line parser/parser.gom:3772
-			tmp1952 := emptyFile(file)
-//line parser/parser.gom:3772
-			tmp1953 := parserErrors(sClause)
-//line parser/parser.gom:3772
-			return ParseResult{File: tmp1952, Errors: tmp1953}
-//line parser/parser.gom:3771
-		} else {
-//line parser/parser.gom:3774
-			tmp1936 := modeHas(mode, PackageClauseOnly)
-//line parser/parser.gom:3774
-			var decls list_.List[ast.Decl]
-//line parser/parser.gom:3774
-			if tmp1936 {
-//line parser/parser.gom:3774
-				decls = list_.List[ast.Decl]{}
-//line parser/parser.gom:3774
-			} else {
-//line parser/parser.gom:3775
-				tmp1933 := list_.List[ast.Decl]{}
-//line parser/parser.gom:3775
-				importDecls := parseImportsLoop(p, tmp1933)
-//line parser/parser.gom:3776
-				tmp1935 := modeHas(mode, ImportsOnly)
-//line parser/parser.gom:3776
-				if tmp1935 {
-//line parser/parser.gom:3776
-					decls = importDecls
-//line parser/parser.gom:3776
+				tmp1870 := rt.Equal(s.Tok, token.FUNC)
+//line parser/parser.gom:3705
+				if tmp1870 {
+//line parser/parser.gom:3705
+					tmp1871 := parseFuncDecl(p)
+//line parser/parser.gom:3705
+					return funcDeclBoundary(tmp1871)
+//line parser/parser.gom:3705
 				} else {
-//line parser/parser.gom:3777
-					tmp1934 := list_.Rev[ast.Decl](importDecls)
-//line parser/parser.gom:3777
-					decls = parseBodyDeclsLoop(p, token.IMPORT, tmp1934)
-//line parser/parser.gom:3776
+//line parser/parser.gom:3706
+					errorExpected(p, s.Pos, "declaration")
+//line parser/parser.gom:3707
+					advance(p, isDeclStart)
+//line parser/parser.gom:3708
+					s2 := rt.RefGet[parserState](p)
+//line parser/parser.gom:3709
+					tmp1868 := ast.BadDecl{From: s.Pos, To: s2.Pos}
+//line parser/parser.gom:3709
+					tmp1869 := rt.PtrMake[ast.BadDecl](tmp1868)
+//line parser/parser.gom:3709
+					return ast.Decl_DeclBad{V0: tmp1869}
+//line parser/parser.gom:3705
 				}
-//line parser/parser.gom:3774
+//line parser/parser.gom:3704
 			}
-//line parser/parser.gom:3780
-			s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3781
-			errors := parserErrors(s)
-//line parser/parser.gom:3782
-			tmp1949 := bailoutActive(s.Bailout)
-//line parser/parser.gom:3782
-			var resultFile *ast.File
-//line parser/parser.gom:3782
-			if tmp1949 {
-//line parser/parser.gom:3782
-				resultFile = emptyFile(file)
-//line parser/parser.gom:3782
-			} else {
-//line parser/parser.gom:3787
-				tmp1937 := sliceOfList[ast.Decl](decls)
-//line parser/parser.gom:3788
-				tmp1938 := file.Base()
-//line parser/parser.gom:3788
-				tmp1939 := int64(tmp1938)
-//line parser/parser.gom:3788
-				tmp1940 := token.Pos(tmp1939)
-//line parser/parser.gom:3789
-				tmp1941 := file.End()
-//line parser/parser.gom:3790
-				tmp1942 := rt.Nil[*ast.AstScope]()
-//line parser/parser.gom:3791
-				tmp1943 := list_.Rev[*ast.ImportSpec](s.ImportsRev)
-//line parser/parser.gom:3791
-				tmp1944 := sliceOfList[*ast.ImportSpec](tmp1943)
-//line parser/parser.gom:3792
-				tmp1945 := rt.Nil[[]*ast.Ident]()
-//line parser/parser.gom:3793
-				tmp1946 := list_.Rev[*ast.CommentGroup](s.CommentsRev)
-//line parser/parser.gom:3793
-				tmp1947 := sliceOfList[*ast.CommentGroup](tmp1946)
-//line parser/parser.gom:3783
-				tmp1948 := ast.File{Doc: doc, Package: packagePos, Name: name, Decls: tmp1937, FileStart: tmp1940, FileEnd: tmp1941, Scope: tmp1942, Imports: tmp1944, Unresolved: tmp1945, Comments: tmp1947, GoVersion: s.GoVersion}
-//line parser/parser.gom:3783
-				resultFile = rt.PtrMake[ast.File](tmp1948)
-//line parser/parser.gom:3782
-			}
-//line parser/parser.gom:3797
-			return ParseResult{File: resultFile, Errors: errors}
-//line parser/parser.gom:3771
+//line parser/parser.gom:3703
 		}
-//line parser/parser.gom:3759
+//line parser/parser.gom:3702
 	}
+//line parser/parser.gom:3700
+}
+
+//line parser/parser.gom:3716
+func parseImportsLoop(p *parserState, acc list_.List[ast.Decl]) list_.List[ast.Decl] {
+//line parser/parser.gom:3716
+	for {
+//line parser/parser.gom:3717
+		s := rt.RefGet[parserState](p)
+//line parser/parser.gom:3718
+		tmp1876 := rt.Equal(s.Tok, token.IMPORT)
+//line parser/parser.gom:3718
+		if tmp1876 {
+//line parser/parser.gom:3718
+			tmp1877 := parseGenImport(p)
+//line parser/parser.gom:3718
+			tmp1878 := append(list_.List[ast.Decl]{tmp1877}, acc...)
+//line parser/parser.gom:3718
+			acc = tmp1878
+//line parser/parser.gom:3718
+			continue
+//line parser/parser.gom:3718
+		} else {
+//line parser/parser.gom:3719
+			return list_.Rev[ast.Decl](acc)
+//line parser/parser.gom:3718
+		}
+//line parser/parser.gom:3716
+	}
+//line parser/parser.gom:3716
+}
+
+//line parser/parser.gom:3723
+func parseBodyDeclsLoop(p *parserState, prev token.Token, acc list_.List[ast.Decl]) list_.List[ast.Decl] {
+//line parser/parser.gom:3723
+	for {
+//line parser/parser.gom:3724
+		s := rt.RefGet[parserState](p)
+//line parser/parser.gom:3725
+		tmp1883 := rt.Equal(s.Tok, token.EOF)
+//line parser/parser.gom:3725
+		if tmp1883 {
+//line parser/parser.gom:3725
+			return list_.Rev[ast.Decl](acc)
+//line parser/parser.gom:3725
+		} else {
+//line parser/parser.gom:3726
+			tmp1879 := rt.Equal(s.Tok, token.IMPORT)
+//line parser/parser.gom:3726
+			var tmp1880 bool
+//line parser/parser.gom:3726
+			if tmp1879 {
+//line parser/parser.gom:3726
+				tmp1880 = !rt.Equal(prev, token.IMPORT)
+//line parser/parser.gom:3726
+			} else {
+//line parser/parser.gom:3726
+				tmp1880 = false
+//line parser/parser.gom:3726
+			}
+//line parser/parser.gom:3726
+			if tmp1880 {
+//line parser/parser.gom:3727
+				addError(p, s.Pos, "imports must appear before other declarations")
+//line parser/parser.gom:3726
+			} else {
+//line parser/parser.gom:3728
+				_ = struct{}{}
+//line parser/parser.gom:3726
+			}
+//line parser/parser.gom:3729
+			tmp1881 := parseDecl(p)
+//line parser/parser.gom:3729
+			tmp1882 := append(list_.List[ast.Decl]{tmp1881}, acc...)
+//line parser/parser.gom:3729
+			prev, acc = s.Tok, tmp1882
+//line parser/parser.gom:3729
+			continue
+//line parser/parser.gom:3725
+		}
+//line parser/parser.gom:3723
+	}
+//line parser/parser.gom:3723
+}
+
+//line parser/parser.gom:3733
+func parseErrorLess(a, b ParseError) bool {
+//line parser/parser.gom:3733
+	tmp1902 := a.Pos.Filename
+//line parser/parser.gom:3733
+	tmp1903 := b.Pos.Filename
+//line parser/parser.gom:3733
+	tmp1904 := tmp1902 != tmp1903
+//line parser/parser.gom:3733
+	if tmp1904 {
+//line parser/parser.gom:3734
+		tmp1905 := a.Pos.Filename
+//line parser/parser.gom:3734
+		tmp1906 := b.Pos.Filename
+//line parser/parser.gom:3734
+		return tmp1905 < tmp1906
+//line parser/parser.gom:3733
+	} else {
+//line parser/parser.gom:3736
+		tmp1893 := a.Pos.Line
+//line parser/parser.gom:3736
+		tmp1894 := int64(tmp1893)
+//line parser/parser.gom:3736
+		tmp1895 := b.Pos.Line
+//line parser/parser.gom:3736
+		tmp1896 := int64(tmp1895)
+//line parser/parser.gom:3736
+		tmp1897 := tmp1894 != tmp1896
+//line parser/parser.gom:3736
+		if tmp1897 {
+//line parser/parser.gom:3736
+			tmp1898 := a.Pos.Line
+//line parser/parser.gom:3736
+			tmp1899 := int64(tmp1898)
+//line parser/parser.gom:3736
+			tmp1900 := b.Pos.Line
+//line parser/parser.gom:3736
+			tmp1901 := int64(tmp1900)
+//line parser/parser.gom:3736
+			return tmp1899 < tmp1901
+//line parser/parser.gom:3736
+		} else {
+//line parser/parser.gom:3737
+			tmp1884 := a.Pos.Column
+//line parser/parser.gom:3737
+			tmp1885 := int64(tmp1884)
+//line parser/parser.gom:3737
+			tmp1886 := b.Pos.Column
+//line parser/parser.gom:3737
+			tmp1887 := int64(tmp1886)
+//line parser/parser.gom:3737
+			tmp1888 := tmp1885 != tmp1887
+//line parser/parser.gom:3737
+			if tmp1888 {
+//line parser/parser.gom:3737
+				tmp1889 := a.Pos.Column
+//line parser/parser.gom:3737
+				tmp1890 := int64(tmp1889)
+//line parser/parser.gom:3737
+				tmp1891 := b.Pos.Column
+//line parser/parser.gom:3737
+				tmp1892 := int64(tmp1891)
+//line parser/parser.gom:3737
+				return tmp1890 < tmp1892
+//line parser/parser.gom:3737
+			} else {
+//line parser/parser.gom:3737
+				return a.Message < b.Message
+//line parser/parser.gom:3737
+			}
+//line parser/parser.gom:3736
+		}
+//line parser/parser.gom:3733
+	}
+//line parser/parser.gom:3733
+}
+
+//line parser/parser.gom:3741
+func parserErrors(s parserState) list_.List[ParseError] {
+//line parser/parser.gom:3742
+	tmp1907 := parseErrorLess
+//line parser/parser.gom:3742
+	tmp1908 := list_.Rev[ParseError](s.ErrorsRev)
+//line parser/parser.gom:3742
+	return list_.SortBy[ParseError](tmp1907, tmp1908)
+//line parser/parser.gom:3741
+}
+
+//line parser/parser.gom:3744
+func ParseExpr(file *token.File, src string, mode int64) ParseExprResult {
+//line parser/parser.gom:3745
+	p := initParser(file, src, mode)
+//line parser/parser.gom:3746
+	expr := parseExprNode(p)
+//line parser/parser.gom:3747
+	s0 := rt.RefGet[parserState](p)
+//line parser/parser.gom:3748
+	tmp1909 := rt.Equal(s0.Tok, token.SEMICOLON)
+//line parser/parser.gom:3748
+	var tmp1910 bool
+//line parser/parser.gom:3748
+	if tmp1909 {
+//line parser/parser.gom:3748
+		tmp1910 = s0.Lit == "\n"
+//line parser/parser.gom:3748
+	} else {
+//line parser/parser.gom:3748
+		tmp1910 = false
+//line parser/parser.gom:3748
+	}
+//line parser/parser.gom:3748
+	if tmp1910 {
+//line parser/parser.gom:3748
+		next(p)
+//line parser/parser.gom:3748
+	} else {
+//line parser/parser.gom:3748
+		_ = struct{}{}
+//line parser/parser.gom:3748
+	}
+//line parser/parser.gom:3749
+	expect(p, token.EOF)
+//line parser/parser.gom:3750
+	s := rt.RefGet[parserState](p)
+//line parser/parser.gom:3751
+	tmp1911 := bailoutActive(s.Bailout)
+//line parser/parser.gom:3751
+	var resultExpr option.Option[ast.Expr]
+//line parser/parser.gom:3751
+	if tmp1911 {
+//line parser/parser.gom:3751
+		resultExpr = option.Option_None[ast.Expr]{}
+//line parser/parser.gom:3751
+	} else {
+//line parser/parser.gom:3751
+		resultExpr = option.Option_Some[ast.Expr]{V0: expr}
+//line parser/parser.gom:3751
+	}
+//line parser/parser.gom:3752
+	tmp1912 := parserErrors(s)
+//line parser/parser.gom:3752
+	return ParseExprResult{Expr: resultExpr, Errors: tmp1912}
+//line parser/parser.gom:3744
+}
+
+//line parser/parser.gom:3755
+func emptyFile(file *token.File) *ast.File {
+//line parser/parser.gom:3757
+	tmp1913 := rt.Nil[*ast.CommentGroup]()
+//line parser/parser.gom:3759
+	tmp1914 := rt.Nil[*ast.Object]()
+//line parser/parser.gom:3759
+	tmp1915 := ast.Ident{NamePos: token.NoPos, Name: "", Obj: tmp1914}
+//line parser/parser.gom:3759
+	tmp1916 := rt.PtrMake[ast.Ident](tmp1915)
+//line parser/parser.gom:3760
+	tmp1917 := list_.List[ast.Decl]{}
+//line parser/parser.gom:3760
+	tmp1918 := sliceOfList[ast.Decl](tmp1917)
+//line parser/parser.gom:3761
+	tmp1919 := file.Base()
+//line parser/parser.gom:3761
+	tmp1920 := int64(tmp1919)
+//line parser/parser.gom:3761
+	tmp1921 := token.Pos(tmp1920)
+//line parser/parser.gom:3762
+	tmp1922 := file.End()
+//line parser/parser.gom:3763
+	tmp1923 := rt.Nil[*ast.AstScope]()
+//line parser/parser.gom:3764
+	tmp1924 := list_.List[*ast.ImportSpec]{}
+//line parser/parser.gom:3764
+	tmp1925 := sliceOfList[*ast.ImportSpec](tmp1924)
+//line parser/parser.gom:3765
+	tmp1926 := rt.Nil[[]*ast.Ident]()
+//line parser/parser.gom:3766
+	tmp1927 := list_.List[*ast.CommentGroup]{}
+//line parser/parser.gom:3766
+	tmp1928 := sliceOfList[*ast.CommentGroup](tmp1927)
 //line parser/parser.gom:3756
+	tmp1929 := ast.File{Doc: tmp1913, Package: token.NoPos, Name: tmp1916, Decls: tmp1918, FileStart: tmp1921, FileEnd: tmp1922, Scope: tmp1923, Imports: tmp1925, Unresolved: tmp1926, Comments: tmp1928, GoVersion: ""}
+//line parser/parser.gom:3756
+	return rt.PtrMake[ast.File](tmp1929)
+//line parser/parser.gom:3755
+}
+
+//line parser/parser.gom:3770
+func ParseFile(file *token.File, src string, mode int64) ParseResult {
+//line parser/parser.gom:3771
+	p := initParser(file, src, mode)
+//line parser/parser.gom:3772
+	sInitial := rt.RefGet[parserState](p)
+//line parser/parser.gom:3773
+	tmp1955 := list_.Length[ParseError](sInitial.ErrorsRev)
+//line parser/parser.gom:3773
+	tmp1956 := tmp1955 != 0
+//line parser/parser.gom:3773
+	if tmp1956 {
+//line parser/parser.gom:3774
+		tmp1957 := emptyFile(file)
+//line parser/parser.gom:3774
+		tmp1958 := parserErrors(sInitial)
+//line parser/parser.gom:3774
+		return ParseResult{File: tmp1957, Errors: tmp1958}
+//line parser/parser.gom:3773
+	} else {
+//line parser/parser.gom:3776
+		tmp1930 := rt.RefGet[parserState](p)
+//line parser/parser.gom:3776
+		doc := commentGroupPtr(tmp1930.LeadComment)
+//line parser/parser.gom:3777
+		packagePos := expect(p, token.PACKAGE)
+//line parser/parser.gom:3778
+		name := parseIdent(p)
+//line parser/parser.gom:3779
+		sName := rt.RefGet[parserState](p)
+//line parser/parser.gom:3780
+		tmp1931 := rt.PtrGet[ast.Ident](name)
+//line parser/parser.gom:3780
+		tmp1932 := tmp1931.Name == "_"
+//line parser/parser.gom:3780
+		var tmp1933 bool
+//line parser/parser.gom:3780
+		if tmp1932 {
+//line parser/parser.gom:3780
+			tmp1933 = modeHas(mode, DeclarationErrors)
+//line parser/parser.gom:3780
+		} else {
+//line parser/parser.gom:3780
+			tmp1933 = false
+//line parser/parser.gom:3780
+		}
+//line parser/parser.gom:3780
+		if tmp1933 {
+//line parser/parser.gom:3781
+			addError(p, sName.Pos, "invalid package name _")
+//line parser/parser.gom:3780
+		} else {
+//line parser/parser.gom:3782
+			_ = struct{}{}
+//line parser/parser.gom:3780
+		}
+//line parser/parser.gom:3783
+		expectSemi(p)
+//line parser/parser.gom:3784
+		sClause := rt.RefGet[parserState](p)
+//line parser/parser.gom:3785
+		tmp1951 := list_.Length[ParseError](sClause.ErrorsRev)
+//line parser/parser.gom:3785
+		tmp1952 := tmp1951 != 0
+//line parser/parser.gom:3785
+		if tmp1952 {
+//line parser/parser.gom:3786
+			tmp1953 := emptyFile(file)
+//line parser/parser.gom:3786
+			tmp1954 := parserErrors(sClause)
+//line parser/parser.gom:3786
+			return ParseResult{File: tmp1953, Errors: tmp1954}
+//line parser/parser.gom:3785
+		} else {
+//line parser/parser.gom:3788
+			tmp1937 := modeHas(mode, PackageClauseOnly)
+//line parser/parser.gom:3788
+			var decls list_.List[ast.Decl]
+//line parser/parser.gom:3788
+			if tmp1937 {
+//line parser/parser.gom:3788
+				decls = list_.List[ast.Decl]{}
+//line parser/parser.gom:3788
+			} else {
+//line parser/parser.gom:3789
+				tmp1934 := list_.List[ast.Decl]{}
+//line parser/parser.gom:3789
+				importDecls := parseImportsLoop(p, tmp1934)
+//line parser/parser.gom:3790
+				tmp1936 := modeHas(mode, ImportsOnly)
+//line parser/parser.gom:3790
+				if tmp1936 {
+//line parser/parser.gom:3790
+					decls = importDecls
+//line parser/parser.gom:3790
+				} else {
+//line parser/parser.gom:3791
+					tmp1935 := list_.Rev[ast.Decl](importDecls)
+//line parser/parser.gom:3791
+					decls = parseBodyDeclsLoop(p, token.IMPORT, tmp1935)
+//line parser/parser.gom:3790
+				}
+//line parser/parser.gom:3788
+			}
+//line parser/parser.gom:3794
+			s := rt.RefGet[parserState](p)
+//line parser/parser.gom:3795
+			errors := parserErrors(s)
+//line parser/parser.gom:3796
+			tmp1950 := bailoutActive(s.Bailout)
+//line parser/parser.gom:3796
+			var resultFile *ast.File
+//line parser/parser.gom:3796
+			if tmp1950 {
+//line parser/parser.gom:3796
+				resultFile = emptyFile(file)
+//line parser/parser.gom:3796
+			} else {
+//line parser/parser.gom:3801
+				tmp1938 := sliceOfList[ast.Decl](decls)
+//line parser/parser.gom:3802
+				tmp1939 := file.Base()
+//line parser/parser.gom:3802
+				tmp1940 := int64(tmp1939)
+//line parser/parser.gom:3802
+				tmp1941 := token.Pos(tmp1940)
+//line parser/parser.gom:3803
+				tmp1942 := file.End()
+//line parser/parser.gom:3804
+				tmp1943 := rt.Nil[*ast.AstScope]()
+//line parser/parser.gom:3805
+				tmp1944 := list_.Rev[*ast.ImportSpec](s.ImportsRev)
+//line parser/parser.gom:3805
+				tmp1945 := sliceOfList[*ast.ImportSpec](tmp1944)
+//line parser/parser.gom:3806
+				tmp1946 := rt.Nil[[]*ast.Ident]()
+//line parser/parser.gom:3807
+				tmp1947 := list_.Rev[*ast.CommentGroup](s.CommentsRev)
+//line parser/parser.gom:3807
+				tmp1948 := sliceOfList[*ast.CommentGroup](tmp1947)
+//line parser/parser.gom:3797
+				tmp1949 := ast.File{Doc: doc, Package: packagePos, Name: name, Decls: tmp1938, FileStart: tmp1941, FileEnd: tmp1942, Scope: tmp1943, Imports: tmp1945, Unresolved: tmp1946, Comments: tmp1948, GoVersion: s.GoVersion}
+//line parser/parser.gom:3797
+				resultFile = rt.PtrMake[ast.File](tmp1949)
+//line parser/parser.gom:3796
+			}
+//line parser/parser.gom:3811
+			return ParseResult{File: resultFile, Errors: errors}
+//line parser/parser.gom:3785
+		}
+//line parser/parser.gom:3773
+	}
+//line parser/parser.gom:3770
 }
 
 //line parser/parser.gom:1694

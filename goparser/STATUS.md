@@ -269,10 +269,11 @@ The first less-common error-path audit is also in place. Exact recovered AST
 and diagnostic position/message oracle cases now cover `1 expression`, `1 or 2
 expressions`, `at most 2 expressions`, empty/missing-comma type argument lists,
 assignment expressions in if/for/switch guards, `=` in a type-switch guard,
-missing if conditions, newline-before-block if headers, and select send/receive
-expression-count recovery. The remaining known diagnostic gap is unexpected
-semicolon or newline before a function body.
-A complete audit of those and any other
+missing if conditions, newline-before-block if headers, select send/receive
+expression-count recovery, array-length commas, empty or misplaced type
+parameters, 3-index slice missing indices, and semicolon/newline before function
+bodies.
+A complete audit of any remaining
 less-common error paths remains unimplemented.
 
 ## Parser idiomatic refactor (stage 2)
@@ -321,7 +322,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 417 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 420 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -351,6 +352,8 @@ diagnostics and BadExpr positions. Empty type-parameter lists are now
 parser-internal absence, and function-type type parameters now match Go's
 diagnostics. Array-length comma recovery now also matches Go. Detailed fit
 notes are in `../docs/sketch/ja/2026-12-05-goparser-array-comma.md`.
+Function-body semicolon/newline recovery is covered in
+`../docs/sketch/ja/2026-12-05-goparser-func-body-semicolon.md`.
 
 ## TODO before calling the experiment complete
 
