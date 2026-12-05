@@ -55,6 +55,7 @@ import go "go/token"
 //gom:private fn extract_name (x: ast.Expr) (force: Bool) -> TypeNameExtraction
 //gom:private fn finish_array_type (p: Ref ParserState) (lbrack: token.Pos) (len: Option ast.Expr) -> ast.Expr
 //gom:private fn finish_interface_ident_shape (p: Ref ParserState) (shape: InterfaceElementShape) -> InterfaceElementShape
+//gom:private fn finish_interface_type_instance (p: Ref ParserState) (typ: ast.Expr) (lbrack: token.Pos) (first: ast.Expr) -> ast.Expr
 //gom:private fn finish_struct_field (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (shape: StructFieldShape) -> ParsedStructField
 //gom:private fn first_expr (xs: List ast.Expr) -> ast.Expr
 //gom:private fn first_expr_report (p: Ref ParserState) (xs: List ast.Expr) -> ast.Expr

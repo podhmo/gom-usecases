@@ -1899,6 +1899,15 @@ type ParsedInterfaceField = {
   comment: Ptr ast.CommentGroup,
 }
 
+fn finish_interface_type_instance (p: Ref ParserState) (typ: ast.Expr) (lbrack: token.Pos) (first: ast.Expr) -> ast.Expr = {
+  let args = if at_comma p "type argument list" token.RBRACK {
+    next p
+    parse_type_args_loop p [first]
+  } else { [first] }
+  let rbrack = expect_closing p token.RBRACK "type argument list"
+  pack_index_expr typ lbrack args rbrack
+}
+
 fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape = {
   let ident = parse_ident p
   let s0 = Ref.get p
@@ -1916,9 +1925,26 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
       let typ = if s1.tok == token.LBRACK { parse_type_instance p typ0 } else { typ0 }
       InterfaceEmbedded typ
     } else {
-      if s0.tok == token.LBRACK { InterfaceEmbedded (parse_type_instance p (ast.ExprIdent ident)) } else {
-        InterfaceEmbedded (ast.ExprIdent ident)
-      }
+      if s0.tok == token.LBRACK {
+        let lbrack = expect p token.LBRACK
+        expr_level_inc p
+        let x = parse_expr_node p
+        expr_level_dec p
+        let s1 = Ref.get p
+        match expr_ident_opt x {
+          Some name0 -> if s1.tok != token.COMMA && s1.tok != token.RBRACK {
+            ignore parse_type_parameters_after_first p lbrack name0
+            add_error p lbrack "interface method must have no type parameters"
+            let params = parse_parameters p ParameterListParams
+            let results = parse_parameters p ParameterListResults
+            InterfaceMethod { name = ident, params = params, results = results }
+          } else {
+            InterfaceEmbedded (finish_interface_type_instance p (ast.ExprIdent ident) lbrack x)
+          }
+          None ->
+            InterfaceEmbedded (finish_interface_type_instance p (ast.ExprIdent ident) lbrack x)
+        }
+      } else { InterfaceEmbedded (ast.ExprIdent ident) }
     }
   }
 }

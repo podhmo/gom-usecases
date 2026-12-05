@@ -346,6 +346,7 @@ func TestParserTypeAndParameterRecovery(t *testing.T) {
 		"package p\ntype S struct { (T) }\n",
 		"package p\ntype S struct { *(T) }\n",
 		"package p\ntype I interface { = }\n",
+		"package p\ntype I interface { M[T any](x T) }\n",
 		"package p\nfunc f(a int, string) {}\n",
 		"package p\nfunc f(a, b int, c) {}\n",
 		"package p\nfunc f(a int, pkg.T) {}\n",
