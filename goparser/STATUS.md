@@ -310,11 +310,23 @@ statements and range-or-simple parsing no longer duplicate the assignment-start
 branch. `ExprList1` also makes the parser's nonempty expression-list invariant
 available where range LHS arity is classified.
 
-Behavior and diagnostics are intended to be unchanged. The oracle remains 259
-run / 0 failed / 1 skipped, including the invalid `for a, b, c := range xs`
-recovery case. Follow-up cleanup split temporary simple-statement result
-variables and made complex `match` scrutinees read as named locals in separate
-appearance-only commits.
+Behavior and diagnostics are intended to be unchanged. The original range
+oracle remained 259 run / 0 failed / 1 skipped, including the invalid
+`for a, b, c := range xs` recovery case. Follow-up cleanup split temporary
+simple-statement result variables and made complex `match` scrutinees read as
+named locals in separate appearance-only commits.
+
+Stacked follow-up increments have broadened the same modernization pattern.
+Type assertions carry parser-internal witnesses instead of requiring consumers
+to recognize `ast.TypeAssertExpr.type_ = None`; simple statements, select comm
+clauses, switch case clauses, value-spec tails, import specs, and parameter
+lists now have closed parser-internal alternatives before Go-shaped AST
+lowering. Control-flow guards consume internal simple-statement trees rather
+than decoding fake AST statements. Import path recovery also fixed the
+non-string literal diagnostic in a separate behavior commit. The current
+oracle is 377 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+absent, parenthesized, and single-result shapes distinct until the boundary
+creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 
 ## TODO before calling the experiment complete
 
