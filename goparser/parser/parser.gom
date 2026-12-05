@@ -1923,6 +1923,11 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
   }
 }
 
+fn finish_interface_ident_shape (p: Ref ParserState) (shape: InterfaceElementShape) -> InterfaceElementShape = match shape {
+  InterfaceMethod spec -> InterfaceMethod spec
+  InterfaceEmbedded typ -> InterfaceEmbedded (parse_embedded_elem_tail p typ)
+}
+
 fn interface_field_boundary (field: ParsedInterfaceField) -> Ptr ast.Field = match field.shape {
   InterfaceMethod spec ->
     Ptr.make (ast.Field {
@@ -1987,7 +1992,7 @@ fn parse_interface_fields_loop (p: Ref ParserState) (acc: List ParsedInterfaceFi
   let s = Ref.get p
   if s.tok == token.IDENT {
     let doc = comment_group_ptr s.lead_comment
-    let shape = parse_interface_element_shape p
+    let shape = finish_interface_ident_shape p (parse_interface_element_shape p)
     let comment = expect_semi p
     parse_interface_fields_loop p [{ doc = doc, shape = shape, comment = comment }, ..acc]
   } else {
