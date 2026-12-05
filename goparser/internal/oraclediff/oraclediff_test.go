@@ -33,3 +33,21 @@ func TestErrorStringsNil(t *testing.T) {
 		t.Fatalf("ErrorStrings(nil) = %#v, want nil", got)
 	}
 }
+
+func TestDiffIsBounded(t *testing.T) {
+	left := make([]int, 2000)
+	right := make([]int, 2000)
+	for i := range right {
+		right[i] = i + 1
+	}
+	diff := Diff(left, right)
+	if diff == "" {
+		t.Fatalf("expected diff")
+	}
+	if len(diff) > 9000 {
+		t.Fatalf("diff is unbounded: %d bytes", len(diff))
+	}
+	if !strings.Contains(diff, "diff truncated") {
+		t.Fatalf("large diff lacks truncation marker")
+	}
+}

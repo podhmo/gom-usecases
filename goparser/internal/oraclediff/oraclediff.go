@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"go/ast"
 	"go/scanner"
+	"strings"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
@@ -17,10 +18,38 @@ var astOptions = cmp.Options{
 	cmpopts.IgnoreTypes((*ast.Object)(nil), (*ast.Scope)(nil)),
 }
 
+const (
+	maxDiffBytes = 8192
+	maxDiffLines = 120
+)
+
 // Diff returns a compact diff of want against got. Removed oracle lines are
-// prefixed with '-' and gom-produced lines with '+'.
+// prefixed with '-' and gom-produced lines with '+'. The output is bounded so
+// a large recovery mismatch does not flood test logs or an agent's context.
 func Diff(want, got any) string {
-	return cmp.Diff(want, got, astOptions)
+	return clampDiff(cmp.Diff(want, got, astOptions))
+}
+
+func clampDiff(diff string) string {
+	if diff == "" {
+		return ""
+	}
+	lines := strings.Split(diff, "\n")
+	if len(diff) <= maxDiffBytes && len(lines) <= maxDiffLines {
+		return diff
+	}
+	kept := make([]string, 0, maxDiffLines)
+	size := 0
+	for _, line := range lines {
+		lineSize := len(line) + 1
+		if len(kept) == maxDiffLines || size+lineSize > maxDiffBytes {
+			break
+		}
+		kept = append(kept, line)
+		size += lineSize
+	}
+	trailer := fmt.Sprintf("... diff truncated: showing %d/%d lines, %d/%d bytes ...", len(kept), len(lines), size, len(diff))
+	return strings.Join(append(kept, trailer), "\n")
 }
 
 // ErrorStrings flattens a go/parser error into the same line-oriented shape
