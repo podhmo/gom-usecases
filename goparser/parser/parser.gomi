@@ -198,7 +198,7 @@ import go "go/token"
 //gom:private fn parse_type_name (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_type_or_type_set (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> ParamPart
-//gom:private fn parse_type_parameters (p: Ref ParserState) -> Ptr ast.FieldList
+//gom:private fn parse_type_parameters (p: Ref ParserState) -> Option (Ptr ast.FieldList)
 //gom:private fn parse_type_parameters_after_first (p: Ref ParserState) (lbrack: token.Pos) (first: Ptr ast.Ident) -> Ptr ast.FieldList
 //gom:private fn parse_type_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) -> ast.Spec
 //gom:private fn parse_type_spec_body (p: Ref ParserState) (name: Ptr ast.Ident) -> TypeSpecParts

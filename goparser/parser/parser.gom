@@ -1735,14 +1735,20 @@ fn parse_param_parts_after_first_loop (p: Ref ParserState) (closing: token.Token
   } else { List.rev acc }
 }
 
-fn parse_type_parameters (p: Ref ParserState) -> Ptr ast.FieldList = {
+fn parse_type_parameters (p: Ref ParserState) -> Option (Ptr ast.FieldList) = {
   let lbrack = expect p token.LBRACK
   let s = Ref.get p
   let fields = if s.tok == token.RBRACK { [] } else {
     parse_parameter_list p token.RBRACK EllipsisRejected
   }
   let rbrack = expect p token.RBRACK
-  Ptr.make (ast.FieldList { opening = lbrack, list = slice_of_list fields, closing = rbrack })
+  if List.length fields == 0 { add_error p rbrack "empty type parameter list"; None } else {
+    Some (Ptr.make (ast.FieldList {
+      opening = lbrack,
+      list = slice_of_list fields,
+      closing = rbrack,
+    }))
+  }
 }
 
 fn parse_type_parameters_after_first (p: Ref ParserState) (lbrack: token.Pos) (first: Ptr ast.Ident) -> Ptr ast.FieldList = {
@@ -1805,6 +1811,16 @@ fn parse_parameters (p: Ref ParserState) (role: ParameterListRole) -> ParsedPara
 }
 
 fn parse_func_type_after_keyword (p: Ref ParserState) (pos: token.Pos) -> Ptr ast.FuncType = {
+  let s0 = Ref.get p
+  if s0.tok == token.LBRACK {
+    match parse_type_parameters p {
+      Some type_params -> {
+        let opening = (Ptr.get type_params).opening
+        add_error p opening "function type must have no type parameters"
+      }
+      None -> ()
+    }
+  } else { () }
   let params = parameter_list_boundary (parse_parameters p ParameterListParams)
   let results = parameter_list_boundary (parse_parameters p ParameterListResults)
   Ptr.make (ast.FuncType { func = pos, type_params = Go.nil (), params = params, results = results })
@@ -3647,7 +3663,7 @@ fn parse_func_decl (p: Ref ParserState) -> ParsedFuncDecl = {
   } else { None }
   let name = parse_ident p
   let s_tp = Ref.get p
-  let type_params = if s_tp.tok == token.LBRACK { Some (parse_type_parameters p) } else { None }
+  let type_params = if s_tp.tok == token.LBRACK { parse_type_parameters p } else { None }
   let params = parameter_list_boundary (parse_parameters p ParameterListParams)
   let results = parameter_list_boundary (parse_parameters p ParameterListResults)
   let s1 = Ref.get p
