@@ -13,7 +13,7 @@ import go "go/token"
 //gom:private fn bailout_active (bailout: Bailout) -> Bool
 //gom:private fn bailout_expr (p: Ref ParserState) -> ast.Expr
 //gom:private fn bailout_stmt (p: Ref ParserState) -> ast.Stmt
-//gom:private fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr
+//gom:private fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) (shape: TypeParamShape) -> ParsedExpr
 //gom:private fn call_ptr_boundary (call: ParsedCall) -> Ptr ast.CallExpr
 //gom:private fn call_stmt_boundary (keyword: token.Token) (pos: token.Pos) (call: ParsedCall) -> ast.Stmt
 //gom:private fn case_clause_boundary (clause: ParsedCaseClause) -> ast.Stmt
@@ -54,7 +54,8 @@ import go "go/token"
 //gom:private fn expr_level_set (p: Ref ParserState) (level: Int) -> Unit
 //gom:private fn expr_list1_last (xs: ExprList1) -> ast.Expr
 //gom:private fn expr_list1_to_list (xs: ExprList1) -> List ast.Expr
-//gom:private fn extract_name (x: ast.Expr) (force: Bool) -> TypeNameExtraction
+//gom:private fn extract_name (x: ParsedExpr) (force: Bool) -> TypeNameExtraction
+//gom:private fn extract_type_name_shape (shape: TypeParamShape) (force: Bool) -> Option TypeNameSplit
 //gom:private fn finish_array_type (p: Ref ParserState) (lbrack: token.Pos) (len: Option ast.Expr) -> ast.Expr
 //gom:private fn finish_interface_ident_shape (p: Ref ParserState) (shape: InterfaceElementShape) -> InterfaceElementShape
 //gom:private fn finish_interface_type_instance (p: Ref ParserState) (typ: ast.Expr) (lbrack: token.Pos) (first: ast.Expr) -> ast.Expr
@@ -76,7 +77,6 @@ import go "go/token"
 //gom:private fn is_expr_end (tok: token.Token) -> Bool
 //gom:private fn is_operand_type_start (tok: token.Token) -> Bool
 //gom:private fn is_stmt_start (tok: token.Token) -> Bool
-//gom:private fn is_type_elem (x: ast.Expr) -> Bool
 //gom:private fn is_type_start (tok: token.Token) -> Bool
 //gom:private fn line_for (p: Ref ParserState) (pos: token.Pos) -> Int
 //gom:private fn make_field (names: List (Ptr ast.Ident)) (typ: ast.Expr) -> Ptr ast.Field
@@ -96,7 +96,7 @@ import go "go/token"
 //gom:private fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr
 //gom:private fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
 //gom:private fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident) -> ArrayTypeInstanceShape
-//gom:private fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ast.Expr
+//gom:private fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ParsedExpr
 //gom:private fn parse_array_type (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_array_type_after_open (p: Ref ParserState) (lbrack: token.Pos) -> ast.Expr
 //gom:private fn parse_binary_expr (p: Ref ParserState) (prec1: Int) -> ParsedExpr
@@ -105,8 +105,8 @@ import go "go/token"
 //gom:private fn parse_body (p: Ref ParserState) -> Ptr ast.BlockStmt
 //gom:private fn parse_body_decls_loop (p: Ref ParserState) (prev: token.Token) (acc: List ast.Decl) -> List ast.Decl
 //gom:private fn parse_branch_stmt (p: Ref ParserState) -> ast.Stmt
-//gom:private fn parse_call_args_loop (p: Ref ParserState) (acc: List ast.Expr) (ellipsis: Option token.Pos) -> ( List ast.Expr, Option token.Pos, )
-//gom:private fn parse_call_or_conversion_annotated (p: Ref ParserState) (fun: ast.Expr) -> ParsedExpr
+//gom:private fn parse_call_args_loop (p: Ref ParserState) (acc: List ParsedExpr) (ellipsis: Option token.Pos) -> (List ParsedExpr, Option token.Pos)
+//gom:private fn parse_call_or_conversion_annotated (p: Ref ParserState) (fun: ParsedExpr) -> ParsedExpr
 //gom:private fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt
 //gom:private fn parse_case_clause (p: Ref ParserState) -> ParsedCaseClause
 //gom:private fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ParsedCaseClause) -> List ParsedCaseClause
@@ -208,6 +208,7 @@ import go "go/token"
 //gom:private fn parse_value_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (keyword: token.Token) -> ast.Spec
 //gom:private fn parse_value_spec_list_loop (p: Ref ParserState) (keyword: token.Token) (acc: List ast.Spec) -> List ast.Spec
 //gom:private fn parse_value_tail (p: Ref ParserState) (keyword: token.Token) -> ValueSpecTail
+//gom:private fn parsed_expr_shape (x: ast.Expr) (head: CompositeLitHead) (shape: TypeParamShape) -> ParsedExpr
 //gom:private fn parsed_expr_values (xs: List ParsedExpr) -> List ast.Expr
 //gom:private fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr
 //gom:private fn parser_errors (s: ParserState) -> List ParseError
@@ -243,7 +244,10 @@ import go "go/token"
 //gom:private fn try_ident_or_type (p: Ref ParserState) -> Option ast.Expr
 //gom:private fn try_ident_or_type_annotated (p: Ref ParserState) -> Option ParsedExpr
 //gom:private fn try_ident_or_type_body (p: Ref ParserState) -> Option ParsedExpr
+//gom:private fn type_elem_parsed_expr (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr
 //gom:private fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr
+//gom:private fn type_param_call_arg (x: ParsedExpr) -> TypeParamCallArg
+//gom:private fn type_param_shape_type_elem (shape: TypeParamShape) -> Bool
 //gom:private fn type_param_suffix_start (tok: token.Token) -> Bool
 //gom:private fn type_switch_assertion_expr (assertion: TypeSwitchAssertion) -> ast.Expr
 //gom:private fn type_switch_assertion_opt (x: ParsedExpr) -> Option TypeSwitchAssertion
@@ -330,6 +334,11 @@ import go "go/token"
 //gom:private type TypeAssertTypeArg
 //gom:private type TypeAssertion
 //gom:private type TypeNameExtraction
+//gom:private type TypeNameSplit
+//gom:private type TypeParamBinaryShape
+//gom:private type TypeParamCallArg
+//gom:private type TypeParamCallShape
+//gom:private type TypeParamShape
 //gom:private type TypeSpecParts
 //gom:private type TypeSwitchAssertion
 //gom:private type TypeSwitchAssignment
