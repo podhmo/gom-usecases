@@ -85,6 +85,15 @@ parser-internal tree before lowering them to Go-shaped `SwitchStmt` /
 need fake statement decoding in the switch control flow. Detailed fit notes are
 in `../docs/sketch/ja/2026-12-05-goast-type-switch-modernization.md`.
 
+The follow-up type assertion modernization carries a root type-assertion
+witness through the expression parser. `x.(type)` is recognized through the
+parser-internal `TypeAssertion` / `TypeAssertTypeKeyword` data rather than by
+reading Go-shaped `TypeAssertExpr.type_ = None`; the `None` representation is
+now produced only when lowering the guard to the Go AST boundary. Additional
+oracle cases cover nested, parenthesized, initializer, and ordinary-expression
+uses of `x.(type)`. Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-type-assertion-modernization.md`.
+
 ## Progress toward the full experiment
 
 | Area | State | Notes |
