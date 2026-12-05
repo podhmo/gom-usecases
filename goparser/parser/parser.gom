@@ -2508,9 +2508,7 @@ fn parse_switch_stmt (p: Ref ParserState) -> ast.Stmt = {
 // alternatives and their invalid LHS arity as parser data until the select
 // boundary instead of eagerly manufacturing ast.SendStmt / ast.AssignStmt /
 // ast.ExprStmt while parsing.
-type CommExtraExprs = { second: ast.Expr, rest: List ast.Expr }
-
-type CommSingleExcessData = { first: ast.Expr, excess: CommExtraExprs }
+type CommSingleExcessData = { first: ast.Expr, second: ast.Expr, rest: List ast.Expr }
 
 type CommSingleLhs =
   | CommSingle ast.Expr
@@ -2564,10 +2562,7 @@ fn classify_comm_single_lhs (p: Ref ParserState) (xs: ExprList1) -> CommSingleLh
   [second, ..rest] -> {
     let first = xs.first.expr
     error_expected p (ast.expr_pos first) "1 expression"
-    CommSingleExcess {
-      first = first,
-      excess = { second = second.expr, rest = parsed_expr_values rest },
-    }
+    CommSingleExcess { first = first, second = second.expr, rest = parsed_expr_values rest }
   }
 }
 

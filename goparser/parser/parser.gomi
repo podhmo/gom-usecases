@@ -232,7 +232,6 @@ import go "go/token"
 //gom:private type CommAssignOp
 //gom:private type CommCaseClauseData
 //gom:private type CommDefaultClauseData
-//gom:private type CommExtraExprs
 //gom:private type CommRecvAssignData
 //gom:private type CommSendData
 //gom:private type CommSingleExcessData
