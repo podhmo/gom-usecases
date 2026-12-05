@@ -470,6 +470,23 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 		"package p\ntype C7 <-chan<-chan<- int\n",
 		"package p\nfunc f(ch chan int) { _ = (<-chan<- int)(ch) }\n",
 		"package p\nfunc f(ch chan int) { _ = (<-<-chan int)(ch) }\n",
+		"package p\nfunc f() { x = y = z }\n",
+		"package p\nfunc f() { f(x = y) }\n",
+		"package p\nfunc f() { return x = y }\n",
+		"package p\nfunc f() { x <- y = z }\n",
+		"package p\nfunc f() { for x = range y = z { } }\n",
+		"package p\nfunc f() { switch x { case y = z: } }\n",
+		"package p\nfunc f() { select { case x <- y = z: } }\n",
+		"package p\nfunc f() { select { case x = y = z: } }\n",
+		"package p\nvar x = y = z\n",
+		"package p\nvar v [x = y]int\n",
+		"package p\nvar x = a[y = z]\n",
+		"package p\nvar x = a[y = z:]\n",
+		"package p\nvar x = (y = z)\n",
+		"package p\nfunc f() { go g(x = y) }\n",
+		"package p\nfunc f() { defer g(x = y) }\n",
+		"package p\nvar x = []int{y = z}\n",
+		"package p\nfunc f() { []int{y = z} }\n",
 	}
 	for i, src := range cases {
 		t.Run(fmt.Sprintf("less_common%d", i), func(t *testing.T) {
@@ -729,6 +746,7 @@ func TestParserParseExprModeOracle(t *testing.T) {
 	}{
 		{"missing commas", "f(1 2 3 4 5)"},
 		{"scanner and parser errors", "x?=y"},
+		{"assignment in rhs", "x = y"},
 	}
 	for _, tc := range cases {
 		for _, mode := range []int64{0, AllErrors} {
