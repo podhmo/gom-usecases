@@ -8449,7 +8449,7 @@ func callPtrBoundary(call parsedCall) *ast.CallExpr {
 }
 
 //line parser/parser.gom:1179
-func typeParamCallArg1(x parsedExpr) typeParamCallArg {
+func makeTypeParamCallArg(x parsedExpr) typeParamCallArg {
 //line parser/parser.gom:1181
 	tmp523 := typeParamShapeTypeElem(x.TypeParamShape)
 //line parser/parser.gom:1179
@@ -8482,7 +8482,7 @@ func parseCallOrConversionAnnotated(p *parserState, fun parsedExpr) parsedExpr {
 //line parser/parser.gom:1192
 	call := parsedCall{Fun: fun.Expr, Lparen: lparen, Args: args, Ellipsis: ellipsis, Rparen: rparen}
 //line parser/parser.gom:1203
-	tmp527 := list_.Map[parsedExpr, typeParamCallArg](typeParamCallArg1, argNodes)
+	tmp527 := list_.Map[parsedExpr, typeParamCallArg](makeTypeParamCallArg, argNodes)
 //line parser/parser.gom:1200
 	tmp528 := typeParamCallShape{FunIdent: fun.Ident, Lparen: lparen, Args: tmp527, Ellipsis: ellipsis, Rparen: rparen}
 //line parser/parser.gom:1200

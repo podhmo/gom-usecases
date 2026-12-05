@@ -1176,7 +1176,7 @@ fn call_ptr_boundary (call: ParsedCall) -> Ptr ast.CallExpr = {
   })
 }
 
-fn type_param_call_arg (x: ParsedExpr) -> TypeParamCallArg = {
+fn make_type_param_call_arg (x: ParsedExpr) -> TypeParamCallArg = {
   expr = x.expr,
   type_elem = type_param_shape_type_elem x.type_param_shape,
 }
@@ -1200,7 +1200,7 @@ fn parse_call_or_conversion_annotated (p: Ref ParserState) (fun: ParsedExpr) -> 
     TypeShapeCall {
       fun_ident = fun.ident,
       lparen = lparen,
-      args = arg_nodes |> List.map type_param_call_arg,
+      args = arg_nodes |> List.map make_type_param_call_arg,
       ellipsis = ellipsis,
       rparen = rparen,
     }
