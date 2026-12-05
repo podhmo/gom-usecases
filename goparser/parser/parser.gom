@@ -1080,6 +1080,7 @@ fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> Pa
       } else {
         if s1.tok == token.LPAREN { parse_type_assertion p x0.expr } else {
           error_expected p s1.pos "selector or type assertion"
+          if s1.tok != token.RBRACE { next p } else { () }
           let sel = Ptr.make (ast.Ident { name_pos = s1.pos, name = "_", obj = Go.nil () })
           conditional_parsed_expr (ast.ExprSelector (Ptr.make (ast.SelectorExpr {
             x = x0.expr,
