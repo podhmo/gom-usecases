@@ -47,6 +47,7 @@ import go "go/token"
 //gom:private fn expr_level_dec (p: Ref ParserState) -> Unit
 //gom:private fn expr_level_inc (p: Ref ParserState) -> Unit
 //gom:private fn expr_level_set (p: Ref ParserState) (level: Int) -> Unit
+//gom:private fn expr_list1_last (xs: ExprList1) -> ast.Expr
 //gom:private fn expr_list1_to_list (xs: ExprList1) -> List ast.Expr
 //gom:private fn extract_name (x: ast.Expr) (force: Bool) -> TypeNameExtraction
 //gom:private fn finish_array_type (p: Ref ParserState) (lbrack: token.Pos) (len: Option ast.Expr) -> ast.Expr
@@ -65,7 +66,6 @@ import go "go/token"
 //gom:private fn is_type_elem (x: ast.Expr) -> Bool
 //gom:private fn is_type_start (tok: token.Token) -> Bool
 //gom:private fn line_for (p: Ref ParserState) (pos: token.Pos) -> Int
-//gom:private fn make_expr (p: Ref ParserState) (stmt_opt: Option ast.Stmt) (want: String) -> Option ast.Expr
 //gom:private fn make_field (names: List (Ptr ast.Ident)) (typ: ast.Expr) -> Ptr ast.Field
 //gom:private fn may_start_expr (tok: token.Token) -> Bool
 //gom:private fn mode_has (mode: Int) (bit: Int) -> Bool
@@ -94,7 +94,7 @@ import go "go/token"
 //gom:private fn parse_case_clause (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ast.Stmt) -> List ast.Stmt
 //gom:private fn parse_chan_type (p: Ref ParserState) -> ast.Expr
-//gom:private fn parse_classic_for_tail (p: Ref ParserState) (first: Option ast.Stmt) -> ForClassicHeader
+//gom:private fn parse_classic_for_tail (p: Ref ParserState) (first: Option SimpleStatement) -> ForClassicHeader
 //gom:private fn parse_comm_clause (p: Ref ParserState) -> ParsedCommClause
 //gom:private fn parse_comm_clause_list_loop (p: Ref ParserState) (acc: List ParsedCommClause) -> List ParsedCommClause
 //gom:private fn parse_decl (p: Ref ParserState) -> ast.Decl
@@ -158,6 +158,7 @@ import go "go/token"
 //gom:private fn parse_simple_start (p: Ref ParserState) -> SimpleStmtStart
 //gom:private fn parse_simple_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_simple_stmt_mode (p: Ref ParserState) (mode: SimpleStmtMode) -> ast.Stmt
+//gom:private fn parse_simple_stmt_mode_tree (p: Ref ParserState) (mode: SimpleStmtMode) -> SimpleStatement
 //gom:private fn parse_slice_tail (p: Ref ParserState) (x: ast.Expr) (lbrack: token.Pos) (low: Option ast.Expr) -> ast.Expr
 //gom:private fn parse_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_stmt_body (p: Ref ParserState) -> ast.Stmt
@@ -208,8 +209,13 @@ import go "go/token"
 //gom:private fn simple_assignment_statement (lhs: ExprList1) (tok_pos: token.Pos) (tok: token.Token) (rhs: ExprList1) -> SimpleStatement
 //gom:private fn simple_mode_allows_label (mode: SimpleStmtMode) -> Bool
 //gom:private fn simple_statement_boundary (stmt: SimpleStatement) -> ast.Stmt
+//gom:private fn simple_statement_end (stmt: SimpleStatement) -> token.Pos
+//gom:private fn simple_statement_expr (p: Ref ParserState) (stmt: SimpleStatement) (want: String) -> ast.Expr
+//gom:private fn simple_statement_expr_opt (p: Ref ParserState) (stmt_opt: Option SimpleStatement) (want: String) -> Option ast.Expr
+//gom:private fn simple_statement_found_name (stmt: SimpleStatement) -> String
+//gom:private fn simple_statement_opt_boundary (stmt_opt: Option SimpleStatement) -> Option ast.Stmt
+//gom:private fn simple_statement_pos (stmt: SimpleStatement) -> token.Pos
 //gom:private fn slice_of_list (xs: List a) -> Go.Slice a
-//gom:private fn stmt_found_name (stmt: ast.Stmt) -> String
 //gom:private fn stmt_is_labeled (stmt: ast.Stmt) -> Bool
 //gom:private fn switch_assign_op_opt (tok: token.Token) -> Option SwitchAssignOp
 //gom:private fn switch_assign_op_token (op: SwitchAssignOp) -> token.Token

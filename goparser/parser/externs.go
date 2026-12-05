@@ -232,6 +232,28 @@ var _ = rt.RegisterADTConstructors(
 
 //line parser/externs.gom:9
 var _ = rt.RegisterADTConstructors(
+	rt.TypeOf[option.Option[simpleStatement]](),
+	rt.ADTConstructor{
+		Name:      "None",
+		Type:      rt.TypeOf[option.Option_None[simpleStatement]](),
+		Construct: func(args ...any) any { return option.Option_None[simpleStatement]{} },
+	},
+	rt.ADTConstructor{
+		Name: "Some",
+		Type: rt.TypeOf[option.Option_Some[simpleStatement]](),
+		Fields: []rt.ADTFieldSchema{
+			{},
+		},
+		Construct: func(args ...any) any {
+			return option.Option_Some[simpleStatement]{
+				V0: args[0].(simpleStatement),
+			}
+		},
+	},
+)
+
+//line parser/externs.gom:9
+var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[switchAssignOp]](),
 	rt.ADTConstructor{
 		Name:      "None",
@@ -313,28 +335,6 @@ var _ = rt.RegisterADTConstructors(
 		Construct: func(args ...any) any {
 			return option.Option_Some[typeSwitchAssertion]{
 				V0: args[0].(typeSwitchAssertion),
-			}
-		},
-	},
-)
-
-//line parser/externs.gom:9
-var _ = rt.RegisterADTConstructors(
-	rt.TypeOf[option.Option[typeSwitchGuard]](),
-	rt.ADTConstructor{
-		Name:      "None",
-		Type:      rt.TypeOf[option.Option_None[typeSwitchGuard]](),
-		Construct: func(args ...any) any { return option.Option_None[typeSwitchGuard]{} },
-	},
-	rt.ADTConstructor{
-		Name: "Some",
-		Type: rt.TypeOf[option.Option_Some[typeSwitchGuard]](),
-		Fields: []rt.ADTFieldSchema{
-			{},
-		},
-		Construct: func(args ...any) any {
-			return option.Option_Some[typeSwitchGuard]{
-				V0: args[0].(typeSwitchGuard),
 			}
 		},
 	},
