@@ -50,6 +50,43 @@ func TestParserOracleUpstreamErrorCorpus(t *testing.T) {
 	}
 }
 
+func TestParserOracleUpstreamGo2Corpus(t *testing.T) {
+	goroot := build.Default.GOROOT
+	if goroot == "" {
+		t.Skip("GOROOT is unavailable")
+	}
+	dir := filepath.Join(goroot, "src", "go", "parser", "testdata")
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		name := entry.Name()
+		if entry.IsDir() || !strings.HasSuffix(name, ".go2") {
+			continue
+		}
+		t.Run(name, func(t *testing.T) {
+			data, err := os.ReadFile(filepath.Join(dir, name))
+			if err != nil {
+				t.Fatal(err)
+			}
+			src := string(data)
+			mode := int64(ParseComments)
+			got, gomErrs, err := parseGomFileMode(src, mode)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want, stdErr := parseStdFileMode(src, mode)
+			if !reflect.DeepEqual(got, want) {
+				t.Fatalf("file mismatch:\ngot  %#v\nwant %#v", got, want)
+			}
+			if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
+				t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
+			}
+		})
+	}
+}
+
 func TestParserOracleRealGoCorpus(t *testing.T) {
 	goroot := build.Default.GOROOT
 	if goroot == "" {
