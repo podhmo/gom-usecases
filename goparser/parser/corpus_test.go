@@ -12,6 +12,44 @@ import (
 	"testing"
 )
 
+func TestParserOracleUpstreamErrorCorpus(t *testing.T) {
+	goroot := build.Default.GOROOT
+	if goroot == "" {
+		t.Skip("GOROOT is unavailable")
+	}
+	names := []string{
+		"commas.src",
+		"issue11377.src",
+		"issue23434.src",
+		"issue3106.src",
+		"issue34946.src",
+		"issue44504.src",
+		"issue64534.src",
+	}
+	for _, name := range names {
+		t.Run(name, func(t *testing.T) {
+			path := filepath.Join(goroot, "src", "go", "parser", "testdata", name)
+			data, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			src := string(data)
+			mode := int64(DeclarationErrors | AllErrors)
+			got, gomErrs, err := parseGomFileMode(src, mode)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want, stdErr := parseStdFileMode(src, mode)
+			if !reflect.DeepEqual(got, want) {
+				t.Fatalf("file mismatch:\ngot  %#v\nwant %#v", got, want)
+			}
+			if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
+				t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
+			}
+		})
+	}
+}
+
 func TestParserOracleRealGoCorpus(t *testing.T) {
 	goroot := build.Default.GOROOT
 	if goroot == "" {

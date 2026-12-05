@@ -1190,27 +1190,39 @@ fn parse_index_list_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.E
 fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
   let lbrack = expect p token.LBRACK
   let s0 = Ref.get p
-  if s0.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack None) } else {
-    let first = parse_rhs p
-    let s1 = Ref.get p
-    if s1.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack (Some first)) } else {
-      if s1.tok == token.COMMA {
-        let indices = parse_index_list_loop p [first]
-        let rbrack = expect p token.RBRACK
-        conditional_parsed_expr (ast.ExprIndexList (Ptr.make (ast.IndexListExpr {
-          x = x,
-          lbrack = lbrack,
-          indices = slice_of_list indices,
-          rbrack = rbrack,
-        })))
-      } else {
-        let rbrack = expect p token.RBRACK
-        conditional_parsed_expr (ast.ExprIndex (Ptr.make (ast.IndexExpr {
-          x = x,
-          lbrack = lbrack,
-          index = first,
-          rbrack = rbrack,
-        })))
+  if s0.tok == token.RBRACK {
+    error_expected p s0.pos "operand"
+    let rbrack = s0.pos
+    next p
+    conditional_parsed_expr (ast.ExprIndex (Ptr.make (ast.IndexExpr {
+      x = x,
+      lbrack = lbrack,
+      index = ast.ExprBad (Ptr.make (ast.BadExpr { from = rbrack, to = rbrack })),
+      rbrack = rbrack,
+    })))
+  } else {
+    if s0.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack None) } else {
+      let first = parse_rhs p
+      let s1 = Ref.get p
+      if s1.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack (Some first)) } else {
+        if s1.tok == token.COMMA {
+          let indices = parse_index_list_loop p [first]
+          let rbrack = expect p token.RBRACK
+          conditional_parsed_expr (ast.ExprIndexList (Ptr.make (ast.IndexListExpr {
+            x = x,
+            lbrack = lbrack,
+            indices = slice_of_list indices,
+            rbrack = rbrack,
+          })))
+        } else {
+          let rbrack = expect p token.RBRACK
+          conditional_parsed_expr (ast.ExprIndex (Ptr.make (ast.IndexExpr {
+            x = x,
+            lbrack = lbrack,
+            index = first,
+            rbrack = rbrack,
+          })))
+        }
       }
     }
   }
