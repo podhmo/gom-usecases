@@ -1519,7 +1519,33 @@ type ParameterListRole =
   | ParameterListParams
   | ParameterListResults
 
-fn parse_parameters (p: Ref ParserState) (role: ParameterListRole) -> Ptr ast.FieldList = {
+// Parameter lists have three parser-level shapes: a parenthesized list, a
+// single unparenthesized result type, or no result list. nil FieldList and
+// NoPos parentheses are Go AST boundary representations, not parser state.
+type ParameterListData = { opening: token.Pos, list: List (Ptr ast.Field), closing: token.Pos }
+
+type ParsedParameterList =
+  | ParameterListAbsent
+  | ParameterListParenthesized ParameterListData
+  | ParameterListSingleType ast.Expr
+
+fn parameter_list_boundary (params: ParsedParameterList) -> Ptr ast.FieldList = match params {
+  ParameterListAbsent -> Go.nil ()
+  ParameterListParenthesized data ->
+    Ptr.make (ast.FieldList {
+      opening = data.opening,
+      list = slice_of_list data.list,
+      closing = data.closing,
+    })
+  ParameterListSingleType typ ->
+    Ptr.make (ast.FieldList {
+      opening = token.NoPos,
+      list = slice_of_list [make_field [] typ],
+      closing = token.NoPos,
+    })
+}
+
+fn parse_parameters (p: Ref ParserState) (role: ParameterListRole) -> ParsedParameterList = {
   let s0 = Ref.get p
   if role == ParameterListParams || s0.tok == token.LPAREN {
     let lparen = expect p token.LPAREN
@@ -1534,22 +1560,15 @@ fn parse_parameters (p: Ref ParserState) (role: ParameterListRole) -> Ptr ast.Fi
         }))
     }
     let rparen = expect p token.RPAREN
-    Ptr.make (ast.FieldList { opening = lparen, list = slice_of_list fields, closing = rparen })
+    ParameterListParenthesized { opening = lparen, list = fields, closing = rparen }
   } else {
-    if is_type_start s0.tok {
-      let typ = parse_type p
-      Ptr.make (ast.FieldList {
-        opening = token.NoPos,
-        list = slice_of_list [make_field [] typ],
-        closing = token.NoPos,
-      })
-    } else { Go.nil () }
+    if is_type_start s0.tok { ParameterListSingleType (parse_type p) } else { ParameterListAbsent }
   }
 }
 
 fn parse_func_type_after_keyword (p: Ref ParserState) (pos: token.Pos) -> Ptr ast.FuncType = {
-  let params = parse_parameters p ParameterListParams
-  let results = parse_parameters p ParameterListResults
+  let params = parameter_list_boundary (parse_parameters p ParameterListParams)
+  let results = parameter_list_boundary (parse_parameters p ParameterListResults)
   Ptr.make (ast.FuncType { func = pos, type_params = Go.nil (), params = params, results = results })
 }
 
@@ -1704,8 +1723,8 @@ fn parse_method_spec (p: Ref ParserState) -> Ptr ast.Field = {
   let ident = parse_ident p
   let s0 = Ref.get p
   if s0.tok == token.LPAREN {
-    let params = parse_parameters p ParameterListParams
-    let results = parse_parameters p ParameterListResults
+    let params = parameter_list_boundary (parse_parameters p ParameterListParams)
+    let results = parameter_list_boundary (parse_parameters p ParameterListResults)
     let typ =
       ast.ExprFuncType (Ptr.make (ast.FuncType {
         func = token.NoPos,
@@ -3257,7 +3276,9 @@ fn parse_func_decl (p: Ref ParserState) -> ast.Decl = {
   let doc = comment_group_ptr ((Ref.get p).lead_comment)
   let pos = expect p token.FUNC
   let s0 = Ref.get p
-  let recv = if s0.tok == token.LPAREN { parse_parameters p ParameterListParams } else { Go.nil () }
+  let recv = if s0.tok == token.LPAREN {
+    parameter_list_boundary (parse_parameters p ParameterListParams)
+  } else { Go.nil () }
   let name = parse_ident p
   let s_tp = Ref.get p
   let type_params = if s_tp.tok == token.LBRACK { parse_type_parameters p } else { Go.nil () }
