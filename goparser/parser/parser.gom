@@ -1220,7 +1220,8 @@ fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
       rbrack = rbrack,
     })))
   } else {
-    if s0.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack None) } else {
+    expr_level_inc p
+    let result = if s0.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack None) } else {
       let first = parse_rhs p
       let s1 = Ref.get p
       if s1.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack (Some first)) } else {
@@ -1244,6 +1245,8 @@ fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
         }
       }
     }
+    expr_level_dec p
+    result
   }
 }
 
@@ -1556,11 +1559,13 @@ fn finish_array_type (p: Ref ParserState) (lbrack: token.Pos) (len: Option ast.E
 
 fn parse_array_type_after_open (p: Ref ParserState) (lbrack: token.Pos) -> ast.Expr = {
   let s0 = Ref.get p
+  expr_level_inc p
   let len = if s0.tok == token.ELLIPSIS {
     let pos = s0.pos
     next p
     Some (ast.ExprEllipsis (Ptr.make (ast.Ellipsis { ellipsis = pos, elt = None })))
   } else { if s0.tok != token.RBRACK { Some (parse_rhs p) } else { None } }
+  expr_level_dec p
   finish_array_type p lbrack len
 }
 
