@@ -382,6 +382,9 @@ head positions as a closed witness rather than parallel Bool/Option fields.
 Interface embedded terms and type-set roots also carry qualified type-instance
 roots through tilde and union parsing before AST lowering. See
 `../docs/sketch/ja/2026-12-05-goparser-root-witnesses.md`.
+If-header missing-condition recovery is now a parser-internal shape, with the
+Go-shaped BadExpr created only at the statement boundary; see
+`../docs/sketch/ja/2026-12-05-goparser-if-header-shape.md`.
 
 ## TODO before calling the experiment complete
 
