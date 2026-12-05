@@ -129,6 +129,14 @@ to the Go-shaped empty `ast.CaseClause.list`. Additional oracle coverage
 compares empty switch `case:` recovery with Go. Detailed fit notes are in
 `../docs/sketch/ja/2026-12-05-goparser-case-clause-modernization.md`.
 
+The value-spec tail modernization distinguishes const/var initializer presence
+as parser-internal alternatives rather than pairing an optional type with an
+empty values list. Initializer expression lists keep the nonempty `ExprList1`
+invariant; only the `ValueSpec` boundary lowers an absent initializer to the
+Go-shaped empty values slice. Additional oracle coverage compares bare const
+specs and missing-type var recovery with Go. Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-value-spec-tail-modernization.md`.
+
 ## Progress toward the full experiment
 
 | Area | State | Notes |
