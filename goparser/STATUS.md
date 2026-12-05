@@ -369,6 +369,11 @@ Type-parameter extraction now uses a compressed parser-internal expression-shape
 witness rather than decoding `ast.Expr`; upstream array-length-vs-type-parameter
 heuristic cases are oracle-covered. See
 `../docs/sketch/ja/2026-12-05-goparser-typeparam-witness.md`.
+The GOROOT `.go2` generic corpus is now oracle-covered as well. That audit fixed
+array-first union constraints, array/type-instance ambiguity after extracted
+type-parameter names, nameless type-set constraint recovery, and array-field
+trailing-comma recovery; `tparams.go2` now reaches the same error-cap bailout
+shape as Go. See `../docs/sketch/ja/2026-12-06-goparser-go2-corpus.md`.
 Composite literal head positions are now parser-internal `Option` positions
 instead of `token.NoPos` sentinels; see
 `../docs/sketch/ja/2026-12-05-goparser-composite-pos-option.md`.
