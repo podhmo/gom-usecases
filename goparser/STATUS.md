@@ -365,6 +365,8 @@ heuristic cases are oracle-covered. See
 Composite literal head positions are now parser-internal `Option` positions
 instead of `token.NoPos` sentinels; see
 `../docs/sketch/ja/2026-12-05-goparser-composite-pos-option.md`.
+Error-recovery sync positions also use `Option` rather than `token.NoPos`; see
+`../docs/sketch/ja/2026-12-05-goparser-sync-pos-option.md`.
 
 ## TODO before calling the experiment complete
 
