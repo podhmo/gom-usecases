@@ -39,6 +39,14 @@ type ChanTypeValue =
 
 `parse_chan_type_annotated` は `ParsedExpr.expr` を返す必要があるため、最終的には依然として eager AST を作る。ただし AST 構築は1箇所の boundary を通り、reassociation algorithm 自体は AST node を組み立てなくなった。leaf の ordinary type はまだ `ast.Expr` なので、完全な lazy tree ではない。
 
+## type assertion boundary
+
+同じ方針で type assertion も `type_assertion_boundary` に寄せた。従来は `parse_type_assertion` が Go AST 用の `typ: Option ast.Expr` と internal 用の `TypeAssertTypeArg` を並行して作っていたが、この2つは同じ情報だった。今は `TypeAssertion` を先に作り、`TypeAssertTypeKeyword` から `type_ = None` を作るのは boundary だけである。
+
+`type_switch_assertion_expr` も同じ boundary を使う。type switch guard は `TypeAssertTypeKeyword` を持つ `TypeAssertion` として lowering されるため、`type_ = None` の構築が複数箇所に散らばらなくなった。
+
+これは full lazy expression tree ではない。`TypeAssertion.x` と concrete type は依然として eager `ast.Expr` だが、root shapeと keyword absence の意味は internal type 側に残り、Go AST の nullable representation は boundary に閉じた。
+
 ## `.gomi` 観測
 
 `ChanTypeValue` は追加時に先に durable `//gom:private type ChanTypeValue` を置いたため、public type declaration 事故は起きなかった。
@@ -52,7 +60,7 @@ so the member returned to the draft public surface
 
 draft public surface には新しい signature の `fn reassoc_recv_result` が出た。修理は exact private claim を新 signature へ更新し、public fn declaration block を除去して `gom info` を再実行する通常手順だった。再実行後は warnings 0。
 
-新しい lowercase helper の `parsed_chan_type_boundary` / `parsed_expr_chan_type_value` は private claim として生成された。ここは現行 toolchain の挙動どおりで、手動で public API を隠す必要はなかった。
+新しい lowercase helper の `parsed_chan_type_boundary` / `parsed_expr_chan_type_value` は private claim として生成された。type assertion側の `type_assertion_boundary` / `type_assertion_type_boundary` も同じである。ここは現行 toolchain の挙動どおりで、手動で public API を隠す必要はなかった。
 
 ## oracle coverage
 
