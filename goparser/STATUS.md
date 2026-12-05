@@ -324,14 +324,17 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 377 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 381 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
 shared array-type-vs-type-instance ambiguity before AST lowering, with field
 tag absence represented as `Option` internally. Function declarations now keep
 receiver, type-parameter, and body presence as `Option` until the boundary,
-avoiding a provisional nil-type-parameter `FuncType` copy.
+avoiding a provisional nil-type-parameter `FuncType` copy. Composite
+literal suffix recognition now carries root-shape and parenthesization witnesses
+instead of unparenthesizing and decoding `ast.Expr`; this also fixed Go's
+`cannot parenthesize type in composite literal` diagnostic gap.
 
 ## TODO before calling the experiment complete
 
