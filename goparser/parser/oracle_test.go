@@ -386,6 +386,8 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 		"package p\nfunc f() { select { case a, b <- x: } }\n",
 		"package p\nfunc f() { select { case a, b, c = <-ch: } }\n",
 		"package p\nfunc f() { select { case a, b: } }\n",
+		"package p\nfunc f() { 1: x() }\n",
+		"package p\nfunc f() { if x: x() { } }\n",
 		"package p\ntype X T[]\n",
 		"package p\ntype X T[int string]\n",
 		"package p\ntype X T[int\nstring]\n",
