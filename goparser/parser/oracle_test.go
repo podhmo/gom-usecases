@@ -205,6 +205,8 @@ func TestParserOraclePackageAndImports(t *testing.T) {
 		"package p\ntype TPStarUnion[P *int | *string] int\n",
 		"package p\ntype TPQualifiedUnion[P pkg.T[int] | ~pkg.U[string]] int\n",
 		"package p\ntype TPTildeInstance[P ~pair[int, string]] int\n",
+		"package p\nfunc _[_ []int | int]() {}\n",
+		"package p\nfunc _[_ int | []int]() {}\n",
 		"package p\ntype Lbrack[T []int] struct { v T }\n",
 		"package p\ntype Arr [N]int\n",
 		"package p\ntype ArrMul [N * M]int\n",

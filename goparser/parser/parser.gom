@@ -1721,6 +1721,18 @@ fn parse_type_or_type_set (p: Ref ParserState) -> ast.Expr = {
   } else { embedded_type_root_boundary root }
 }
 
+fn type_set_tail_type (p: Ref ParserState) (type_sets_ok: Bool) (typ: ast.Expr) -> ast.Expr = {
+  let s = Ref.get p
+  if type_sets_ok && s.tok == token.OR {
+    embedded_elem_boundary ((parse_embedded_elem_tail
+      p
+      (EmbeddedTermType (EmbeddedTypeRootOther typ))))
+  } else { typ }
+}
+
+fn param_regular_type_with_tail (p: Ref ParserState) (type_sets_ok: Bool) (typ: ast.Expr) -> ParamType =
+  ParamRegularType (type_set_tail_type p type_sets_ok typ)
+
 fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> ParamPart = {
   let s = Ref.get p
   if s.tok == token.TILDE {
@@ -1734,20 +1746,27 @@ fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> Par
   }
 }
 
-fn parse_param_decl (p: Ref ParserState) -> Option ParamPart = {
+fn parse_param_decl (p: Ref ParserState) (type_sets_ok: Bool) -> Option ParamPart = {
   let s0 = Ref.get p
   if s0.tok == token.IDENT {
     let name = parse_ident p
     let s1 = Ref.get p
     if s1.tok == token.PERIOD {
       let shape = parse_qualified_ident_shape p (Some name)
-      Some (ParamTypeOnly (ParamRegularType (type_name_shape_boundary shape)))
+      Some (ParamTypeOnly ((param_regular_type_with_tail
+        p
+        type_sets_ok
+        (type_name_shape_boundary shape))))
     } else {
       if s1.tok == token.LBRACK {
         match parse_array_field_or_type_instance p name {
-          ArrayTypeNamed param_name typ -> Some (ParamNamed param_name (ParamRegularType typ))
+          ArrayTypeNamed param_name typ ->
+            Some (ParamNamed param_name (param_regular_type_with_tail p type_sets_ok typ))
           TypeInstanceOnly typ ->
-            Some (ParamTypeOnly (ParamRegularType (type_instance_tree_boundary typ)))
+            Some (ParamTypeOnly ((param_regular_type_with_tail
+              p
+              type_sets_ok
+              (type_instance_tree_boundary typ))))
         }
       } else {
         if s1.tok == token.TILDE {
@@ -1765,7 +1784,9 @@ fn parse_param_decl (p: Ref ParserState) -> Option ParamPart = {
     }
   } else {
     if s0.tok == token.ELLIPSIS { Some (ParamTypeOnly (parse_ellipsis_type p)) } else {
-      if is_type_start s0.tok { Some (ParamTypeOnly (ParamRegularType (parse_type p))) } else {
+      if is_type_start s0.tok {
+        Some (ParamTypeOnly (param_regular_type_with_tail p type_sets_ok (parse_type p)))
+      } else {
         error_expected p s0.pos (quoted_token_string token.RPAREN)
         advance p is_expr_end
         None
@@ -1777,7 +1798,7 @@ fn parse_param_decl (p: Ref ParserState) -> Option ParamPart = {
 fn parse_param_parts_loop (p: Ref ParserState) (closing: token.Token) (acc: List ParamPart) -> List ParamPart = {
   let s0 = Ref.get p
   if s0.tok == closing || s0.tok == token.EOF { List.rev acc } else {
-    let acc2 = match parse_param_decl p {
+    let acc2 = match parse_param_decl p (closing == token.RBRACK) {
       Some part -> [part, ..acc]
       None -> acc
     }
@@ -2003,7 +2024,7 @@ fn parse_param_parts_after_first_loop (p: Ref ParserState) (closing: token.Token
     next p
     let s2 = Ref.get p
     if s2.tok == closing || s2.tok == token.EOF { List.rev acc } else {
-      let acc2 = match parse_param_decl p {
+      let acc2 = match parse_param_decl p (closing == token.RBRACK) {
         Some part -> [part, ..acc]
         None -> acc
       }
