@@ -174,8 +174,6 @@ import go "go/token"
 //gom:private fn parse_select_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_simple_nonassign (p: Ref ParserState) (xs: ExprList1) (mode: SimpleStmtMode) -> SimpleStatement
 //gom:private fn parse_simple_start (p: Ref ParserState) -> SimpleStmtStart
-//gom:private fn parse_simple_stmt (p: Ref ParserState) -> ast.Stmt
-//gom:private fn parse_simple_stmt_mode (p: Ref ParserState) (mode: SimpleStmtMode) -> ast.Stmt
 //gom:private fn parse_simple_stmt_mode_tree (p: Ref ParserState) (mode: SimpleStmtMode) -> SimpleStatement
 //gom:private fn parse_slice_tail (p: Ref ParserState) (x: ast.Expr) (lbrack: token.Pos) (low: Option ast.Expr) -> ast.Expr
 //gom:private fn parse_stmt (p: Ref ParserState) -> ast.Stmt
@@ -237,7 +235,6 @@ import go "go/token"
 //gom:private fn simple_statement_opt_boundary (stmt_opt: Option SimpleStatement) -> Option ast.Stmt
 //gom:private fn simple_statement_pos (stmt: SimpleStatement) -> token.Pos
 //gom:private fn slice_of_list (xs: List a) -> Go.Slice a
-//gom:private fn stmt_is_labeled (stmt: ast.Stmt) -> Bool
 //gom:private fn struct_field_boundary (field: ParsedStructField) -> Ptr ast.Field
 //gom:private fn switch_assign_op_opt (tok: token.Token) -> Option SwitchAssignOp
 //gom:private fn switch_assign_op_token (op: SwitchAssignOp) -> token.Token
