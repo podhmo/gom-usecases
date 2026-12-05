@@ -1934,6 +1934,57 @@ fn simple_statement_boundary (stmt: SimpleStatement) -> ast.Stmt = match stmt {
     ast.StmtBad (Ptr.make (ast.BadStmt { from = ast.expr_pos bad.x, to = bad.colon + 1 }))
 }
 
+fn simple_statement_opt_boundary (stmt_opt: Option SimpleStatement) -> Option ast.Stmt = match stmt_opt {
+  Some stmt -> Some (simple_statement_boundary stmt)
+  None -> None
+}
+
+fn expr_list1_last (xs: ExprList1) -> ast.Expr = match List.last xs.rest {
+  Some last -> last.expr
+  None -> xs.first.expr
+}
+
+fn simple_statement_pos (stmt: SimpleStatement) -> token.Pos = match stmt {
+  SimpleExpression x -> ast.expr_pos x
+  SimpleAssignment assignment -> ast.expr_pos assignment.lhs.first.expr
+  SimpleSend send_stmt -> ast.expr_pos send_stmt.chan
+  SimpleIncDec incdec -> ast.expr_pos incdec.x
+  SimpleLabeled labeled -> ast.expr_pos (ast.ExprIdent labeled.label)
+  SimpleBadLabel bad -> ast.expr_pos bad.x
+}
+
+fn simple_statement_end (stmt: SimpleStatement) -> token.Pos = match stmt {
+  SimpleExpression x -> ast.expr_end x
+  SimpleAssignment assignment -> ast.expr_end (expr_list1_last assignment.rhs)
+  SimpleSend send_stmt -> ast.expr_end send_stmt.value
+  SimpleIncDec incdec -> incdec.tok_pos + 2
+  SimpleLabeled labeled -> ast.stmt_end labeled.stmt
+  SimpleBadLabel bad -> bad.colon + 1
+}
+
+fn simple_statement_found_name (stmt: SimpleStatement) -> String = match stmt {
+  SimpleAssignment _ -> "assignment"
+  _ -> "simple statement"
+}
+
+fn simple_statement_expr (p: Ref ParserState) (stmt: SimpleStatement) (want: String) -> ast.Expr = match stmt {
+  SimpleExpression x -> x
+  _ -> {
+    let pos = simple_statement_pos stmt
+    let end = simple_statement_end stmt
+    ignore (add_error
+      p
+      pos
+      "expected ${want}, found ${simple_statement_found_name stmt} (missing parentheses around composite literal?)")
+    ast.ExprBad (Ptr.make (ast.BadExpr { from = pos, to = end }))
+  }
+}
+
+fn simple_statement_expr_opt (p: Ref ParserState) (stmt_opt: Option SimpleStatement) (want: String) -> Option ast.Expr = match stmt_opt {
+  Some stmt -> Some (simple_statement_expr p stmt want)
+  None -> None
+}
+
 fn simple_assignment_statement (lhs: ExprList1) (tok_pos: token.Pos) (tok: token.Token) (rhs: ExprList1) -> SimpleStatement =
   SimpleAssignment { lhs = lhs, tok_pos = tok_pos, tok = tok, rhs = rhs }
 
@@ -2005,14 +2056,16 @@ fn parse_simple_start (p: Ref ParserState) -> SimpleStmtStart = {
   } else { SimpleNonassignStart xs }
 }
 
-fn parse_simple_stmt_mode (p: Ref ParserState) (mode: SimpleStmtMode) -> ast.Stmt = {
+fn parse_simple_stmt_mode_tree (p: Ref ParserState) (mode: SimpleStmtMode) -> SimpleStatement = {
   let start = parse_simple_start p
   match start {
-    SimpleAssignStart xs tok_pos tok ->
-      simple_statement_boundary (parse_plain_assign_rhs p xs tok_pos tok)
-    SimpleNonassignStart xs -> simple_statement_boundary (parse_simple_nonassign p xs mode)
+    SimpleAssignStart xs tok_pos tok -> parse_plain_assign_rhs p xs tok_pos tok
+    SimpleNonassignStart xs -> parse_simple_nonassign p xs mode
   }
 }
+
+fn parse_simple_stmt_mode (p: Ref ParserState) (mode: SimpleStmtMode) -> ast.Stmt =
+  simple_statement_boundary (parse_simple_stmt_mode_tree p mode)
 
 fn parse_range_or_simple (p: Ref ParserState) -> RangeOrSimple = {
   let start = parse_simple_start p
@@ -2046,27 +2099,6 @@ fn stmt_is_labeled (stmt: ast.Stmt) -> Bool = match stmt {
   _ -> false
 }
 
-fn stmt_found_name (stmt: ast.Stmt) -> String = match stmt {
-  ast.StmtAssign _ -> "assignment"
-  _ -> "simple statement"
-}
-
-fn make_expr (p: Ref ParserState) (stmt_opt: Option ast.Stmt) (want: String) -> Option ast.Expr = match stmt_opt {
-  None -> None
-  Some stmt -> match stmt {
-    ast.StmtExprStmt expr_stmt -> Some ((Ptr.get expr_stmt).x)
-    _ -> {
-      let pos = ast.stmt_pos stmt
-      let end = ast.stmt_end stmt
-      ignore (add_error
-        p
-        pos
-        "expected ${want}, found ${stmt_found_name stmt} (missing parentheses around composite literal?)")
-      Some (ast.ExprBad (Ptr.make (ast.BadExpr { from = pos, to = end })))
-    }
-  }
-}
-
 // IfSemicolon keeps the explicit-or-inserted semicolon token together with
 // its spelling. The parser needs both only when a missing condition has to be
 // diagnosed, so absence is represented as Option instead of NoPos/empty-string
@@ -2074,8 +2106,8 @@ fn make_expr (p: Ref ParserState) (stmt_opt: Option ast.Stmt) (want: String) -> 
 type IfSemicolon = { pos: token.Pos, lit: String }
 
 type IfHeaderParts = {
-  init: Option ast.Stmt,
-  cond_stmt: Option ast.Stmt,
+  init: Option SimpleStatement,
+  cond_stmt: Option SimpleStatement,
   semicolon: Option IfSemicolon,
 }
 
@@ -2094,7 +2126,7 @@ fn parse_if_header (p: Ref ParserState) -> (Option ast.Stmt, ast.Expr) = {
         let after_var = Ref.get p
         add_error p after_var.pos "var declaration not allowed in if initializer"
       } else { () }
-      Some (parse_simple_stmt_mode p SimpleBasic)
+      Some (parse_simple_stmt_mode_tree p SimpleBasic)
     } else { None }
     let s1 = Ref.get p
     let parts = if s1.tok != token.LBRACE {
@@ -2103,14 +2135,15 @@ fn parse_if_header (p: Ref ParserState) -> (Option ast.Stmt, ast.Expr) = {
         Some (IfSemicolon { pos = s1.pos, lit = s1.lit })
       } else { ignore expect p token.SEMICOLON; None }
       let s2 = Ref.get p
-      let cond = if s2.tok != token.LBRACE { Some (parse_simple_stmt_mode p SimpleBasic) } else {
+      let cond = if s2.tok != token.LBRACE { Some (parse_simple_stmt_mode_tree p SimpleBasic) } else {
         None
       }
       IfHeaderParts { init = init0, cond_stmt = cond, semicolon = semicolon }
     } else { IfHeaderParts { init = None, cond_stmt = init0, semicolon = None } }
     expr_level_set p prev_level
-    match make_expr p parts.cond_stmt "boolean expression" {
-      Some cond -> (parts.init, cond)
+    let init = simple_statement_opt_boundary parts.init
+    match simple_statement_expr_opt p parts.cond_stmt "boolean expression" {
+      Some cond -> (init, cond)
       None -> {
         match parts.semicolon {
           Some semi -> if semi.lit == "\n" {
@@ -2119,7 +2152,7 @@ fn parse_if_header (p: Ref ParserState) -> (Option ast.Stmt, ast.Expr) = {
           None -> ()
         }
         let s = Ref.get p
-        (parts.init, ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s.pos })))
+        (init, ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s.pos })))
       }
     }
   }
@@ -2196,23 +2229,27 @@ fn range_assignment_boundary (assignment: Option RangeAssignment) -> (token.Pos,
 // A for header is either the special range form or the classic three-part
 // form. Keeping those alternatives explicit avoids threading a separate
 // boolean next to three mutable statement slots.
-type ForClassicHeader = { init: Option ast.Stmt, cond: Option ast.Stmt, post: Option ast.Stmt }
+type ForClassicHeader = {
+  init: Option SimpleStatement,
+  cond: Option SimpleStatement,
+  post: Option SimpleStatement,
+}
 
 type ForHeader =
   | ForClassic ForClassicHeader
   | ForRange RangeClause
 
-fn parse_classic_for_tail (p: Ref ParserState) (first: Option ast.Stmt) -> ForClassicHeader = {
+fn parse_classic_for_tail (p: Ref ParserState) (first: Option SimpleStatement) -> ForClassicHeader = {
   let s = Ref.get p
   if s.tok == token.SEMICOLON {
     next p
     let s_cond = Ref.get p
-    let cond = if s_cond.tok != token.SEMICOLON { Some (parse_simple_stmt_mode p SimpleBasic) } else {
+    let cond = if s_cond.tok != token.SEMICOLON { Some (parse_simple_stmt_mode_tree p SimpleBasic) } else {
       None
     }
     ignore expect_semi p
     let s_post = Ref.get p
-    let post = if s_post.tok != token.LBRACE { Some (parse_simple_stmt_mode p SimpleBasic) } else {
+    let post = if s_post.tok != token.LBRACE { Some (parse_simple_stmt_mode_tree p SimpleBasic) } else {
       None
     }
     { init = first, cond = cond, post = post }
@@ -2234,8 +2271,7 @@ fn parse_for_header (p: Ref ParserState) -> ForHeader = {
       } else {
         match parse_range_or_simple p {
           ParsedRangeClause clause -> ForRange clause
-          ParsedSimpleStmt stmt ->
-            ForClassic (parse_classic_for_tail p (Some (simple_statement_boundary stmt)))
+          ParsedSimpleStmt stmt -> ForClassic (parse_classic_for_tail p (Some stmt))
         }
       }
     } else { ForClassic (parse_classic_for_tail p None) }
@@ -2273,9 +2309,9 @@ fn parse_for_stmt (p: Ref ParserState) -> ast.Stmt = {
     ForClassic classic ->
       ast.StmtFor (Ptr.make (ast.ForStmt {
         for_ = pos,
-        init = classic.init,
-        cond = make_expr p classic.cond "boolean or range expression",
-        post = classic.post,
+        init = simple_statement_opt_boundary classic.init,
+        cond = simple_statement_expr_opt p classic.cond "boolean or range expression",
+        post = simple_statement_opt_boundary classic.post,
         body = body,
       }))
   }
@@ -2473,33 +2509,30 @@ fn parse_switch_stmt (p: Ref ParserState) -> ast.Stmt = {
   ignore expect_semi p
   let body =
     Ptr.make (ast.BlockStmt { lbrace = lbrace, list = slice_of_list clauses, rbrace = rbrace })
-  let type_guard = match header.guard {
+  match header.guard {
     Some simple -> match simple {
-      SwitchTypeGuardStmt guard -> Some guard
-      SwitchPlainStmt _ -> None
+      SwitchTypeGuardStmt guard ->
+        ast.StmtTypeSwitch (Ptr.make (ast.TypeSwitchStmt {
+          switch = pos,
+          init = header.init,
+          assign = type_switch_guard_stmt guard,
+          body = body,
+        }))
+      SwitchPlainStmt stmt ->
+        ast.StmtSwitch (Ptr.make (ast.SwitchStmt {
+          switch = pos,
+          init = header.init,
+          tag = Some (simple_statement_expr p stmt "switch expression"),
+          body = body,
+        }))
     }
-    None -> None
-  }
-  match type_guard {
-    Some guard ->
-      ast.StmtTypeSwitch (Ptr.make (ast.TypeSwitchStmt {
-        switch = pos,
-        init = header.init,
-        assign = type_switch_guard_stmt guard,
-        body = body,
-      }))
-    None -> {
-      let tag_stmt = match header.guard {
-        Some simple -> Some (switch_simple_stmt simple)
-        None -> None
-      }
+    None ->
       ast.StmtSwitch (Ptr.make (ast.SwitchStmt {
         switch = pos,
         init = header.init,
-        tag = make_expr p tag_stmt "switch expression",
+        tag = None,
         body = body,
       }))
-    }
   }
 }
 
