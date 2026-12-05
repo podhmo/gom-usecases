@@ -639,6 +639,55 @@ func TestParserErrorCapping(t *testing.T) {
 	}
 }
 
+func splitDepthFormat(x string) (pre, mid, post string) {
+	start, end := strings.Index(x, "«"), strings.LastIndex(x, "»")
+	if start < 0 || end < 0 {
+		return x, "", ""
+	}
+	return x[:start], x[start+len("«") : end], x[end+len("»"):]
+}
+
+func expandDepthFormat(format string, n int) string {
+	pre, mid, post := splitDepthFormat(format)
+	if strings.Contains(mid, "«") {
+		left, base, right := splitDepthFormat(mid)
+		mid = strings.Repeat(left, n) + base + strings.Repeat(right, n)
+	} else {
+		mid = strings.Repeat(mid, n)
+	}
+	return pre + mid + post
+}
+
+func compareParserDepthFile(t *testing.T, input string) {
+	t.Helper()
+	got, gomErrs, err := parseGomFileMode(input, ParseComments)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, stdErr := parseStdFileMode(input, ParseComments)
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("depth file mismatch:\ngot  %#v\nwant %#v", got, want)
+	}
+	if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
+		t.Fatalf("depth error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
+	}
+}
+
+func TestParserDepthArrayOracle(t *testing.T) {
+	format := "package main; var x «[1]»int"
+	for _, tc := range []struct {
+		name string
+		n    int
+	}{
+		{"small", 100001 - 10},
+		{"big", 100001},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
+		})
+	}
+}
+
 func TestParserNestingLimit(t *testing.T) {
 	parenExpr := func(n int) string {
 		return strings.Repeat("(", n) + "0" + strings.Repeat(")", n)
