@@ -3228,35 +3228,51 @@ fn parse_import_spec_list_loop (p: Ref ParserState) (acc: List ast.Spec) -> List
   }
 }
 
+// Generic declarations are either a parenthesized declaration group or a
+// single spec. The single-spec form has no parentheses in the source; NoPos
+// parentheses belong only to the Go AST boundary.
+type GenDeclGroupData = { lparen: token.Pos, specs: List ast.Spec, rparen: token.Pos }
+
+type GenDeclShape =
+  | GenDeclGroup GenDeclGroupData
+  | GenDeclSingle ast.Spec
+
+type ParsedGenDecl = {
+  doc: Ptr ast.CommentGroup,
+  tok_pos: token.Pos,
+  tok: token.Token,
+  shape: GenDeclShape,
+}
+
+fn gen_decl_boundary (decl: ParsedGenDecl) -> ast.Decl = {
+  let positions = match decl.shape {
+    GenDeclGroup group -> (group.lparen, group.specs, group.rparen)
+    GenDeclSingle spec -> (token.NoPos, [spec], token.NoPos)
+  }
+  let (lparen, specs, rparen) = positions
+  ast.DeclGen (Ptr.make (ast.GenDecl {
+    doc = decl.doc,
+    tok_pos = decl.tok_pos,
+    tok = decl.tok,
+    lparen = lparen,
+    specs = slice_of_list specs,
+    rparen = rparen,
+  }))
+}
+
 fn parse_gen_import (p: Ref ParserState) -> ast.Decl = {
   let doc = comment_group_ptr ((Ref.get p).lead_comment)
   let pos = expect p token.IMPORT
   let s0 = Ref.get p
-  if s0.tok == token.LPAREN {
+  let shape = if s0.tok == token.LPAREN {
     let lparen = s0.pos
     next p
     let specs = parse_import_spec_list_loop p []
     let rparen = expect p token.RPAREN
     ignore expect_semi p
-    ast.DeclGen (Ptr.make (ast.GenDecl {
-      doc = doc,
-      tok_pos = pos,
-      tok = token.IMPORT,
-      lparen = lparen,
-      specs = slice_of_list specs,
-      rparen = rparen,
-    }))
-  } else {
-    let spec = parse_import_spec p (Go.nil ())
-    ast.DeclGen (Ptr.make (ast.GenDecl {
-      doc = doc,
-      tok_pos = pos,
-      tok = token.IMPORT,
-      lparen = token.NoPos,
-      specs = slice_of_list [spec],
-      rparen = token.NoPos,
-    }))
-  }
+    GenDeclGroup { lparen = lparen, specs = specs, rparen = rparen }
+  } else { GenDeclSingle (parse_import_spec p (Go.nil ())) }
+  gen_decl_boundary { doc = doc, tok_pos = pos, tok = token.IMPORT, shape = shape }
 }
 
 fn parse_value_spec_list_loop (p: Ref ParserState) (keyword: token.Token) (acc: List ast.Spec) -> List ast.Spec = {
@@ -3273,31 +3289,15 @@ fn parse_gen_value (p: Ref ParserState) (keyword: token.Token) -> ast.Decl = {
   let doc = comment_group_ptr ((Ref.get p).lead_comment)
   let pos = expect p keyword
   let s0 = Ref.get p
-  if s0.tok == token.LPAREN {
+  let shape = if s0.tok == token.LPAREN {
     let lparen = s0.pos
     next p
     let specs = parse_value_spec_list_loop p keyword []
     let rparen = expect p token.RPAREN
     ignore expect_semi p
-    ast.DeclGen (Ptr.make (ast.GenDecl {
-      doc = doc,
-      tok_pos = pos,
-      tok = keyword,
-      lparen = lparen,
-      specs = slice_of_list specs,
-      rparen = rparen,
-    }))
-  } else {
-    let spec = parse_value_spec p (Go.nil ()) keyword
-    ast.DeclGen (Ptr.make (ast.GenDecl {
-      doc = doc,
-      tok_pos = pos,
-      tok = keyword,
-      lparen = token.NoPos,
-      specs = slice_of_list [spec],
-      rparen = token.NoPos,
-    }))
-  }
+    GenDeclGroup { lparen = lparen, specs = specs, rparen = rparen }
+  } else { GenDeclSingle (parse_value_spec p (Go.nil ()) keyword) }
+  gen_decl_boundary { doc = doc, tok_pos = pos, tok = keyword, shape = shape }
 }
 
 fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ast.Expr = {
@@ -3474,31 +3474,15 @@ fn parse_gen_type (p: Ref ParserState) -> ast.Decl = {
   let doc = comment_group_ptr ((Ref.get p).lead_comment)
   let pos = expect p token.TYPE
   let s0 = Ref.get p
-  if s0.tok == token.LPAREN {
+  let shape = if s0.tok == token.LPAREN {
     let lparen = s0.pos
     next p
     let specs = parse_type_spec_list_loop p []
     let rparen = expect p token.RPAREN
     ignore expect_semi p
-    ast.DeclGen (Ptr.make (ast.GenDecl {
-      doc = doc,
-      tok_pos = pos,
-      tok = token.TYPE,
-      lparen = lparen,
-      specs = slice_of_list specs,
-      rparen = rparen,
-    }))
-  } else {
-    let spec = parse_type_spec p (Go.nil ())
-    ast.DeclGen (Ptr.make (ast.GenDecl {
-      doc = doc,
-      tok_pos = pos,
-      tok = token.TYPE,
-      lparen = token.NoPos,
-      specs = slice_of_list [spec],
-      rparen = token.NoPos,
-    }))
-  }
+    GenDeclGroup { lparen = lparen, specs = specs, rparen = rparen }
+  } else { GenDeclSingle (parse_type_spec p (Go.nil ())) }
+  gen_decl_boundary { doc = doc, tok_pos = pos, tok = token.TYPE, shape = shape }
 }
 
 // Function declarations have optional receiver, type-parameter, and body

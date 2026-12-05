@@ -61,6 +61,7 @@ import go "go/token"
 //gom:private fn first_expr_report (p: Ref ParserState) (xs: List ast.Expr) -> ast.Expr
 //gom:private fn first_two_exprs_report (p: Ref ParserState) (xs: List ast.Expr) -> List ast.Expr
 //gom:private fn func_decl_boundary (decl: ParsedFuncDecl) -> ast.Decl
+//gom:private fn gen_decl_boundary (decl: ParsedGenDecl) -> ast.Decl
 //gom:private fn go_build_version (lit: String) -> String
 //gom:private fn group_named_params_loop (parts: List NamedParam) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
 //gom:private fn import_name_boundary (name: ParsedImportName) -> Ptr ast.Ident
@@ -275,6 +276,8 @@ import go "go/token"
 //gom:private type ExprList1
 //gom:private type ForClassicHeader
 //gom:private type ForHeader
+//gom:private type GenDeclGroupData
+//gom:private type GenDeclShape
 //gom:private type IfHeaderParts
 //gom:private type IfSemicolon
 //gom:private type ImportLocalName
@@ -290,6 +293,7 @@ import go "go/token"
 //gom:private type ParsedCommClause
 //gom:private type ParsedExpr
 //gom:private type ParsedFuncDecl
+//gom:private type ParsedGenDecl
 //gom:private type ParsedImportName
 //gom:private type ParsedImportPath
 //gom:private type ParsedInterfaceField

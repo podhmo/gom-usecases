@@ -340,8 +340,10 @@ fields now separate method specs from embedded type elements before creating
 Go-shaped `ast.Field`; this also fixed union tails after identifier-starting
 embedded types in a separate behavior commit; the same interface work also
 restored the `interface method must have no type parameters` diagnostic.
+Generic declarations now distinguish parenthesized groups from single specs
+before the Go-shaped `ast.GenDecl` boundary creates `NoPos` parentheses.
 Detailed fit notes are in
-`../docs/sketch/ja/2026-12-05-goparser-interface-field-modernization.md`.
+`../docs/sketch/ja/2026-12-05-goparser-gen-decl-modernization.md`.
 
 ## TODO before calling the experiment complete
 
