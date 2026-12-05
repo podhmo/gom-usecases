@@ -1987,8 +1987,7 @@ fn parse_parameter_list (p: Ref ParserState) (closing: token.Token) (policy: Ell
 }
 
 fn parse_param_parts_after_first_loop (p: Ref ParserState) (closing: token.Token) (acc: List ParamPart) -> List ParamPart = {
-  let s = Ref.get p
-  if s.tok == token.COMMA {
+  if at_comma p "parameter list" closing {
     next p
     let s2 = Ref.get p
     if s2.tok == closing || s2.tok == token.EOF { List.rev acc } else {
