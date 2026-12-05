@@ -102,6 +102,7 @@ import go "go/token"
 //gom:private fn params_to_fields (p: Ref ParserState) (closing: token.Token) (policy: EllipsisPolicy) (pos0: token.Pos) (parts: List ParamPart) -> List (Ptr ast.Field)
 //gom:private fn parenthesized_composite_head (witness: CompositeHeadWitness) (pos: token.Pos) -> CompositeHeadWitness
 //gom:private fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr
+//gom:private fn parenthesized_root_witness (witness: ExprRootWitness) -> ExprRootWitness
 //gom:private fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
 //gom:private fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident) -> ArrayTypeInstanceShape
 //gom:private fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ParsedExpr
@@ -217,7 +218,12 @@ import go "go/token"
 //gom:private fn parse_value_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (keyword: token.Token) -> ast.Spec
 //gom:private fn parse_value_spec_list_loop (p: Ref ParserState) (keyword: token.Token) (acc: List ast.Spec) -> List ast.Spec
 //gom:private fn parse_value_tail (p: Ref ParserState) (keyword: token.Token) -> ValueSpecTail
+//gom:private fn parsed_expr_bad_unparen (x: ParsedExpr) -> Bool
+//gom:private fn parsed_expr_call_opt (x: ParsedExpr) -> Option CallWitness
+//gom:private fn parsed_expr_chan_type_opt (x: ParsedExpr) -> Option (Ptr ParsedChanType)
+//gom:private fn parsed_expr_ident_opt (x: ParsedExpr) -> Option (Ptr ast.Ident)
 //gom:private fn parsed_expr_shape (x: ast.Expr) (head: CompositeLitHead) (shape: TypeParamShape) -> ParsedExpr
+//gom:private fn parsed_expr_type_assertion_opt (x: ParsedExpr) -> Option TypeAssertion
 //gom:private fn parsed_expr_values (xs: List ParsedExpr) -> List ast.Expr
 //gom:private fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr
 //gom:private fn parser_errors (s: ParserState) -> List ParseError
@@ -297,6 +303,7 @@ import go "go/token"
 //gom:private type EmbeddedTypeRoot
 //gom:private type EmbeddedUnionData
 //gom:private type ExprList1
+//gom:private type ExprRootWitness
 //gom:private type ForClassicHeader
 //gom:private type ForHeader
 //gom:private type GenDeclGroupData

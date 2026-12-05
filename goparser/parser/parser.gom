@@ -677,30 +677,30 @@ fn type_param_shape_type_elem (shape: TypeParamShape) -> Bool = match shape {
   TypeShapeOther type_elem -> type_elem
 }
 
-// type_assertion is Some only when expr itself is the corresponding root
-// TypeAssertExpr. Any enclosing unary, binary, selector, call, index, or
-// parenthesized expression clears the witness. chan_type follows the same
-// root-only rule, since parentheses or unary operators make the AST node no
-// longer a channel type root.
+// Root witnesses are mutually exclusive even though several consumers need
+// different root facts. Any enclosing unary, binary, selector, call, index,
+// or parenthesized expression clears type assertion and channel witnesses;
+// parentheses preserve only the parenthesized-call and bad-expression facts
+// needed by go/defer recovery.
+type ExprRootWitness =
+  | ExprRootNone
+  | ExprRootTypeAssertion TypeAssertion
+  | ExprRootChanType (Ptr ParsedChanType)
+  | ExprRootCall CallWitness
+  | ExprRootIdent (Ptr ast.Ident)
+  | ExprRootBadUnparen
+
 type ParsedExpr = {
   expr: ast.Expr,
-  type_assertion: Option TypeAssertion,
+  root_witness: ExprRootWitness,
   composite_head: CompositeHeadWitness,
-  chan_type: Option (Ptr ParsedChanType),
-  call: Option CallWitness,
-  ident: Option (Ptr ast.Ident),
-  bad_unparen: Bool,
   type_param_shape: TypeParamShape,
 }
 
 fn parsed_expr_shape (x: ast.Expr) (head: CompositeLitHead) (shape: TypeParamShape) -> ParsedExpr = {
   expr = x,
-  type_assertion = None,
+  root_witness = ExprRootNone,
   composite_head = CompositeHeadUnparenthesized head,
-  chan_type = None,
-  call = None,
-  ident = None,
-  bad_unparen = false,
   type_param_shape = shape,
 }
 
@@ -710,23 +710,25 @@ fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr =
 fn type_elem_parsed_expr (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr =
   parsed_expr_shape x head (TypeShapeOther true)
 
+fn parenthesized_root_witness (witness: ExprRootWitness) -> ExprRootWitness = match witness {
+  ExprRootCall call ->
+    ExprRootCall (match call {
+      CallRoot data -> CallParenthesized data
+      CallParenthesized data -> CallParenthesized data
+    })
+  ExprRootBadUnparen -> ExprRootBadUnparen
+  ExprRootNone -> ExprRootNone
+  ExprRootTypeAssertion _ -> ExprRootNone
+  ExprRootChanType _ -> ExprRootNone
+  ExprRootIdent _ -> ExprRootNone
+}
+
 fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
   let head = parenthesized_composite_head inner.composite_head (ast.expr_pos inner.expr)
   {
     expr = x,
-    type_assertion = None,
+    root_witness = parenthesized_root_witness inner.root_witness,
     composite_head = head,
-    chan_type = None,
-    call = match inner.call {
-      Some witness ->
-        Some (match witness {
-          CallRoot call -> CallParenthesized call
-          CallParenthesized call -> CallParenthesized call
-        })
-      None -> None
-    },
-    ident = None,
-    bad_unparen = inner.bad_unparen,
     type_param_shape = TypeShapeOther (type_param_shape_type_elem inner.type_param_shape),
   }
 }
@@ -735,23 +737,15 @@ fn plain_parsed_expr (x: ast.Expr) -> ParsedExpr = parsed_expr_with_head x Compo
 
 fn bad_parsed_expr (x: ast.Expr) -> ParsedExpr = {
   expr = x,
-  type_assertion = None,
+  root_witness = ExprRootBadUnparen,
   composite_head = CompositeHeadUnparenthesized CompositeHeadOther,
-  chan_type = None,
-  call = None,
-  ident = None,
-  bad_unparen = true,
   type_param_shape = TypeShapeOther false,
 }
 
 fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr = {
   expr = ast.ExprIdent ident,
-  type_assertion = None,
+  root_witness = ExprRootIdent ident,
   composite_head = CompositeHeadUnparenthesized CompositeHeadConditional,
-  chan_type = None,
-  call = None,
-  ident = Some ident,
-  bad_unparen = false,
   type_param_shape = TypeShapeIdent ident,
 }
 
@@ -762,24 +756,41 @@ fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr = type_elem_parsed_expr x C
 
 fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
   expr = x,
-  type_assertion = None,
+  root_witness = ExprRootChanType (Ptr.make chan_type),
   composite_head = CompositeHeadUnparenthesized CompositeHeadOther,
-  chan_type = Some (Ptr.make chan_type),
-  call = None,
-  ident = None,
-  bad_unparen = false,
   type_param_shape = TypeShapeOther true,
 }
 
 fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) (shape: TypeParamShape) -> ParsedExpr = {
   expr = x,
-  type_assertion = None,
+  root_witness = ExprRootCall (CallRoot call),
   composite_head = CompositeHeadUnparenthesized CompositeHeadOther,
-  chan_type = None,
-  call = Some (CallRoot call),
-  ident = None,
-  bad_unparen = false,
   type_param_shape = shape,
+}
+
+fn parsed_expr_type_assertion_opt (x: ParsedExpr) -> Option TypeAssertion = match x.root_witness {
+  ExprRootTypeAssertion assertion -> Some assertion
+  _ -> None
+}
+
+fn parsed_expr_chan_type_opt (x: ParsedExpr) -> Option (Ptr ParsedChanType) = match x.root_witness {
+  ExprRootChanType chan_type -> Some chan_type
+  _ -> None
+}
+
+fn parsed_expr_call_opt (x: ParsedExpr) -> Option CallWitness = match x.root_witness {
+  ExprRootCall witness -> Some witness
+  _ -> None
+}
+
+fn parsed_expr_ident_opt (x: ParsedExpr) -> Option (Ptr ast.Ident) = match x.root_witness {
+  ExprRootIdent ident -> Some ident
+  _ -> None
+}
+
+fn parsed_expr_bad_unparen (x: ParsedExpr) -> Bool = match x.root_witness {
+  ExprRootBadUnparen -> true
+  _ -> false
 }
 
 fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
@@ -868,7 +879,7 @@ fn parse_unary_expr_body (p: Ref ParserState) -> ParsedExpr = {
     let arrow = s.pos
     next p
     let x = parse_unary_expr p
-    match x.chan_type {
+    match parsed_expr_chan_type_opt x {
       Some chan_ptr -> {
         let result = reassoc_chan_tree p (Ptr.get chan_ptr) arrow
         match result.end {
@@ -1045,12 +1056,13 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     }))
   {
     expr = expr,
-    type_assertion = Some { x = x, lparen = lparen, type_arg = type_arg, rparen = rparen },
+    root_witness = ExprRootTypeAssertion {
+      x = x,
+      lparen = lparen,
+      type_arg = type_arg,
+      rparen = rparen,
+    },
     composite_head = CompositeHeadUnparenthesized CompositeHeadOther,
-    chan_type = None,
-    call = None,
-    ident = None,
-    bad_unparen = false,
     type_param_shape = TypeShapeOther false,
   }
 }
@@ -1198,7 +1210,7 @@ fn parse_call_or_conversion_annotated (p: Ref ParserState) (fun: ParsedExpr) -> 
     }
   let shape =
     TypeShapeCall {
-      fun_ident = fun.ident,
+      fun_ident = parsed_expr_ident_opt fun,
       lparen = lparen,
       args = arg_nodes |> List.map make_type_param_call_arg,
       ellipsis = ellipsis,
@@ -1496,7 +1508,7 @@ fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
           begin = pos,
           arrow = arrow,
           value = value.expr,
-          value_chan = value.chan_type,
+          value_chan = parsed_expr_chan_type_opt value,
         }))
     } else {
       let value = parse_type_annotated p
@@ -1509,7 +1521,11 @@ fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
         }))
       (chan_parsed_expr
         expr
-        (ParsedChanBoth { begin = pos, value = value.expr, value_chan = value.chan_type }))
+        (ParsedChanBoth {
+          begin = pos,
+          value = value.expr,
+          value_chan = parsed_expr_chan_type_opt value,
+        }))
     }
   } else {
     let arrow = expect p token.ARROW
@@ -1528,7 +1544,7 @@ fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
         begin = pos,
         arrow = arrow,
         value = value.expr,
-        value_chan = value.chan_type,
+        value_chan = parsed_expr_chan_type_opt value,
       }))
   }
 }
@@ -2263,7 +2279,7 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
         let x = parse_expr_node_annotated p
         expr_level_dec p
         let s1 = Ref.get p
-        match x.ident {
+        match parsed_expr_ident_opt x {
           Some name0 -> if s1.tok != token.COMMA && s1.tok != token.RBRACK {
             ignore parse_type_parameters_after_first p lbrack name0
             add_error p lbrack "interface method must have no type parameters"
@@ -2661,7 +2677,7 @@ fn parse_simple_nonassign (p: Ref ParserState) (xs: ExprList1) (mode: SimpleStmt
   if s1.tok == token.COLON {
     let colon = s1.pos
     next p
-    match xs.first.ident {
+    match parsed_expr_ident_opt xs.first {
       Some label -> if simple_mode_allows_label mode {
         let stmt = parse_stmt p
         SimpleLabeled { label = label, colon = colon, stmt = stmt }
@@ -3035,7 +3051,8 @@ type TypeSwitchAssertion = {
   rparen: token.Pos,
 }
 
-fn type_switch_assertion_opt (x: ParsedExpr) -> Option TypeSwitchAssertion = match x.type_assertion {
+fn type_switch_assertion_opt (x: ParsedExpr) -> Option TypeSwitchAssertion = match (parsed_expr_type_assertion_opt
+  x) {
   Some assertion -> match assertion.type_arg {
     TypeAssertTypeKeyword type_pos ->
       Some {
@@ -3419,7 +3436,7 @@ fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt = {
   let call_type = if keyword == token.GO { "go" } else { "defer" }
   let keyword_len = if keyword == token.GO { 2 } else { 5 }
   let bad_stmt = ast.StmtBad (Ptr.make (ast.BadStmt { from = pos, to = pos + keyword_len }))
-  match x.call {
+  match parsed_expr_call_opt x {
     Some witness -> match witness {
       CallRoot call -> call_stmt_boundary keyword pos call
       CallParenthesized call -> {
@@ -3431,7 +3448,7 @@ fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt = {
       if composite_head_witness_parenthesized x.composite_head {
         add_error p (ast.expr_pos x.expr) "expression in ${call_type} must not be parenthesized"
       } else { () }
-      if x.bad_unparen { () } else {
+      if parsed_expr_bad_unparen x { () } else {
         add_error p (ast.expr_end x.expr) "expression in ${call_type} must be function call"
       }
       bad_stmt
