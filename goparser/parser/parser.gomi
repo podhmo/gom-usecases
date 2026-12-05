@@ -105,7 +105,7 @@ import go "go/token"
 //gom:private fn parenthesized_composite_head (witness: CompositeHeadWitness) (pos: token.Pos) -> CompositeHeadWitness
 //gom:private fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr
 //gom:private fn parenthesized_root_witness (witness: ExprRootWitness) -> ExprRootWitness
-//gom:private fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
+//gom:private fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> ArrayFieldArgs
 //gom:private fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident) -> ArrayTypeInstanceShape
 //gom:private fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ParsedExpr
 //gom:private fn parse_array_type (p: Ref ParserState) -> ast.Expr
@@ -286,6 +286,7 @@ import go "go/token"
 //gom:private fn validate_range_binding (binding: RangeBinding) -> RangeBindingCheck
 //gom:private fn value_spec_tail_boundary (tail: ValueSpecTail) -> (Option ast.Expr, List ast.Expr)
 //gom:private let max_nest_lev: Int
+//gom:private type ArrayFieldArgs
 //gom:private type ArrayTypeInstanceShape
 //gom:private type Bailout
 //gom:private type BothChanTypeData
