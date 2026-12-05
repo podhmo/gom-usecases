@@ -137,6 +137,14 @@ Go-shaped empty values slice. Additional oracle coverage compares bare const
 specs and missing-type var recovery with Go. Detailed fit notes are in
 `../docs/sketch/ja/2026-12-05-goparser-value-spec-tail-modernization.md`.
 
+The import-spec modernization keeps absent/named/dot import names and
+string/non-string/missing import paths as parser-internal alternatives. Nil
+identifiers, empty literal values, and `token.NoPos` are now constructed only
+at the Go AST boundary. Oracle coverage exposed and then fixed the non-string
+literal import-path diagnostic gap in a separate behavior commit. Detailed fit
+notes are in
+`../docs/sketch/ja/2026-12-05-goparser-import-spec-modernization.md`.
+
 ## Progress toward the full experiment
 
 | Area | State | Notes |
@@ -266,8 +274,8 @@ expression-count recovery. The remaining known diagnostic gaps are array-length
 trailing commas, empty type-parameter lists, type parameters on function types
 or interface methods, missing middle/final indices in 3-index slices,
 parenthesized types in composite literals, parenthesized/non-call expressions
-in `go`/`defer`, non-string literal import paths, and unexpected semicolon or
-newline before a function body. A complete audit of those and any other
+in `go`/`defer`, and unexpected semicolon or newline before a function body.
+A complete audit of those and any other
 less-common error paths remains unimplemented.
 
 ## Parser idiomatic refactor (stage 2)

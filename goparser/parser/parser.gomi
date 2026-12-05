@@ -58,6 +58,8 @@ import go "go/token"
 //gom:private fn first_two_exprs_report (p: Ref ParserState) (xs: List ast.Expr) -> List ast.Expr
 //gom:private fn go_build_version (lit: String) -> String
 //gom:private fn group_named_params_loop (parts: List NamedParam) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
+//gom:private fn import_name_boundary (name: ParsedImportName) -> Ptr ast.Ident
+//gom:private fn import_path_boundary (path: ParsedImportPath) -> Ptr ast.BasicLit
 //gom:private fn init_parser (file: Ptr token.File) (src: String) (mode: Int) -> Ref ParserState
 //gom:private fn is_assign_op (tok: token.Token) -> Bool
 //gom:private fn is_decl_start (tok: token.Token) -> Bool
@@ -128,7 +130,8 @@ import go "go/token"
 //gom:private fn parse_if_header (p: Ref ParserState) -> (Option ast.Stmt, ast.Expr)
 //gom:private fn parse_if_stmt (p: Ref ParserState) -> ast.Stmt
 //gom:private fn parse_if_stmt_body (p: Ref ParserState) -> ast.Stmt
-//gom:private fn parse_import_name (p: Ref ParserState) -> Ptr ast.Ident
+//gom:private fn parse_import_name (p: Ref ParserState) -> ParsedImportName
+//gom:private fn parse_import_path (p: Ref ParserState) -> ParsedImportPath
 //gom:private fn parse_import_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) -> ast.Spec
 //gom:private fn parse_import_spec_list_loop (p: Ref ParserState) (acc: List ast.Spec) -> List ast.Spec
 //gom:private fn parse_imports_loop (p: Ref ParserState) (acc: List ast.Decl) -> List ast.Decl
@@ -255,12 +258,16 @@ import go "go/token"
 //gom:private type ForHeader
 //gom:private type IfHeaderParts
 //gom:private type IfSemicolon
+//gom:private type ImportLocalName
+//gom:private type ImportStringPath
 //gom:private type NamedParam
 //gom:private type ParamPart
 //gom:private type ParameterListRole
 //gom:private type ParsedCaseClause
 //gom:private type ParsedCommClause
 //gom:private type ParsedExpr
+//gom:private type ParsedImportName
+//gom:private type ParsedImportPath
 //gom:private type ParserState
 //gom:private type RangeAssignOp
 //gom:private type RangeAssignment
