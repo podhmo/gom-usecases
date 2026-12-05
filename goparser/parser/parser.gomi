@@ -54,6 +54,8 @@ import go "go/token"
 //gom:private fn expr_list1_to_list (xs: ExprList1) -> List ast.Expr
 //gom:private fn extract_name (x: ast.Expr) (force: Bool) -> TypeNameExtraction
 //gom:private fn finish_array_type (p: Ref ParserState) (lbrack: token.Pos) (len: Option ast.Expr) -> ast.Expr
+//gom:private fn finish_interface_ident_shape (p: Ref ParserState) (shape: InterfaceElementShape) -> InterfaceElementShape
+//gom:private fn finish_interface_type_instance (p: Ref ParserState) (typ: ast.Expr) (lbrack: token.Pos) (first: ast.Expr) -> ast.Expr
 //gom:private fn finish_struct_field (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (shape: StructFieldShape) -> ParsedStructField
 //gom:private fn first_expr (xs: List ast.Expr) -> ast.Expr
 //gom:private fn first_expr_report (p: Ref ParserState) (xs: List ast.Expr) -> ast.Expr
@@ -64,6 +66,7 @@ import go "go/token"
 //gom:private fn import_name_boundary (name: ParsedImportName) -> Ptr ast.Ident
 //gom:private fn import_path_boundary (path: ParsedImportPath) -> Ptr ast.BasicLit
 //gom:private fn init_parser (file: Ptr token.File) (src: String) (mode: Int) -> Ref ParserState
+//gom:private fn interface_field_boundary (field: ParsedInterfaceField) -> Ptr ast.Field
 //gom:private fn is_assign_op (tok: token.Token) -> Bool
 //gom:private fn is_decl_start (tok: token.Token) -> Bool
 //gom:private fn is_expr_end (tok: token.Token) -> Bool
@@ -143,12 +146,12 @@ import go "go/token"
 //gom:private fn parse_imports_loop (p: Ref ParserState) (acc: List ast.Decl) -> List ast.Decl
 //gom:private fn parse_index_list_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
 //gom:private fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr
-//gom:private fn parse_interface_fields_loop (p: Ref ParserState) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
+//gom:private fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape
+//gom:private fn parse_interface_fields_loop (p: Ref ParserState) (acc: List ParsedInterfaceField) -> List ParsedInterfaceField
 //gom:private fn parse_interface_type (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_literal_value (p: Ref ParserState) (typ: Option ast.Expr) -> ParsedExpr
 //gom:private fn parse_literal_value_body (p: Ref ParserState) (typ: Option ast.Expr) -> ast.Expr
 //gom:private fn parse_map_type (p: Ref ParserState) -> ast.Expr
-//gom:private fn parse_method_spec (p: Ref ParserState) -> Ptr ast.Field
 //gom:private fn parse_operand (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_param_decl (p: Ref ParserState) -> Option ParamPart
 //gom:private fn parse_param_parts_after_first_loop (p: Ref ParserState) (closing: token.Token) (acc: List ParamPart) -> List ParamPart
@@ -247,7 +250,6 @@ import go "go/token"
 //gom:private fn unnamed_param_fields_loop (parts: List ParamPart) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
 //gom:private fn validate_range_binding (binding: RangeBinding) -> RangeBindingCheck
 //gom:private fn value_spec_tail_boundary (tail: ValueSpecTail) -> (Option ast.Expr, List ast.Expr)
-//gom:private fn with_field_doc_comment (field: Ptr ast.Field) (doc: Ptr ast.CommentGroup) (comment: Ptr ast.CommentGroup) -> Ptr ast.Field
 //gom:private let max_nest_lev: Int
 //gom:private type ArrayTypeInstanceShape
 //gom:private type Bailout
@@ -277,6 +279,8 @@ import go "go/token"
 //gom:private type IfSemicolon
 //gom:private type ImportLocalName
 //gom:private type ImportStringPath
+//gom:private type InterfaceElementShape
+//gom:private type InterfaceMethodSpec
 //gom:private type NamedParam
 //gom:private type ParamPart
 //gom:private type ParameterListData
@@ -288,6 +292,7 @@ import go "go/token"
 //gom:private type ParsedFuncDecl
 //gom:private type ParsedImportName
 //gom:private type ParsedImportPath
+//gom:private type ParsedInterfaceField
 //gom:private type ParsedParameterList
 //gom:private type ParsedStructField
 //gom:private type ParserState
