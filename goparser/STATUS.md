@@ -399,10 +399,19 @@ assertions likewise construct `TypeAssertion` first and create the Go-shaped
 `type_ = None` representation only through `type_assertion_boundary`. The
 broader eager-expression audit is recorded in
 `../docs/sketch/ja/2026-12-05-goparser-eager-expr-boundary.md`.
-A remaining behavior gap is upstream `parser.inRhs`: RHS parsing must reinterpret
-`=` as an erroneous equality expression in selected RHS contexts. The gap is
-documented, but not yet implemented, in
-`../docs/sketch/ja/2026-12-05-goparser-inrhs-gap.md`.
+Upstream `parser.inRhs` is now represented as parser-internal `RhsContext`:
+RHS entry points temporarily select `RhsContextInside`, while simple-statement
+LHS parsing explicitly returns to `RhsContextOutside`. In RHS positions an
+assignment token is consumed as an erroneous equality operator through
+`expect`, so the recovered AST and `expected '==', found '='` diagnostic match
+Go. Composite literal elements do not newly enter RHS, matching upstream
+`parseValue`; they only inherit the surrounding context. See
+`../docs/sketch/ja/2026-12-06-goparser-rhs-context.md`.
+The latest upstream-toolchain recheck also confirmed that contradictory
+`.gomi` private/public claims now produce W0006, while the root dependency
+closure issue where a public interface type references a private type remains
+unfixed. The same note records a separate remaining type-parameter-list
+recovery gap exposed by `type T [x = y]int`.
 
 ## TODO before calling the experiment complete
 
