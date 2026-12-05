@@ -385,6 +385,13 @@ roots through tilde and union parsing before AST lowering. See
 If-header missing-condition recovery is now a parser-internal shape, with the
 Go-shaped BadExpr created only at the statement boundary; see
 `../docs/sketch/ja/2026-12-05-goparser-if-header-shape.md`.
+Expression root-only witnesses are now closed as `ExprRootWitness` rather than
+parallel `Option`/`Bool` fields, while type assertions, channel types, calls,
+identifiers, and unparenthesized-bad recovery keep their existing oracle
+behavior. The same update removes the generated-Go name collision warning and
+pins runtime resolution in `scripts/check-goparser.sh` to the compiler commit
+instead of a stale module-proxy `@main`; see
+`../docs/sketch/ja/2026-12-05-goparser-expr-root-witness.md`.
 
 ## TODO before calling the experiment complete
 
