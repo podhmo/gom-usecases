@@ -218,9 +218,11 @@ import go "go/token"
 //gom:private fn parse_value_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (keyword: token.Token) -> ast.Spec
 //gom:private fn parse_value_spec_list_loop (p: Ref ParserState) (keyword: token.Token) (acc: List ast.Spec) -> List ast.Spec
 //gom:private fn parse_value_tail (p: Ref ParserState) (keyword: token.Token) -> ValueSpecTail
+//gom:private fn parsed_chan_type_boundary (tree: ParsedChanType) -> ast.Expr
 //gom:private fn parsed_expr_bad_unparen (x: ParsedExpr) -> Bool
 //gom:private fn parsed_expr_call_opt (x: ParsedExpr) -> Option CallWitness
 //gom:private fn parsed_expr_chan_type_opt (x: ParsedExpr) -> Option (Ptr ParsedChanType)
+//gom:private fn parsed_expr_chan_type_value (x: ParsedExpr) -> ChanTypeValue
 //gom:private fn parsed_expr_ident_opt (x: ParsedExpr) -> Option (Ptr ast.Ident)
 //gom:private fn parsed_expr_shape (x: ast.Expr) (head: CompositeLitHead) (shape: TypeParamShape) -> ParsedExpr
 //gom:private fn parsed_expr_type_assertion_opt (x: ParsedExpr) -> Option TypeAssertion
@@ -234,7 +236,7 @@ import go "go/token"
 //gom:private fn range_assignment_boundary (assignment: Option RangeAssignment) -> (token.Pos, token.Token)
 //gom:private fn range_excess_last (excess: RangeExcessLhs) -> ast.Expr
 //gom:private fn reassoc_chan_tree (p: Ref ParserState) (tree: ParsedChanType) (arrow: token.Pos) -> ChanReassocResult
-//gom:private fn reassoc_recv_result (arrow: token.Pos) (value: ast.Expr) (value_chan: Option (Ptr ParsedChanType)) (end: ChanReassocEnd) -> ChanReassocResult
+//gom:private fn reassoc_recv_result (arrow: token.Pos) (value: ChanTypeValue) (end: ChanReassocEnd) -> ChanReassocResult
 //gom:private fn same_type (x: ParamType) (y: ParamType) -> Bool
 //gom:private fn sanitize_ellipsis_loop (p: Ref ParserState) (parts: List ParamPart) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) (acc: List ParamPart) -> List ParamPart
 //gom:private fn sanitize_ellipsis_type (p: Ref ParserState) (typ: ParamType) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) -> (ParamType, EllipsisDiagnosticState)
@@ -283,6 +285,7 @@ import go "go/token"
 //gom:private type CaseExpressionClauseData
 //gom:private type ChanReassocEnd
 //gom:private type ChanReassocResult
+//gom:private type ChanTypeValue
 //gom:private type CommAssignExcessData
 //gom:private type CommAssignLhs
 //gom:private type CommAssignOp
