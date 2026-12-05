@@ -2746,11 +2746,17 @@ type IfHeaderParts = {
   semicolon: Option IfSemicolon,
 }
 
-fn parse_if_header (p: Ref ParserState) -> (Option ast.Stmt, ast.Expr) = {
+// IfHeaderShape keeps missing-condition recovery as parser state. The BadExpr
+// needed by the Go-shaped IfStmt is created only in the boundary function.
+type IfHeaderShape =
+  | IfHeaderMissingCondition token.Pos
+  | IfHeaderRegular IfHeaderParts
+
+fn parse_if_header (p: Ref ParserState) -> IfHeaderShape = {
   let s_initial = Ref.get p
   if s_initial.tok == token.LBRACE {
     add_error p s_initial.pos "missing condition in if statement"
-    (None, ast.ExprBad (Ptr.make (ast.BadExpr { from = s_initial.pos, to = s_initial.pos })))
+    IfHeaderMissingCondition s_initial.pos
   } else {
     let prev_level = s_initial.expr_lev
     expr_level_set p (0 - 1)
@@ -2776,6 +2782,16 @@ fn parse_if_header (p: Ref ParserState) -> (Option ast.Stmt, ast.Expr) = {
       IfHeaderParts { init = init0, cond_stmt = cond, semicolon = semicolon }
     } else { IfHeaderParts { init = None, cond_stmt = init0, semicolon = None } }
     expr_level_set p prev_level
+    IfHeaderRegular parts
+  }
+}
+
+fn if_header_boundary (p: Ref ParserState) (header: IfHeaderShape) -> (Option ast.Stmt, ast.Expr) = match header {
+  IfHeaderMissingCondition pos -> (
+    None,
+    ast.ExprBad (Ptr.make (ast.BadExpr { from = pos, to = pos })),
+  )
+  IfHeaderRegular parts -> {
     let init = simple_statement_opt_boundary parts.init
     match simple_statement_expr_opt p parts.cond_stmt "boolean expression" {
       Some cond -> (init, cond)
@@ -2800,7 +2816,7 @@ fn parse_if_stmt (p: Ref ParserState) -> ast.Stmt = {
 
 fn parse_if_stmt_body (p: Ref ParserState) -> ast.Stmt = {
   let pos = expect p token.IF
-  let (init, cond) = parse_if_header p
+  let (init, cond) = if_header_boundary p (parse_if_header p)
   let body = parse_body p
   let s0 = Ref.get p
   let else_stmt = if s0.tok == token.ELSE {
