@@ -1879,26 +1879,33 @@ fn parse_struct_type (p: Ref ParserState) -> ast.Expr = {
   }))
 }
 
-fn parse_method_spec (p: Ref ParserState) -> Ptr ast.Field = {
+// Interface fields are either method specs or embedded type elements. Both
+// become ast.Field in Go, but parser-facing method data does not naturally
+// have a tag and embedded elements do not naturally have names. Keep those
+// shapes separate until the Go AST boundary.
+type InterfaceMethodSpec = {
+  name: Ptr ast.Ident,
+  params: ParsedParameterList,
+  results: ParsedParameterList,
+}
+
+type InterfaceElementShape =
+  | InterfaceMethod InterfaceMethodSpec
+  | InterfaceEmbedded ast.Expr
+
+type ParsedInterfaceField = {
+  doc: Ptr ast.CommentGroup,
+  shape: InterfaceElementShape,
+  comment: Ptr ast.CommentGroup,
+}
+
+fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape = {
   let ident = parse_ident p
   let s0 = Ref.get p
   if s0.tok == token.LPAREN {
-    let params = parameter_list_boundary (parse_parameters p ParameterListParams)
-    let results = parameter_list_boundary (parse_parameters p ParameterListResults)
-    let typ =
-      ast.ExprFuncType (Ptr.make (ast.FuncType {
-        func = token.NoPos,
-        type_params = Go.nil (),
-        params = params,
-        results = results,
-      }))
-    Ptr.make (ast.Field {
-      doc = Go.nil (),
-      names = slice_of_list [ident],
-      type_ = typ,
-      tag = Go.nil (),
-      comment = Go.nil (),
-    })
+    let params = parse_parameters p ParameterListParams
+    let results = parse_parameters p ParameterListResults
+    InterfaceMethod { name = ident, params = params, results = results }
   } else {
     if s0.tok == token.PERIOD {
       next p
@@ -1907,13 +1914,37 @@ fn parse_method_spec (p: Ref ParserState) -> Ptr ast.Field = {
         ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = ast.ExprIdent ident, sel = sel }))
       let s1 = Ref.get p
       let typ = if s1.tok == token.LBRACK { parse_type_instance p typ0 } else { typ0 }
-      make_field [] typ
+      InterfaceEmbedded typ
     } else {
-      if s0.tok == token.LBRACK { make_field [] (parse_type_instance p (ast.ExprIdent ident)) } else {
-        make_field [] (ast.ExprIdent ident)
+      if s0.tok == token.LBRACK { InterfaceEmbedded (parse_type_instance p (ast.ExprIdent ident)) } else {
+        InterfaceEmbedded (ast.ExprIdent ident)
       }
     }
   }
+}
+
+fn interface_field_boundary (field: ParsedInterfaceField) -> Ptr ast.Field = match field.shape {
+  InterfaceMethod spec ->
+    Ptr.make (ast.Field {
+      doc = field.doc,
+      names = slice_of_list [spec.name],
+      type_ = ast.ExprFuncType (Ptr.make (ast.FuncType {
+        func = token.NoPos,
+        type_params = Go.nil (),
+        params = parameter_list_boundary spec.params,
+        results = parameter_list_boundary spec.results,
+      })),
+      tag = Go.nil (),
+      comment = field.comment,
+    })
+  InterfaceEmbedded typ ->
+    Ptr.make (ast.Field {
+      doc = field.doc,
+      names = slice_of_list [],
+      type_ = typ,
+      tag = Go.nil (),
+      comment = field.comment,
+    })
 }
 
 fn parse_embedded_elem_tail (p: Ref ParserState) (x0: ast.Expr) -> ast.Expr = {
@@ -1952,21 +1983,18 @@ fn parse_embedded_elem (p: Ref ParserState) -> ast.Expr = {
   parse_embedded_elem_tail p x
 }
 
-fn with_field_doc_comment (field: Ptr ast.Field) (doc: Ptr ast.CommentGroup) (comment: Ptr ast.CommentGroup) -> Ptr ast.Field =
-  Ptr.make { Ptr.get field with doc = doc, comment = comment }
-
-fn parse_interface_fields_loop (p: Ref ParserState) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field) = {
+fn parse_interface_fields_loop (p: Ref ParserState) (acc: List ParsedInterfaceField) -> List ParsedInterfaceField = {
   let s = Ref.get p
   if s.tok == token.IDENT {
     let doc = comment_group_ptr s.lead_comment
-    let field0 = parse_method_spec p
+    let shape = parse_interface_element_shape p
     let comment = expect_semi p
-    parse_interface_fields_loop p [with_field_doc_comment field0 doc comment, ..acc]
+    parse_interface_fields_loop p [{ doc = doc, shape = shape, comment = comment }, ..acc]
   } else {
     if s.tok == token.TILDE || is_type_start s.tok {
-      let field0 = make_field [] (parse_embedded_elem p)
+      let shape = InterfaceEmbedded (parse_embedded_elem p)
       let comment = expect_semi p
-      let field = Ptr.make { Ptr.get field0 with comment = comment }
+      let field = ParsedInterfaceField { doc = Go.nil (), shape = shape, comment = comment }
       parse_interface_fields_loop p [field, ..acc]
     } else { List.rev acc }
   }
@@ -1975,7 +2003,8 @@ fn parse_interface_fields_loop (p: Ref ParserState) (acc: List (Ptr ast.Field)) 
 fn parse_interface_type (p: Ref ParserState) -> ast.Expr = {
   let pos = expect p token.INTERFACE
   let lbrace = expect p token.LBRACE
-  let fields = parse_interface_fields_loop p []
+  let parsed_fields = parse_interface_fields_loop p []
+  let fields = parsed_fields |> List.map interface_field_boundary
   let rbrace = expect p token.RBRACE
   ast.ExprInterfaceType (Ptr.make (ast.InterfaceType {
     interface = pos,
