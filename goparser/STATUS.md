@@ -270,8 +270,8 @@ and diagnostic position/message oracle cases now cover `1 expression`, `1 or 2
 expressions`, `at most 2 expressions`, empty/missing-comma type argument lists,
 assignment expressions in if/for/switch guards, `=` in a type-switch guard,
 missing if conditions, newline-before-block if headers, and select send/receive
-expression-count recovery. The remaining known diagnostic gaps are array-length
-trailing commas and unexpected semicolon or newline before a function body.
+expression-count recovery. The remaining known diagnostic gap is unexpected
+semicolon or newline before a function body.
 A complete audit of those and any other
 less-common error paths remains unimplemented.
 
@@ -321,7 +321,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 414 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 417 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -349,8 +349,8 @@ parser-internal sum until the AST boundary instead of decoding `ast.ExprEllipsis
 Three-index slice recovery now also matches Go's missing middle/final index
 diagnostics and BadExpr positions. Empty type-parameter lists are now
 parser-internal absence, and function-type type parameters now match Go's
-diagnostics. Detailed fit notes are in
-`../docs/sketch/ja/2026-12-05-goparser-func-type-params.md`.
+diagnostics. Array-length comma recovery now also matches Go. Detailed fit
+notes are in `../docs/sketch/ja/2026-12-05-goparser-array-comma.md`.
 
 ## TODO before calling the experiment complete
 

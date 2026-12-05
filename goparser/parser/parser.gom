@@ -1234,6 +1234,8 @@ fn parse_qualified_ident (p: Ref ParserState) (ident0: Option (Ptr ast.Ident)) -
 fn parse_type_name (p: Ref ParserState) -> ast.Expr = parse_qualified_ident p None
 
 fn finish_array_type (p: Ref ParserState) (lbrack: token.Pos) (len: Option ast.Expr) -> ast.Expr = {
+  let s = Ref.get p
+  if s.tok == token.COMMA { add_error p s.pos "unexpected comma; expecting ]"; next p } else { () }
   let _rbrack = expect p token.RBRACK
   let elt = parse_type p
   ast.ExprArrayType (Ptr.make (ast.ArrayType { lbrack = lbrack, len = len, elt = elt }))
