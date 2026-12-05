@@ -94,6 +94,16 @@ oracle cases cover nested, parenthesized, initializer, and ordinary-expression
 uses of `x.(type)`. Detailed fit notes are in
 `../docs/sketch/ja/2026-12-05-goparser-type-assertion-modernization.md`.
 
+The simple statement modernization keeps expression, assignment, send, inc-dec,
+labeled, and invalid-label shapes as parser-internal `SimpleStatement`
+alternatives until the enclosing statement kind is known. `RangeOrSimple` and
+switch guards carry that tree while they may still become range clauses or
+type-switch guards; conversion to Go-shaped `ast.Stmt` happens only at
+`simple_statement_boundary` / switch boundaries. Additional oracle cases cover
+non-identifier labels and labels in statement contexts that do not allow them.
+Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-simple-statement-modernization.md`.
+
 ## Progress toward the full experiment
 
 | Area | State | Notes |
