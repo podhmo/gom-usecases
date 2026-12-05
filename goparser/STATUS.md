@@ -329,7 +329,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 478 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 500 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -369,6 +369,9 @@ Type-parameter extraction now uses a compressed parser-internal expression-shape
 witness rather than decoding `ast.Expr`; upstream array-length-vs-type-parameter
 heuristic cases are oracle-covered. See
 `../docs/sketch/ja/2026-12-05-goparser-typeparam-witness.md`.
+The type-element witness in that heuristic is now closed as `TypeElemWitness`,
+removing redundant left-operand state and Bool payloads from `TypeParamShape`;
+see `../docs/sketch/ja/2026-12-06-goparser-typeelem-witness.md`.
 The GOROOT `.go2` generic corpus is now oracle-covered as well. That audit fixed
 array-first union constraints, array/type-instance ambiguity after extracted
 type-parameter names, nameless type-set constraint recovery, and array-field
