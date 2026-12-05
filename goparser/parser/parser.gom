@@ -451,38 +451,75 @@ fn parse_ident (p: Ref ParserState) -> Ptr ast.Ident = {
   }
 }
 
-fn parse_import_name (p: Ref ParserState) -> Ptr ast.Ident = {
+// Import specs keep optional names and missing-path recovery as parser data.
+// nil identifiers and zero-value literal fields are Go AST boundary details,
+// not parser-internal absence markers.
+type ImportLocalName = { name_pos: token.Pos, name: String }
+
+type ParsedImportName =
+  | ImportNameAbsent
+  | ImportNameNamed ImportLocalName
+  | ImportNameDot token.Pos
+
+type ImportStringPath = { value_pos: token.Pos, value_end: token.Pos, value: String }
+
+type ParsedImportPath =
+  | ImportPathString ImportStringPath
+  | ImportPathMissing token.Pos
+
+fn parse_import_name (p: Ref ParserState) -> ParsedImportName = {
   let s = Ref.get p
-  if s.tok == token.IDENT { parse_ident p } else {
-    if s.tok == token.PERIOD {
-      let pos = s.pos
-      next p
-      Ptr.make (ast.Ident { name_pos = pos, name = ".", obj = Go.nil () })
-    } else { Go.nil () }
+  if s.tok == token.IDENT {
+    let pos = s.pos
+    let name = s.lit
+    next p
+    ImportNameNamed { name_pos = pos, name = name }
+  } else {
+    if s.tok == token.PERIOD { let pos = s.pos; next p; ImportNameDot pos } else {
+      ImportNameAbsent
+    }
   }
+}
+
+fn import_name_boundary (name: ParsedImportName) -> Ptr ast.Ident = match name {
+  ImportNameAbsent -> Go.nil ()
+  ImportNameNamed local ->
+    Ptr.make (ast.Ident { name_pos = local.name_pos, name = local.name, obj = Go.nil () })
+  ImportNameDot pos -> Ptr.make (ast.Ident { name_pos = pos, name = ".", obj = Go.nil () })
+}
+
+fn parse_import_path (p: Ref ParserState) -> ParsedImportPath = {
+  let s0 = Ref.get p
+  let pos = s0.pos
+  if s0.tok == token.STRING {
+    let end = end_pos p
+    let value = s0.lit
+    next p
+    ImportPathString { value_pos = pos, value_end = end, value = value }
+  } else { add_error p pos "missing import path"; ImportPathMissing pos }
+}
+
+fn import_path_boundary (path: ParsedImportPath) -> Ptr ast.BasicLit = match path {
+  ImportPathString string_path ->
+    Ptr.make (ast.BasicLit {
+      value_pos = string_path.value_pos,
+      value_end = string_path.value_end,
+      kind = token.STRING,
+      value = string_path.value,
+    })
+  ImportPathMissing pos ->
+    Ptr.make (ast.BasicLit { value_pos = pos, value_end = pos, kind = token.STRING, value = "" })
 }
 
 fn parse_import_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) -> ast.Spec = {
   let name = parse_import_name p
-  let s0 = Ref.get p
-  let pos = s0.pos
-  let mutable_end = Ref.new pos
-  let mutable_path = Ref.new ""
-  if s0.tok == token.STRING { Ref.set mutable_path s0.lit; Ref.set mutable_end (end_pos p); next p } else {
-    add_error p pos "missing import path"
-  }
+  let path = parse_import_path p
   let comment = expect_semi p
-  let path_lit =
-    Ptr.make (ast.BasicLit {
-      value_pos = pos,
-      value_end = Ref.get mutable_end,
-      kind = token.STRING,
-      value = Ref.get mutable_path,
-    })
+  let path_lit = import_path_boundary path
   let spec =
     Ptr.make (ast.ImportSpec {
       doc = doc,
-      name = name,
+      name = import_name_boundary name,
       path = path_lit,
       comment = comment,
       end_pos = token.NoPos,
