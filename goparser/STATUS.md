@@ -85,6 +85,9 @@ W0007 instead of producing an interface that fails E0201, and stale exact
 private claims can be repaired explicitly with `gom info --repair-private`.
 W0006 still reports contradictory private/public declarations. Detailed fit
 notes are in `../docs/sketch/ja/2026-12-06-goparser-main1589-recheck.md`.
+The later `15957dda` sync contains no compiler implementation change; it updates
+the embedded interface-file guide and runtime pseudo-version. See
+`../docs/sketch/ja/2026-12-06-goparser-main15957-sync.md`.
 
 The type-switch guard modernization represents switch guards as a
 parser-internal tree before lowering them to Go-shaped `SwitchStmt` /
@@ -422,12 +425,14 @@ assignment token is consumed as an erroneous equality operator through
 Go. Composite literal elements do not newly enter RHS, matching upstream
 `parseValue`; they only inherit the surrounding context. See
 `../docs/sketch/ja/2026-12-06-goparser-rhs-context.md`.
-The latest upstream-toolchain recheck against `podhmo/gom` `343144db` confirmed
-that contradictory `.gomi` private/public claims still produce W0006, while the
-root dependency closure issue where a public interface type references a
-private type remains unfixed; upstream has accepted suppression/repair design
-directions but not implemented them yet. See
-`../docs/sketch/ja/2026-12-06-goparser-main343144-recheck.md`.
+The upstream-toolchain recheck against `podhmo/gom` `343144db` originally found
+the `.gomi` dependency closure issue unresolved. The `1589eb7` refresh later
+confirmed the accepted suppression/repair direction is implemented: invalid
+public drafts are omitted with W0007 and exact private claims can be repaired
+with `gom info --repair-private`. The `15957dda` sync is guide-only. See
+`../docs/sketch/ja/2026-12-06-goparser-main343144-recheck.md`,
+`../docs/sketch/ja/2026-12-06-goparser-main1589-recheck.md`, and
+`../docs/sketch/ja/2026-12-06-goparser-main15957-sync.md`.
 The type-parameter-list recovery gap exposed by `type T [x = y]int` is now
 closed: the after-first parameter-list loop uses the same inserted-comma
 recovery as upstream, and default/`AllErrors` diagnostics plus the recovered
