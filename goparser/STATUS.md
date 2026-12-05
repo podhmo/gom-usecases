@@ -324,7 +324,7 @@ lists now have closed parser-internal alternatives before Go-shaped AST
 lowering. Control-flow guards consume internal simple-statement trees rather
 than decoding fake AST statements. Import path recovery also fixed the
 non-string literal diagnostic in a separate behavior commit. The current
-oracle is 381 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
+oracle is 393 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
 Struct field parsing closes named/embedded/invalid field shapes and the
@@ -334,7 +334,11 @@ receiver, type-parameter, and body presence as `Option` until the boundary,
 avoiding a provisional nil-type-parameter `FuncType` copy. Composite
 literal suffix recognition now carries root-shape and parenthesization witnesses
 instead of unparenthesizing and decoding `ast.Expr`; this also fixed Go's
-`cannot parenthesize type in composite literal` diagnostic gap.
+`cannot parenthesize type in composite literal` diagnostic gap. Channel type
+reassociation now carries direction and nested channel roots as parser-internal
+witnesses instead of decoding `ast.ChanType` direction integers again.
+Detailed fit notes are in
+`../docs/sketch/ja/2026-12-05-goparser-chan-type-witness.md`.
 
 ## TODO before calling the experiment complete
 
