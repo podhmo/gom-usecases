@@ -599,6 +599,42 @@ type CompositeLitHead =
   | CompositeHeadType
   | CompositeHeadOther
 
+type TypeParamCallArg = { expr: ast.Expr, type_elem: Bool }
+
+type TypeParamBinaryShape = {
+  x_shape: Ptr TypeParamShape,
+  x_type_elem: Bool,
+  op_pos: token.Pos,
+  op: token.Token,
+  y: ast.Expr,
+  y_type_elem: Bool,
+}
+
+type TypeParamCallShape = {
+  fun_ident: Option (Ptr ast.Ident),
+  lparen: token.Pos,
+  args: List TypeParamCallArg,
+  ellipsis: Option token.Pos,
+  rparen: token.Pos,
+}
+
+// TypeParamShape preserves only the expression structure needed by Go's
+// type-parameter-vs-array-length heuristic. type_elem follows upstream's
+// syntactic isTypeElem predicate, including its deliberate false result for
+// shapes that can also be ordinary value expressions.
+type TypeParamShape =
+  | TypeShapeIdent (Ptr ast.Ident)
+  | TypeShapeBinary TypeParamBinaryShape
+  | TypeShapeCall TypeParamCallShape
+  | TypeShapeOther Bool
+
+fn type_param_shape_type_elem (shape: TypeParamShape) -> Bool = match shape {
+  TypeShapeIdent _ -> false
+  TypeShapeBinary data -> data.x_type_elem || data.y_type_elem
+  TypeShapeCall _ -> false
+  TypeShapeOther type_elem -> type_elem
+}
+
 // type_assertion is Some only when expr itself is the corresponding root
 // TypeAssertExpr. Any enclosing unary, binary, selector, call, index, or
 // parenthesized expression clears the witness. chan_type follows the same
@@ -614,9 +650,10 @@ type ParsedExpr = {
   call: Option CallWitness,
   ident: Option (Ptr ast.Ident),
   bad_unparen: Bool,
+  type_param_shape: TypeParamShape,
 }
 
-fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = {
+fn parsed_expr_shape (x: ast.Expr) (head: CompositeLitHead) (shape: TypeParamShape) -> ParsedExpr = {
   expr = x,
   type_assertion = None,
   composite_head = head,
@@ -626,7 +663,14 @@ fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = 
   call = None,
   ident = None,
   bad_unparen = false,
+  type_param_shape = shape,
 }
+
+fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr =
+  parsed_expr_shape x head (TypeShapeOther false)
+
+fn type_elem_parsed_expr (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr =
+  parsed_expr_shape x head (TypeShapeOther true)
 
 fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
   let head_pos = if inner.parenthesized { inner.composite_head_pos } else {
@@ -652,6 +696,7 @@ fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
     },
     ident = None,
     bad_unparen = inner.bad_unparen,
+    type_param_shape = TypeShapeOther (type_param_shape_type_elem inner.type_param_shape),
   }
 }
 
@@ -667,6 +712,7 @@ fn bad_parsed_expr (x: ast.Expr) -> ParsedExpr = {
   call = None,
   ident = None,
   bad_unparen = true,
+  type_param_shape = TypeShapeOther false,
 }
 
 fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr = {
@@ -679,12 +725,13 @@ fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr = {
   call = None,
   ident = Some ident,
   bad_unparen = false,
+  type_param_shape = TypeShapeIdent ident,
 }
 
 fn conditional_parsed_expr (x: ast.Expr) -> ParsedExpr =
   parsed_expr_with_head x CompositeHeadConditional
 
-fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr = parsed_expr_with_head x CompositeHeadType
+fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr = type_elem_parsed_expr x CompositeHeadType
 
 fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
   expr = x,
@@ -696,9 +743,10 @@ fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
   call = None,
   ident = None,
   bad_unparen = false,
+  type_param_shape = TypeShapeOther true,
 }
 
-fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr = {
+fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) (shape: TypeParamShape) -> ParsedExpr = {
   expr = x,
   type_assertion = None,
   composite_head = CompositeHeadOther,
@@ -708,6 +756,7 @@ fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr = {
   call = Some (CallRoot call),
   ident = None,
   bad_unparen = false,
+  type_param_shape = shape,
 }
 
 fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
@@ -736,7 +785,16 @@ fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) (n
           op = op,
           y = y.expr,
         }))
-      parse_binary_tail_count p prec1 (plain_parsed_expr x1) (n + 1)
+      let shape =
+        TypeShapeBinary {
+          x_shape = Ptr.make x0.type_param_shape,
+          x_type_elem = type_param_shape_type_elem x0.type_param_shape,
+          op_pos = op_pos,
+          op = op,
+          y = y.expr,
+          y_type_elem = type_param_shape_type_elem y.type_param_shape,
+        }
+      parse_binary_tail_count p prec1 (parsed_expr_shape x1 CompositeHeadOther shape) (n + 1)
     }
   }
 }
@@ -813,11 +871,13 @@ fn parse_unary_expr_body (p: Ref ParserState) -> ParsedExpr = {
       let op_pos = s.pos
       let op = s.tok
       next p
-      plain_parsed_expr (ast.ExprUnary (Ptr.make (ast.UnaryExpr {
-        op_pos = op_pos,
-        op = op,
-        x = (parse_unary_expr p).expr,
-      })))
+      let unary =
+        ast.ExprUnary (Ptr.make (ast.UnaryExpr {
+          op_pos = op_pos,
+          op = op,
+          x = (parse_unary_expr p).expr,
+        }))
+      parsed_expr_shape unary CompositeHeadOther (TypeShapeOther (op == token.TILDE))
     } else {
       if s.tok == token.MUL {
         let star = s.pos
@@ -922,7 +982,7 @@ fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> Pa
         parse_primary_tail_count p (parse_index_or_slice p x0.expr) (n + 1)
       } else {
         if s.tok == token.LPAREN {
-          parse_primary_tail_count p (parse_call_or_conversion_annotated p x0.expr) (n + 1)
+          parse_primary_tail_count p (parse_call_or_conversion_annotated p x0) (n + 1)
         } else {
           if s.tok == token.LBRACE && composite_lit_suffix_ok x0.composite_head s.expr_lev {
             if x0.parenthesized {
@@ -965,6 +1025,7 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     call = None,
     ident = None,
     bad_unparen = false,
+    type_param_shape = TypeShapeOther false,
   }
 }
 
@@ -1057,13 +1118,13 @@ fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
   }
 }
 
-fn parse_call_args_loop (p: Ref ParserState) (acc: List ast.Expr) (ellipsis: Option token.Pos) -> (
-  List ast.Expr,
+fn parse_call_args_loop (p: Ref ParserState) (acc: List ParsedExpr) (ellipsis: Option token.Pos) -> (
+  List ParsedExpr,
   Option token.Pos,
 ) = {
   let s0 = Ref.get p
   if s0.tok == token.RPAREN || s0.tok == token.EOF { (List.rev acc, ellipsis) } else {
-    let arg = parse_expr_node p
+    let arg = parse_expr_node_annotated p
     let s1 = Ref.get p
     let ellipsis1 = if s1.tok == token.ELLIPSIS { let pos = s1.pos; next p; Some pos } else {
       ellipsis
@@ -1089,15 +1150,35 @@ fn call_ptr_boundary (call: ParsedCall) -> Ptr ast.CallExpr = {
   })
 }
 
-fn parse_call_or_conversion_annotated (p: Ref ParserState) (fun: ast.Expr) -> ParsedExpr = {
+fn type_param_call_arg (x: ParsedExpr) -> TypeParamCallArg = {
+  expr = x.expr,
+  type_elem = type_param_shape_type_elem x.type_param_shape,
+}
+
+fn parse_call_or_conversion_annotated (p: Ref ParserState) (fun: ParsedExpr) -> ParsedExpr = {
   let lparen = expect p token.LPAREN
   expr_level_inc p
-  let (args, ellipsis) = parse_call_args_loop p [] None
+  let (arg_nodes, ellipsis) = parse_call_args_loop p [] None
   expr_level_dec p
   let rparen = expect p token.RPAREN
+  let args = parsed_expr_values arg_nodes
   let call =
-    ParsedCall { fun = fun, lparen = lparen, args = args, ellipsis = ellipsis, rparen = rparen }
-  call_parsed_expr (ast.ExprCall (call_ptr_boundary call)) call
+    ParsedCall {
+      fun = fun.expr,
+      lparen = lparen,
+      args = args,
+      ellipsis = ellipsis,
+      rparen = rparen,
+    }
+  let shape =
+    TypeShapeCall {
+      fun_ident = fun.ident,
+      lparen = lparen,
+      args = arg_nodes |> List.map type_param_call_arg,
+      ellipsis = ellipsis,
+      rparen = rparen,
+    }
+  call_parsed_expr (ast.ExprCall (call_ptr_boundary call)) call shape
 }
 
 fn is_operand_type_start (tok: token.Token) -> Bool =
@@ -2200,9 +2281,10 @@ fn parse_type_direct_annotated (p: Ref ParserState) -> ParsedExpr = {
     t if t == token.LBRACK -> type_head_parsed_expr (parse_array_type p)
     t if t == token.MUL -> plain_parsed_expr (parse_pointer_type p)
     t if t == token.MAP -> type_head_parsed_expr (parse_map_type p)
-    t if t == token.FUNC -> plain_parsed_expr (ast.ExprFuncType (parse_func_type_node p))
+    t if t == token.FUNC ->
+      type_elem_parsed_expr (ast.ExprFuncType (parse_func_type_node p)) CompositeHeadOther
     t if t == token.STRUCT -> type_head_parsed_expr (parse_struct_type p)
-    t if t == token.INTERFACE -> plain_parsed_expr (parse_interface_type p)
+    t if t == token.INTERFACE -> type_elem_parsed_expr (parse_interface_type p) CompositeHeadOther
     t if t == token.CHAN || t == token.ARROW -> parse_chan_type_annotated p
     t if t == token.LPAREN -> {
       let lparen = s.pos
@@ -3432,80 +3514,87 @@ fn parse_gen_value (p: Ref ParserState) (keyword: token.Token) -> ast.Decl = {
   gen_decl_boundary { doc = doc, tok_pos = pos, tok = keyword, shape = shape }
 }
 
-fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ast.Expr = {
+fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ParsedExpr = {
   expr_level_inc p
   let x0 = parse_primary_tail p (ident_parsed_expr ident)
   let len = parse_binary_tail p 1 x0
   expr_level_dec p
-  len.expr
+  len
 }
 
 fn type_param_suffix_start (tok: token.Token) -> Bool =
   tok == token.COMMA || tok == token.TILDE || is_type_start tok
 
-fn is_type_elem (x: ast.Expr) -> Bool = match x {
-  ast.ExprArrayType _ -> true
-  ast.ExprStructType _ -> true
-  ast.ExprFuncType _ -> true
-  ast.ExprInterfaceType _ -> true
-  ast.ExprMapType _ -> true
-  ast.ExprChanType _ -> true
-  ast.ExprBinary b -> { let bx = Ptr.get b; is_type_elem bx.x || is_type_elem bx.y }
-  ast.ExprUnary u -> (Ptr.get u).op == token.TILDE
-  ast.ExprParen pe -> is_type_elem ((Ptr.get pe).x)
-  _ -> false
+type TypeNameSplit = { name: Ptr ast.Ident, typ: Option ast.Expr }
+
+fn extract_type_name_shape (shape: TypeParamShape) (force: Bool) -> Option TypeNameSplit = match shape {
+  TypeShapeIdent name -> Some { name = name, typ = None }
+  TypeShapeBinary data -> if data.op == token.MUL {
+    match Ptr.get data.x_shape {
+      TypeShapeIdent name -> if force || data.y_type_elem {
+        Some {
+          name = name,
+          typ = Some (ast.ExprStar (Ptr.make (ast.StarExpr { star = data.op_pos, x = data.y }))),
+        }
+      } else { None }
+      _ -> None
+    }
+  } else {
+    if data.op == token.OR {
+      match extract_type_name_shape (Ptr.get data.x_shape) (force || data.y_type_elem) {
+        Some split -> match split.typ {
+          Some lhs ->
+            Some {
+              name = split.name,
+              typ = Some (ast.ExprBinary (Ptr.make (ast.BinaryExpr {
+                x = lhs,
+                op_pos = data.op_pos,
+                op = data.op,
+                y = data.y,
+              }))),
+            }
+          None -> None
+        }
+        None -> None
+      }
+    } else { None }
+  }
+  TypeShapeCall data -> match data.fun_ident {
+    Some name -> match data.ellipsis {
+      Some _ -> None
+      None -> match data.args {
+        [arg] -> if force || arg.type_elem {
+          Some {
+            name = name,
+            typ = Some (ast.ExprParen (Ptr.make (ast.ParenExpr {
+              lparen = data.lparen,
+              x = arg.expr,
+              rparen = data.rparen,
+            }))),
+          }
+        } else { None }
+        _ -> None
+      }
+    }
+    None -> None
+  }
+  TypeShapeOther _ -> None
+}
+
+fn extract_name (x: ParsedExpr) (force: Bool) -> TypeNameExtraction = match (extract_type_name_shape
+  x.type_param_shape
+  force) {
+  Some split -> match split.typ {
+    Some typ -> ExtractedNamedType split.name typ
+    None -> ExtractedNameOnly split.name
+  }
+  None -> ExtractedTypeExpr x.expr
 }
 
 type TypeNameExtraction =
   | ExtractedNamedType (Ptr ast.Ident) ast.Expr
   | ExtractedNameOnly (Ptr ast.Ident)
   | ExtractedTypeExpr ast.Expr
-
-fn extract_name (x: ast.Expr) (force: Bool) -> TypeNameExtraction = match x {
-  ast.ExprIdent name -> ExtractedNameOnly name
-  ast.ExprBinary b -> {
-    let bx = Ptr.get b
-    if bx.op == token.MUL {
-      match bx.x {
-        ast.ExprIdent name -> if force || is_type_elem bx.y {
-          (ExtractedNamedType
-            name
-            (ast.ExprStar (Ptr.make (ast.StarExpr { star = bx.op_pos, x = bx.y }))))
-        } else { ExtractedTypeExpr x }
-        _ -> ExtractedTypeExpr x
-      }
-    } else {
-      if bx.op == token.OR {
-        match extract_name bx.x (force || is_type_elem bx.y) {
-          ExtractedNamedType name lhs ->
-            ExtractedNamedType name (ast.ExprBinary (Ptr.make { bx with x = lhs }))
-          _ -> ExtractedTypeExpr x
-        }
-      } else { ExtractedTypeExpr x }
-    }
-  }
-  ast.ExprCall c -> {
-    let cx = Ptr.get c
-    match cx.fun {
-      ast.ExprIdent name -> if cx.ellipsis == token.NoPos {
-        match Go.Slice.to_list cx.args {
-          [arg] -> if force || is_type_elem arg {
-            (ExtractedNamedType
-              name
-              (ast.ExprParen (Ptr.make (ast.ParenExpr {
-                lparen = cx.lparen,
-                x = arg,
-                rparen = cx.rparen,
-              }))))
-          } else { ExtractedTypeExpr x }
-          _ -> ExtractedTypeExpr x
-        }
-      } else { ExtractedTypeExpr x }
-      _ -> ExtractedTypeExpr x
-    }
-  }
-  _ -> ExtractedTypeExpr x
-}
 
 // TypeSpecParts keeps parser-internal absence explicit. The Go-shaped AST
 // boundary still uses a nil FieldList pointer and token.NoPos.
@@ -3524,7 +3613,7 @@ fn parse_type_spec_body (p: Ref ParserState) (name: Ptr ast.Ident) -> TypeSpecPa
     if s1.tok == token.IDENT {
       let first = parse_ident p
       let s2 = Ref.get p
-      let x = if s2.tok == token.LBRACK { ast.ExprIdent first } else {
+      let x = if s2.tok == token.LBRACK { ident_parsed_expr first } else {
         parse_array_len_after_ident p first
       }
       let s3 = Ref.get p
@@ -3557,7 +3646,7 @@ fn parse_type_spec_body (p: Ref ParserState) (name: Ptr ast.Ident) -> TypeSpecPa
           TypeSpecParts {
             type_params = None,
             assign = None,
-            typ = finish_array_type p lbrack (Some x),
+            typ = finish_array_type p lbrack (Some x.expr),
           }
       }
     } else {
