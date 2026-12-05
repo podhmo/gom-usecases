@@ -392,6 +392,11 @@ behavior. The same update removes the generated-Go name collision warning and
 pins runtime resolution in `scripts/check-goparser.sh` to the compiler commit
 instead of a stale module-proxy `@main`; see
 `../docs/sketch/ja/2026-12-05-goparser-expr-root-witness.md`.
+Channel type reassociation now rewrites only the parser-internal nested tree:
+`ChanTypeValue` closes ordinary leaf expressions from nested channel roots, and
+`parsed_chan_type_boundary` is the single Go-shaped AST lowering point. The
+broader eager-expression audit is recorded in
+`../docs/sketch/ja/2026-12-05-goparser-eager-expr-boundary.md`.
 
 ## TODO before calling the experiment complete
 
