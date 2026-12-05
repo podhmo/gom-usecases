@@ -74,7 +74,7 @@ func TestParserOracleUpstreamGo2Corpus(t *testing.T) {
 				t.Fatal(err)
 			}
 			src := string(data)
-			mode := int64(ParseComments)
+			mode := int64(DeclarationErrors | AllErrors)
 			got, gomErrs, err := parseGomFileMode(src, mode)
 			if err != nil {
 				t.Fatal(err)
