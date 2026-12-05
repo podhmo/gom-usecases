@@ -78,6 +78,14 @@ invalid case は qualified/unqualified、empty/malformed type argument list、st
 
 観測として、durable type claim は「一度 public draft に出た宣言がある input」に対する bootstrappingまでは面倒を見ないように見える。少なくとも今回の interdependent な type/function claimでは、手動で public blockを消す一段が必要だった。ここは compiler/toolchain 側で改善できるなら feature gap である。
 
+### embedded guide sync
+
+今回のCIでは、作業中に upstream `podhmo/gom` main 側の `project-layout.md` が更新され、`gom guide -o .devin/skills` が `exists with different contents` で exit 2 になった。localでは少し前の upstream snapshot で検証していたため、CIとの間で compiler/main の基準時点がずれた。
+
+再現は、repo内の embedded guide が upstream latest と異なる状態で `sh scripts/check-goparser.sh` を実行することである。`gom guide` は stale file を上書きせず exit 2 で止まるため、今回は upstream `skills/gom-agent-guide/references/project-layout.md` を repo側へ copy してから script を再実行した。再実行後は 442 run / 0 failed / 1 skipped で通った。
+
+latest-only運用では upstream main の移動に追従する必要があるが、guide更新だけで script が進まず、copy手順を利用者が知っている必要がある。安全側の挙動ではあるものの、自動 sync を標準 scriptに謳うなら update mode か分かりやすい recovery instruction がほしい workflow gap である。
+
 ### record literal ambiguity
 
 `EmbeddedUnionData { x = ..., op_pos = ..., y = ... }` を type prefix なしで書くと、`ast.BinaryExpr` が同じ `x` / `op_pos` / `y` field を持つため E0407 になった。これは compiler の ambiguity detection として正しい。今回は `Ptr.make (EmbeddedUnionData { ... })` と明示して解決した。
