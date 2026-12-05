@@ -37,7 +37,7 @@ import go "go/token"
 //gom:private fn consume_comment_group_loop (p: Ref ParserState) (n: Int) (endline: Int) (acc: List (Ptr ast.Comment)) -> ( List (Ptr ast.Comment), Int, )
 //gom:private fn consume_successor_comments_loop (p: Ref ParserState) (endline: Int) (comment: Option (Ptr ast.CommentGroup)) -> ( Option (Ptr ast.CommentGroup), Int, )
 //gom:private fn count_param_parts_loop (parts: List ParamPart) (named: Int) (typed: Int) -> (Int, Int)
-//gom:private fn distribute_param_types_loop (p: Ref ParserState) (rev_parts: List ParamPart) (current: Option ast.Expr) (err_pos: Option token.Pos) (acc: List NamedParam) -> ( List NamedParam, Option token.Pos, )
+//gom:private fn distribute_param_types_loop (p: Ref ParserState) (rev_parts: List ParamPart) (current: Option ParamType) (err_pos: Option token.Pos) (acc: List NamedParam) -> (List NamedParam, Option token.Pos)
 //gom:private fn drain_scan_errors (p: Ref ParserState) -> Unit
 //gom:private fn drain_scan_errors_loop (xs: List scanner.ScanError) (acc: List ParseError) -> List ParseError
 //gom:private fn ellipsis_permitted (policy: EllipsisPolicy) -> Bool
@@ -90,6 +90,7 @@ import go "go/token"
 //gom:private fn next0 (p: Ref ParserState) -> Unit
 //gom:private fn pack_index_expr (x: ast.Expr) (lbrack: token.Pos) (args: List ast.Expr) (rbrack: token.Pos) -> ast.Expr
 //gom:private fn param_part_type (part: ParamPart) -> ast.Expr
+//gom:private fn param_type_ast (typ: ParamType) -> ast.Expr
 //gom:private fn parameter_list_boundary (params: ParsedParameterList) -> Ptr ast.FieldList
 //gom:private fn params_to_fields (p: Ref ParserState) (closing: token.Token) (policy: EllipsisPolicy) (pos0: token.Pos) (parts: List ParamPart) -> List (Ptr ast.Field)
 //gom:private fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr
@@ -116,7 +117,7 @@ import go "go/token"
 //gom:private fn parse_decl (p: Ref ParserState) -> ast.Decl
 //gom:private fn parse_element (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_element_list_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
-//gom:private fn parse_ellipsis_type (p: Ref ParserState) -> ast.Expr
+//gom:private fn parse_ellipsis_type (p: Ref ParserState) -> ParamType
 //gom:private fn parse_embedded_elem (p: Ref ParserState) -> ast.Expr
 //gom:private fn parse_embedded_elem_tail (p: Ref ParserState) (x0: ast.Expr) -> ast.Expr
 //gom:private fn parse_embedded_term (p: Ref ParserState) -> ast.Expr
@@ -220,9 +221,9 @@ import go "go/token"
 //gom:private fn range_excess_last (excess: RangeExcessLhs) -> ast.Expr
 //gom:private fn reassoc_chan_tree (p: Ref ParserState) (tree: ParsedChanType) (arrow: token.Pos) -> ChanReassocResult
 //gom:private fn reassoc_recv_result (arrow: token.Pos) (value: ast.Expr) (value_chan: Option (Ptr ParsedChanType)) (end: ChanReassocEnd) -> ChanReassocResult
-//gom:private fn same_type (x: ast.Expr) (y: ast.Expr) -> Bool
+//gom:private fn same_type (x: ParamType) (y: ParamType) -> Bool
 //gom:private fn sanitize_ellipsis_loop (p: Ref ParserState) (parts: List ParamPart) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) (acc: List ParamPart) -> List ParamPart
-//gom:private fn sanitize_ellipsis_type (p: Ref ParserState) (typ: ast.Expr) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) -> ( ast.Expr, EllipsisDiagnosticState, )
+//gom:private fn sanitize_ellipsis_type (p: Ref ParserState) (typ: ParamType) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) -> (ParamType, EllipsisDiagnosticState)
 //gom:private fn sanitize_named_ellipsis_loop (p: Ref ParserState) (parts: List NamedParam) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) (acc: List NamedParam) -> List NamedParam
 //gom:private fn scan_non_comment (p: Ref ParserState) -> scanner.ScanToken
 //gom:private fn scan_options () -> scanner.ScanOptions
@@ -241,7 +242,7 @@ import go "go/token"
 //gom:private fn switch_assign_op_opt (tok: token.Token) -> Option SwitchAssignOp
 //gom:private fn switch_assign_op_token (op: SwitchAssignOp) -> token.Token
 //gom:private fn switch_simple_stmt (simple: SwitchSimple) -> ast.Stmt
-//gom:private fn take_same_type_params (parts: List NamedParam) (typ: ast.Expr) (names_rev: List (Ptr ast.Ident)) -> ( List (Ptr ast.Ident), List NamedParam, )
+//gom:private fn take_same_type_params (parts: List NamedParam) (typ: ParamType) (names_rev: List (Ptr ast.Ident)) -> (List (Ptr ast.Ident), List NamedParam)
 //gom:private fn try_ident_or_type (p: Ref ParserState) -> Option ast.Expr
 //gom:private fn try_ident_or_type_annotated (p: Ref ParserState) -> Option ParsedExpr
 //gom:private fn try_ident_or_type_body (p: Ref ParserState) -> Option ParsedExpr
@@ -277,6 +278,7 @@ import go "go/token"
 //gom:private type DirectedChanTypeData
 //gom:private type EllipsisDiagnosticState
 //gom:private type EllipsisPolicy
+//gom:private type EllipsisTypeData
 //gom:private type ExprList1
 //gom:private type ForClassicHeader
 //gom:private type ForHeader
@@ -290,6 +292,7 @@ import go "go/token"
 //gom:private type InterfaceMethodSpec
 //gom:private type NamedParam
 //gom:private type ParamPart
+//gom:private type ParamType
 //gom:private type ParameterListData
 //gom:private type ParameterListRole
 //gom:private type ParsedCall

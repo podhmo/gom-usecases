@@ -1308,23 +1308,35 @@ fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
   }
 }
 
-fn parse_ellipsis_type (p: Ref ParserState) -> ast.Expr = {
+type EllipsisTypeData = { ellipsis: token.Pos, elt: ast.Expr }
+
+type ParamType =
+  | ParamRegularType ast.Expr
+  | ParamEllipsisType EllipsisTypeData
+
+fn param_type_ast (typ: ParamType) -> ast.Expr = match typ {
+  ParamRegularType x -> x
+  ParamEllipsisType data ->
+    ast.ExprEllipsis (Ptr.make (ast.Ellipsis { ellipsis = data.ellipsis, elt = Some data.elt }))
+}
+
+fn parse_ellipsis_type (p: Ref ParserState) -> ParamType = {
   let pos = expect p token.ELLIPSIS
   let elt = parse_type p
-  ast.ExprEllipsis (Ptr.make (ast.Ellipsis { ellipsis = pos, elt = Some elt }))
+  ParamEllipsisType { ellipsis = pos, elt = elt }
 }
 
 // Parameter declarations are ambiguous while they are being parsed: a bare
 // identifier may be a parameter name or an unnamed type. Keep those raw
 // alternatives closed instead of pairing two mutually dependent Option fields.
 type ParamPart =
-  | ParamNamed (Ptr ast.Ident) ast.Expr
+  | ParamNamed (Ptr ast.Ident) ParamType
   | ParamNameOnly (Ptr ast.Ident)
-  | ParamTypeOnly ast.Expr
+  | ParamTypeOnly ParamType
 
 // NamedParam is the narrowed form after the whole parameter list has been
 // classified and missing types have been distributed right-to-left.
-type NamedParam = { name: Ptr ast.Ident, typ: ast.Expr }
+type NamedParam = { name: Ptr ast.Ident, typ: ParamType }
 
 fn is_type_start (tok: token.Token) -> Bool =
   tok == token.IDENT
@@ -1409,8 +1421,8 @@ fn parse_type_or_type_set (p: Ref ParserState) -> ast.Expr = {
 
 fn parse_type_param_after_name (p: Ref ParserState) (name: Ptr ast.Ident) -> ParamPart = {
   let s = Ref.get p
-  if s.tok == token.TILDE { ParamNamed name (parse_embedded_elem p) } else {
-    if is_type_start s.tok { ParamNamed name (parse_type_or_type_set p) } else {
+  if s.tok == token.TILDE { ParamNamed name (ParamRegularType (parse_embedded_elem p)) } else {
+    if is_type_start s.tok { ParamNamed name (ParamRegularType (parse_type_or_type_set p)) } else {
       if s.tok == token.ELLIPSIS { ParamNamed name (parse_ellipsis_type p) } else {
         ParamNameOnly name
       }
@@ -1430,16 +1442,20 @@ fn parse_param_decl (p: Ref ParserState) -> Option ParamPart = {
         ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = ast.ExprIdent name, sel = sel }))
       let s2 = Ref.get p
       let typ = if s2.tok == token.LBRACK { parse_type_instance p typ0 } else { typ0 }
-      Some (ParamTypeOnly typ)
+      Some (ParamTypeOnly (ParamRegularType typ))
     } else {
       if s1.tok == token.LBRACK {
         match parse_array_field_or_type_instance p name {
-          ArrayTypeNamed param_name typ -> Some (ParamNamed param_name typ)
-          TypeInstanceOnly typ -> Some (ParamTypeOnly typ)
+          ArrayTypeNamed param_name typ -> Some (ParamNamed param_name (ParamRegularType typ))
+          TypeInstanceOnly typ -> Some (ParamTypeOnly (ParamRegularType typ))
         }
       } else {
-        if s1.tok == token.TILDE { Some (ParamNamed name (parse_embedded_elem p)) } else {
-          if is_type_start s1.tok { Some (ParamNamed name (parse_type_or_type_set p)) } else {
+        if s1.tok == token.TILDE {
+          Some (ParamNamed name (ParamRegularType (parse_embedded_elem p)))
+        } else {
+          if is_type_start s1.tok {
+            Some (ParamNamed name (ParamRegularType (parse_type_or_type_set p)))
+          } else {
             if s1.tok == token.ELLIPSIS { Some (ParamNamed name (parse_ellipsis_type p)) } else {
               Some (ParamNameOnly name)
             }
@@ -1449,7 +1465,7 @@ fn parse_param_decl (p: Ref ParserState) -> Option ParamPart = {
     }
   } else {
     if s0.tok == token.ELLIPSIS { Some (ParamTypeOnly (parse_ellipsis_type p)) } else {
-      if is_type_start s0.tok { Some (ParamTypeOnly (parse_type p)) } else {
+      if is_type_start s0.tok { Some (ParamTypeOnly (ParamRegularType (parse_type p))) } else {
         error_expected p s0.pos (quoted_token_string token.RPAREN)
         advance p is_expr_end
         None
@@ -1483,7 +1499,7 @@ fn count_param_parts_loop (parts: List ParamPart) (named: Int) (typed: Int) -> (
   }
 }
 
-fn distribute_param_types_loop (p: Ref ParserState) (rev_parts: List ParamPart) (current: Option ast.Expr) (err_pos: Option token.Pos) (acc: List NamedParam) -> (
+fn distribute_param_types_loop (p: Ref ParserState) (rev_parts: List ParamPart) (current: Option ParamType) (err_pos: Option token.Pos) (acc: List NamedParam) -> (
   List NamedParam,
   Option token.Pos,
 ) = match rev_parts {
@@ -1492,7 +1508,7 @@ fn distribute_param_types_loop (p: Ref ParserState) (rev_parts: List ParamPart) 
     let (part2, current2, err_pos2) = match part {
       ParamNamed name typ -> (NamedParam { name = name, typ = typ }, Some typ, err_pos)
       ParamTypeOnly typ -> {
-        let pos = ast.expr_pos typ
+        let pos = ast.expr_pos (param_type_ast typ)
         (
           NamedParam {
             name = Ptr.make (ast.Ident { name_pos = pos, name = "_", obj = Go.nil () }),
@@ -1510,7 +1526,7 @@ fn distribute_param_types_loop (p: Ref ParserState) (rev_parts: List ParamPart) 
           (
             NamedParam {
               name = name,
-              typ = ast.ExprBad (Ptr.make (ast.BadExpr { from = pos, to = now })),
+              typ = ParamRegularType (ast.ExprBad (Ptr.make (ast.BadExpr { from = pos, to = now }))),
             },
             current,
             Some pos,
@@ -1535,27 +1551,31 @@ fn ellipsis_permitted (policy: EllipsisPolicy) -> Bool = match policy {
   EllipsisRejected -> false
 }
 
-fn sanitize_ellipsis_type (p: Ref ParserState) (typ: ast.Expr) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) -> (
-  ast.Expr,
+fn sanitize_ellipsis_type (p: Ref ParserState) (typ: ParamType) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) -> (
+  ParamType,
   EllipsisDiagnosticState,
 ) = match typ {
-  ast.ExprEllipsis ell -> if not (ellipsis_permitted policy) || index + 1 < count {
+  ParamEllipsisType data -> if not (ellipsis_permitted policy) || index + 1 < count {
     match reported {
       EllipsisUnreported -> {
         let msg = match policy {
           EllipsisPermitted -> "can only use ... with final parameter"
           EllipsisRejected -> "invalid use of ..."
         }
-        add_error p ((Ptr.get ell).ellipsis) msg
+        add_error p data.ellipsis msg
       }
       EllipsisReported -> ()
     }
+    let x = param_type_ast typ
     (
-      ast.ExprBad (Ptr.make (ast.BadExpr { from = ast.expr_pos typ, to = ast.expr_end typ })),
+      ParamRegularType (ast.ExprBad (Ptr.make (ast.BadExpr {
+        from = ast.expr_pos x,
+        to = ast.expr_end x,
+      }))),
       EllipsisReported,
     )
   } else { (typ, reported) }
-  _ -> (typ, reported)
+  ParamRegularType _ -> (typ, reported)
 }
 
 fn sanitize_ellipsis_loop (p: Ref ParserState) (parts: List ParamPart) (index: Int) (count: Int) (policy: EllipsisPolicy) (reported: EllipsisDiagnosticState) (acc: List ParamPart) -> List ParamPart = match parts {
@@ -1592,9 +1612,9 @@ fn sanitize_named_ellipsis_loop (p: Ref ParserState) (parts: List NamedParam) (i
 }
 
 fn param_part_type (part: ParamPart) -> ast.Expr = match part {
-  ParamNamed _ typ -> typ
+  ParamNamed _ typ -> param_type_ast typ
   ParamNameOnly name -> ast.ExprIdent name
-  ParamTypeOnly typ -> typ
+  ParamTypeOnly typ -> param_type_ast typ
 }
 
 fn make_field (names: List (Ptr ast.Ident)) (typ: ast.Expr) -> Ptr ast.Field =
@@ -1611,9 +1631,9 @@ fn unnamed_param_fields_loop (parts: List ParamPart) (acc: List (Ptr ast.Field))
   [part, ..rest] -> unnamed_param_fields_loop rest [make_field [] (param_part_type part), ..acc]
 }
 
-fn same_type (x: ast.Expr) (y: ast.Expr) -> Bool = x == y
+fn same_type (x: ParamType) (y: ParamType) -> Bool = param_type_ast x == param_type_ast y
 
-fn take_same_type_params (parts: List NamedParam) (typ: ast.Expr) (names_rev: List (Ptr ast.Ident)) -> (
+fn take_same_type_params (parts: List NamedParam) (typ: ParamType) (names_rev: List (Ptr ast.Ident)) -> (
   List (Ptr ast.Ident),
   List NamedParam,
 ) = match parts {
@@ -1628,7 +1648,7 @@ fn group_named_params_loop (parts: List NamedParam) (acc: List (Ptr ast.Field)) 
   [part, ..rest] -> {
     let typ = part.typ
     let (names, rest2) = take_same_type_params rest typ [part.name]
-    group_named_params_loop rest2 [make_field names typ, ..acc]
+    group_named_params_loop rest2 [make_field names (param_type_ast typ), ..acc]
   }
 }
 
@@ -3465,7 +3485,7 @@ fn parse_type_spec_body (p: Ref ParserState) (name: Ptr ast.Ident) -> TypeSpecPa
       }
       let s3 = Ref.get p
       let first_part_opt = match extract_name x (s3.tok == token.COMMA) {
-        ExtractedNamedType name typ -> Some (ParamNamed name typ)
+        ExtractedNamedType name typ -> Some (ParamNamed name (ParamRegularType typ))
         ExtractedNameOnly name -> if s3.tok != token.RBRACK {
           Some (parse_type_param_after_name p name)
         } else { None }
