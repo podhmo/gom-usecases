@@ -61,7 +61,7 @@ fn next (sc: Ref ScannerState) -> Unit = {
   let len_src = str.length s.src
   if s.rd_offset < len_src {
     let offset = s.rd_offset
-    if s.ch == 10 { s.file.AddLine offset } else { () }
+    let line_offset = if s.ch == 10 { s.file.AddLine offset; offset } else { s.line_offset }
     let tail = str.slice s.rd_offset len_src s.src
     let (r, w) = utf8.DecodeRuneInString tail
     let is_utf16 =
@@ -72,7 +72,14 @@ fn next (sc: Ref ScannerState) -> Unit = {
       && (byte_at tail 0 == 255 && byte_at tail 1 == 254
       || byte_at tail 0 == 254 && byte_at tail 1 == 255)
     let consumed = if is_utf16 { str.length tail + w } else { w }
-    Ref.set sc { s with offset = offset, rd_offset = s.rd_offset + consumed, ch = r }
+    (Ref.set
+      sc
+      { s with
+        offset = offset,
+        rd_offset = s.rd_offset + consumed,
+        ch = r,
+        line_offset = line_offset,
+      })
     if r == 0 { add_error sc offset "illegal character NUL" } else {
       if r == (Go.conv utf8.RuneError : Int32) && w == 1 {
         if is_utf16 { add_error sc offset "illegal UTF-8 encoding (got UTF-16)" } else {
@@ -84,8 +91,8 @@ fn next (sc: Ref ScannerState) -> Unit = {
     }
   } else {
     let offset = len_src
-    if s.ch == 10 { s.file.AddLine offset } else { () }
-    Ref.set sc { s with offset = offset, ch = -1 }
+    let line_offset = if s.ch == 10 { s.file.AddLine offset; offset } else { s.line_offset }
+    Ref.set sc { s with offset = offset, ch = -1, line_offset = line_offset }
   }
 }
 

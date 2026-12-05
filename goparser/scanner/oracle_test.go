@@ -107,6 +107,8 @@ func TestScannerOracleTokenSequences(t *testing.T) {
 		"1_000 0x_1f 1_2.3_4e+5 0b1010_1111\n",
 		"0x1p2 0x1.8p-2 1.e2 1.2i\n",
 		"//line foo.go:10\nx\n",
+		"x\n//line foo.go:10\ny\n",
+		"x\n//line bad.go:1073741825\ny\n",
 		"//line foo.go:10:7\nx\n",
 		"/*line other.go:20*/ x\n",
 		"//line :10\nx\n",
