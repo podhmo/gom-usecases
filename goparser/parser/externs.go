@@ -166,6 +166,28 @@ var _ = rt.RegisterADTConstructors(
 
 //line parser/externs.gom:9
 var _ = rt.RegisterADTConstructors(
+	rt.TypeOf[option.Option[callWitness]](),
+	rt.ADTConstructor{
+		Name:      "None",
+		Type:      rt.TypeOf[option.Option_None[callWitness]](),
+		Construct: func(args ...any) any { return option.Option_None[callWitness]{} },
+	},
+	rt.ADTConstructor{
+		Name: "Some",
+		Type: rt.TypeOf[option.Option_Some[callWitness]](),
+		Fields: []rt.ADTFieldSchema{
+			{},
+		},
+		Construct: func(args ...any) any {
+			return option.Option_Some[callWitness]{
+				V0: args[0].(callWitness),
+			}
+		},
+	},
+)
+
+//line parser/externs.gom:9
+var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[commAssignOp]](),
 	rt.ADTConstructor{
 		Name:      "None",
@@ -225,28 +247,6 @@ var _ = rt.RegisterADTConstructors(
 		Construct: func(args ...any) any {
 			return option.Option_Some[paramPart]{
 				V0: args[0].(paramPart),
-			}
-		},
-	},
-)
-
-//line parser/externs.gom:9
-var _ = rt.RegisterADTConstructors(
-	rt.TypeOf[option.Option[parsedCall]](),
-	rt.ADTConstructor{
-		Name:      "None",
-		Type:      rt.TypeOf[option.Option_None[parsedCall]](),
-		Construct: func(args ...any) any { return option.Option_None[parsedCall]{} },
-	},
-	rt.ADTConstructor{
-		Name: "Some",
-		Type: rt.TypeOf[option.Option_Some[parsedCall]](),
-		Fields: []rt.ADTFieldSchema{
-			{},
-		},
-		Construct: func(args ...any) any {
-			return option.Option_Some[parsedCall]{
-				V0: args[0].(parsedCall),
 			}
 		},
 	},

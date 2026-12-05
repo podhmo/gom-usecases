@@ -586,6 +586,10 @@ type ParsedCall = {
   rparen: token.Pos,
 }
 
+type CallWitness =
+  | CallRoot ParsedCall
+  | CallParenthesized ParsedCall
+
 // Composite literal suffix eligibility depends on the root shape of the
 // expression before `{`. Keep that shape as a witness instead of unparenthesizing
 // and decoding the Go-shaped AST again. Conditional shapes are valid only when
@@ -607,7 +611,7 @@ type ParsedExpr = {
   composite_head_pos: token.Pos,
   composite_paren: Bool,
   chan_type: Option (Ptr ParsedChanType),
-  call: Option ParsedCall,
+  call: Option CallWitness,
 }
 
 fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = {
@@ -634,7 +638,14 @@ fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
     composite_head_pos = head_pos,
     composite_paren = true,
     chan_type = None,
-    call = None,
+    call = match inner.call {
+      Some witness ->
+        Some (match witness {
+          CallRoot call -> CallParenthesized call
+          CallParenthesized call -> CallParenthesized call
+        })
+      None -> None
+    },
   }
 }
 
@@ -662,7 +673,7 @@ fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr = {
   composite_head_pos = token.NoPos,
   composite_paren = false,
   chan_type = None,
-  call = Some call,
+  call = Some (CallRoot call),
 }
 
 fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
@@ -3078,10 +3089,16 @@ fn parse_call_stmt (p: Ref ParserState) (keyword: token.Token) -> ast.Stmt = {
   let x = parse_expr_node_annotated p
   ignore expect_semi p
   match x.call {
-    Some call -> if keyword == token.GO {
-      ast.StmtGo (Ptr.make (ast.GoStmt { go_ = pos, call = call_ptr_boundary call }))
-    } else {
-      ast.StmtDefer (Ptr.make (ast.DeferStmt { defer = pos, call = call_ptr_boundary call }))
+    Some witness -> match witness {
+      CallRoot call -> if keyword == token.GO {
+        ast.StmtGo (Ptr.make (ast.GoStmt { go_ = pos, call = call_ptr_boundary call }))
+      } else {
+        ast.StmtDefer (Ptr.make (ast.DeferStmt { defer = pos, call = call_ptr_boundary call }))
+      }
+      CallParenthesized _ -> {
+        add_error p (ast.expr_end x.expr) "expression must be function call"
+        ast.StmtBad (Ptr.make (ast.BadStmt { from = pos, to = pos }))
+      }
     }
     None -> {
       add_error p (ast.expr_end x.expr) "expression must be function call"

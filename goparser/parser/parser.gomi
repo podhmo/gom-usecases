@@ -256,6 +256,7 @@ import go "go/token"
 //gom:private type ArrayTypeInstanceShape
 //gom:private type Bailout
 //gom:private type BothChanTypeData
+//gom:private type CallWitness
 //gom:private type CaseDefaultClauseData
 //gom:private type CaseExpressionClauseData
 //gom:private type ChanReassocEnd
