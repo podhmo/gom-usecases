@@ -191,6 +191,8 @@ func TestParserOraclePackageAndImports(t *testing.T) {
 		"package p\ntype ArrCall [F(3)]int\n",
 		"package p\nfunc f(ch chan int) {\n\t_ = (<-chan int)(ch)\n\t_ = (chan<- int)(ch)\n\t_ = <-ch\n}\n",
 		"package p\nfunc f(ch chan chan int) {\n\t_ = (<-chan chan int)(ch)\n}\n",
+		"package p\nfunc f(ch chan int) {\n\t_ = (<-chan<-chan int)(ch)\n}\n",
+		"package p\nfunc f(ch chan int) {\n\t_ = (<-(chan int))(ch)\n}\n",
 		"package p\nfunc Combine[T, U any](x T, y U) {}\n",
 		"package p\ntype B [N]int\n",
 		"package p\ntype C [N+1]int\n",
@@ -413,6 +415,8 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 		"package p\ntype C5 <-<-chan int\n",
 		"package p\ntype C6 <-chan<- int\n",
 		"package p\ntype C7 <-chan<-chan<- int\n",
+		"package p\nfunc f(ch chan int) { _ = (<-chan<- int)(ch) }\n",
+		"package p\nfunc f(ch chan int) { _ = (<-<-chan int)(ch) }\n",
 	}
 	for i, src := range cases {
 		t.Run(fmt.Sprintf("less_common%d", i), func(t *testing.T) {
