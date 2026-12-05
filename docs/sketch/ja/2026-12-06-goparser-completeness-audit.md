@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | 1. dependency inventory | `goparser/STATUS.md` の parser dependency inventory | Done |
 | 2. scanner primitives | `scanner/oracle_test.go` のtoken列、error、line directive、real corpus oracle | Done |
-| 3. parser grammar/error recovery | `parser/oracle_test.go`、upstream `short_test.go` valid 100件/invalid 66件、`.go2` 15件、`.src` 7件、real Go corpus valid 24件 | audited scopeではDone |
+| 3. parser grammar/error recovery | `parser/oracle_test.go`、upstream `short_test.go` valid 100件/invalid 66件、`.go2` 15件、`.src` 7件、upstream `parser_test.go` regression 33件、real Go corpus valid 24件 | audited scopeではDone |
 | 4. go/parser comparison | reverse adapter経由でcomplete `go/ast` deep equalityとerror position/message列を比較 | Done。当初のpreorder/selected-field要件を包含する |
 | 5. mutation/FileSet boundary | FileSet/object resolution/adapter境界のinventory | 完了条件を持たないongoing constraintとして明文化 |
 
@@ -42,6 +42,13 @@ upstreamでは `parseIndexOrSliceOrInstance` と `parseArrayType` がbracket内�
 
 あわせて `.go2` corpusのmodeを `ParseComments` から upstream error testと同じ `DeclarationErrors | AllErrors` へ揃えた。15/15は変更後も一致する。
 
+さらに upstream `parser_test.go` のsyntax regression testから、object resolution / FileSet helper / package filteringに依存しない33件を選んでoracle化した。初回実行では4件だけが落ちた。
+
+- `incomplete selection before decl`: upstreamは`.`の直後にkeywordが来たincomplete selectorで、`_` placeholderを作った後にtokenを1つ消費する。goparserは消費していなかったため、続く`type X int`が独立したdeclarationとして残っていた。upstreamと同じく`RBRACE`以外ではtokenを消費するようにした。
+- `line overflow` 3件: scannerがnewlineを読んだとき`token.File.AddLine`だけ更新し、`lineOffset`を更新していなかった。そのためfile先頭以外の`//line` directiveをline directiveとして認識できず、overflow diagnosticsが落ちていた。upstream `Scanner.next`と同じくnewline後のoffsetを`lineOffset`へ入れるようにした。
+
+修正後は33/33がcomplete AST/error列まで一致した。scanner oracleにもfile途中のline directiveとline overflow caseを追加した。
+
 ## milestone 5 inventory
 
 `token.FileSet` は `.gom` coreへ入っていない。public `parse_file` / `parse_expr` はcallerが作った `token.File` を受け取る。一方でscannerはposition計算のため `token.File` のline tableを `AddLine` / `AddLineColumnInfo` でmutateする。ここはupstream `go/scanner` の設計上必要な narrow Go interop dependencyであり、FileSet全体やobject resolutionをcoreへ入れることとは分けて判断した。
@@ -59,7 +66,7 @@ upstreamでは `parseIndexOrSliceOrInstance` と `parseArrayType` がbracket内�
 
 ## Gom観測
 
-- 今回の修正自体はGom言語側の不足を出さなかった。`expr_level_inc` / `expr_level_dec` を既存の `Ref ParserState` へ追加するだけでupstreamのinvariantを表現できた。
+- 今回の修正自体はGom言語側の不足を出さなかった。`expr_level_inc` / `expr_level_dec`、token消費、scannerの`lineOffset`更新はいずれも既存の`Ref` stateで表現できた。
 - oracle extractionはcore logicではなくGo oracle adapter/testなので、Goで書く方針に合っている。upstream test sourceを `go/parser` で読むのはmeta的だが、oracle側なので問題ない。
 - generated `parser.go` は数行の `.gom` 修正でも `//line` shiftで大きなreview diffになった。今後もbehavior diffとgenerated noiseを分けて読む必要がある。
 
@@ -75,4 +82,4 @@ repo rootで次を実行した。
 GOM_BIN=/home/ubuntu/repos/gom-usecases/.tmp-latest-gom/gom GOM_MODULE_REF=15957dda784860a1f712d38cbc0359da10bff123 sh scripts/check-goparser.sh
 ```
 
-結果は `gom test` 668 run / 0 failed / 1 skipped / warnings 0、`go test ./...` passed。skipは従来どおり意図的にinvalidなreal corpus fixtureである。
+結果は `gom test` 704 run / 0 failed / 1 skipped / warnings 0、`go test ./...` passed。skipは従来どおり意図的にinvalidなreal corpus fixtureである。
