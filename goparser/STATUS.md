@@ -327,6 +327,9 @@ non-string literal diagnostic in a separate behavior commit. The current
 oracle is 377 run / 0 failed / 1 skipped. Parameter-list parsing now keeps
 absent, parenthesized, and single-result shapes distinct until the boundary
 creates nil `FieldList` or `NoPos` parentheses for Go AST compatibility.
+Struct field parsing closes named/embedded/invalid field shapes and the
+shared array-type-vs-type-instance ambiguity before AST lowering, with field
+tag absence represented as `Option` internally.
 
 ## TODO before calling the experiment complete
 
