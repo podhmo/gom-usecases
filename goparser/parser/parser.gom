@@ -465,6 +465,7 @@ type ImportStringPath = { value_pos: token.Pos, value_end: token.Pos, value: Str
 
 type ParsedImportPath =
   | ImportPathString ImportStringPath
+  | ImportPathNonString token.Pos
   | ImportPathMissing token.Pos
 
 fn parse_import_name (p: Ref ParserState) -> ParsedImportName = {
@@ -496,7 +497,13 @@ fn parse_import_path (p: Ref ParserState) -> ParsedImportPath = {
     let value = s0.lit
     next p
     ImportPathString { value_pos = pos, value_end = end, value = value }
-  } else { add_error p pos "missing import path"; ImportPathMissing pos }
+  } else {
+    if s0.tok.IsLiteral () {
+      add_error p pos "import path must be a string"
+      next p
+      ImportPathNonString pos
+    } else { add_error p pos "missing import path"; advance p is_expr_end; ImportPathMissing pos }
+  }
 }
 
 fn import_path_boundary (path: ParsedImportPath) -> Ptr ast.BasicLit = match path {
@@ -507,6 +514,8 @@ fn import_path_boundary (path: ParsedImportPath) -> Ptr ast.BasicLit = match pat
       kind = token.STRING,
       value = string_path.value,
     })
+  ImportPathNonString pos ->
+    Ptr.make (ast.BasicLit { value_pos = pos, value_end = pos, kind = token.STRING, value = "" })
   ImportPathMissing pos ->
     Ptr.make (ast.BasicLit { value_pos = pos, value_end = pos, kind = token.STRING, value = "" })
 }
