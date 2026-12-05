@@ -492,16 +492,41 @@ fn parse_import_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) -> ast.Spe
   ast.SpecImport spec
 }
 
-fn parse_expr_node (p: Ref ParserState) -> ast.Expr = parse_binary_expr p 1
+// Type assertions are the first expression-level parser-internal tree: the
+// output AST is still built eagerly, but the root assertion shape is carried
+// beside it until simple-statement parsing. In particular the TYPE keyword
+// alternative keeps its source position instead of being recognized later
+// through the Go-shaped TypeAssertExpr.type_ = None boundary value.
+type TypeAssertTypeArg =
+  | TypeAssertConcreteType ast.Expr
+  | TypeAssertTypeKeyword token.Pos
 
-fn parse_binary_expr (p: Ref ParserState) (prec1: Int) -> ast.Expr = {
+type TypeAssertion = {
+  x: ast.Expr,
+  lparen: token.Pos,
+  type_arg: TypeAssertTypeArg,
+  rparen: token.Pos,
+}
+
+// type_assertion is Some only when expr itself is the corresponding root
+// TypeAssertExpr. Any enclosing unary, binary, selector, call, index, or
+// parenthesized expression clears the witness.
+type ParsedExpr = { expr: ast.Expr, type_assertion: Option TypeAssertion }
+
+fn plain_parsed_expr (x: ast.Expr) -> ParsedExpr = { expr = x, type_assertion = None }
+
+fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
+
+fn parse_expr_node_annotated (p: Ref ParserState) -> ParsedExpr = parse_binary_expr p 1
+
+fn parse_binary_expr (p: Ref ParserState) (prec1: Int) -> ParsedExpr = {
   let x0 = parse_unary_expr p
   parse_binary_tail p prec1 x0
 }
 
-fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ast.Expr) (n: Int) -> ast.Expr = {
+fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) (n: Int) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { bailout_expr p } else {
+  if not ok { plain_parsed_expr (bailout_expr p) } else {
     let s = Ref.get p
     let oprec = s.tok.Precedence ()
     if oprec < prec1 { nest_dec_many p (n + 1); x0 } else {
@@ -510,13 +535,18 @@ fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ast.Expr) (n: 
       next p
       let y = parse_binary_expr p (oprec + 1)
       let x1 =
-        ast.ExprBinary (Ptr.make (ast.BinaryExpr { x = x0, op_pos = op_pos, op = op, y = y }))
-      parse_binary_tail_count p prec1 x1 (n + 1)
+        ast.ExprBinary (Ptr.make (ast.BinaryExpr {
+          x = x0.expr,
+          op_pos = op_pos,
+          op = op,
+          y = y.expr,
+        }))
+      parse_binary_tail_count p prec1 (plain_parsed_expr x1) (n + 1)
     }
   }
 }
 
-fn parse_binary_tail (p: Ref ParserState) (prec1: Int) (x0: ast.Expr) -> ast.Expr =
+fn parse_binary_tail (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) -> ParsedExpr =
   parse_binary_tail_count p prec1 x0 0
 
 fn reassoc_chan_node (p: Ref ParserState) (typ: ast.ChanType) (arrow: token.Pos) -> (
@@ -539,24 +569,33 @@ fn reassoc_chan_node (p: Ref ParserState) (typ: ast.ChanType) (arrow: token.Pos)
   } else { (base, dir, arrow2) }
 }
 
-fn parse_unary_expr (p: Ref ParserState) -> ast.Expr = {
+fn parse_unary_expr (p: Ref ParserState) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { bailout_expr p } else { let x = parse_unary_expr_body p; nest_dec p; x }
+  if not ok { plain_parsed_expr (bailout_expr p) } else {
+    let x = parse_unary_expr_body p
+    nest_dec p
+    x
+  }
 }
 
-fn parse_unary_expr_body (p: Ref ParserState) -> ast.Expr = {
+fn parse_unary_expr_body (p: Ref ParserState) -> ParsedExpr = {
   let s = Ref.get p
   if s.tok == token.ARROW {
     let arrow = s.pos
     next p
     let x = parse_unary_expr p
-    match x {
+    match x.expr {
       ast.ExprChanType ct -> {
         let (rebuilt, final_dir, final_arrow) = reassoc_chan_node p (Ptr.get ct) arrow
         if final_dir == 1 { error_expected p final_arrow "channel type" } else { () }
-        ast.ExprChanType (Ptr.make rebuilt)
+        plain_parsed_expr (ast.ExprChanType (Ptr.make rebuilt))
       }
-      _ -> ast.ExprUnary (Ptr.make (ast.UnaryExpr { op_pos = arrow, op = token.ARROW, x = x }))
+      _ ->
+        plain_parsed_expr (ast.ExprUnary (Ptr.make (ast.UnaryExpr {
+          op_pos = arrow,
+          op = token.ARROW,
+          x = x.expr,
+        })))
     }
   } else {
     if s.tok == token.ADD
@@ -568,19 +607,26 @@ fn parse_unary_expr_body (p: Ref ParserState) -> ast.Expr = {
       let op_pos = s.pos
       let op = s.tok
       next p
-      ast.ExprUnary (Ptr.make (ast.UnaryExpr { op_pos = op_pos, op = op, x = parse_unary_expr p }))
+      plain_parsed_expr (ast.ExprUnary (Ptr.make (ast.UnaryExpr {
+        op_pos = op_pos,
+        op = op,
+        x = (parse_unary_expr p).expr,
+      })))
     } else {
       if s.tok == token.MUL {
         let star = s.pos
         next p
-        ast.ExprStar (Ptr.make (ast.StarExpr { star = star, x = parse_unary_expr p }))
+        plain_parsed_expr (ast.ExprStar (Ptr.make (ast.StarExpr {
+          star = star,
+          x = (parse_unary_expr p).expr,
+        })))
       } else { parse_primary_expr p }
     }
   }
 }
 
-fn parse_primary_expr (p: Ref ParserState) -> ast.Expr = {
-  let x0 = parse_operand p
+fn parse_primary_expr (p: Ref ParserState) -> ParsedExpr = {
+  let x0 = plain_parsed_expr (parse_operand p)
   parse_primary_tail p x0
 }
 
@@ -648,31 +694,39 @@ fn composite_lit_suffix_ok (x: ast.Expr) (expr_lev: Int) -> Bool = match parser_
   _ -> false
 }
 
-fn parse_primary_tail_count (p: Ref ParserState) (x0: ast.Expr) (n: Int) -> ast.Expr = {
+fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { bailout_expr p } else {
+  if not ok { plain_parsed_expr (bailout_expr p) } else {
     let s = Ref.get p
     if s.tok == token.PERIOD {
       next p
       let s1 = Ref.get p
       let x1 = if s1.tok == token.IDENT {
         let sel = parse_ident p
-        ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = x0, sel = sel }))
+        plain_parsed_expr (ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = x0.expr, sel = sel })))
       } else {
-        if s1.tok == token.LPAREN { parse_type_assertion p x0 } else {
+        if s1.tok == token.LPAREN { parse_type_assertion p x0.expr } else {
           error_expected p s1.pos "selector or type assertion"
           let sel = Ptr.make (ast.Ident { name_pos = s1.pos, name = "_", obj = Go.nil () })
-          ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = x0, sel = sel }))
+          plain_parsed_expr (ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = x0.expr, sel = sel })))
         }
       }
       parse_primary_tail_count p x1 (n + 1)
     } else {
-      if s.tok == token.LBRACK { parse_primary_tail_count p (parse_index_or_slice p x0) (n + 1) } else {
+      if s.tok == token.LBRACK {
+        parse_primary_tail_count p (plain_parsed_expr (parse_index_or_slice p x0.expr)) (n + 1)
+      } else {
         if s.tok == token.LPAREN {
-          parse_primary_tail_count p (parse_call_or_conversion p x0) (n + 1)
+          (parse_primary_tail_count
+            p
+            (plain_parsed_expr (parse_call_or_conversion p x0.expr))
+            (n + 1))
         } else {
-          if s.tok == token.LBRACE && composite_lit_suffix_ok x0 s.expr_lev {
-            parse_primary_tail_count p (parse_literal_value p (Some x0)) (n + 1)
+          if s.tok == token.LBRACE && composite_lit_suffix_ok x0.expr s.expr_lev {
+            (parse_primary_tail_count
+              p
+              (plain_parsed_expr (parse_literal_value p (Some x0.expr)))
+              (n + 1))
           } else { nest_dec_many p (n + 1); x0 }
         }
       }
@@ -680,20 +734,29 @@ fn parse_primary_tail_count (p: Ref ParserState) (x0: ast.Expr) (n: Int) -> ast.
   }
 }
 
-fn parse_primary_tail (p: Ref ParserState) (x0: ast.Expr) -> ast.Expr =
+fn parse_primary_tail (p: Ref ParserState) (x0: ParsedExpr) -> ParsedExpr =
   parse_primary_tail_count p x0 0
 
-fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ast.Expr = {
+fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
   let lparen = expect p token.LPAREN
   let s = Ref.get p
-  let typ = if s.tok == token.TYPE { next p; None } else { Some (parse_type p) }
+  let (typ, type_arg) = if s.tok == token.TYPE {
+    let type_pos = s.pos
+    next p
+    (None, TypeAssertTypeKeyword type_pos)
+  } else { let concrete = parse_type p; (Some concrete, TypeAssertConcreteType concrete) }
   let rparen = expect p token.RPAREN
-  ast.ExprTypeAssert (Ptr.make (ast.TypeAssertExpr {
-    x = x,
-    lparen = lparen,
-    type_ = typ,
-    rparen = rparen,
-  }))
+  let expr =
+    ast.ExprTypeAssert (Ptr.make (ast.TypeAssertExpr {
+      x = x,
+      lparen = lparen,
+      type_ = typ,
+      rparen = rparen,
+    }))
+  {
+    expr = expr,
+    type_assertion = Some { x = x, lparen = lparen, type_arg = type_arg, rparen = rparen },
+  }
 }
 
 fn parse_slice_tail (p: Ref ParserState) (x: ast.Expr) (lbrack: token.Pos) (low: Option ast.Expr) -> ast.Expr = {
@@ -851,24 +914,29 @@ fn parse_operand (p: Ref ParserState) -> ast.Expr = {
   }
 }
 
-type ExprList1 = { first: ast.Expr, rest: List ast.Expr }
+type ExprList1 = { first: ParsedExpr, rest: List ParsedExpr }
 
-fn parse_expr_list_tail_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr = {
+fn parse_expr_list_tail_loop (p: Ref ParserState) (acc: List ParsedExpr) -> List ParsedExpr = {
   let s = Ref.get p
   if s.tok == token.COMMA {
     next p
-    let x = parse_expr_node p
+    let x = parse_expr_node_annotated p
     parse_expr_list_tail_loop p [x, ..acc]
   } else { List.rev acc }
 }
 
 fn parse_expr_list1 (p: Ref ParserState) -> ExprList1 = {
-  let first = parse_expr_node p
+  let first = parse_expr_node_annotated p
   let rest = parse_expr_list_tail_loop p []
   { first = first, rest = rest }
 }
 
-fn expr_list1_to_list (xs: ExprList1) -> List ast.Expr = [xs.first, ..xs.rest]
+fn parsed_expr_values (xs: List ParsedExpr) -> List ast.Expr = xs |> List.map (fn x -> x.expr)
+
+fn expr_list1_to_list (xs: ExprList1) -> List ast.Expr = [
+  xs.first.expr,
+  ..parsed_expr_values xs.rest,
+]
 
 fn parse_expr_list (p: Ref ParserState) -> List ast.Expr = expr_list1_to_list (parse_expr_list1 p)
 
@@ -1821,10 +1889,15 @@ fn parse_plain_assign_rhs (p: Ref ParserState) (xs: List ast.Expr) (tok_pos: tok
 }
 
 fn classify_range_lhs (xs: ExprList1) -> RangeLhs = match xs.rest {
-  [] -> RangeKey xs.first
-  [value] -> RangeKeyValue xs.first value
+  [] -> RangeKey xs.first.expr
+  [value] -> RangeKeyValue xs.first.expr value.expr
   [value, third, ..rest] ->
-    RangeExcess { key = xs.first, value = value, third = third, rest = rest }
+    RangeExcess {
+      key = xs.first.expr,
+      value = value.expr,
+      third = third.expr,
+      rest = parsed_expr_values rest,
+    }
 }
 
 fn range_assign_op_opt (tok: token.Token) -> Option RangeAssignOp = if tok == token.DEFINE {
@@ -1832,7 +1905,7 @@ fn range_assign_op_opt (tok: token.Token) -> Option RangeAssignOp = if tok == to
 } else { if tok == token.ASSIGN { Some RangeOpAssign } else { None } }
 
 fn parse_simple_nonassign (p: Ref ParserState) (xs: ExprList1) (mode: SimpleStmtMode) -> ast.Stmt = {
-  let x = xs.first
+  let x = xs.first.expr
   if List.length xs.rest > 0 { error_expected p (ast.expr_pos x) "1 expression" } else { () }
   let s1 = Ref.get p
   if s1.tok == token.COLON {
@@ -2179,17 +2252,25 @@ fn parse_case_clause_list_loop (p: Ref ParserState) (acc: List ast.Stmt) -> List
 // TypeSwitchAssertion is the parser-internal shape of `x.(type)`. The Go AST
 // boundary still represents the keyword type argument as TypeAssertExpr.type_
 // = None, but switch parsing does not use that absence as its guard state.
-type TypeSwitchAssertion = { x: ast.Expr, lparen: token.Pos, rparen: token.Pos }
+type TypeSwitchAssertion = {
+  x: ast.Expr,
+  lparen: token.Pos,
+  type_pos: token.Pos,
+  rparen: token.Pos,
+}
 
-fn type_switch_assertion_opt (x: ast.Expr) -> Option TypeSwitchAssertion = match x {
-  ast.ExprTypeAssert assert_expr -> {
-    let av = Ptr.get assert_expr
-    match av.type_ {
-      None -> Some { x = av.x, lparen = av.lparen, rparen = av.rparen }
-      Some _ -> None
-    }
+fn type_switch_assertion_opt (x: ParsedExpr) -> Option TypeSwitchAssertion = match x.type_assertion {
+  Some assertion -> match assertion.type_arg {
+    TypeAssertTypeKeyword type_pos ->
+      Some {
+        x = assertion.x,
+        lparen = assertion.lparen,
+        type_pos = type_pos,
+        rparen = assertion.rparen,
+      }
+    TypeAssertConcreteType _ -> None
   }
-  _ -> None
+  None -> None
 }
 
 fn type_switch_assertion_expr (assertion: TypeSwitchAssertion) -> ast.Expr =
@@ -2257,30 +2338,31 @@ fn switch_simple_stmt (simple: SwitchSimple) -> ast.Stmt = match simple {
 }
 
 fn parse_switch_assign_rhs (p: Ref ParserState) (xs: ExprList1) (tok_pos: token.Pos) (tok: token.Token) -> SwitchSimple = {
-  let ys = parse_expr_list p
-  match ys {
-    [rhs] -> match xs.rest {
+  let ys = parse_expr_list1 p
+  let ys_list = expr_list1_to_list ys
+  match ys.rest {
+    [] -> match xs.rest {
       [] -> match switch_assign_op_opt tok {
-        Some op -> match type_switch_assertion_opt rhs {
+        Some op -> match type_switch_assertion_opt ys.first {
           Some assertion -> {
             match op {
               SwitchOpAssign -> add_error p tok_pos "expected ':=', found '='"
               SwitchOpDefine -> ()
             }
             SwitchTypeGuardStmt (TypeSwitchAssigned {
-              lhs = xs.first,
+              lhs = xs.first.expr,
               tok_pos = tok_pos,
               op = op,
               assertion = assertion,
             })
           }
-          None -> SwitchPlainStmt (assign_stmt (expr_list1_to_list xs) tok_pos tok ys)
+          None -> SwitchPlainStmt (assign_stmt (expr_list1_to_list xs) tok_pos tok ys_list)
         }
-        None -> SwitchPlainStmt (assign_stmt (expr_list1_to_list xs) tok_pos tok ys)
+        None -> SwitchPlainStmt (assign_stmt (expr_list1_to_list xs) tok_pos tok ys_list)
       }
-      _ -> SwitchPlainStmt (assign_stmt (expr_list1_to_list xs) tok_pos tok ys)
+      _ -> SwitchPlainStmt (assign_stmt (expr_list1_to_list xs) tok_pos tok ys_list)
     }
-    _ -> SwitchPlainStmt (assign_stmt (expr_list1_to_list xs) tok_pos tok ys)
+    _ -> SwitchPlainStmt (assign_stmt (expr_list1_to_list xs) tok_pos tok ys_list)
   }
 }
 
@@ -2662,10 +2744,10 @@ fn parse_gen_value (p: Ref ParserState) (keyword: token.Token) -> ast.Decl = {
 
 fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ast.Expr = {
   expr_level_inc p
-  let x0 = parse_primary_tail p (ast.ExprIdent ident)
+  let x0 = parse_primary_tail p (plain_parsed_expr (ast.ExprIdent ident))
   let len = parse_binary_tail p 1 x0
   expr_level_dec p
-  len
+  len.expr
 }
 
 fn type_param_suffix_start (tok: token.Token) -> Bool =
