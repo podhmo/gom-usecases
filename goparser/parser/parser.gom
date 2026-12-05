@@ -2878,24 +2878,45 @@ fn try_ident_or_type_body (p: Ref ParserState) -> Option ast.Expr = {
   if is_type_start s.tok { Some (parse_type_direct p) } else { None }
 }
 
-fn parse_value_tail (p: Ref ParserState) (keyword: token.Token) -> (Option ast.Expr, List ast.Expr) = {
+// Value specs distinguish an absent initializer from an initializer whose
+// expression list happens to be recovered through BadExpr. The Go AST boundary
+// uses an empty values slice for the former, but the parser keeps the two
+// shapes as separate alternatives.
+type ValueSpecInitializerData = { typ: Option ast.Expr, values: ExprList1 }
+
+type ValueSpecTail =
+  | ValueSpecNoInitializer (Option ast.Expr)
+  | ValueSpecInitializer ValueSpecInitializerData
+
+fn parse_value_initializer_opt (p: Ref ParserState) (typ: Option ast.Expr) -> ValueSpecTail = {
+  let s = Ref.get p
+  if s.tok == token.ASSIGN {
+    next p
+    ValueSpecInitializer { typ = typ, values = parse_expr_list1 p }
+  } else { ValueSpecNoInitializer typ }
+}
+
+fn parse_value_tail (p: Ref ParserState) (keyword: token.Token) -> ValueSpecTail = {
   let s0 = Ref.get p
   if keyword == token.CONST {
     if s0.tok != token.EOF && s0.tok != token.SEMICOLON && s0.tok != token.RPAREN {
       let typ = try_ident_or_type p
-      let s1 = Ref.get p
-      if s1.tok == token.ASSIGN { next p; (typ, parse_expr_list p) } else { (typ, []) }
-    } else { (None, []) }
+      parse_value_initializer_opt p typ
+    } else { ValueSpecNoInitializer None }
   } else {
     let typ = if s0.tok != token.ASSIGN { Some (parse_type p) } else { None }
-    let s1 = Ref.get p
-    if s1.tok == token.ASSIGN { next p; (typ, parse_expr_list p) } else { (typ, []) }
+    parse_value_initializer_opt p typ
   }
+}
+
+fn value_spec_tail_boundary (tail: ValueSpecTail) -> (Option ast.Expr, List ast.Expr) = match tail {
+  ValueSpecNoInitializer typ -> (typ, [])
+  ValueSpecInitializer initializer -> (initializer.typ, expr_list1_to_list initializer.values)
 }
 
 fn parse_value_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (keyword: token.Token) -> ast.Spec = {
   let names = parse_ident_list p
-  let (typ, values) = parse_value_tail p keyword
+  let (typ, values) = value_spec_tail_boundary (parse_value_tail p keyword)
   let comment = expect_semi p
   ast.SpecValue (Ptr.make (ast.ValueSpec {
     doc = doc,
