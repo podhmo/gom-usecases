@@ -188,9 +188,10 @@ import go "go/token"
 //gom:private fn parse_unary_expr (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_unary_expr_body (p: Ref ParserState) -> ParsedExpr
 //gom:private fn parse_value (p: Ref ParserState) -> ast.Expr
+//gom:private fn parse_value_initializer_opt (p: Ref ParserState) (typ: Option ast.Expr) -> ValueSpecTail
 //gom:private fn parse_value_spec (p: Ref ParserState) (doc: Ptr ast.CommentGroup) (keyword: token.Token) -> ast.Spec
 //gom:private fn parse_value_spec_list_loop (p: Ref ParserState) (keyword: token.Token) (acc: List ast.Spec) -> List ast.Spec
-//gom:private fn parse_value_tail (p: Ref ParserState) (keyword: token.Token) -> (Option ast.Expr, List ast.Expr)
+//gom:private fn parse_value_tail (p: Ref ParserState) (keyword: token.Token) -> ValueSpecTail
 //gom:private fn parsed_expr_values (xs: List ParsedExpr) -> List ast.Expr
 //gom:private fn parser_errors (s: ParserState) -> List ParseError
 //gom:private fn parser_unparen (x: ast.Expr) -> ast.Expr
@@ -231,6 +232,7 @@ import go "go/token"
 //gom:private fn type_switch_guard_stmt (guard: TypeSwitchGuard) -> ast.Stmt
 //gom:private fn unnamed_param_fields_loop (parts: List ParamPart) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
 //gom:private fn validate_range_binding (binding: RangeBinding) -> RangeBindingCheck
+//gom:private fn value_spec_tail_boundary (tail: ValueSpecTail) -> (Option ast.Expr, List ast.Expr)
 //gom:private fn with_field_doc_comment (field: Ptr ast.Field) (doc: Ptr ast.CommentGroup) (comment: Ptr ast.CommentGroup) -> Ptr ast.Field
 //gom:private let max_nest_lev: Int
 //gom:private type Bailout
@@ -287,6 +289,8 @@ import go "go/token"
 //gom:private type TypeSwitchAssertion
 //gom:private type TypeSwitchAssignment
 //gom:private type TypeSwitchGuard
+//gom:private type ValueSpecInitializerData
+//gom:private type ValueSpecTail
 
 type ParseError = { pos: token.Position, message: String }
 
