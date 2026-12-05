@@ -9,7 +9,6 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"reflect"
 	"strconv"
 	"strings"
 	"testing"
@@ -43,12 +42,9 @@ func TestParserOracleUpstreamErrorCorpus(t *testing.T) {
 				t.Fatal(err)
 			}
 			want, stdErr := parseStdFileMode(src, mode)
-			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("file mismatch:\ngot  %#v\nwant %#v", got, want)
-			}
-			if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-				t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
-			}
+			requireOracleMatch(t, want, got, "file")
+			gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr)
+			requireOracleMatch(t, wantErrs, gotErrs, "error")
 		})
 	}
 }
@@ -80,12 +76,9 @@ func TestParserOracleUpstreamGo2Corpus(t *testing.T) {
 				t.Fatal(err)
 			}
 			want, stdErr := parseStdFileMode(src, mode)
-			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("file mismatch:\ngot  %#v\nwant %#v", got, want)
-			}
-			if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-				t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
-			}
+			requireOracleMatch(t, want, got, "file")
+			gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr)
+			requireOracleMatch(t, wantErrs, gotErrs, "error")
 		})
 	}
 }
@@ -152,12 +145,9 @@ func compareUpstreamShortCorpusEntry(t *testing.T, src string) {
 		t.Fatal(err)
 	}
 	want, stdErr := parseStdFileMode(src, mode)
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("file mismatch:\ngot  %#v\nwant %#v", got, want)
-	}
-	if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-		t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
-	}
+	requireOracleMatch(t, want, got, "file")
+	gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr)
+	requireOracleMatch(t, wantErrs, gotErrs, "error")
 }
 
 func TestParserOracleUpstreamShortValidCorpus(t *testing.T) {
@@ -331,9 +321,7 @@ func TestParserOracleRealGoCorpus(t *testing.T) {
 				if len(nerr) != 0 {
 					t.Fatalf("gom parser reported %d errors", len(nerr))
 				}
-				if !reflect.DeepEqual(got, want) {
-					t.Fatalf("file mismatch:\ngot  %#v\nwant %#v", got, want)
-				}
+				requireOracleMatch(t, want, got, "file")
 			})
 			return nil
 		})

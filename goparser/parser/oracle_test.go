@@ -6,12 +6,12 @@ import (
 	stdparser "go/parser"
 	"go/scanner"
 	"go/token"
-	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/podhmo/gom-usecases/goparser/adapter"
 	gomast "github.com/podhmo/gom-usecases/goparser/ast"
+	"github.com/podhmo/gom-usecases/goparser/internal/oraclediff"
 	"github.com/podhmo/gom/stdlib/option"
 )
 
@@ -41,6 +41,13 @@ func parseStdFileMode(src string, mode int64) (*stdast.File, error) {
 		file.Scope = nil
 	}
 	return file, err
+}
+
+func requireOracleMatch(t *testing.T, want, got any, label string) {
+	t.Helper()
+	if diff := oraclediff.Diff(want, got); diff != "" {
+		t.Fatalf("%s mismatch (-want +got):\n%s", label, diff)
+	}
 }
 
 func TestParserOraclePackageAndImports(t *testing.T) {
@@ -242,9 +249,7 @@ func TestParserOraclePackageAndImports(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("file mismatch:\ngot  %#v\nwant %#v", got, want)
-			}
+			requireOracleMatch(t, want, got, "file")
 		})
 	}
 }
@@ -329,12 +334,9 @@ func TestParserErrorRecovery(t *testing.T) {
 			if stdErr == nil {
 				t.Fatalf("expected stdlib parse error for %q", tc.src)
 			}
-			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("recovered file mismatch:\ngot  %#v\nwant %#v", got, want)
-			}
-			if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStrings(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-				t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
-			}
+			requireOracleMatch(t, want, got, "recovered file")
+			gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStrings(stdErr)
+			requireOracleMatch(t, wantErrs, gotErrs, "error")
 			var badDecl, badStmt bool
 			stdast.Inspect(got, func(n stdast.Node) bool {
 				switch n.(type) {
@@ -404,12 +406,9 @@ func TestParserTypeAndParameterRecovery(t *testing.T) {
 			if stdErr == nil {
 				t.Fatalf("expected stdlib parse error for %q", src)
 			}
-			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("recovered file mismatch:\ngot  %#v\nwant %#v", got, want)
-			}
-			if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStrings(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-				t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
-			}
+			requireOracleMatch(t, want, got, "recovered file")
+			gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStrings(stdErr)
+			requireOracleMatch(t, wantErrs, gotErrs, "error")
 		})
 	}
 }
@@ -511,12 +510,9 @@ func TestParserLessCommonErrorRecovery(t *testing.T) {
 			if stdErr == nil {
 				t.Fatalf("expected stdlib parse error for %q", src)
 			}
-			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("recovered file mismatch:\ngot  %#v\nwant %#v", got, want)
-			}
-			if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStrings(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-				t.Fatalf("error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
-			}
+			requireOracleMatch(t, want, got, "recovered file")
+			gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStrings(stdErr)
+			requireOracleMatch(t, wantErrs, gotErrs, "error")
 		})
 	}
 }
@@ -535,12 +531,9 @@ func compareParserMode(t *testing.T, src string, mode int64) {
 		t.Fatal(err)
 	}
 	want, stdErr := parseStdFileMode(src, mode)
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("mode %d file mismatch:\ngot  %#v\nwant %#v", mode, got, want)
-	}
-	if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-		t.Fatalf("mode %d error mismatch:\ngot  %q\nwant %q", mode, gotErrs, wantErrs)
-	}
+	requireOracleMatch(t, want, got, fmt.Sprintf("mode %d file", mode))
+	gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr)
+	requireOracleMatch(t, wantErrs, gotErrs, fmt.Sprintf("mode %d error", mode))
 }
 
 func TestParserModeOracle(t *testing.T) {
@@ -631,9 +624,8 @@ func TestParserErrorCapping(t *testing.T) {
 	file := fset.AddFile("input.go", -1, len(input))
 	result := ParseFile(file, input, ParseComments)
 	_, stdErr := parseStdFile(input)
-	if gotErrs, wantErrs := gomErrorStrings(result.Errors), stdErrorStrings(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-		t.Fatalf("capped error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
-	}
+	gotErrs, wantErrs := gomErrorStrings(result.Errors), stdErrorStrings(stdErr)
+	requireOracleMatch(t, wantErrs, gotErrs, "capped error")
 	if len(result.Errors) != 11 {
 		t.Fatalf("gom parser error count = %d, want 11", len(result.Errors))
 	}
@@ -665,12 +657,9 @@ func compareParserDepthFile(t *testing.T, input string) {
 		t.Fatal(err)
 	}
 	want, stdErr := parseStdFileMode(input, ParseComments)
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("depth file mismatch:\ngot  %#v\nwant %#v", got, want)
-	}
-	if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-		t.Fatalf("depth error mismatch:\ngot  %q\nwant %q", gotErrs, wantErrs)
-	}
+	requireOracleMatch(t, want, got, "depth file")
+	gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr)
+	requireOracleMatch(t, wantErrs, gotErrs, "depth error")
 }
 
 func TestParserDepthArrayOracle(t *testing.T) {
@@ -767,9 +756,7 @@ func TestParserNestingLimit(t *testing.T) {
 		}
 		// Object resolution compatibility is outside this experiment's AST surface.
 		want.Scope = nil
-		if !reflect.DeepEqual(got, want) {
-			t.Fatalf("bailout file mismatch:\ngot  %#v\nwant %#v", got, want)
-		}
+		requireOracleMatch(t, want, got, "bailout file")
 	})
 }
 
@@ -794,12 +781,9 @@ func compareParseExprMode(t *testing.T, src string, mode int64) {
 		t.Fatal(err)
 	}
 	want, stdErr := stdparser.ParseExprFrom(token.NewFileSet(), "input.go", src, stdparser.Mode(mode))
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("expr mode %d AST mismatch:\ngot  %#v\nwant %#v", mode, got, want)
-	}
-	if gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr); !reflect.DeepEqual(gotErrs, wantErrs) {
-		t.Fatalf("expr mode %d error mismatch:\ngot  %q\nwant %q", mode, gotErrs, wantErrs)
-	}
+	requireOracleMatch(t, want, got, fmt.Sprintf("expr mode %d AST", mode))
+	gotErrs, wantErrs := gomErrorStrings(gomErrs), stdErrorStringsOrNil(stdErr)
+	requireOracleMatch(t, wantErrs, gotErrs, fmt.Sprintf("expr mode %d error", mode))
 }
 
 func TestParserParseExprModeOracle(t *testing.T) {
@@ -841,9 +825,7 @@ func TestParserOracleParseExpr(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if !reflect.DeepEqual(got, want) {
-				t.Fatalf("expr mismatch:\ngot  %#v\nwant %#v", got, want)
-			}
+			requireOracleMatch(t, want, got, "expr")
 		})
 	}
 }
