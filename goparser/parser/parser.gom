@@ -3307,30 +3307,74 @@ fn parse_gen_type (p: Ref ParserState) -> ast.Decl = {
   }
 }
 
-fn parse_func_decl (p: Ref ParserState) -> ast.Decl = {
+// Function declarations have optional receiver, type-parameter, and body
+// parts. Keep those as Option until the Go AST boundary instead of first
+// building a FuncType with nil type parameters and copying it afterwards.
+type ParsedFuncDecl = {
+  doc: Ptr ast.CommentGroup,
+  func_pos: token.Pos,
+  recv: Option (Ptr ast.FieldList),
+  name: Ptr ast.Ident,
+  type_params: Option (Ptr ast.FieldList),
+  params: Ptr ast.FieldList,
+  results: Ptr ast.FieldList,
+  body: Option (Ptr ast.BlockStmt),
+}
+
+fn func_decl_boundary (decl: ParsedFuncDecl) -> ast.Decl = {
+  let recv = match decl.recv {
+    Some field_list -> field_list
+    None -> Go.nil ()
+  }
+  let type_params = match decl.type_params {
+    Some field_list -> field_list
+    None -> Go.nil ()
+  }
+  let body = match decl.body {
+    Some block -> block
+    None -> Go.nil ()
+  }
+  let typ =
+    Ptr.make (ast.FuncType {
+      func = decl.func_pos,
+      type_params = type_params,
+      params = decl.params,
+      results = decl.results,
+    })
+  ast.DeclFunc (Ptr.make (ast.FuncDecl {
+    doc = decl.doc,
+    recv = recv,
+    name = decl.name,
+    type_ = typ,
+    body = body,
+  }))
+}
+
+fn parse_func_decl (p: Ref ParserState) -> ParsedFuncDecl = {
   let doc = comment_group_ptr ((Ref.get p).lead_comment)
   let pos = expect p token.FUNC
   let s0 = Ref.get p
   let recv = if s0.tok == token.LPAREN {
-    parameter_list_boundary (parse_parameters p ParameterListParams)
-  } else { Go.nil () }
+    Some (parameter_list_boundary (parse_parameters p ParameterListParams))
+  } else { None }
   let name = parse_ident p
   let s_tp = Ref.get p
-  let type_params = if s_tp.tok == token.LBRACK { parse_type_parameters p } else { Go.nil () }
-  let typ0 = parse_func_type_after_keyword p pos
-  let typ = if Ptr.is_nil type_params { typ0 } else {
-    Ptr.make { Ptr.get typ0 with type_params = type_params }
-  }
+  let type_params = if s_tp.tok == token.LBRACK { Some (parse_type_parameters p) } else { None }
+  let params = parameter_list_boundary (parse_parameters p ParameterListParams)
+  let results = parameter_list_boundary (parse_parameters p ParameterListResults)
   let s1 = Ref.get p
-  let body = if s1.tok == token.LBRACE { parse_body p } else { Go.nil () }
+  let body = if s1.tok == token.LBRACE { Some (parse_body p) } else { None }
   ignore expect_semi p
-  ast.DeclFunc (Ptr.make (ast.FuncDecl {
+  {
     doc = doc,
+    func_pos = pos,
     recv = recv,
     name = name,
-    type_ = typ,
+    type_params = type_params,
+    params = params,
+    results = results,
     body = body,
-  }))
+  }
 }
 
 fn parse_decl (p: Ref ParserState) -> ast.Decl = {
@@ -3338,7 +3382,7 @@ fn parse_decl (p: Ref ParserState) -> ast.Decl = {
   if s.tok == token.IMPORT { parse_gen_import p } else {
     if s.tok == token.CONST || s.tok == token.VAR { parse_gen_value p s.tok } else {
       if s.tok == token.TYPE { parse_gen_type p } else {
-        if s.tok == token.FUNC { parse_func_decl p } else {
+        if s.tok == token.FUNC { func_decl_boundary (parse_func_decl p) } else {
           error_expected p s.pos "declaration"
           advance p is_decl_start
           let s2 = Ref.get p
