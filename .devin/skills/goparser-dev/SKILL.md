@@ -39,7 +39,9 @@ The CLI compares the complete `go/ast` after reverse-adapter conversion and
 line-oriented error positions/messages. It prints `-stdlib +gom` structural
 diffs and exits 1 when either differs. Parser oracle tests use the same
 `internal/oraclediff` helper, so test failures should expose the first useful
-field-level diff instead of `%#v` pointer-heavy dumps.
+field-level diff instead of `%#v` pointer-heavy dumps. Diff output is bounded
+to 120 lines / 8192 bytes so large recovery mismatches do not flood logs or an
+agent's context.
 
 ## Generated artifacts
 

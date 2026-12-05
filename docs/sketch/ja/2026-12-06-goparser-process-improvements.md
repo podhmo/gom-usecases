@@ -46,6 +46,22 @@ printf 'package p\nvar x = 1\n' | go run ./cmd/goparser-oracle -mode parse-comme
 
 `.devin/skills/goparser-dev` はrepo固有運用の入口なので、単発mismatchではまずCLIを使うことを明記した。
 
+## 失敗時出力の検証
+
+成功時の `match` だけではprocess改善を確認できないため、PR #35で実際に失敗していた2系統を一時的に再現して出力を比較した。どちらも `.gom` を局所的に regression させてgenerated `parser.go`を再生成し、計測後にworking treeへ残さずrevertした。
+
+### incomplete selection before decl
+
+`package p; var _ = fmt.\ntype X int` で、upstreamがincomplete selector後にtokenを1つ消費する処理を一時的に外した。新しいtest failureは22 lines / 1006 bytes（`go test`のheader/footer込み）で、追加された `type X int` の `GenDecl` だけが `+` 行として見えた。
+
+同じgot/wantを旧形式 `%#v` で出した場合は657 bytes / 3 linesだったが、nested nodeはpointer addressだけになり、余分なdeclarationの内容は分からなかった。新しいAST diff本体は564 bytes / 18 linesで、pointer tokenは0個だった。小さなcaseでは旧形式よりbyte数が常に小さいわけではないが、旧形式が短いのはtree内容を省略しているためであり、調査に必要な情報は出ていない。
+
+### valid15 (`if a[T{42}[0]] {}`)
+
+bracket内の `exprLev` incrementを一時的に外し、PR #35のvalid15 failureを再現した。旧形式は748 bytes / 3 lines / pointer token 8個で、やはり `FuncDecl` 以下の中身が見えなかった。新形式は1685 bytes / 51 lines / pointer token 0個で、`Init`、`Cond`、`BadExpr`、ずれたbrace positionがfield名付きで見えた。
+
+この結果、新形式は小さなmismatchでは旧 `%#v` よりbyte数が増える場合がある一方で、実際の修正対象を特定できる。context圧迫については、巨大なrecovery mismatchで無制限にならないことが重要なので、`oraclediff.Diff` に上限を追加した。現在は最大120 lines / 8192 bytesで、超えた場合は `diff truncated: showing ...` trailerを出す。valid15の51 lines / 1685 bytesは上限内なので切り詰められない。
+
 ## 検証
 
 個別検証:
@@ -58,7 +74,7 @@ printf 'package p\nvar x = 1\n' | go run ./cmd/goparser-oracle
 printf 'package p\nvar x = \n' | go run ./cmd/goparser-oracle
 ```
 
-いずれもpassed / `match`。invalidな recovered inputでもstdlibとgomのerror列・ASTが一致するcaseではexit 0になることを確認した。
+いずれもpassed / `match`。invalidな recovered inputでもstdlibとgomのerror列・ASTが一致するcaseではexit 0になることを確認した。`TestDiffIsBounded` で巨大diffがtruncation marker付きでboundedになることも確認した。
 
 最終検証はrepo rootで次を実行した。
 

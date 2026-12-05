@@ -24,5 +24,6 @@ printf 'package p\nvar x = 1\n' | go run ./cmd/goparser-oracle -mode parse-comme
 ```
 
 一致すればexit 0で `match`、差分があればexit 1で `AST diff` / `error diff` を
-`-stdlib +gom` 形式で出す。modeは `parse-comments`、`declaration-errors`、
-`all-errors`、`package-clause-only`、`imports-only` をcomma区切りで指定できる。
+`-stdlib +gom` 形式で出す。巨大なdiffは120 lines / 8192 bytesで打ち切る。
+modeは `parse-comments`、`declaration-errors`、`all-errors`、
+`package-clause-only`、`imports-only` をcomma区切りで指定できる。
