@@ -557,9 +557,33 @@ type TypeAssertion = {
 // type_assertion is Some only when expr itself is the corresponding root
 // TypeAssertExpr. Any enclosing unary, binary, selector, call, index, or
 // parenthesized expression clears the witness.
-type ParsedExpr = { expr: ast.Expr, type_assertion: Option TypeAssertion }
+// Composite literal suffix eligibility depends on the root shape of the
+// expression before `{`. Keep that shape as a witness instead of unparenthesizing
+// and decoding the Go-shaped AST again. Conditional shapes are valid only when
+// expr_lev >= 0; type shapes are always valid.
+type CompositeLitHead =
+  | CompositeHeadConditional
+  | CompositeHeadType
+  | CompositeHeadOther
 
-fn plain_parsed_expr (x: ast.Expr) -> ParsedExpr = { expr = x, type_assertion = None }
+type ParsedExpr = {
+  expr: ast.Expr,
+  type_assertion: Option TypeAssertion,
+  composite_head: CompositeLitHead,
+}
+
+fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = {
+  expr = x,
+  type_assertion = None,
+  composite_head = head,
+}
+
+fn plain_parsed_expr (x: ast.Expr) -> ParsedExpr = parsed_expr_with_head x CompositeHeadOther
+
+fn conditional_parsed_expr (x: ast.Expr) -> ParsedExpr =
+  parsed_expr_with_head x CompositeHeadConditional
+
+fn type_head_parsed_expr (x: ast.Expr) -> ParsedExpr = parsed_expr_with_head x CompositeHeadType
 
 fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
 
@@ -572,7 +596,7 @@ fn parse_binary_expr (p: Ref ParserState) (prec1: Int) -> ParsedExpr = {
 
 fn parse_binary_tail_count (p: Ref ParserState) (prec1: Int) (x0: ParsedExpr) (n: Int) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { plain_parsed_expr (bailout_expr p) } else {
+  if not ok { conditional_parsed_expr (bailout_expr p) } else {
     let s = Ref.get p
     let oprec = s.tok.Precedence ()
     if oprec < prec1 { nest_dec_many p (n + 1); x0 } else {
@@ -617,7 +641,7 @@ fn reassoc_chan_node (p: Ref ParserState) (typ: ast.ChanType) (arrow: token.Pos)
 
 fn parse_unary_expr (p: Ref ParserState) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { plain_parsed_expr (bailout_expr p) } else {
+  if not ok { conditional_parsed_expr (bailout_expr p) } else {
     let x = parse_unary_expr_body p
     nest_dec p
     x
@@ -672,13 +696,17 @@ fn parse_unary_expr_body (p: Ref ParserState) -> ParsedExpr = {
 }
 
 fn parse_primary_expr (p: Ref ParserState) -> ParsedExpr = {
-  let x0 = plain_parsed_expr (parse_operand p)
+  let x0 = parse_operand p
   parse_primary_tail p x0
 }
 
-fn parse_literal_value (p: Ref ParserState) (typ: Option ast.Expr) -> ast.Expr = {
+fn parse_literal_value (p: Ref ParserState) (typ: Option ast.Expr) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { bailout_expr p } else { let x = parse_literal_value_body p typ; nest_dec p; x }
+  if not ok { conditional_parsed_expr (bailout_expr p) } else {
+    let x = parse_literal_value_body p typ
+    nest_dec p
+    plain_parsed_expr x
+  }
 }
 
 fn parse_literal_value_body (p: Ref ParserState) (typ: Option ast.Expr) -> ast.Expr = {
@@ -699,7 +727,7 @@ fn parse_literal_value_body (p: Ref ParserState) (typ: Option ast.Expr) -> ast.E
 
 fn parse_value (p: Ref ParserState) -> ast.Expr = {
   let s = Ref.get p
-  if s.tok == token.LBRACE { parse_literal_value p None } else { parse_expr_node p }
+  if s.tok == token.LBRACE { (parse_literal_value p None).expr } else { parse_expr_node p }
 }
 
 fn parse_element (p: Ref ParserState) -> ast.Expr = {
@@ -723,44 +751,39 @@ fn parse_element_list_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast
   }
 }
 
-fn parser_unparen (x: ast.Expr) -> ast.Expr = match x {
-  ast.ExprParen p -> parser_unparen ((Ptr.get p).x)
-  _ -> x
-}
-
-fn composite_lit_suffix_ok (x: ast.Expr) (expr_lev: Int) -> Bool = match parser_unparen x {
-  ast.ExprBad _ -> expr_lev >= 0
-  ast.ExprIdent _ -> expr_lev >= 0
-  ast.ExprSelector _ -> expr_lev >= 0
-  ast.ExprIndex _ -> expr_lev >= 0
-  ast.ExprIndexList _ -> expr_lev >= 0
-  ast.ExprArrayType _ -> true
-  ast.ExprStructType _ -> true
-  ast.ExprMapType _ -> true
-  _ -> false
+fn composite_lit_suffix_ok (head: CompositeLitHead) (expr_lev: Int) -> Bool = match head {
+  CompositeHeadConditional -> expr_lev >= 0
+  CompositeHeadType -> true
+  CompositeHeadOther -> false
 }
 
 fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> ParsedExpr = {
   let ok = nest_enter p
-  if not ok { plain_parsed_expr (bailout_expr p) } else {
+  if not ok { conditional_parsed_expr (bailout_expr p) } else {
     let s = Ref.get p
     if s.tok == token.PERIOD {
       next p
       let s1 = Ref.get p
       let x1 = if s1.tok == token.IDENT {
         let sel = parse_ident p
-        plain_parsed_expr (ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = x0.expr, sel = sel })))
+        conditional_parsed_expr (ast.ExprSelector (Ptr.make (ast.SelectorExpr {
+          x = x0.expr,
+          sel = sel,
+        })))
       } else {
         if s1.tok == token.LPAREN { parse_type_assertion p x0.expr } else {
           error_expected p s1.pos "selector or type assertion"
           let sel = Ptr.make (ast.Ident { name_pos = s1.pos, name = "_", obj = Go.nil () })
-          plain_parsed_expr (ast.ExprSelector (Ptr.make (ast.SelectorExpr { x = x0.expr, sel = sel })))
+          conditional_parsed_expr (ast.ExprSelector (Ptr.make (ast.SelectorExpr {
+            x = x0.expr,
+            sel = sel,
+          })))
         }
       }
       parse_primary_tail_count p x1 (n + 1)
     } else {
       if s.tok == token.LBRACK {
-        parse_primary_tail_count p (plain_parsed_expr (parse_index_or_slice p x0.expr)) (n + 1)
+        parse_primary_tail_count p (parse_index_or_slice p x0.expr) (n + 1)
       } else {
         if s.tok == token.LPAREN {
           (parse_primary_tail_count
@@ -768,11 +791,8 @@ fn parse_primary_tail_count (p: Ref ParserState) (x0: ParsedExpr) (n: Int) -> Pa
             (plain_parsed_expr (parse_call_or_conversion p x0.expr))
             (n + 1))
         } else {
-          if s.tok == token.LBRACE && composite_lit_suffix_ok x0.expr s.expr_lev {
-            (parse_primary_tail_count
-              p
-              (plain_parsed_expr (parse_literal_value p (Some x0.expr)))
-              (n + 1))
+          if s.tok == token.LBRACE && composite_lit_suffix_ok x0.composite_head s.expr_lev {
+            parse_primary_tail_count p (parse_literal_value p (Some x0.expr)) (n + 1)
           } else { nest_dec_many p (n + 1); x0 }
         }
       }
@@ -802,6 +822,7 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
   {
     expr = expr,
     type_assertion = Some { x = x, lparen = lparen, type_arg = type_arg, rparen = rparen },
+    composite_head = CompositeHeadOther,
   }
 }
 
@@ -843,30 +864,30 @@ fn parse_index_list_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.E
   } else { List.rev acc }
 }
 
-fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ast.Expr = {
+fn parse_index_or_slice (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
   let lbrack = expect p token.LBRACK
   let s0 = Ref.get p
-  if s0.tok == token.COLON { parse_slice_tail p x lbrack None } else {
+  if s0.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack None) } else {
     let first = parse_expr_node p
     let s1 = Ref.get p
-    if s1.tok == token.COLON { parse_slice_tail p x lbrack (Some first) } else {
+    if s1.tok == token.COLON { plain_parsed_expr (parse_slice_tail p x lbrack (Some first)) } else {
       if s1.tok == token.COMMA {
         let indices = parse_index_list_loop p [first]
         let rbrack = expect p token.RBRACK
-        ast.ExprIndexList (Ptr.make (ast.IndexListExpr {
+        conditional_parsed_expr (ast.ExprIndexList (Ptr.make (ast.IndexListExpr {
           x = x,
           lbrack = lbrack,
           indices = slice_of_list indices,
           rbrack = rbrack,
-        }))
+        })))
       } else {
         let rbrack = expect p token.RBRACK
-        ast.ExprIndex (Ptr.make (ast.IndexExpr {
+        conditional_parsed_expr (ast.ExprIndex (Ptr.make (ast.IndexExpr {
           x = x,
           lbrack = lbrack,
           index = first,
           rbrack = rbrack,
-        }))
+        })))
       }
     }
   }
@@ -918,9 +939,9 @@ fn is_operand_type_start (tok: token.Token) -> Bool =
   || tok == token.CHAN
   || tok == token.ARROW
 
-fn parse_operand (p: Ref ParserState) -> ast.Expr = {
+fn parse_operand (p: Ref ParserState) -> ParsedExpr = {
   let s = Ref.get p
-  if s.tok == token.IDENT { ast.ExprIdent (parse_ident p) } else {
+  if s.tok == token.IDENT { conditional_parsed_expr (ast.ExprIdent (parse_ident p)) } else {
     if s.tok == token.INT
     || s.tok == token.FLOAT
     || s.tok == token.IMAG
@@ -931,28 +952,37 @@ fn parse_operand (p: Ref ParserState) -> ast.Expr = {
       let value = s.lit
       let end = end_pos p
       next p
-      ast.ExprBasicLit (Ptr.make (ast.BasicLit {
+      plain_parsed_expr (ast.ExprBasicLit (Ptr.make (ast.BasicLit {
         value_pos = pos,
         value_end = end,
         kind = kind,
         value = value,
-      }))
+      })))
     } else {
-      if s.tok == token.FUNC { parse_func_type_or_lit p } else {
+      if s.tok == token.FUNC { plain_parsed_expr (parse_func_type_or_lit p) } else {
         if s.tok == token.LPAREN {
           let lparen = s.pos
           next p
           expr_level_inc p
-          let x = parse_expr_node p
+          let inner = parse_expr_node_annotated p
           expr_level_dec p
           let rparen = expect p token.RPAREN
-          ast.ExprParen (Ptr.make (ast.ParenExpr { lparen = lparen, x = x, rparen = rparen }))
+          let paren =
+            ast.ExprParen (Ptr.make (ast.ParenExpr {
+              lparen = lparen,
+              x = inner.expr,
+              rparen = rparen,
+            }))
+          parsed_expr_with_head paren inner.composite_head
         } else {
-          if is_operand_type_start s.tok { parse_type p } else {
+          if is_operand_type_start s.tok { parse_type_annotated p } else {
             error_expected p s.pos "operand"
             advance p is_stmt_start
             let s2 = Ref.get p
-            ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s2.pos }))
+            conditional_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr {
+              from = s.pos,
+              to = s2.pos,
+            })))
           }
         }
       }
@@ -1863,39 +1893,43 @@ fn parse_interface_type (p: Ref ParserState) -> ast.Expr = {
   }))
 }
 
-fn parse_type (p: Ref ParserState) -> ast.Expr = match try_ident_or_type p {
+fn parse_type (p: Ref ParserState) -> ast.Expr = (parse_type_annotated p).expr
+
+fn parse_type_annotated (p: Ref ParserState) -> ParsedExpr = match try_ident_or_type_annotated p {
   Some typ -> typ
   None -> {
     let s = Ref.get p
     error_expected p s.pos "type"
     advance p is_expr_end
     let s2 = Ref.get p
-    ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s2.pos }))
+    conditional_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s2.pos })))
   }
 }
 
-fn parse_type_direct (p: Ref ParserState) -> ast.Expr = {
+fn parse_type_direct_annotated (p: Ref ParserState) -> ParsedExpr = {
   let s = Ref.get p
   match s.tok {
-    t if t == token.IDENT -> parse_type_name p
-    t if t == token.LBRACK -> parse_array_type p
-    t if t == token.MUL -> parse_pointer_type p
-    t if t == token.MAP -> parse_map_type p
-    t if t == token.FUNC -> ast.ExprFuncType (parse_func_type_node p)
-    t if t == token.STRUCT -> parse_struct_type p
-    t if t == token.INTERFACE -> parse_interface_type p
-    t if t == token.CHAN || t == token.ARROW -> parse_chan_type p
+    t if t == token.IDENT -> conditional_parsed_expr (parse_type_name p)
+    t if t == token.LBRACK -> type_head_parsed_expr (parse_array_type p)
+    t if t == token.MUL -> plain_parsed_expr (parse_pointer_type p)
+    t if t == token.MAP -> type_head_parsed_expr (parse_map_type p)
+    t if t == token.FUNC -> plain_parsed_expr (ast.ExprFuncType (parse_func_type_node p))
+    t if t == token.STRUCT -> type_head_parsed_expr (parse_struct_type p)
+    t if t == token.INTERFACE -> plain_parsed_expr (parse_interface_type p)
+    t if t == token.CHAN || t == token.ARROW -> plain_parsed_expr (parse_chan_type p)
     t if t == token.LPAREN -> {
       let lparen = s.pos
       next p
-      let typ = parse_type p
+      let inner = parse_type_annotated p
       let rparen = expect p token.RPAREN
-      ast.ExprParen (Ptr.make (ast.ParenExpr { lparen = lparen, x = typ, rparen = rparen }))
+      let paren =
+        ast.ExprParen (Ptr.make (ast.ParenExpr { lparen = lparen, x = inner.expr, rparen = rparen }))
+      parsed_expr_with_head paren inner.composite_head
     }
     _ -> {
       error_expected p s.pos "type"
       next p
-      ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s.pos }))
+      conditional_parsed_expr (ast.ExprBad (Ptr.make (ast.BadExpr { from = s.pos, to = s.pos })))
     }
   }
 }
@@ -2968,14 +3002,19 @@ fn parse_body (p: Ref ParserState) -> Ptr ast.BlockStmt = {
   Ptr.make (ast.BlockStmt { lbrace = lbrace, list = slice_of_list stmts, rbrace = rbrace })
 }
 
-fn try_ident_or_type (p: Ref ParserState) -> Option ast.Expr = {
+fn try_ident_or_type (p: Ref ParserState) -> Option ast.Expr = match try_ident_or_type_annotated p {
+  Some typ -> Some typ.expr
+  None -> None
+}
+
+fn try_ident_or_type_annotated (p: Ref ParserState) -> Option ParsedExpr = {
   let ok = nest_enter p
   if not ok { None } else { let typ = try_ident_or_type_body p; nest_dec p; typ }
 }
 
-fn try_ident_or_type_body (p: Ref ParserState) -> Option ast.Expr = {
+fn try_ident_or_type_body (p: Ref ParserState) -> Option ParsedExpr = {
   let s = Ref.get p
-  if is_type_start s.tok { Some (parse_type_direct p) } else { None }
+  if is_type_start s.tok { Some (parse_type_direct_annotated p) } else { None }
 }
 
 // Value specs distinguish an absent initializer from an initializer whose
@@ -3108,7 +3147,7 @@ fn parse_gen_value (p: Ref ParserState) (keyword: token.Token) -> ast.Decl = {
 
 fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ast.Expr = {
   expr_level_inc p
-  let x0 = parse_primary_tail p (plain_parsed_expr (ast.ExprIdent ident))
+  let x0 = parse_primary_tail p (conditional_parsed_expr (ast.ExprIdent ident))
   let len = parse_binary_tail p 1 x0
   expr_level_dec p
   len.expr
