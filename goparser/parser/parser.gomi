@@ -31,6 +31,8 @@ import go "go/token"
 //gom:private fn comment_go_version (s: ParserState) (lit: String) -> String
 //gom:private fn comment_group_ptr (comment: Option (Ptr ast.CommentGroup)) -> Ptr ast.CommentGroup
 //gom:private fn comment_newline_count_loop (lit: String) (i: Int) (acc: Int) -> Int
+//gom:private fn composite_head_witness_kind (witness: CompositeHeadWitness) -> CompositeLitHead
+//gom:private fn composite_head_witness_parenthesized (witness: CompositeHeadWitness) -> Bool
 //gom:private fn composite_lit_suffix_ok (head: CompositeLitHead) (expr_lev: Int) -> Bool
 //gom:private fn conditional_parsed_expr (x: ast.Expr) -> ParsedExpr
 //gom:private fn consume_comment (p: Ref ParserState) -> (Ptr ast.Comment, Int)
@@ -95,6 +97,7 @@ import go "go/token"
 //gom:private fn param_type_ast (typ: ParamType) -> ast.Expr
 //gom:private fn parameter_list_boundary (params: ParsedParameterList) -> Ptr ast.FieldList
 //gom:private fn params_to_fields (p: Ref ParserState) (closing: token.Token) (policy: EllipsisPolicy) (pos0: token.Pos) (parts: List ParamPart) -> List (Ptr ast.Field)
+//gom:private fn parenthesized_composite_head (witness: CompositeHeadWitness) (pos: token.Pos) -> CompositeHeadWitness
 //gom:private fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr
 //gom:private fn parse_array_field_args_loop (p: Ref ParserState) (acc: List ast.Expr) -> List ast.Expr
 //gom:private fn parse_array_field_or_type_instance (p: Ref ParserState) (name: Ptr ast.Ident) -> ArrayTypeInstanceShape
@@ -281,6 +284,7 @@ import go "go/token"
 //gom:private type CommSingleExcessData
 //gom:private type CommSingleLhs
 //gom:private type CommStatement
+//gom:private type CompositeHeadWitness
 //gom:private type CompositeLitHead
 //gom:private type DirectedChanTypeData
 //gom:private type EllipsisDiagnosticState
