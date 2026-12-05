@@ -3669,8 +3669,22 @@ fn parse_func_decl (p: Ref ParserState) -> ParsedFuncDecl = {
   let params = parameter_list_boundary (parse_parameters p ParameterListParams)
   let results = parameter_list_boundary (parse_parameters p ParameterListResults)
   let s1 = Ref.get p
-  let body = if s1.tok == token.LBRACE { Some (parse_body p) } else { None }
-  ignore expect_semi p
+  let body = if s1.tok == token.LBRACE {
+    let body0 = parse_body p
+    ignore expect_semi p
+    Some body0
+  } else {
+    if s1.tok == token.SEMICOLON {
+      next p
+      let s2 = Ref.get p
+      if s2.tok == token.LBRACE {
+        add_error p s2.pos "unexpected semicolon or newline before {"
+        let body0 = parse_body p
+        ignore expect_semi p
+        Some body0
+      } else { None }
+    } else { ignore expect_semi p; None }
+  }
   {
     doc = doc,
     func_pos = pos,
