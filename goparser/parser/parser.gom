@@ -612,6 +612,7 @@ type ParsedExpr = {
   parenthesized: Bool,
   chan_type: Option (Ptr ParsedChanType),
   call: Option CallWitness,
+  ident: Option (Ptr ast.Ident),
 }
 
 fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = {
@@ -622,6 +623,7 @@ fn parsed_expr_with_head (x: ast.Expr) (head: CompositeLitHead) -> ParsedExpr = 
   parenthesized = false,
   chan_type = None,
   call = None,
+  ident = None,
 }
 
 fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
@@ -646,10 +648,22 @@ fn parenthesized_parsed_expr (x: ast.Expr) (inner: ParsedExpr) -> ParsedExpr = {
         })
       None -> None
     },
+    ident = None,
   }
 }
 
 fn plain_parsed_expr (x: ast.Expr) -> ParsedExpr = parsed_expr_with_head x CompositeHeadOther
+
+fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr = {
+  expr = ast.ExprIdent ident,
+  type_assertion = None,
+  composite_head = CompositeHeadConditional,
+  composite_head_pos = token.NoPos,
+  parenthesized = false,
+  chan_type = None,
+  call = None,
+  ident = Some ident,
+}
 
 fn conditional_parsed_expr (x: ast.Expr) -> ParsedExpr =
   parsed_expr_with_head x CompositeHeadConditional
@@ -664,6 +678,7 @@ fn chan_parsed_expr (x: ast.Expr) (chan_type: ParsedChanType) -> ParsedExpr = {
   parenthesized = false,
   chan_type = Some (Ptr.make chan_type),
   call = None,
+  ident = None,
 }
 
 fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr = {
@@ -674,6 +689,7 @@ fn call_parsed_expr (x: ast.Expr) (call: ParsedCall) -> ParsedExpr = {
   parenthesized = false,
   chan_type = None,
   call = Some (CallRoot call),
+  ident = None,
 }
 
 fn parse_expr_node (p: Ref ParserState) -> ast.Expr = (parse_expr_node_annotated p).expr
@@ -929,6 +945,7 @@ fn parse_type_assertion (p: Ref ParserState) (x: ast.Expr) -> ParsedExpr = {
     parenthesized = false,
     chan_type = None,
     call = None,
+    ident = None,
   }
 }
 
@@ -1053,7 +1070,7 @@ fn is_operand_type_start (tok: token.Token) -> Bool =
 
 fn parse_operand (p: Ref ParserState) -> ParsedExpr = {
   let s = Ref.get p
-  if s.tok == token.IDENT { conditional_parsed_expr (ast.ExprIdent (parse_ident p)) } else {
+  if s.tok == token.IDENT { let ident = parse_ident p; ident_parsed_expr ident } else {
     if s.tok == token.INT
     || s.tok == token.FLOAT
     || s.tok == token.IMAG
@@ -1967,10 +1984,10 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
       if s0.tok == token.LBRACK {
         let lbrack = expect p token.LBRACK
         expr_level_inc p
-        let x = parse_expr_node p
+        let x = parse_expr_node_annotated p
         expr_level_dec p
         let s1 = Ref.get p
-        match expr_ident_opt x {
+        match x.ident {
           Some name0 -> if s1.tok != token.COMMA && s1.tok != token.RBRACK {
             ignore parse_type_parameters_after_first p lbrack name0
             add_error p lbrack "interface method must have no type parameters"
@@ -1978,10 +1995,10 @@ fn parse_interface_element_shape (p: Ref ParserState) -> InterfaceElementShape =
             let results = parse_parameters p ParameterListResults
             InterfaceMethod { name = ident, params = params, results = results }
           } else {
-            InterfaceEmbedded (finish_interface_type_instance p (ast.ExprIdent ident) lbrack x)
+            InterfaceEmbedded (finish_interface_type_instance p (ast.ExprIdent ident) lbrack x.expr)
           }
           None ->
-            InterfaceEmbedded (finish_interface_type_instance p (ast.ExprIdent ident) lbrack x)
+            InterfaceEmbedded (finish_interface_type_instance p (ast.ExprIdent ident) lbrack x.expr)
         }
       } else { InterfaceEmbedded (ast.ExprIdent ident) }
     }
@@ -2220,11 +2237,6 @@ type SimpleStmtStart =
   | SimpleAssignStart ExprList1 token.Pos token.Token
   | SimpleNonassignStart ExprList1
 
-fn expr_ident_opt (x: ast.Expr) -> Option (Ptr ast.Ident) = match x {
-  ast.ExprIdent ident -> Some ident
-  _ -> None
-}
-
 fn assign_stmt (xs: List ast.Expr) (tok_pos: token.Pos) (tok: token.Token) (ys: List ast.Expr) -> ast.Stmt =
   ast.StmtAssign (Ptr.make (ast.AssignStmt {
     lhs = slice_of_list xs,
@@ -2344,7 +2356,7 @@ fn parse_simple_nonassign (p: Ref ParserState) (xs: ExprList1) (mode: SimpleStmt
   if s1.tok == token.COLON {
     let colon = s1.pos
     next p
-    match expr_ident_opt x {
+    match xs.first.ident {
       Some label -> if simple_mode_allows_label mode {
         let stmt = parse_stmt p
         SimpleLabeled { label = label, colon = colon, stmt = stmt }
@@ -3358,7 +3370,7 @@ fn parse_gen_value (p: Ref ParserState) (keyword: token.Token) -> ast.Decl = {
 
 fn parse_array_len_after_ident (p: Ref ParserState) (ident: Ptr ast.Ident) -> ast.Expr = {
   expr_level_inc p
-  let x0 = parse_primary_tail p (conditional_parsed_expr (ast.ExprIdent ident))
+  let x0 = parse_primary_tail p (ident_parsed_expr ident)
   let len = parse_binary_tail p 1 x0
   expr_level_dec p
   len.expr

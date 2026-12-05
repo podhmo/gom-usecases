@@ -48,7 +48,6 @@ import go "go/token"
 //gom:private fn expect2 (p: Ref ParserState) (tok: token.Token) -> token.Pos
 //gom:private fn expect_closing (p: Ref ParserState) (tok: token.Token) (context: String) -> token.Pos
 //gom:private fn expect_semi (p: Ref ParserState) -> Ptr ast.CommentGroup
-//gom:private fn expr_ident_opt (x: ast.Expr) -> Option (Ptr ast.Ident)
 //gom:private fn expr_level_dec (p: Ref ParserState) -> Unit
 //gom:private fn expr_level_inc (p: Ref ParserState) -> Unit
 //gom:private fn expr_level_set (p: Ref ParserState) (level: Int) -> Unit
@@ -66,6 +65,7 @@ import go "go/token"
 //gom:private fn gen_decl_boundary (decl: ParsedGenDecl) -> ast.Decl
 //gom:private fn go_build_version (lit: String) -> String
 //gom:private fn group_named_params_loop (parts: List NamedParam) (acc: List (Ptr ast.Field)) -> List (Ptr ast.Field)
+//gom:private fn ident_parsed_expr (ident: Ptr ast.Ident) -> ParsedExpr
 //gom:private fn import_name_boundary (name: ParsedImportName) -> Ptr ast.Ident
 //gom:private fn import_path_boundary (path: ParsedImportPath) -> Ptr ast.BasicLit
 //gom:private fn init_parser (file: Ptr token.File) (src: String) (mode: Int) -> Ref ParserState
