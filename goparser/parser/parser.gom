@@ -2480,9 +2480,6 @@ fn parse_simple_stmt_mode_tree (p: Ref ParserState) (mode: SimpleStmtMode) -> Si
   }
 }
 
-fn parse_simple_stmt_mode (p: Ref ParserState) (mode: SimpleStmtMode) -> ast.Stmt =
-  simple_statement_boundary (parse_simple_stmt_mode_tree p mode)
-
 fn parse_range_or_simple (p: Ref ParserState) -> RangeOrSimple = {
   let start = parse_simple_start p
   match start {
@@ -2506,13 +2503,6 @@ fn parse_range_or_simple (p: Ref ParserState) -> RangeOrSimple = {
     }
     SimpleNonassignStart xs -> ParsedSimpleStmt (parse_simple_nonassign p xs SimpleBasic)
   }
-}
-
-fn parse_simple_stmt (p: Ref ParserState) -> ast.Stmt = parse_simple_stmt_mode p SimpleBasic
-
-fn stmt_is_labeled (stmt: ast.Stmt) -> Bool = match stmt {
-  ast.StmtLabeled _ -> true
-  _ -> false
 }
 
 // IfSemicolon keeps the explicit-or-inserted semicolon token together with
@@ -3265,9 +3255,12 @@ fn parse_stmt_body (p: Ref ParserState) -> ast.Stmt = {
     }
     _ -> {
       if may_start_expr s.tok {
-        let stmt = parse_simple_stmt_mode p SimpleLabelOk
-        if not (stmt_is_labeled stmt) { ignore expect_semi p } else { () }
-        stmt
+        let stmt = parse_simple_stmt_mode_tree p SimpleLabelOk
+        match stmt {
+          SimpleLabeled _ -> ()
+          _ -> ignore expect_semi p
+        }
+        simple_statement_boundary stmt
       } else {
         if s.tok == token.RBRACE {
           ast.StmtEmpty (Ptr.make (ast.EmptyStmt { semicolon = s.pos, implicit = true }))

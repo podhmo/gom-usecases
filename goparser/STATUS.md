@@ -356,6 +356,8 @@ Function-body semicolon/newline recovery is covered in
 `../docs/sketch/ja/2026-12-05-goparser-func-body-semicolon.md`. Go/defer
 BadExpr suppression now uses an unparenthesized-bad witness rather than decoding
 `ast.ExprBad`; see `../docs/sketch/ja/2026-12-05-goparser-bad-unparen-witness.md`.
+Labeled-statement semicolon handling now consumes the internal simple-statement
+tree directly; see `../docs/sketch/ja/2026-12-05-goparser-label-tree-semicolon.md`.
 
 ## TODO before calling the experiment complete
 
