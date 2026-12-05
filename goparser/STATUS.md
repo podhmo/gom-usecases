@@ -79,6 +79,13 @@ regeneration, and owner-aware field inspection reaches the correct implementatio
 declaration in the goast AST. Detailed fit notes are in
 `../docs/sketch/ja/2026-12-05-goast-main91-recheck.md`.
 
+The 2026-12-06 `1589eb7` refresh verifies the upstream `.gomi` private-claim
+fixes. Public drafts that would reference private types are now omitted with
+W0007 instead of producing an interface that fails E0201, and stale exact
+private claims can be repaired explicitly with `gom info --repair-private`.
+W0006 still reports contradictory private/public declarations. Detailed fit
+notes are in `../docs/sketch/ja/2026-12-06-goparser-main1589-recheck.md`.
+
 The type-switch guard modernization represents switch guards as a
 parser-internal tree before lowering them to Go-shaped `SwitchStmt` /
 `TypeSwitchStmt` boundaries. Bare and assigned type-switch guards no longer
