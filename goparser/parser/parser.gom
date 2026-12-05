@@ -55,7 +55,7 @@ type ParserState = {
   comments_rev: List (Ptr ast.CommentGroup),
   lead_comment: Option (Ptr ast.CommentGroup),
   line_comment: Option (Ptr ast.CommentGroup),
-  sync_pos: token.Pos,
+  sync_pos: Option token.Pos,
   sync_cnt: Int,
   top: Bool,
   go_version: String,
@@ -287,7 +287,7 @@ fn init_parser (file: Ptr token.File) (src: String) (mode: Mode) -> Ref ParserSt
       comments_rev = [],
       lead_comment = None,
       line_comment = None,
-      sync_pos = token.NoPos,
+      sync_pos = None,
       sync_cnt = 0,
       top = true,
       go_version = "",
@@ -373,10 +373,15 @@ fn advance_loop (p: Ref ParserState) (pred: token.Token -> Bool) -> Unit = {
   let s = Ref.get p
   if s.tok == token.EOF { () } else {
     if pred s.tok {
-      if s.pos == s.sync_pos && s.sync_cnt < 10 { Ref.set p { s with sync_cnt = s.sync_cnt + 1 } } else {
-        if (Go.conv s.pos : Int) > (Go.conv s.sync_pos : Int) {
-          Ref.set p { s with sync_pos = s.pos, sync_cnt = 0 }
-        } else { next p; advance_loop p pred }
+      match s.sync_pos {
+        Some sync_pos -> if s.pos == sync_pos && s.sync_cnt < 10 {
+          Ref.set p { s with sync_cnt = s.sync_cnt + 1 }
+        } else {
+          if (Go.conv s.pos : Int) > (Go.conv sync_pos : Int) {
+            Ref.set p { s with sync_pos = Some s.pos, sync_cnt = 0 }
+          } else { next p; advance_loop p pred }
+        }
+        None -> Ref.set p { s with sync_pos = Some s.pos, sync_cnt = 0 }
       }
     } else { next p; advance_loop p pred }
   }
