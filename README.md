@@ -39,5 +39,10 @@ sh scripts/check-goparser-sync.sh
 ```
 
 The sync checker compares current upstream `main`, the runtime pseudo-version
-in `goparser/go.mod`, and the embedded guide copies under `.devin/skills`. It
-exits 1 when any of them is stale and does not edit the checkout.
+in `goparser/go.mod`, and the embedded guide copies under `.devin/skills`. By
+default it exits 1 when any of them is stale and does not edit the checkout.
+To update only the embedded guide copies from the latest compiler, use:
+
+```sh
+sh scripts/check-goparser-sync.sh --update-guides
+```
