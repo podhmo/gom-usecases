@@ -1591,6 +1591,30 @@ fn parse_map_type (p: Ref ParserState) -> ast.Expr = {
 
 fn chan_dir (value: Int) -> ast.ChanDir = Go.conv value : ast.ChanDir
 
+fn chan_type_ast_with_value (tree: ParsedChanType) (value: ast.Expr) -> ast.Expr = match tree {
+  ParsedChanSend data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = data.arrow,
+      dir = chan_dir 1,
+      value = value,
+    }))
+  ParsedChanRecv data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = data.arrow,
+      dir = chan_dir 2,
+      value = value,
+    }))
+  ParsedChanBoth data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = token.NoPos,
+      dir = chan_dir 3,
+      value = value,
+    }))
+}
+
 fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
   let s0 = Ref.get p
   let pos = s0.pos
@@ -1603,11 +1627,11 @@ fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
       let value = parse_type_annotated p
       let tree =
         ParsedChanSend { begin = pos, arrow = arrow, value = parsed_expr_chan_type_value value }
-      chan_parsed_expr (parsed_chan_type_boundary tree) tree
+      chan_parsed_expr (chan_type_ast_with_value tree value.expr) tree
     } else {
       let value = parse_type_annotated p
       let tree = ParsedChanBoth { begin = pos, value = parsed_expr_chan_type_value value }
-      chan_parsed_expr (parsed_chan_type_boundary tree) tree
+      chan_parsed_expr (chan_type_ast_with_value tree value.expr) tree
     }
   } else {
     let arrow = expect p token.ARROW
@@ -1615,7 +1639,7 @@ fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
     let value = parse_type_annotated p
     let tree =
       ParsedChanRecv { begin = pos, arrow = arrow, value = parsed_expr_chan_type_value value }
-    chan_parsed_expr (parsed_chan_type_boundary tree) tree
+    chan_parsed_expr (chan_type_ast_with_value tree value.expr) tree
   }
 }
 
@@ -2171,7 +2195,10 @@ fn parse_parameters (p: Ref ParserState) (role: ParameterListRole) -> ParsedPara
     let rparen = expect p token.RPAREN
     ParameterListParenthesized { opening = lparen, list = fields, closing = rparen }
   } else {
-    if is_type_start s0.tok { ParameterListSingleType (parse_type p) } else { ParameterListAbsent }
+    match try_ident_or_type p {
+      Some typ -> ParameterListSingleType typ
+      None -> ParameterListAbsent
+    }
   }
 }
 

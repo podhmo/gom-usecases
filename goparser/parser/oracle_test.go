@@ -662,64 +662,195 @@ func compareParserDepthFile(t *testing.T, input string) {
 	requireOracleMatch(t, wantErrs, gotErrs, "depth error")
 }
 
-func TestParserDepthArrayOracle(t *testing.T) {
-	format := "package main; var x «[1]»int"
+func runParserDepthOracle(t *testing.T, format string, smallN, bigN int) {
+	t.Helper()
 	for _, tc := range []struct {
 		name string
 		n    int
 	}{
-		{"small", 100001 - 10},
-		{"big", 100001},
+		{"small", smallN},
+		{"big", bigN},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
 		})
 	}
+}
+
+func TestParserDepthArrayOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «[1]»int", 100001-10, 100001)
+}
+
+func TestParserDepthTypeSliceOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «[]»int", 100001-10, 100001)
+}
+
+func TestParserDepthStructOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «struct { X «int» }»", 100001-10, 100001)
+}
+
+func TestParserDepthPointerOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «*»int", 100001-10, 100001)
+}
+
+func TestParserDepthFuncTypeOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «func()»int", 100001-10, 100001)
+}
+
+func TestParserDepthChanOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «chan »int", 100001-10, 100001)
+}
+
+func TestParserDepthChan2Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «<-chan »int", 100001-10, 100001)
+}
+
+func TestParserDepthInterfaceOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «interface { M() «int» }»", 100001-10, 100001)
 }
 
 func TestParserDepthIfOracle(t *testing.T) {
-	format := "package main; func main() { «if true { «» }»}"
-	for _, tc := range []struct {
-		name string
-		n    int
-	}{
-		{"small", 100001/2 - 10},
-		{"big", 100001 / 2},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
-		})
-	}
+	runParserDepthOracle(t, "package main; func main() { «if true { «» }»}", 100001/2-10, 100001/2)
 }
 
 func TestParserDepthIfElseOracle(t *testing.T) {
-	format := "package main; func main() { «if true {} else » {} }"
-	for _, tc := range []struct {
-		name string
-		n    int
-	}{
-		{"small", 100001 - 10},
-		{"big", 100001},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
-		})
-	}
+	runParserDepthOracle(t, "package main; func main() { «if true {} else » {} }", 100001-10, 100001)
 }
 
 func TestParserDepthSwitchOracle(t *testing.T) {
-	format := "package main; func main() { «switch { default: «» }»}"
-	for _, tc := range []struct {
-		name string
-		n    int
-	}{
-		{"small", 100001 - 10},
-		{"big", 100001},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
-		})
-	}
+	runParserDepthOracle(t, "package main; func main() { «switch { default: «» }»}", 100001-10, 100001)
+}
+
+func TestParserDepthTypeSwitchOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «switch x.(type) { default: «» }» }", 100001-10, 100001)
+}
+
+func TestParserDepthFor0Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «for { «» }» }", 100001-10, 100001)
+}
+
+func TestParserDepthFor1Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «for x { «» }» }", 100001-10, 100001)
+}
+
+func TestParserDepthFor3Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «for f(); g(); h() { «» }» }", 100001-10, 100001)
+}
+
+func TestParserDepthForRange0Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «for range x { «» }» }", 100001-10, 100001)
+}
+
+func TestParserDepthForRange1Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «for x = range z { «» }» }", 100001-10, 100001)
+}
+
+func TestParserDepthForRange2Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «for x, y = range z { «» }» }", 100001-10, 100001)
+}
+
+func TestParserDepthGoOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «go func() { «» }()» }", 100001/2-10, 100001/2)
+}
+
+func TestParserDepthDeferOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «defer func() { «» }()» }", 100001/2-10, 100001/2)
+}
+
+func TestParserDepthSelectOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «select { default: «» }» }", 100001-10, 100001)
+}
+
+func TestParserDepthBlockOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «{«»}» }", 100001-10, 100001)
+}
+
+func TestParserDepthLabelOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «Label:» }", 100001-10, 100001)
+}
+
+func TestParserDepthMapTypeOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «map[int]»int", 100001-10, 100001)
+}
+
+func TestParserDepthSliceLitOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = []any{«[]any{«»}»}", 100001/3-10, 100001/3)
+}
+
+func TestParserDepthArrayLitOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «[1]any{«nil»}»", 100001/3-10, 100001/3)
+}
+
+func TestParserDepthStructLitOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «struct{x any}{«nil»}»", 100001/3-10, 100001/3)
+}
+
+func TestParserDepthMapLitOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «map[int]any{1:«nil»}»", 100001/3-10, 100001/3)
+}
+
+func TestParserDepthElementOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = struct{x any}{x: «{«»}»}", 100001-10, 100001)
+}
+
+func TestParserDepthDotOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «x.»x", 100001-10, 100001)
+}
+
+func TestParserDepthIndexOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = x«[1]»", 100001-10, 100001)
+}
+
+func TestParserDepthExprSliceOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = x«[1:2]»", 100001-10, 100001)
+}
+
+func TestParserDepthSlice3Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = x«[1:2:3]»", 100001-10, 100001)
+}
+
+func TestParserDepthDotTypeOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = x«.(any)»", 100001-10, 100001)
+}
+
+func TestParserDepthCallSeqOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = x«()»", 100001-10, 100001)
+}
+
+func TestParserDepthMethSeqOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = x«.m()»", 100001/2-10, 100001/2)
+}
+
+func TestParserDepthBinaryOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «1+»1", 100001-10, 100001)
+}
+
+func TestParserDepthBinaryParenOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «1+(«1»)»", 100001/2-10, 100001/2)
+}
+
+func TestParserDepthUnaryOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «^»1", 100001-10, 100001)
+}
+
+func TestParserDepthAddrOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «& »x", 100001-10, 100001)
+}
+
+func TestParserDepthStarOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «*»x", 100001-10, 100001)
+}
+
+func TestParserDepthRecvOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «<-»x", 100001-10, 100001)
+}
+
+func TestParserDepthCallOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «f(«1»)»", 100001/2-10, 100001/2)
+}
+
+func TestParserDepthConvOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «(*T)(«1»)»", 100001/2-10, 100001/2)
 }
 
 func TestParserNestingLimit(t *testing.T) {
