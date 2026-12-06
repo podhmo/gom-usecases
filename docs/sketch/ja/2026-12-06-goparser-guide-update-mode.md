@@ -61,4 +61,4 @@ sh scripts/check-goparser-sync.sh --update-guides
 
 `sh scripts/check-goparser-sync.sh` はcurrent / exit 0、`--update-guides` は上記の実差分で更新成功 / exit 0を確認した。
 
-最終検証はこのPRの他の差分とあわせてrepo rootの `sh scripts/check-goparser.sh` で行う。
+最終検証はrepo rootで `sh scripts/check-goparser.sh` を実行した。upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime pseudo-versionは `v0.0.0-20261205210035-15957dda7848` だった。結果は `gom test` 836 run / 0 failed / 1 skipped / warnings 0、`go test ./...` passed。scriptによる追加差分はなかった。
