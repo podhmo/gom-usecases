@@ -920,30 +920,6 @@ fn parsed_chan_type_boundary (tree: ParsedChanType) -> ast.Expr = match tree {
     }))
 }
 
-fn chan_type_ast_with_value (tree: ParsedChanType) (value: ast.Expr) -> ast.Expr = match tree {
-  ParsedChanSend data ->
-    ast.ExprChanType (Ptr.make (ast.ChanType {
-      begin = data.begin,
-      arrow = data.arrow,
-      dir = chan_dir 1,
-      value = value,
-    }))
-  ParsedChanRecv data ->
-    ast.ExprChanType (Ptr.make (ast.ChanType {
-      begin = data.begin,
-      arrow = data.arrow,
-      dir = chan_dir 2,
-      value = value,
-    }))
-  ParsedChanBoth data ->
-    ast.ExprChanType (Ptr.make (ast.ChanType {
-      begin = data.begin,
-      arrow = token.NoPos,
-      dir = chan_dir 3,
-      value = value,
-    }))
-}
-
 fn reassoc_recv_result (arrow: token.Pos) (value: ChanTypeValue) (end: ChanReassocEnd) -> ChanReassocResult = {
   tree = ParsedChanRecv { begin = arrow, arrow = arrow, value = value },
   end = end,
@@ -1614,6 +1590,30 @@ fn parse_map_type (p: Ref ParserState) -> ast.Expr = {
 }
 
 fn chan_dir (value: Int) -> ast.ChanDir = Go.conv value : ast.ChanDir
+
+fn chan_type_ast_with_value (tree: ParsedChanType) (value: ast.Expr) -> ast.Expr = match tree {
+  ParsedChanSend data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = data.arrow,
+      dir = chan_dir 1,
+      value = value,
+    }))
+  ParsedChanRecv data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = data.arrow,
+      dir = chan_dir 2,
+      value = value,
+    }))
+  ParsedChanBoth data ->
+    ast.ExprChanType (Ptr.make (ast.ChanType {
+      begin = data.begin,
+      arrow = token.NoPos,
+      dir = chan_dir 3,
+      value = value,
+    }))
+}
 
 fn parse_chan_type_annotated (p: Ref ParserState) -> ParsedExpr = {
   let s0 = Ref.get p
