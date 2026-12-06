@@ -57,4 +57,4 @@ go version
 
 `go version` は `go1.27.1 linux/amd64`、`prepare_latest_gom` はupstream commit `15957dda784860a1f712d38cbc0359da10bff123` をbuildできた。`.devin/blueprint.yaml` はPyYAMLでparseできることを確認した。
 
-最終検証は後述のとおりrepo rootで `sh scripts/check-goparser.sh` を実行する。
+最終検証としてrepo rootで `sh scripts/check-goparser.sh` を実行した。upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime pseudo-versionは `v0.0.0-20261205210035-15957dda7848` で、`gom test` は836 run / 0 failed / 1 skipped / warnings 0、`go test ./...` はpassedだった。scriptによるworking tree差分はなかった。
