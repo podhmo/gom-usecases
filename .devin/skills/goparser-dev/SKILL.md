@@ -24,6 +24,11 @@ formats `.gom` sources, regenerates generated Go, and runs the test suites.
 Commit all changes produced by the script. `GOM_BIN=/path/to/gom` may be used
 to reuse a locally built latest compiler.
 
+Before the full mutating sync, `sh scripts/check-goparser-sync.sh` performs a
+read-only stale check. It compares current upstream `main`, the runtime
+pseudo-version in `goparser/go.mod`, and the embedded guide copies under
+`.devin/skills`, exiting 1 when anything is stale.
+
 ## Oracle diff workflow
 
 For a single parser mismatch, prefer the reusable oracle CLI over creating a
