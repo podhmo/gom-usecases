@@ -41,6 +41,22 @@ fn use (p: ParserState) -> Unit = {
 	}
 }
 
+func TestScanOccurrencesCountsColumnsAsUnicodeCodePoints(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "sample.gom")
+	source := "package main\nlet あ = ParserState\n"
+	if err := os.WriteFile(path, []byte(source), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got, err := scanOccurrences(path, "ParserState")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || got[0].Line != 2 || got[0].Col != 9 {
+		t.Fatalf("occurrences = %#v, want line 2 col 9", got)
+	}
+}
+
 func TestScanOccurrencesRequiresIdentifierBoundary(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "sample.gom")

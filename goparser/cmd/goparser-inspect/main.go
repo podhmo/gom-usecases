@@ -15,6 +15,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode/utf8"
 )
 
 type position struct {
@@ -105,7 +106,7 @@ func scanOccurrences(path, symbol string) ([]occurrence, error) {
 	}
 	rel := filepath.ToSlash(path)
 	var out []occurrence
-	line, col := 1, 1
+	line, lineStart := 1, 0
 	inLineComment := false
 	inBlockComment := false
 	inString := false
@@ -115,7 +116,7 @@ func scanOccurrences(path, symbol string) ([]occurrence, error) {
 		b := data[i]
 		if b == '\n' {
 			line++
-			col = 1
+			lineStart = i + 1
 			inLineComment = false
 			inString = false
 			inChar = false
@@ -125,17 +126,14 @@ func scanOccurrences(path, symbol string) ([]occurrence, error) {
 		}
 		if inLineComment {
 			i++
-			col++
 			continue
 		}
 		if inBlockComment {
 			if b == '*' && i+1 < len(data) && data[i+1] == '/' {
 				inBlockComment = false
 				i += 2
-				col += 2
 			} else {
 				i++
-				col++
 			}
 			continue
 		}
@@ -145,7 +143,7 @@ func scanOccurrences(path, symbol string) ([]occurrence, error) {
 				after := i + len(symbol)
 				afterOK := after >= len(data) || !identPart(data[after])
 				if beforeOK && afterOK {
-					out = append(out, occurrence{File: rel, Line: line, Col: col})
+					out = append(out, occurrence{File: rel, Line: line, Col: utf8.RuneCount(data[lineStart:i]) + 1})
 				}
 			}
 			if escaped {
@@ -158,31 +156,26 @@ func scanOccurrences(path, symbol string) ([]occurrence, error) {
 				inChar = false
 			}
 			i++
-			col++
 			continue
 		}
 		if b == '/' && i+1 < len(data) && data[i+1] == '/' {
 			inLineComment = true
 			i += 2
-			col += 2
 			continue
 		}
 		if b == '/' && i+1 < len(data) && data[i+1] == '*' {
 			inBlockComment = true
 			i += 2
-			col += 2
 			continue
 		}
 		if b == '"' {
 			inString = true
 			i++
-			col++
 			continue
 		}
 		if b == '\'' {
 			inChar = true
 			i++
-			col++
 			continue
 		}
 		if identStart(b) && bytes.HasPrefix(data[i:], []byte(symbol)) {
@@ -190,11 +183,10 @@ func scanOccurrences(path, symbol string) ([]occurrence, error) {
 			after := i + len(symbol)
 			afterOK := after >= len(data) || !identPart(data[after])
 			if beforeOK && afterOK {
-				out = append(out, occurrence{File: rel, Line: line, Col: col})
+				out = append(out, occurrence{File: rel, Line: line, Col: utf8.RuneCount(data[lineStart:i]) + 1})
 			}
 		}
 		i++
-		col++
 	}
 	return out, nil
 }
