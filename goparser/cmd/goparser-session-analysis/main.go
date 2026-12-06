@@ -486,6 +486,8 @@ func contentString(content map[string]any, key string) string {
 		return ""
 	}
 	switch typed := value.(type) {
+	case nil:
+		return ""
 	case string:
 		return typed
 	case float64:

@@ -31,6 +31,7 @@ const sampleRaw = `Event details (5 events):
   "exit_code": "1",
   "output_trunc": "large output"
 }
+  truncated_fields: output_trunc
 
 --- event-c ---
   type: multi_read_result (file)
