@@ -3671,9 +3671,11 @@ fn parse_stmt_body (p: Ref ParserState) -> ast.Stmt = {
 
 fn parse_stmt_list_loop (p: Ref ParserState) (acc: List ast.Stmt) -> List ast.Stmt = {
   let s = Ref.get p
-  if s.tok == token.CASE || s.tok == token.DEFAULT || s.tok == token.RBRACE || s.tok == token.EOF {
-    List.rev acc
-  } else { parse_stmt_list_loop p [parse_stmt p, ..acc] }
+  if bailout_active s.bailout
+  || s.tok == token.CASE
+  || s.tok == token.DEFAULT
+  || s.tok == token.RBRACE
+  || s.tok == token.EOF { List.rev acc } else { parse_stmt_list_loop p [parse_stmt p, ..acc] }
 }
 
 fn parse_body (p: Ref ParserState) -> Ptr ast.BlockStmt = {
