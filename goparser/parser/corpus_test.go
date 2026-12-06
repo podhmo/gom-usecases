@@ -12,6 +12,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/podhmo/gom-usecases/goparser/internal/upstreamcorpus"
 )
 
 func TestParserOracleUpstreamErrorCorpus(t *testing.T) {
@@ -242,45 +244,53 @@ type _ struct{ x int ` + stringlit + ` }
 
 const _ = ` + stringlit + ` ;
 `
-	cases := []struct {
+	type regressionCase struct {
 		name string
 		src  string
 		mode int64
-	}{
-		{"incomplete selection at eof", "package p; var _ = fmt.", 0},
-		{"incomplete selection before decl", "package p; var _ = fmt.\ntype X int", 0},
-		{"empty statement compact", "package p; func f() {;}", 0},
-		{"empty labeled statement", "package p; func f() {L:}", 0},
-		{"empty labeled semicolon", "package p; func f() {L:;}", 0},
-		{"empty labeled newline", "package p; func f() {L:\n}", 0},
-		{"empty labeled newline semicolon", "package p; func f() {L:\n;}", 0},
-		{"empty statement spaced", "package p; func f() { ; }", 0},
-		{"empty labeled spaced", "package p; func f() { L: }", 0},
-		{"empty labeled spaced semicolon", "package p; func f() { L: ; }", 0},
-		{"empty labeled spaced newline", "package p; func f() { L: \n}", 0},
-		{"empty labeled spaced newline semicolon", "package p; func f() { L: \n; }", 0},
-		{"comment groups", commentGroupsSrc, ParseComments},
-		{"lead and line field comments", leadLineFieldsSrc, ParseComments},
-		{"file start end positions", fileStartEndSrc, 0},
-		{"last line comment", "package main\ntype x int // comment\n", ParseComments},
-		{"range position bare", "package p; func _() { for range x {} }", 0},
-		{"range position assign", "package p; func _() { for i = range x {} }", 0},
-		{"range position define", "package p; func _() { for i := range x {} }", 0},
-		{"range position pair assign", "package p; func _() { for k, v = range x {} }", 0},
-		{"range position pair define", "package p; func _() { for k, v := range x {} }", 0},
-		{"line overflow line only", "package p\n//line :9223372036854775806\n\n//", ParseComments},
-		{"line overflow column", "package p\n//line :1:9223372036854775806\n\n//", ParseComments},
-		{"line overflow file", "package p\n//line file:9223372036854775806\n\n//", ParseComments},
-		{"unterminated struct end", "package p; func f() { var x struct", 0},
-		{"type parameter paren constraint", "package p; type X[A (B),] struct{}", ParseComments},
-		{"empty file", "", 0},
-		{"package keyword only", "package ", 0},
-		{"package clause no newline", "package p", 0},
-		{"missing package clause", "type T int", 0},
-		{"comment group with line directive", lineDirectiveCommentSrc, ParseComments},
-		{"both line and lead comments", bothLineLeadSrc, ParseComments},
-		{"basic literal end with carriage return", basicLitEndSrc, ParseComments},
 	}
+	var cases []regressionCase
+
+	goroot := build.Default.GOROOT
+	if goroot == "" {
+		t.Skip("GOROOT is unavailable")
+	}
+	parserTestPath := filepath.Join(goroot, "src", "go", "parser", "parser_test.go")
+	for _, group := range []struct {
+		name     string
+		testName string
+		mode     int64
+	}{
+		{"incomplete selection", "TestIncompleteSelection", 0},
+		{"empty statement", "TestIssue9979", 0},
+		{"range position", "TestRangePos", 0},
+		{"line overflow", "TestIssue59180", ParseComments},
+		{"empty file start end", "TestEmptyFileHasValidStartEnd", 0},
+	} {
+		inputs, err := upstreamcorpus.RegressionInputs(parserTestPath, group.testName)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, src := range inputs {
+			cases = append(cases, regressionCase{
+				name: fmt.Sprintf("%s input %d", group.name, i),
+				src:  src,
+				mode: group.mode,
+			})
+		}
+	}
+
+	cases = append(cases,
+		regressionCase{"comment groups", commentGroupsSrc, ParseComments},
+		regressionCase{"lead and line field comments", leadLineFieldsSrc, ParseComments},
+		regressionCase{"file start end positions", fileStartEndSrc, 0},
+		regressionCase{"last line comment", "package main\ntype x int // comment\n", ParseComments},
+		regressionCase{"unterminated struct end", "package p; func f() { var x struct", 0},
+		regressionCase{"type parameter paren constraint", "package p; type X[A (B),] struct{}", ParseComments},
+		regressionCase{"comment group with line directive", lineDirectiveCommentSrc, ParseComments},
+		regressionCase{"both line and lead comments", bothLineLeadSrc, ParseComments},
+		regressionCase{"basic literal end with carriage return", basicLitEndSrc, ParseComments},
+	)
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			compareParserMode(t, tc.src, tc.mode)
