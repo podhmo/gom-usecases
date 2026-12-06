@@ -692,6 +692,21 @@ func TestParserDepthIfOracle(t *testing.T) {
 	}
 }
 
+func TestParserDepthIfElseOracle(t *testing.T) {
+	format := "package main; func main() { «if true {} else » {} }"
+	for _, tc := range []struct {
+		name string
+		n    int
+	}{
+		{"small", 100001 - 10},
+		{"big", 100001},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
+		})
+	}
+}
+
 func TestParserNestingLimit(t *testing.T) {
 	parenExpr := func(n int) string {
 		return strings.Repeat("(", n) + "0" + strings.Repeat(")", n)
