@@ -701,6 +701,10 @@ func TestParserDepthFor0Oracle(t *testing.T) {
 	runParserDepthOracle(t, "package main; func main() { «for { «» }» }", 100001-10, 100001)
 }
 
+func TestParserDepthFor1Oracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «for x { «» }» }", 100001-10, 100001)
+}
+
 func TestParserNestingLimit(t *testing.T) {
 	parenExpr := func(n int) string {
 		return strings.Repeat("(", n) + "0" + strings.Repeat(")", n)
