@@ -12,10 +12,21 @@ prepare_latest_gom() {
   fi
 
   TMP_ROOT=${GOM_BUILD_ROOT:-"$root/.tmp-latest-gom"}
+  GOM_SRC="$TMP_ROOT/gom-src"
   mkdir -p "$TMP_ROOT"
-  rm -rf "$TMP_ROOT/gom-src"
-  git clone --depth 1 https://github.com/podhmo/gom "$TMP_ROOT/gom-src"
-  GOM_MODULE_REF=$(git -C "$TMP_ROOT/gom-src" rev-parse HEAD)
+
+  if [ -d "$GOM_SRC/.git" ]; then
+    if ! (git -C "$GOM_SRC" fetch --depth 1 origin main && git -C "$GOM_SRC" checkout --detach FETCH_HEAD); then
+      rm -rf "$GOM_SRC"
+    fi
+  else
+    rm -rf "$GOM_SRC"
+  fi
+  if [ ! -d "$GOM_SRC/.git" ]; then
+    git clone --depth 1 https://github.com/podhmo/gom "$GOM_SRC"
+  fi
+
+  GOM_MODULE_REF=$(git -C "$GOM_SRC" rev-parse HEAD)
   (cd "$TMP_ROOT/gom-src" && go build -o "$TMP_ROOT/gom" ./cmd/gom)
   GOM_BIN="$TMP_ROOT/gom"
   export GOM_BIN GOM_MODULE_REF
