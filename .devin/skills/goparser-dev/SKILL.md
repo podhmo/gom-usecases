@@ -27,7 +27,10 @@ to reuse a locally built latest compiler.
 Before the full mutating sync, `sh scripts/check-goparser-sync.sh` performs a
 read-only stale check. It compares current upstream `main`, the runtime
 pseudo-version in `goparser/go.mod`, and the embedded guide copies under
-`.devin/skills`, exiting 1 when anything is stale.
+`.devin/skills`, exiting 1 when anything is stale. If only the embedded guides
+are stale, `sh scripts/check-goparser-sync.sh --update-guides` copies the
+latest compiler's embedded guide output into `.devin/skills`; runtime and
+generated-artifact sync still belong to `scripts/check-goparser.sh`.
 
 ## Oracle diff workflow
 
