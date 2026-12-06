@@ -16,6 +16,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/podhmo/gom-usecases/goparser/internal/upstreamcorpus"
 )
 
 type Report struct {
@@ -229,6 +231,57 @@ func buildReport(root, goroot string) (Report, error) {
 		depthCategory.Notes = append(depthCategory.Notes, "missing harness evidence: "+strings.Join(depthMissingEvidence, ", "))
 	}
 	categories = append(categories, depthCategory)
+
+	regressionTestNames := []string{
+		"TestIncompleteSelection",
+		"TestIssue9979",
+		"TestRangePos",
+		"TestIssue59180",
+		"TestEmptyFileHasValidStartEnd",
+	}
+	regressionTotal := 0
+	regressionNotes := make([]string, 0, len(regressionTestNames))
+	regressionNeedles := []string{
+		"func TestParserOracleUpstreamRegressionCases",
+		"upstreamcorpus.RegressionInputs",
+		"compareParserMode(t, tc.src, tc.mode)",
+	}
+	for _, testName := range regressionTestNames {
+		inputs, err := upstreamcorpus.RegressionInputs(filepath.Join(parserDir, "parser_test.go"), testName)
+		if err != nil {
+			return Report{}, err
+		}
+		regressionTotal += len(inputs)
+		regressionNotes = append(regressionNotes, fmt.Sprintf("%s=%d", testName, len(inputs)))
+		regressionNeedles = append(regressionNeedles, testName)
+	}
+	regressionEvidence, regressionMissingEvidence := evidence(corpusTest, regressionNeedles)
+	compareEvidence, compareMissingEvidence := evidence(oracleTest, []string{
+		"func compareParserMode",
+		"requireOracleMatch(t, want, got",
+		"requireOracleMatch(t, wantErrs, gotErrs",
+	})
+	regressionEvidence = append(regressionEvidence, compareEvidence...)
+	regressionMissingEvidence = append(regressionMissingEvidence, compareMissingEvidence...)
+	regressionExact := 0
+	if len(regressionMissingEvidence) == 0 {
+		regressionExact = regressionTotal
+	}
+	regressionCategory := Category{
+		ID:       "regression-tables",
+		Title:    "parser_test.go regression input tables",
+		Upstream: "go/parser/parser_test.go selected regression tests",
+		Rule:     "exact only when the upstream regression table inputs are mechanically extracted at test time and each entry compares complete AST plus exact errors; manually embedded regression cases remain outside this category",
+		Total:    regressionTotal,
+		Exact:    regressionExact,
+		Evidence: regressionEvidence,
+		Notes:    regressionNotes,
+	}
+	if len(regressionMissingEvidence) != 0 {
+		regressionCategory.Notes = append(regressionCategory.Notes, "missing harness evidence: "+strings.Join(regressionMissingEvidence, ", "))
+		regressionCategory.Missing = []string{"dynamic regression table oracle harness"}
+	}
+	categories = append(categories, regressionCategory)
 
 	realTotal, realValid, realInvalid, err := inventoryRealCorpus(goroot, []string{"go/ast", "go/parser", "go/scanner", "go/token"})
 	if err != nil {
@@ -556,7 +609,7 @@ func writeMarkdown(w io.Writer, report Report) error {
 	if _, err := fmt.Fprintf(w, "# goparser upstream corpus coverage\n\nGo version: `%s`\nGOROOT: `%s`\n\n", report.GoVersion, report.GOROOT); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintln(w, "Exact coverage means that the upstream item is mechanically enumerated or byte-identically represented in the repo oracle, and that the oracle compares the complete `go/ast` plus exact error positions/messages when errors are part of the corpus. This prototype inventories only the machine-enumerable corpora listed below; manually transcribed upstream regression cases are not counted as exact coverage. This audit checks coverage structure; it does not replace running the tests."); err != nil {
+	if _, err := fmt.Fprintln(w, "Exact coverage means that the upstream item is mechanically enumerated or byte-identically represented in the repo oracle, and that the oracle compares the complete `go/ast` plus exact error positions/messages when errors are part of the corpus. This prototype inventories only the machine-enumerable corpora listed below; regression inputs are counted only when they are extracted mechanically at test time, while manually embedded regression cases remain outside exact coverage. This audit checks coverage structure; it does not replace running the tests."); err != nil {
 		return err
 	}
 	if _, err := fmt.Fprintln(w, "\n| corpus | upstream | exact | skipped | missing | extra | rule |\n| --- | ---: | ---: | ---: | ---: | ---: | --- |"); err != nil {
