@@ -55,4 +55,4 @@ depth 4000では従来どおり `cmp.Diff` を使い、205ms、6,125 bytes / 121
 
 `go test ./internal/oraclediff -count=1` がpassedした。追加したpermanent testはdepth 100000の不一致でもprocessが落ちず、bounded fallbackがfirst mismatchを示すことを確認する。
 
-最終確認はrepo rootで `sh scripts/check-goparser.sh` を実行し、結果をPR本文へ記録する。
+最終確認としてrepo rootで `sh scripts/check-goparser.sh` を実行した。upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime pseudo-versionは `v0.0.0-20261205210035-15957dda7848` で、`gom test` は836 run / 0 failed / 1 skipped / warnings 0、`go test ./...` はpassedだった。scriptによるworking tree差分はなかった。
