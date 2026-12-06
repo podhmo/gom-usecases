@@ -51,6 +51,24 @@ field-level diff instead of `%#v` pointer-heavy dumps. Diff output is bounded
 to 120 lines / 8192 bytes so large recovery mismatches do not flood logs or an
 agent's context.
 
+## `gom inspect` wrapper
+
+When navigating a large `.gom` file during structural modernization, use the
+small wrapper instead of calculating many `FILE:LINE:COL` positions by hand:
+
+```sh
+cd goparser
+go run ./cmd/goparser-inspect -gom ../.tmp-latest-gom/gom -root . refs parser/parser.gom TypeParamShape
+go run ./cmd/goparser-inspect -gom ../.tmp-latest-gom/gom -root . defs parser/parser.gom ExprBad
+```
+
+`refs` lists semantically verified occurrences with their definitions; `defs`
+deduplicates the target definitions. The occurrence scan is lexical, while the
+semantic decision is delegated to `gom inspect peek-def`. Plain text in strings
+and declaration-name positions can therefore appear in lexical counts but not in
+matched output. Use `-max 0` when truncation hides occurrences, and `-format json`
+when the result feeds another tool.
+
 ## Upstream corpus coverage audit
 
 Use the small coverage auditor when asking how much of the machine-enumerable
