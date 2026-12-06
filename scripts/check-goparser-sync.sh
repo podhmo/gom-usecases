@@ -4,6 +4,34 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 . "$ROOT/scripts/lib-latest-gom.sh"
 
+update_guides=0
+while [ $# -gt 0 ]; do
+  case $1 in
+    --update-guides)
+      update_guides=1
+      ;;
+    -h|--help)
+      printf 'usage: sh scripts/check-goparser-sync.sh [--update-guides]\n'
+      exit 0
+      ;;
+    *)
+      printf 'usage: sh scripts/check-goparser-sync.sh [--update-guides]\n' >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+
+sync_guide_dir() {
+  src=$1
+  dst=$2
+  tmp="$dst.sync-new"
+  rm -rf "$tmp"
+  cp -R "$src" "$tmp"
+  rm -rf "$dst"
+  mv "$tmp" "$dst"
+}
+
 # The sync checker always inspects current upstream main. GOM_BIN may be used by
 # check-goparser.sh for local iteration, but it is not authoritative here.
 prepare_latest_gom "$ROOT" 0
@@ -57,9 +85,27 @@ diff -qr "$ROOT/.devin/skills/gom-agent-guide" "$TMPDIR_CHECK/guide/gom-agent-gu
 diff -qr "$ROOT/.devin/skills/idiomatic-gom" "$TMPDIR_CHECK/guide/idiomatic-gom" >>"$TMPDIR_CHECK/guide.diff" 2>&1 || true
 
 if [ -s "$TMPDIR_CHECK/guide.diff" ]; then
-  printf 'embedded guides: stale\n'
-  sed -n '1,20p' "$TMPDIR_CHECK/guide.diff"
-  status=1
+  if [ "$update_guides" = 1 ]; then
+    printf 'embedded guides: updating\n'
+    sed -n '1,20p' "$TMPDIR_CHECK/guide.diff"
+    sync_guide_dir "$TMPDIR_CHECK/guide/gom-agent-guide" "$ROOT/.devin/skills/gom-agent-guide"
+    sync_guide_dir "$TMPDIR_CHECK/guide/idiomatic-gom" "$ROOT/.devin/skills/idiomatic-gom"
+
+    : >"$TMPDIR_CHECK/guide.diff"
+    diff -qr "$ROOT/.devin/skills/gom-agent-guide" "$TMPDIR_CHECK/guide/gom-agent-guide" >>"$TMPDIR_CHECK/guide.diff" 2>&1 || true
+    diff -qr "$ROOT/.devin/skills/idiomatic-gom" "$TMPDIR_CHECK/guide/idiomatic-gom" >>"$TMPDIR_CHECK/guide.diff" 2>&1 || true
+    if [ -s "$TMPDIR_CHECK/guide.diff" ]; then
+      printf 'embedded guides: update incomplete\n'
+      sed -n '1,20p' "$TMPDIR_CHECK/guide.diff"
+      status=1
+    else
+      printf 'embedded guides: updated\n'
+    fi
+  else
+    printf 'embedded guides: stale\n'
+    sed -n '1,20p' "$TMPDIR_CHECK/guide.diff"
+    status=1
+  fi
 else
   printf 'embedded guides: current\n'
 fi
