@@ -729,6 +729,10 @@ func TestParserDepthDeferOracle(t *testing.T) {
 	runParserDepthOracle(t, "package main; func main() { «defer func() { «» }()» }", 100001/2-10, 100001/2)
 }
 
+func TestParserDepthSelectOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «select { default: «» }» }", 100001-10, 100001)
+}
+
 func TestParserNestingLimit(t *testing.T) {
 	parenExpr := func(n int) string {
 		return strings.Repeat("(", n) + "0" + strings.Repeat(")", n)
