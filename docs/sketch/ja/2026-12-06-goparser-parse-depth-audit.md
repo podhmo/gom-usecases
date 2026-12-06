@@ -27,49 +27,49 @@ upstream `go/parser/parser_test.go` の `parseDepthTests` は44件である。�
 | # | upstream case | 構造 | parseMultiplier | scope depth対象 | goparser側coverage |
 | --- | --- | --- | ---: | --- | --- |
 | 1 | `array` | type constructor / array length | 1 | - | exact depth oracle |
-| 2 | `slice` | type constructor / slice | 1 | - | shallow only |
-| 3 | `struct` | type constructor / nested struct field | 1 | scope 1 | shallow only |
-| 4 | `pointer` | type constructor / pointer | 1 | - | shallow only |
-| 5 | `func` | type constructor / func result | 1 | scope 1 | shallow only |
-| 6 | `chan` | type constructor / chan | 1 | - | shallow only |
-| 7 | `chan2` | type constructor / receive chan | 1 | - | shallow only |
-| 8 | `interface` | type constructor / nested interface method result | 1 | scope 2 | shallow only |
-| 9 | `map` | type constructor / map key/value | 1 | - | shallow only |
-| 10 | `slicelit` | composite literal / slice literal element | 3 | - | partial: literal-value depth family |
-| 11 | `arraylit` | composite literal / array literal element | 3 | - | partial: literal-value depth family |
-| 12 | `structlit` | composite literal / struct literal element | 3 | - | partial: literal-value depth family |
-| 13 | `maplit` | composite literal / key-value element | 3 | - | partial: literal-value depth family |
-| 14 | `element` | composite literal / bare nested element | 1 | - | partial: literal-value depth family |
-| 15 | `dot` | selector chain | 1 | - | partial: primary-tail depth family |
-| 16 | `index` | index chain | 1 | - | partial: primary-tail depth family |
-| 17 | `slice` | slice chain | 1 | - | partial: primary-tail depth family |
-| 18 | `slice3` | three-index slice chain | 1 | - | partial: primary-tail depth family |
-| 19 | `dottype` | type assertion chain | 1 | - | partial: primary-tail depth family |
-| 20 | `callseq` | call chain | 1 | - | partial: primary-tail depth family |
-| 21 | `methseq` | selector+call chain | 2 | - | partial: primary-tail depth family |
-| 22 | `binary` | binary operator chain | 1 | - | partial: binary-tail depth family |
-| 23 | `binaryparen` | binary operator + parentheses | 2 | - | partial: binary/unary depth family |
-| 24 | `unary` | unary operator chain | 1 | - | partial: unary depth family |
-| 25 | `addr` | address operator chain | 1 | - | partial: unary depth family |
-| 26 | `star` | star expression chain | 1 | - | partial: unary depth family |
-| 27 | `recv` | receive expression chain | 1 | - | partial: unary depth family |
-| 28 | `call` | nested call argument | 2 | - | partial: unary/primary depth family |
-| 29 | `conv` | nested conversion argument | 2 | - | partial: unary/primary depth family |
-| 30 | `label` | nested labeled statement | 1 | - | shallow only |
+| 2 | `slice` | type constructor / slice | 1 | - | exact depth oracle |
+| 3 | `struct` | type constructor / nested struct field | 1 | scope 1 | exact depth oracle |
+| 4 | `pointer` | type constructor / pointer | 1 | - | exact depth oracle |
+| 5 | `func` | type constructor / func result | 1 | scope 1 | exact depth oracle |
+| 6 | `chan` | type constructor / chan | 1 | - | exact depth oracle |
+| 7 | `chan2` | type constructor / receive chan | 1 | - | exact depth oracle |
+| 8 | `interface` | type constructor / nested interface method result | 1 | scope 2 | exact depth oracle |
+| 9 | `map` | type constructor / map key/value | 1 | - | exact depth oracle |
+| 10 | `slicelit` | composite literal / slice literal element | 3 | - | exact depth oracle |
+| 11 | `arraylit` | composite literal / array literal element | 3 | - | exact depth oracle |
+| 12 | `structlit` | composite literal / struct literal element | 3 | - | exact depth oracle |
+| 13 | `maplit` | composite literal / key-value element | 3 | - | exact depth oracle |
+| 14 | `element` | composite literal / bare nested element | 1 | - | exact depth oracle |
+| 15 | `dot` | selector chain | 1 | - | exact depth oracle |
+| 16 | `index` | index chain | 1 | - | exact depth oracle |
+| 17 | `slice` | slice chain | 1 | - | exact depth oracle |
+| 18 | `slice3` | three-index slice chain | 1 | - | exact depth oracle |
+| 19 | `dottype` | type assertion chain | 1 | - | exact depth oracle |
+| 20 | `callseq` | call chain | 1 | - | exact depth oracle |
+| 21 | `methseq` | selector+call chain | 2 | - | exact depth oracle |
+| 22 | `binary` | binary operator chain | 1 | - | exact depth oracle |
+| 23 | `binaryparen` | binary operator + parentheses | 2 | - | exact depth oracle |
+| 24 | `unary` | unary operator chain | 1 | - | exact depth oracle |
+| 25 | `addr` | address operator chain | 1 | - | exact depth oracle |
+| 26 | `star` | star expression chain | 1 | - | exact depth oracle |
+| 27 | `recv` | receive expression chain | 1 | - | exact depth oracle |
+| 28 | `call` | nested call argument | 2 | - | exact depth oracle |
+| 29 | `conv` | nested conversion argument | 2 | - | exact depth oracle |
+| 30 | `label` | nested labeled statement | 1 | - | exact depth oracle |
 | 31 | `if` | nested if block | 2 | scope 2 | exact depth oracle |
 | 32 | `ifelse` | nested else-if chain | 1 | scope 1 | exact depth oracle |
 | 33 | `switch` | nested switch case block | 1 | scope 2 | exact depth oracle |
-| 34 | `typeswitch` | nested type switch case block | 1 | scope 2 | shallow only |
-| 35 | `for0` | nested unconditional for block | 1 | scope 2 | shallow only |
-| 36 | `for1` | nested conditional for block | 1 | scope 2 | shallow only |
-| 37 | `for3` | nested three-part for block | 1 | scope 2 | shallow only |
-| 38 | `forrange0` | nested range for block | 1 | scope 2 | shallow only |
-| 39 | `forrange1` | nested one-variable range for block | 1 | scope 2 | shallow only |
-| 40 | `forrange2` | nested two-variable range for block | 1 | scope 2 | shallow only |
-| 41 | `go` | nested go func literal | 2 | scope 1 | shallow only |
-| 42 | `defer` | nested defer func literal | 2 | scope 1 | shallow only |
-| 43 | `select` | nested select case block | 1 | scope 1 | shallow only |
-| 44 | `block` | nested block statement | 1 | scope 1 | shallow only |
+| 34 | `typeswitch` | nested type switch case block | 1 | scope 2 | exact depth oracle |
+| 35 | `for0` | nested unconditional for block | 1 | scope 2 | exact depth oracle |
+| 36 | `for1` | nested conditional for block | 1 | scope 2 | exact depth oracle |
+| 37 | `for3` | nested three-part for block | 1 | scope 2 | exact depth oracle |
+| 38 | `forrange0` | nested range for block | 1 | scope 2 | exact depth oracle |
+| 39 | `forrange1` | nested one-variable range for block | 1 | scope 2 | exact depth oracle |
+| 40 | `forrange2` | nested two-variable range for block | 1 | scope 2 | exact depth oracle |
+| 41 | `go` | nested go func literal | 2 | scope 1 | exact depth oracle |
+| 42 | `defer` | nested defer func literal | 2 | scope 1 | exact depth oracle |
+| 43 | `select` | nested select case block | 1 | scope 1 | exact depth oracle |
+| 44 | `block` | nested block statement | 1 | scope 1 | exact depth oracle |
 
 ## 最初のgapと対応
 
@@ -81,22 +81,24 @@ upstream `go/parser/parser_test.go` の `parseDepthTests` は44件である。�
 
 ## 残coverage判断
 
-残り40件については、upstream format単位では未覆盖のままである。ただしdepth limitの実装上のguard点は大きく分けて次の4系統に集約される。
+2026-12-06 continuation完了時点では、44件すべてがexact generated-input depth oracleになった。残っている未覆盖はobject resolution depth limitだけで、これは当初からgoparser experimentのscope外である。
+
+depth limitの実装上のguard点は大きく分けて次の4系統だった。
 
 - `tryIdentOrType`: type constructor recursion。array/slice/struct/pointer/func/chan/interface/map系はここを通る
 - `parseLiteralValue` / primary expression tail: composite literal、selector、index、slice、type assertion、call chain
 - unary/binary expression recursion: unary operator、receive、binary operator、nested call/conversion/paren
 - statement recursion: label、if、switch、for、range、go/defer、select、block
 
-arrayについてはtype constructor recursionがexact oracleで一致した。statement recursion側は `if` / `ifelse` / `switch` がexact oracleで一致した。特に `switch` では `parseStmt` だけがnest guardへ入り、`parseSwitchStmt` / `parseCaseClause` / `parseBlockStmt` 自体はincrementしないことを確認した。`label`、typeswitch、for/range、go/defer、select、blockはまだexact generated-input coverageがない。
+44件すべてについて、small/big両方でcomplete `go/ast` deep equalityとerror position/message列がstdlibと一致した。途中で見つかったbehavior/process問題と修正は `2026-12-06-goparser-depth-oracle-completion.md` に記録した。
 
-full matrixを最初からdynamic実行しなかったのは、1caseでも30万byte級入力と10万node級ASTになるためである。44件×small/bigをcomplete AST比較すると実行時間とmemory pressureが大きく、監査用の最小再現セットとして適さない。今回追加したarrayは、その最小再現セットの最初のpieceである。
+full matrixを最初からdynamic実行しなかったのは、1caseでも30万byte級入力と10万node級ASTになるためである。実際にはcaseごとのtargeted実行で追加し、最後に全件を `go test` へ統合した。
 
 ## Gom観測
 
-- 今回は `.gom` 実装の変更がなかったため、新しいGom言語/compiler/stdlibの不足は観測されなかった。
 - depth入力生成とupstream format展開はGo oracle側のtest helperとして書ける。core logicをGoへ移す必要はなかった。
-- complete AST比較は巨大入力でも現状は動くが、full matrixに対しては重い。coverage拡大はcaseごとのcommitに分け、全件を一括で回す前に代表caseを選ぶべきである。
+- `.gom` parser側では、statement列のbailout停止、unparenthesized function resultのdepth計測、nested channel type loweringの線形化が必要だった。
+- complete AST比較では、深い一致ASTに対する `reflect.DeepEqual` recursionがprocess上の限界だった。oracle diff側のfast pathを反復的なequalityへ変えて回避した。
 - object resolution depth limitはscope外である。ここを後で扱うならparser syntax depthとは別のexperiment scopeとして決める必要がある。
 
 ## 検証
