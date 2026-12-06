@@ -83,8 +83,9 @@ go run ./cmd/goparser-coverage -root . -format json
 Exact coverage is conservative: the upstream item must be mechanically
 enumerated or byte-identically matched, and the oracle must compare the complete
 `go/ast` plus exact error positions/messages when errors are part of the
-corpus. Manually transcribed regression cases are useful regression coverage
-but are not exact coverage in this report.
+corpus. Selected upstream regression input tables are counted when they are
+mechanically extracted at test time; manually embedded regression cases are
+useful regression coverage but remain outside exact coverage in this report.
 
 ## Generated artifacts
 

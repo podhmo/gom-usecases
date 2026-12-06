@@ -56,6 +56,7 @@ go run ./cmd/goparser-coverage -root . -format json
 
 exact coverageは、upstream itemをtest実行時に機械的に列挙するかbyte-identicalなformat/nameで対応付け、
 complete `go/ast` とerror position/message列を比較している場合だけに限る。
-手で転写したregression caseはexactには数えない。現状のprototypeは
+選択されたupstream regression input tableはtest実行時に機械抽出する場合だけexactに数え、
+手で埋め込んだregression caseはexactには数えない。現状のprototypeは
 `short_test.go`、`testdata/*.go2`、`testdata/*.src`、`parseDepthTests`、
-4 package配下のreal Go filesだけを対象にする。
+selected regression input tables、4 package配下のreal Go filesだけを対象にする。
