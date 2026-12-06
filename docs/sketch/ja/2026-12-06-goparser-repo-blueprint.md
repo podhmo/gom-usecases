@@ -16,6 +16,8 @@
 
 `initialize` のGo installは `podhmo/diff-highlight` の既存blueprintと同じ形である。latest `gom` 準備には既存 `scripts/lib-latest-gom.sh` の `prepare_latest_gom` を使う。新しいtoolchain準備手順をblueprint専用に分叉させない。
 
+あわせて `prepare_latest_gom` 自体をincrementalにした。従来は毎回 `.tmp-latest-gom/gom-src` を消してcloneし直していたが、maintenanceではcacheを消して入れ直す手順が非推奨である。変更後は既存cloneへ `git fetch --depth 1 origin main` し、`FETCH_HEAD` へdetachしてexactなupstream `main` を指す。fetchやcheckoutに失敗したcorrupt cacheだけを消してcloneし直す。既存cloneがある環境では今回0.92秒で準備できた。
+
 ## latest `gom` をどこへ置くか
 
 最初はlatest `gom` 準備を `initialize` へ入れる案だったが、これは不十分である。Devin blueprintでは `initialize` はfull buildやworkspace rebuild時に実行され、differential buildではskipされる。一方 `maintenance` はsnapshot build時に実行される。latest-onlyなこのrepoでは、upstream `main` が進んだあともsnapshot build側でできるだけ追従してほしいので、latest `gom` 準備は `maintenance` が正しい。
