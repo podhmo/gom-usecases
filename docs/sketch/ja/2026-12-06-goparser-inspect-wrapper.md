@@ -131,4 +131,4 @@ go run ./cmd/goparser-inspect -gom ../.tmp-latest-gom/gom -root . -format json -
 
 `go test ./cmd/goparser-inspect` はpassed。text/json両方の出力、cross-package definition、truncation summary、無制限探索を確認した。
 
-最終検証は後述のとおりrepo rootで `sh scripts/check-goparser.sh` を実行する。
+最終検証はrepo rootで `sh scripts/check-goparser.sh` を実行した。upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime pseudo-versionは `v0.0.0-20261205210035-15957dda7848` だった。結果は `gom test` 836 run / 0 failed / 1 skipped / warnings 0、`go test ./...` passed。scriptによる追加差分はなかった。
