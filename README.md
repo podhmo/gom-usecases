@@ -31,3 +31,13 @@ points at an existing compiler binary. It updates the runtime pseudo-version in
 `goparser/go.mod`, copies the embedded `gom-agent-guide` / `idiomatic-gom`
 skills into `.devin/skills`, formats `.gom` sources, regenerates generated Go,
 and runs both Gom and Go tests. Commit all resulting changes together.
+
+For a read-only stale check before running the full sync, use:
+
+```sh
+sh scripts/check-goparser-sync.sh
+```
+
+The sync checker compares current upstream `main`, the runtime pseudo-version
+in `goparser/go.mod`, and the embedded guide copies under `.devin/skills`. It
+exits 1 when any of them is stale and does not edit the checkout.
