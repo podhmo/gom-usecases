@@ -2171,7 +2171,10 @@ fn parse_parameters (p: Ref ParserState) (role: ParameterListRole) -> ParsedPara
     let rparen = expect p token.RPAREN
     ParameterListParenthesized { opening = lparen, list = fields, closing = rparen }
   } else {
-    if is_type_start s0.tok { ParameterListSingleType (parse_type p) } else { ParameterListAbsent }
+    match try_ident_or_type p {
+      Some typ -> ParameterListSingleType typ
+      None -> ParameterListAbsent
+    }
   }
 }
 
