@@ -447,12 +447,15 @@ Empty index recovery now also matches Go: `items[] = false` produces the
 zero-width BadExpr index shape without follow-on EOF cascade diagnostics. The
 seven upstream `.src` parser error-recovery corpus files are oracle-covered.
 See `../docs/sketch/ja/2026-12-06-goparser-empty-index-recovery.md`.
-The upstream parse-depth table has been structurally audited, and its first
-previously unmirrored case now has exact generated-input coverage: nested
-array types compare complete `go/ast` trees and exact bailout diagnostics in
-both below-limit and over-limit forms. The remaining generated formats are
-still coverage gaps rather than verified behavior; see
-`../docs/sketch/ja/2026-12-06-goparser-parse-depth-audit.md`.
+The upstream parse-depth table has been structurally audited, and three
+previously unmirrored cases now have exact generated-input coverage: nested
+array types, nested if statements, and nested else-if chains compare complete
+`go/ast` trees and exact bailout diagnostics in both below-limit and
+over-limit forms. The remaining 41 generated formats are still coverage gaps
+rather than verified behavior; see
+`../docs/sketch/ja/2026-12-06-goparser-parse-depth-audit.md`,
+`../docs/sketch/ja/2026-12-06-goparser-if-depth-oracle.md`, and
+`../docs/sketch/ja/2026-12-06-goparser-ifelse-depth-oracle.md`.
 
 ## Experiment completeness audit
 
@@ -462,8 +465,8 @@ Parser rewrite milestones:
 
 1. Done: inventory which parts of `go/scanner`, `go/parser`, and `go/token` are required rather than assuming a full port. Evidence: the dependency inventory above.
 2. Done: scanner primitives needed by the parser are oracle-covered for positions, literals, comments, errors, semicolon insertion, line directives, malformed input, and real Go corpus files. Evidence: `scanner/oracle_test.go`; `token.Token`/`token.Pos`/`token.File` remain narrow Go interop dependencies.
-3. Done for the audited syntax-parser scope: declarations, expressions, statements, comments, generics, parser modes, nesting bailout, and error recovery. Evidence: the handwritten valid/error oracle cases in `parser/oracle_test.go`, all 100 valid and 66 invalid programs extracted from upstream `go/parser/short_test.go`, all 15 upstream `.go2` files under the upstream error-test mode, all 7 upstream `.src` error-corpus files, 33 syntax regression cases derived from upstream `parser_test.go`, the first exact upstream parse-depth generated-input oracle for nested array types, and 24 valid real GOROOT files with one intentionally invalid fixture skipped in `parser/corpus_test.go`. This is a claim about the current upstream grammar/error corpora in scope, not a claim that every future upstream regression test is mirrored verbatim. The remaining upstream parse-depth formats are inventoried as open coverage in `../docs/sketch/ja/2026-12-06-goparser-parse-depth-audit.md` rather than counted as verified.
-4. Done: parser output is compared against `go/parser` through the reverse adapter. The implemented oracle is stronger than the original preorder/selected-field plan: valid, recovered, truncated, mode-matrix, corpus, and `ParseExpr` outputs compare complete `go/ast` trees with `reflect.DeepEqual`, and invalid inputs also compare exact error positions and messages.
+3. Done for the audited syntax-parser scope: declarations, expressions, statements, comments, generics, parser modes, nesting bailout, and error recovery. Evidence: the handwritten valid/error oracle cases in `parser/oracle_test.go`, all 100 valid and 66 invalid programs extracted from upstream `go/parser/short_test.go`, all 15 upstream `.go2` files under the upstream error-test mode, all 7 upstream `.src` error-corpus files, 33 syntax regression cases derived from upstream `parser_test.go`, exact upstream parse-depth generated-input oracles for nested array types, nested if statements, and nested else-if chains, and 24 valid real GOROOT files with one intentionally invalid fixture skipped in `parser/corpus_test.go`. This is a claim about the current upstream grammar/error corpora in scope, not a claim that every future upstream regression test is mirrored verbatim. The remaining upstream parse-depth formats are inventoried as open coverage in `../docs/sketch/ja/2026-12-06-goparser-parse-depth-audit.md` rather than counted as verified.
+4. Done: parser output is compared against `go/parser` through the reverse adapter. The implemented oracle is stronger than the original preorder/selected-field plan: valid, recovered, truncated, mode-matrix, corpus, and `ParseExpr` outputs compare complete `go/ast` trees by structural equality, and invalid inputs also compare exact error positions and messages.
 5. Ongoing boundary constraint: mutation-heavy or FileSet-heavy behavior stays outside the idiomatic core unless the core representation can express it idiomatically. Current inventory: the `.gom` scanner/parser API receives a caller-owned `token.File` rather than a `token.FileSet`; scanner/parser state mutation is local `Ref` state; the only shared mutable Go object required by the core is the narrow `token.File` line table through `AddLine`/`AddLineColumnInfo`; object-resolution fields (`Obj`, `Scope`, `Unresolved`) are dropped explicitly at the adapter boundary; FileSet-dependent printing, comment maps, and import sorting live in `adapter/compat.go`; `ParseDir`, `Trace`, resolver/object resolution, `token.FileSet` internals, and exact mutable `scanner.Scanner`/`scanner.ErrorList` compatibility remain outside this layer. This constraint is satisfied when those ownership boundaries stay explicit; it does not require eliminating local parser/scanner `Ref` state or the narrow `token.File` dependency.
 
 Resolved design decisions:

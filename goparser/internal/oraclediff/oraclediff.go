@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"go/ast"
 	"go/scanner"
+	"reflect"
 	"strings"
 
 	"github.com/google/go-cmp/cmp"
@@ -27,6 +28,10 @@ const (
 // prefixed with '-' and gom-produced lines with '+'. The output is bounded so
 // a large recovery mismatch does not flood test logs or an agent's context.
 func Diff(want, got any) string {
+	// cmp.Diff is expensive on deeply nested equal ASTs even when it reports no diff.
+	if reflect.DeepEqual(want, got) {
+		return ""
+	}
 	return clampDiff(cmp.Diff(want, got, astOptions))
 }
 
