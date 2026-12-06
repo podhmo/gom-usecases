@@ -1,7 +1,9 @@
 package oraclediff
 
 import (
+	"go/ast"
 	stdparser "go/parser"
+	"go/token"
 	"strings"
 	"testing"
 )
@@ -31,6 +33,25 @@ func TestDiffShowsFieldChange(t *testing.T) {
 func TestErrorStringsNil(t *testing.T) {
 	if got := ErrorStrings(nil); got != nil {
 		t.Fatalf("ErrorStrings(nil) = %#v, want nil", got)
+	}
+}
+
+func TestDiffDeepEqualASTIsIterative(t *testing.T) {
+	deep := func() ast.Expr {
+		var x ast.Expr = &ast.BasicLit{ValuePos: token.Pos(1), Kind: token.INT, Value: "1"}
+		for i := 0; i < 100000; i++ {
+			x = &ast.ParenExpr{Lparen: token.Pos(i + 2), X: x, Rparen: token.Pos(i + 3)}
+		}
+		return x
+	}
+	if diff := Diff(deep(), deep()); diff != "" {
+		t.Fatalf("deep equal AST produced diff:\n%s", diff)
+	}
+}
+
+func TestDiffDistinguishesNilAndEmptySlices(t *testing.T) {
+	if diff := Diff([]int(nil), []int{}); diff == "" {
+		t.Fatalf("nil and empty slices must remain distinct")
 	}
 }
 
