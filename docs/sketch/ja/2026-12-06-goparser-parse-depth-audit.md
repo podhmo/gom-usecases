@@ -57,7 +57,7 @@ upstream `go/parser/parser_test.go` の `parseDepthTests` は44件である。�
 | 29 | `conv` | nested conversion argument | 2 | - | partial: unary/primary depth family |
 | 30 | `label` | nested labeled statement | 1 | - | shallow only |
 | 31 | `if` | nested if block | 2 | scope 2 | exact depth oracle |
-| 32 | `ifelse` | nested else-if chain | 1 | scope 1 | shallow only |
+| 32 | `ifelse` | nested else-if chain | 1 | scope 1 | exact depth oracle |
 | 33 | `switch` | nested switch case block | 1 | scope 2 | shallow only |
 | 34 | `typeswitch` | nested type switch case block | 1 | scope 2 | shallow only |
 | 35 | `for0` | nested unconditional for block | 1 | scope 2 | shallow only |
@@ -117,4 +117,4 @@ upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime
 
 ## 2026-12-06 continuation
 
-`if` もexact depth oracleへ追加した。これでupstream format単位のexact coverageは `array` と `if` の2件、残りは42件である。`if` のdepth係数、small/big入力サイズ、およびstructural diffのperformance観測は `2026-12-06-goparser-if-depth-oracle.md` に記録した。
+`if` と `ifelse` もexact depth oracleへ追加した。これでupstream format単位のexact coverageは `array` / `if` / `ifelse` の3件、残りは41件である。`if` のdepth係数、small/big入力サイズ、およびstructural diffのperformance観測は `2026-12-06-goparser-if-depth-oracle.md` に記録した。`ifelse` のelse-if chain固有のdepth係数と入力サイズは `2026-12-06-goparser-ifelse-depth-oracle.md` に記録した。
