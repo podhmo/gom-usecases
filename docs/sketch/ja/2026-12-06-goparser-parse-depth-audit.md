@@ -56,7 +56,7 @@ upstream `go/parser/parser_test.go` の `parseDepthTests` は44件である。�
 | 28 | `call` | nested call argument | 2 | - | partial: unary/primary depth family |
 | 29 | `conv` | nested conversion argument | 2 | - | partial: unary/primary depth family |
 | 30 | `label` | nested labeled statement | 1 | - | shallow only |
-| 31 | `if` | nested if block | 2 | scope 2 | shallow only |
+| 31 | `if` | nested if block | 2 | scope 2 | exact depth oracle |
 | 32 | `ifelse` | nested else-if chain | 1 | scope 1 | shallow only |
 | 33 | `switch` | nested switch case block | 1 | scope 2 | shallow only |
 | 34 | `typeswitch` | nested type switch case block | 1 | scope 2 | shallow only |
@@ -114,3 +114,7 @@ GOM_BIN=/home/ubuntu/repos/gom-usecases/.tmp-latest-gom/gom GOM_MODULE_REF=15957
 ```
 
 upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime pseudo-versionは `v0.0.0-20261205210035-15957dda7848` である。結果は `gom test` 707 run / 0 failed / 1 skipped / warnings 0、`go test ./...` passed。skipは従来どおり意図的にinvalidなreal corpus fixtureである。今回の追加で `gom test` 側は3件増えたが、`.gom` implementationには差分がない。
+
+## 2026-12-06 continuation
+
+`if` もexact depth oracleへ追加した。これでupstream format単位のexact coverageは `array` と `if` の2件、残りは42件である。`if` のdepth係数、small/big入力サイズ、およびstructural diffのperformance観測は `2026-12-06-goparser-if-depth-oracle.md` に記録した。
