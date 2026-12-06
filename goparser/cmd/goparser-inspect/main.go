@@ -252,68 +252,108 @@ func collectFiles(root, target string) ([]string, error) {
 	return files, nil
 }
 
-func inspectOne(ctx context.Context, gomBin, root string, occ occurrence) result {
-	loc := fmt.Sprintf("%s:%d:%d", occ.File, occ.Line, occ.Col)
-	cmd := exec.CommandContext(ctx, gomBin, "inspect", "peek-def", "--loc", loc, "--json")
+func packageUnitKey(root, file string) string {
+	abs := file
+	if !filepath.IsAbs(abs) {
+		abs = filepath.Join(root, filepath.FromSlash(file))
+	}
+	return filepath.Dir(filepath.Clean(abs))
+}
+
+func inspectBatch(ctx context.Context, gomBin, root string, occurrences []occurrence) []result {
+	args := []string{"inspect", "peek-def"}
+	for _, occ := range occurrences {
+		args = append(args, "--loc", fmt.Sprintf("%s:%d:%d", occ.File, occ.Line, occ.Col))
+	}
+	args = append(args, "--json")
+	cmd := exec.CommandContext(ctx, gomBin, args...)
 	cmd.Dir = root
-	stdout, err := cmd.Output()
-	var stderr []byte
-	if exitErr, ok := err.(*exec.ExitError); ok {
-		stderr = exitErr.Stderr
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	err := cmd.Run()
+
+	results := make([]result, len(occurrences))
+	for i, occ := range occurrences {
+		results[i].Occurrence = occ
 	}
-	res := result{Occurrence: occ}
-	if len(stdout) == 0 {
-		if err != nil {
-			res.Err = strings.TrimSpace(string(stderr))
-			if res.Err == "" {
-				res.Err = err.Error()
-			}
-		} else {
-			res.Err = "gom inspect produced no output"
+	if stdout.Len() == 0 {
+		message := strings.TrimSpace(stderr.String())
+		if message == "" && err != nil {
+			message = err.Error()
 		}
-		return res
+		if message == "" {
+			message = "gom inspect produced no output"
+		}
+		for i := range results {
+			results[i].Err = message
+		}
+		return results
 	}
-	var output inspectOutput
-	if decodeErr := json.Unmarshal(stdout, &output); decodeErr != nil {
-		res.Err = fmt.Sprintf("decode gom inspect output: %v", decodeErr)
-		return res
+
+	dec := json.NewDecoder(&stdout)
+	for i := range results {
+		var output inspectOutput
+		if decodeErr := dec.Decode(&output); decodeErr != nil {
+			for ; i < len(results); i++ {
+				results[i].Err = fmt.Sprintf("decode gom inspect output: %v", decodeErr)
+			}
+			return results
+		}
+		results[i].Inspect = output
+		if err != nil && output.Found {
+			results[i].Err = strings.TrimSpace(stderr.String())
+		}
 	}
-	res.Inspect = output
-	if err != nil && output.Found {
-		res.Err = strings.TrimSpace(string(stderr))
-	}
-	return res
+	return results
 }
 
 func inspectAll(ctx context.Context, gomBin, root string, occurrences []occurrence, jobs int) []result {
 	if jobs < 1 {
 		jobs = 1
 	}
-	if jobs > len(occurrences) {
-		jobs = len(occurrences)
+	type group struct {
+		indices []int
+		occs    []occurrence
+	}
+	groups := map[string]*group{}
+	var keys []string
+	for i, occ := range occurrences {
+		key := packageUnitKey(root, occ.File)
+		g, ok := groups[key]
+		if !ok {
+			g = &group{}
+			groups[key] = g
+			keys = append(keys, key)
+		}
+		g.indices = append(g.indices, i)
+		g.occs = append(g.occs, occ)
+	}
+	sort.Strings(keys)
+	if jobs > len(keys) {
+		jobs = len(keys)
 	}
 	results := make([]result, len(occurrences))
-	var index int
-	var mu sync.Mutex
+	work := make(chan string)
 	var wg sync.WaitGroup
 	worker := func() {
 		defer wg.Done()
-		for {
-			mu.Lock()
-			if index >= len(occurrences) {
-				mu.Unlock()
-				return
+		for key := range work {
+			g := groups[key]
+			batch := inspectBatch(ctx, gomBin, root, g.occs)
+			for i, res := range batch {
+				results[g.indices[i]] = res
 			}
-			i := index
-			index++
-			mu.Unlock()
-			results[i] = inspectOne(ctx, gomBin, root, occurrences[i])
 		}
 	}
 	for i := 0; i < jobs; i++ {
 		wg.Add(1)
 		go worker()
 	}
+	for _, key := range keys {
+		work <- key
+	}
+	close(work)
 	wg.Wait()
 	return results
 }
@@ -425,7 +465,7 @@ func run(stdout, stderr io.Writer, args []string) int {
 	gomBin := fs.String("gom", "gom", "gom compiler binary")
 	format := fs.String("format", "text", "output format: text or json")
 	max := fs.Int("max", 32, "maximum lexical occurrences to inspect; 0 means unlimited")
-	jobs := fs.Int("jobs", 4, "concurrent gom inspect invocations")
+	jobs := fs.Int("jobs", 4, "concurrent package-unit batch inspections")
 	timeout := fs.Duration("timeout", 30*time.Second, "overall inspection timeout")
 	if err := fs.Parse(args); err != nil {
 		return 2
