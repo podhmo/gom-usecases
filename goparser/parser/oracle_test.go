@@ -662,64 +662,35 @@ func compareParserDepthFile(t *testing.T, input string) {
 	requireOracleMatch(t, wantErrs, gotErrs, "depth error")
 }
 
-func TestParserDepthArrayOracle(t *testing.T) {
-	format := "package main; var x «[1]»int"
+func runParserDepthOracle(t *testing.T, format string, smallN, bigN int) {
+	t.Helper()
 	for _, tc := range []struct {
 		name string
 		n    int
 	}{
-		{"small", 100001 - 10},
-		{"big", 100001},
+		{"small", smallN},
+		{"big", bigN},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
 		})
 	}
+}
+
+func TestParserDepthArrayOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «[1]»int", 100001-10, 100001)
 }
 
 func TestParserDepthIfOracle(t *testing.T) {
-	format := "package main; func main() { «if true { «» }»}"
-	for _, tc := range []struct {
-		name string
-		n    int
-	}{
-		{"small", 100001/2 - 10},
-		{"big", 100001 / 2},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
-		})
-	}
+	runParserDepthOracle(t, "package main; func main() { «if true { «» }»}", 100001/2-10, 100001/2)
 }
 
 func TestParserDepthIfElseOracle(t *testing.T) {
-	format := "package main; func main() { «if true {} else » {} }"
-	for _, tc := range []struct {
-		name string
-		n    int
-	}{
-		{"small", 100001 - 10},
-		{"big", 100001},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
-		})
-	}
+	runParserDepthOracle(t, "package main; func main() { «if true {} else » {} }", 100001-10, 100001)
 }
 
 func TestParserDepthSwitchOracle(t *testing.T) {
-	format := "package main; func main() { «switch { default: «» }»}"
-	for _, tc := range []struct {
-		name string
-		n    int
-	}{
-		{"small", 100001 - 10},
-		{"big", 100001},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			compareParserDepthFile(t, expandDepthFormat(format, tc.n))
-		})
-	}
+	runParserDepthOracle(t, "package main; func main() { «switch { default: «» }»}", 100001-10, 100001)
 }
 
 func TestParserNestingLimit(t *testing.T) {
