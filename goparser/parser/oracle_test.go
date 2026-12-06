@@ -685,6 +685,10 @@ func TestParserDepthTypeSliceOracle(t *testing.T) {
 	runParserDepthOracle(t, "package main; var x «[]»int", 100001-10, 100001)
 }
 
+func TestParserDepthStructOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «struct { X «int» }»", 100001-10, 100001)
+}
+
 func TestParserDepthIfOracle(t *testing.T) {
 	runParserDepthOracle(t, "package main; func main() { «if true { «» }»}", 100001/2-10, 100001/2)
 }
