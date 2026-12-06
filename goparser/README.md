@@ -27,3 +27,19 @@ printf 'package p\nvar x = 1\n' | go run ./cmd/goparser-oracle -mode parse-comme
 `-stdlib +gom` 形式で出す。巨大なdiffは120 lines / 8192 bytesで打ち切る。
 modeは `parse-comments`、`declaration-errors`、`all-errors`、
 `package-clause-only`、`imports-only` をcomma区切りで指定できる。
+
+## Upstream corpus coverage audit
+
+機械的に列挙できるupstream corpusのexact coverageを集計するには次を実行する。
+
+```sh
+cd goparser
+go run ./cmd/goparser-coverage -root .
+go run ./cmd/goparser-coverage -root . -format json
+```
+
+exact coverageは、upstream itemをtest実行時に機械的に列挙するかbyte-identicalなformat/nameで対応付け、
+complete `go/ast` とerror position/message列を比較している場合だけに限る。
+手で転写したregression caseはexactには数えない。現状のprototypeは
+`short_test.go`、`testdata/*.go2`、`testdata/*.src`、`parseDepthTests`、
+4 package配下のreal Go filesだけを対象にする。
