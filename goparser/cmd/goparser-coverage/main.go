@@ -556,7 +556,7 @@ func writeMarkdown(w io.Writer, report Report) error {
 	if _, err := fmt.Fprintf(w, "# goparser upstream corpus coverage\n\nGo version: `%s`\nGOROOT: `%s`\n\n", report.GoVersion, report.GOROOT); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintln(w, "Exact coverage means that the upstream item is mechanically enumerated or byte-identically represented in the repo oracle, and that the oracle compares the complete `go/ast` plus exact error positions/messages when errors are part of the corpus. This audit checks coverage structure; it does not replace running the tests."); err != nil {
+	if _, err := fmt.Fprintln(w, "Exact coverage means that the upstream item is mechanically enumerated or byte-identically represented in the repo oracle, and that the oracle compares the complete `go/ast` plus exact error positions/messages when errors are part of the corpus. This prototype inventories only the machine-enumerable corpora listed below; manually transcribed upstream regression cases are not counted as exact coverage. This audit checks coverage structure; it does not replace running the tests."); err != nil {
 		return err
 	}
 	if _, err := fmt.Fprintln(w, "\n| corpus | upstream | exact | skipped | missing | extra | rule |\n| --- | ---: | ---: | ---: | ---: | ---: | --- |"); err != nil {

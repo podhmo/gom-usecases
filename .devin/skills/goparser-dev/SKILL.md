@@ -43,6 +43,23 @@ field-level diff instead of `%#v` pointer-heavy dumps. Diff output is bounded
 to 120 lines / 8192 bytes so large recovery mismatches do not flood logs or an
 agent's context.
 
+## Upstream corpus coverage audit
+
+Use the small coverage auditor when asking how much of the machine-enumerable
+upstream parser corpus is exactly mirrored:
+
+```sh
+cd goparser
+go run ./cmd/goparser-coverage -root .
+go run ./cmd/goparser-coverage -root . -format json
+```
+
+Exact coverage is conservative: the upstream item must be mechanically
+enumerated or byte-identically matched, and the oracle must compare the complete
+`go/ast` plus exact error positions/messages when errors are part of the
+corpus. Manually transcribed regression cases are useful regression coverage
+but are not exact coverage in this report.
+
 ## Generated artifacts
 
 Generated `.go` and `externs.go` files are committed. Regenerate from the
