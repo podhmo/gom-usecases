@@ -705,6 +705,10 @@ func TestParserDepthChan2Oracle(t *testing.T) {
 	runParserDepthOracle(t, "package main; var x «<-chan »int", 100001-10, 100001)
 }
 
+func TestParserDepthInterfaceOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x «interface { M() «int» }»", 100001-10, 100001)
+}
+
 func TestParserDepthIfOracle(t *testing.T) {
 	runParserDepthOracle(t, "package main; func main() { «if true { «» }»}", 100001/2-10, 100001/2)
 }
