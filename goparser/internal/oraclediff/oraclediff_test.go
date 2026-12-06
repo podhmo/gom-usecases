@@ -36,16 +36,36 @@ func TestErrorStringsNil(t *testing.T) {
 	}
 }
 
+func deepParenExpr(depth int, value string) ast.Expr {
+	var x ast.Expr = &ast.BasicLit{ValuePos: token.Pos(1), Kind: token.INT, Value: value}
+	for i := 0; i < depth; i++ {
+		x = &ast.ParenExpr{Lparen: token.Pos(i + 2), X: x, Rparen: token.Pos(i + 3)}
+	}
+	return x
+}
+
 func TestDiffDeepEqualASTIsIterative(t *testing.T) {
 	deep := func() ast.Expr {
-		var x ast.Expr = &ast.BasicLit{ValuePos: token.Pos(1), Kind: token.INT, Value: "1"}
-		for i := 0; i < 100000; i++ {
-			x = &ast.ParenExpr{Lparen: token.Pos(i + 2), X: x, Rparen: token.Pos(i + 3)}
-		}
-		return x
+		return deepParenExpr(100000, "1")
 	}
 	if diff := Diff(deep(), deep()); diff != "" {
 		t.Fatalf("deep equal AST produced diff:\n%s", diff)
+	}
+}
+
+func TestDiffDeepMismatchUsesBoundedFallback(t *testing.T) {
+	diff := Diff(deepParenExpr(100000, "1"), deepParenExpr(100000, "2"))
+	if diff == "" {
+		t.Fatalf("expected diff")
+	}
+	if !strings.Contains(diff, "diff unavailable") || !strings.Contains(diff, "exceeds safe cmp diff depth") {
+		t.Fatalf("deep mismatch did not use bounded fallback:\n%s", diff)
+	}
+	if !strings.Contains(diff, "first mismatch at") || !strings.Contains(diff, `"1" != "2"`) {
+		t.Fatalf("fallback does not identify the first mismatch:\n%s", diff)
+	}
+	if len(diff) > 2000 {
+		t.Fatalf("fallback diff is too large: %d bytes", len(diff))
 	}
 }
 
