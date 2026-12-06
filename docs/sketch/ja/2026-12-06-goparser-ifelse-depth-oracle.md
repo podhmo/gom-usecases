@@ -46,4 +46,4 @@ cd goparser
 go test ./parser -run '^TestParserDepthIfElseOracle$' -count=1 -v
 ```
 
-結果はPASS。最終検証はPR側の `check-goparser.sh` 実行結果を参照する。
+結果はPASS。最終検証はrepo rootで `sh scripts/check-goparser.sh` を実行し、`gom test` 713 run / 0 failed / 1 skipped / warnings 0、`go test ./...` passed。upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime pseudo-versionは `v0.0.0-20261205210035-15957dda7848` である。skipは従来どおり意図的にinvalidなreal corpus fixtureである。
