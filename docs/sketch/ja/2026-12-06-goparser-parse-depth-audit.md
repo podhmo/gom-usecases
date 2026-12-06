@@ -58,7 +58,7 @@ upstream `go/parser/parser_test.go` の `parseDepthTests` は44件である。�
 | 30 | `label` | nested labeled statement | 1 | - | shallow only |
 | 31 | `if` | nested if block | 2 | scope 2 | exact depth oracle |
 | 32 | `ifelse` | nested else-if chain | 1 | scope 1 | exact depth oracle |
-| 33 | `switch` | nested switch case block | 1 | scope 2 | shallow only |
+| 33 | `switch` | nested switch case block | 1 | scope 2 | exact depth oracle |
 | 34 | `typeswitch` | nested type switch case block | 1 | scope 2 | shallow only |
 | 35 | `for0` | nested unconditional for block | 1 | scope 2 | shallow only |
 | 36 | `for1` | nested conditional for block | 1 | scope 2 | shallow only |
@@ -81,14 +81,14 @@ upstream `go/parser/parser_test.go` の `parseDepthTests` は44件である。�
 
 ## 残coverage判断
 
-残り43件については、今回はupstream format単位では未覆盖のままである。ただしdepth limitの実装上のguard点は大きく分けて次の4系統に集約される。
+残り40件については、upstream format単位では未覆盖のままである。ただしdepth limitの実装上のguard点は大きく分けて次の4系統に集約される。
 
 - `tryIdentOrType`: type constructor recursion。array/slice/struct/pointer/func/chan/interface/map系はここを通る
 - `parseLiteralValue` / primary expression tail: composite literal、selector、index、slice、type assertion、call chain
 - unary/binary expression recursion: unary operator、receive、binary operator、nested call/conversion/paren
 - statement recursion: label、if、switch、for、range、go/defer、select、block
 
-arrayについてはtype constructor recursionがexact oracleで一致した。一方、statement recursionのexact depth oracleはまだない。`if` には専用のnest guardがあり、他statementには `parseStmt` のguardがあるため、少なくとも `if` と `block` 系は同じguardへ到達するかを個別に確認する価値がある。今回のルールに従い、最初の1件だけを閉じて残りは広域rewriteに広げていない。
+arrayについてはtype constructor recursionがexact oracleで一致した。statement recursion側は `if` / `ifelse` / `switch` がexact oracleで一致した。特に `switch` では `parseStmt` だけがnest guardへ入り、`parseSwitchStmt` / `parseCaseClause` / `parseBlockStmt` 自体はincrementしないことを確認した。`label`、typeswitch、for/range、go/defer、select、blockはまだexact generated-input coverageがない。
 
 full matrixを最初からdynamic実行しなかったのは、1caseでも30万byte級入力と10万node級ASTになるためである。44件×small/bigをcomplete AST比較すると実行時間とmemory pressureが大きく、監査用の最小再現セットとして適さない。今回追加したarrayは、その最小再現セットの最初のpieceである。
 
