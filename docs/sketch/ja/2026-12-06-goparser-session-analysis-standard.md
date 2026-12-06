@@ -146,3 +146,5 @@ DuckDBは必須にしない。今回の集計はGo stdlibだけで足り、`go t
 5. raw artifactのredaction policyを決める
 
 現時点ではprototypeなので、`goparser/README.md` や `.devin/skills/goparser-dev` への組み込みはしていない。次回実際に複数sessionを分析して出力が十分だったら、運用documentへ昇格する。
+
+最終確認としてrepo rootで `sh scripts/check-goparser.sh` を実行した。upstream compiler commitは `15957dda784860a1f712d38cbc0359da10bff123`、runtime pseudo-versionは `v0.0.0-20261205210035-15957dda7848` で、`gom test` は836 run / 0 failed / 1 skipped / warnings 0、`go test ./...` はpassedだった。scriptによるworking tree差分はなかった。
