@@ -721,6 +721,10 @@ func TestParserDepthForRange2Oracle(t *testing.T) {
 	runParserDepthOracle(t, "package main; func main() { «for x, y = range z { «» }» }", 100001-10, 100001)
 }
 
+func TestParserDepthGoOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; func main() { «go func() { «» }()» }", 100001/2-10, 100001/2)
+}
+
 func TestParserNestingLimit(t *testing.T) {
 	parenExpr := func(n int) string {
 		return strings.Repeat("(", n) + "0" + strings.Repeat(")", n)
