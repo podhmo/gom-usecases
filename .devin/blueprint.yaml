@@ -7,10 +7,10 @@ initialize: |
   sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf /tmp/go.tar.gz
   sudo ln -sf /usr/local/go/bin/go /usr/local/bin/go
   sudo ln -sf /usr/local/go/bin/gofmt /usr/local/bin/gofmt
-  # Warm the latest-Gom clone, compiler binary, and Go build cache.
-  . scripts/lib-latest-gom.sh && prepare_latest_gom "$PWD" 0
 # Install project dependencies (runs during builds, surfaced to agent at session start).
 maintenance: |
+  # Refresh the latest-Gom toolchain and goparser module dependencies.
+  . scripts/lib-latest-gom.sh && prepare_latest_gom "$PWD" 0
   (cd goparser && go mod download)
 # Reference info for agent
 knowledge:
