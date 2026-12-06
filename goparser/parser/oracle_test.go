@@ -785,6 +785,10 @@ func TestParserDepthStructLitOracle(t *testing.T) {
 	runParserDepthOracle(t, "package main; var x = «struct{x any}{«nil»}»", 100001/3-10, 100001/3)
 }
 
+func TestParserDepthMapLitOracle(t *testing.T) {
+	runParserDepthOracle(t, "package main; var x = «map[int]any{1:«nil»}»", 100001/3-10, 100001/3)
+}
+
 func TestParserNestingLimit(t *testing.T) {
 	parenExpr := func(n int) string {
 		return strings.Repeat("(", n) + "0" + strings.Repeat(")", n)
