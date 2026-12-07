@@ -766,7 +766,7 @@ func scanIdentOrKeyword(sc *ScannerState) rt.Tuple3[token.Token, string, bool] {
 //line scanner/scanner.gom:149
 		tok := token.Lookup(lit)
 //line scanner/scanner.gom:151
-		tmp74 := rt.Equal(tok, token.IDENT)
+		tmp74 := tok == token.IDENT
 //line scanner/scanner.gom:151
 		var tmp75 bool
 //line scanner/scanner.gom:151
@@ -776,7 +776,7 @@ func scanIdentOrKeyword(sc *ScannerState) rt.Tuple3[token.Token, string, bool] {
 //line scanner/scanner.gom:151
 		} else {
 //line scanner/scanner.gom:152
-			tmp75 = rt.Equal(tok, token.BREAK)
+			tmp75 = tok == token.BREAK
 //line scanner/scanner.gom:151
 		}
 //line scanner/scanner.gom:151
@@ -788,7 +788,7 @@ func scanIdentOrKeyword(sc *ScannerState) rt.Tuple3[token.Token, string, bool] {
 //line scanner/scanner.gom:151
 		} else {
 //line scanner/scanner.gom:153
-			tmp76 = rt.Equal(tok, token.CONTINUE)
+			tmp76 = tok == token.CONTINUE
 //line scanner/scanner.gom:151
 		}
 //line scanner/scanner.gom:151
@@ -800,7 +800,7 @@ func scanIdentOrKeyword(sc *ScannerState) rt.Tuple3[token.Token, string, bool] {
 //line scanner/scanner.gom:151
 		} else {
 //line scanner/scanner.gom:154
-			tmp77 = rt.Equal(tok, token.FALLTHROUGH)
+			tmp77 = tok == token.FALLTHROUGH
 //line scanner/scanner.gom:151
 		}
 //line scanner/scanner.gom:151
@@ -812,7 +812,7 @@ func scanIdentOrKeyword(sc *ScannerState) rt.Tuple3[token.Token, string, bool] {
 //line scanner/scanner.gom:151
 		} else {
 //line scanner/scanner.gom:155
-			insert = rt.Equal(tok, token.RETURN)
+			insert = tok == token.RETURN
 //line scanner/scanner.gom:151
 		}
 //line scanner/scanner.gom:156
@@ -2755,7 +2755,7 @@ func scanNumber(sc *ScannerState) rt.Tuple2[token.Token, string] {
 //line scanner/scanner.gom:478
 			tmp275 := rt.RefGet[token.Token](tokRef)
 //line scanner/scanner.gom:478
-			tmp276 = rt.Equal(tmp275, token.FLOAT)
+			tmp276 = tmp275 == token.FLOAT
 //line scanner/scanner.gom:478
 		} else {
 //line scanner/scanner.gom:478
@@ -2799,7 +2799,7 @@ func scanNumber(sc *ScannerState) rt.Tuple2[token.Token, string] {
 //line scanner/scanner.gom:485
 	tmp308 := rt.RefGet[token.Token](tokRef)
 //line scanner/scanner.gom:485
-	tmp309 := rt.Equal(tmp308, token.INT)
+	tmp309 := tmp308 == token.INT
 //line scanner/scanner.gom:485
 	var tmp311 bool
 //line scanner/scanner.gom:485
@@ -3669,7 +3669,7 @@ func scanAfterFirst(sc *ScannerState, pos token.Pos, ch int32, before ScannerSta
 //line scanner/scanner.gom:620
 		tok := switch3(sc, token.ADD, token.ADD_ASSIGN, 43, token.INC)
 //line scanner/scanner.gom:621
-		tmp398 := rt.Equal(tok, token.INC)
+		tmp398 := tok == token.INC
 //line scanner/scanner.gom:621
 		return finishScan(sc, pos, tok, "", tmp398)
 //line scanner/scanner.gom:623
@@ -3677,7 +3677,7 @@ func scanAfterFirst(sc *ScannerState, pos token.Pos, ch int32, before ScannerSta
 //line scanner/scanner.gom:624
 		tok1 := switch3(sc, token.SUB, token.SUB_ASSIGN, 45, token.DEC)
 //line scanner/scanner.gom:625
-		tmp399 := rt.Equal(tok1, token.DEC)
+		tmp399 := tok1 == token.DEC
 //line scanner/scanner.gom:625
 		return finishScan(sc, pos, tok1, "", tmp399)
 //line scanner/scanner.gom:627

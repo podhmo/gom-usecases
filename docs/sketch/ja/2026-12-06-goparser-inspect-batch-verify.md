@@ -27,3 +27,9 @@ wrapperはoccurrenceをpackage unit（同じdirectory）ごとにgroupingし、g
 
 - このwrapper変更はrepeated `--loc`を持つgom compilerが必要である。wave99 lane Bがmainへ入る前のreleased/main compilerでは動かない
 - lexical scanとsemantic filterの責務は変えない。文字列中のcandidateやdeclaration名の扱いも従来どおり`gom inspect`側のhit modelへ従う
+
+## main compilerでの再確認（2026-12-07）
+
+wave99 lane B/Eを含むgom main `f818f9cc`（`github.com/podhmo/gom v0.0.0-20261207015330-f818f9cc0685`）で`sh scripts/check-goparser.sh`を実行し、generated Go・embedded guide・`go.mod`をlatestへ同期した。gom test 836件と`go test ./...`はpassした。
+
+main compilerを使った`ParserState`全件探索でも174/174 matchedで、wallは0.55sだった。batch inspectのruntime dependencyは解消した。

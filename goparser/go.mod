@@ -4,5 +4,5 @@ go 1.27
 
 require (
 	github.com/google/go-cmp v0.7.0
-	github.com/podhmo/gom v0.0.0-20261206154754-8fd6806e6f37
+	github.com/podhmo/gom v0.0.0-20261207015330-f818f9cc0685
 )

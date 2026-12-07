@@ -5278,7 +5278,7 @@ func scanNonComment(p *parserState) scanner.ScanToken {
 //line parser/parser.gom:171
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:172
-		tmp53 := rt.Equal(t_.Tok, token.COMMENT)
+		tmp53 := t_.Tok == token.COMMENT
 //line parser/parser.gom:172
 		var tmp55 bool
 //line parser/parser.gom:172
@@ -5327,7 +5327,7 @@ func next0(p *parserState) struct{} {
 //line parser/parser.gom:180
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:181
-	tmp59 := rt.Equal(t_.Tok, token.COMMENT)
+	tmp59 := t_.Tok == token.COMMENT
 //line parser/parser.gom:181
 	if tmp59 {
 //line parser/parser.gom:184
@@ -5507,7 +5507,7 @@ func consumeCommentGroupLoop(p *parserState, n, endline int64, acc list_.List[*a
 //line parser/parser.gom:220
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:221
-		tmp80 := rt.Equal(s.Tok, token.COMMENT)
+		tmp80 := s.Tok == token.COMMENT
 //line parser/parser.gom:221
 		var tmp83 bool
 //line parser/parser.gom:221
@@ -5597,7 +5597,7 @@ func consumeSuccessorCommentsLoop(p *parserState, endline int64, comment option.
 //line parser/parser.gom:241
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:242
-		tmp92 := rt.Equal(s.Tok, token.COMMENT)
+		tmp92 := s.Tok == token.COMMENT
 //line parser/parser.gom:242
 		if tmp92 {
 //line parser/parser.gom:243
@@ -5699,7 +5699,7 @@ func next(p *parserState) struct{} {
 //line parser/parser.gom:261
 		s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:262
-		tmp100 := rt.Equal(s1.Tok, token.COMMENT)
+		tmp100 := s1.Tok == token.COMMENT
 //line parser/parser.gom:262
 		if tmp100 {
 //line parser/parser.gom:263
@@ -5731,7 +5731,7 @@ func next(p *parserState) struct{} {
 //line parser/parser.gom:266
 				} else {
 //line parser/parser.gom:266
-					tmp107 = rt.Equal(s2.Tok, token.SEMICOLON)
+					tmp107 = s2.Tok == token.SEMICOLON
 //line parser/parser.gom:266
 				}
 //line parser/parser.gom:266
@@ -5743,7 +5743,7 @@ func next(p *parserState) struct{} {
 //line parser/parser.gom:266
 				} else {
 //line parser/parser.gom:266
-					tmp108 = rt.Equal(s2.Tok, token.EOF)
+					tmp108 = s2.Tok == token.EOF
 //line parser/parser.gom:266
 				}
 //line parser/parser.gom:266
@@ -5885,13 +5885,13 @@ func errorExpected(p *parserState, pos token.Pos, msg string) struct{} {
 //line parser/parser.gom:313
 	base := "expected " + tmp134
 //line parser/parser.gom:314
-	tmp135 := rt.Equal(pos, s.Pos)
+	tmp135 := pos == s.Pos
 //line parser/parser.gom:314
 	var message string
 //line parser/parser.gom:314
 	if tmp135 {
 //line parser/parser.gom:315
-		tmp141 := rt.Equal(s.Tok, token.SEMICOLON)
+		tmp141 := s.Tok == token.SEMICOLON
 //line parser/parser.gom:315
 		var tmp142 bool
 //line parser/parser.gom:315
@@ -5954,7 +5954,7 @@ func expect(p *parserState, tok token.Token) token.Pos {
 //line parser/parser.gom:327
 	pos := s.Pos
 //line parser/parser.gom:328
-	tmp144 := !rt.Equal(s.Tok, tok)
+	tmp144 := s.Tok != tok
 //line parser/parser.gom:328
 	if tmp144 {
 //line parser/parser.gom:328
@@ -5979,7 +5979,7 @@ func expectSemi(p *parserState) *ast.CommentGroup {
 //line parser/parser.gom:334
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:335
-	tmp149 := rt.Equal(s.Tok, token.SEMICOLON)
+	tmp149 := s.Tok == token.SEMICOLON
 //line parser/parser.gom:335
 	var tmp150 bool
 //line parser/parser.gom:335
@@ -5989,13 +5989,13 @@ func expectSemi(p *parserState) *ast.CommentGroup {
 //line parser/parser.gom:335
 	} else {
 //line parser/parser.gom:335
-		tmp150 = rt.Equal(s.Tok, token.COMMA)
+		tmp150 = s.Tok == token.COMMA
 //line parser/parser.gom:335
 	}
 //line parser/parser.gom:335
 	if tmp150 {
 //line parser/parser.gom:336
-		tmp151 := rt.Equal(s.Tok, token.COMMA)
+		tmp151 := s.Tok == token.COMMA
 //line parser/parser.gom:336
 		if tmp151 {
 //line parser/parser.gom:336
@@ -6031,7 +6031,7 @@ func expectSemi(p *parserState) *ast.CommentGroup {
 //line parser/parser.gom:335
 	} else {
 //line parser/parser.gom:345
-		tmp147 := rt.Equal(s.Tok, token.RPAREN)
+		tmp147 := s.Tok == token.RPAREN
 //line parser/parser.gom:345
 		var tmp148 bool
 //line parser/parser.gom:345
@@ -6041,7 +6041,7 @@ func expectSemi(p *parserState) *ast.CommentGroup {
 //line parser/parser.gom:345
 		} else {
 //line parser/parser.gom:345
-			tmp148 = rt.Equal(s.Tok, token.RBRACE)
+			tmp148 = s.Tok == token.RBRACE
 //line parser/parser.gom:345
 		}
 //line parser/parser.gom:345
@@ -6068,7 +6068,7 @@ func expectSemi(p *parserState) *ast.CommentGroup {
 //line parser/parser.gom:353
 func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
-	tmp155 := rt.Equal(tok, token.BREAK)
+	tmp155 := tok == token.BREAK
 //line parser/parser.gom:354
 	var tmp156 bool
 //line parser/parser.gom:354
@@ -6078,7 +6078,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:355
-		tmp156 = rt.Equal(tok, token.CONST)
+		tmp156 = tok == token.CONST
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6090,7 +6090,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:356
-		tmp157 = rt.Equal(tok, token.CONTINUE)
+		tmp157 = tok == token.CONTINUE
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6102,7 +6102,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:357
-		tmp158 = rt.Equal(tok, token.DEFER)
+		tmp158 = tok == token.DEFER
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6114,7 +6114,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:358
-		tmp159 = rt.Equal(tok, token.FALLTHROUGH)
+		tmp159 = tok == token.FALLTHROUGH
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6126,7 +6126,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:359
-		tmp160 = rt.Equal(tok, token.FOR)
+		tmp160 = tok == token.FOR
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6138,7 +6138,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:360
-		tmp161 = rt.Equal(tok, token.GO)
+		tmp161 = tok == token.GO
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6150,7 +6150,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:361
-		tmp162 = rt.Equal(tok, token.GOTO)
+		tmp162 = tok == token.GOTO
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6162,7 +6162,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:362
-		tmp163 = rt.Equal(tok, token.IF)
+		tmp163 = tok == token.IF
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6174,7 +6174,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:363
-		tmp164 = rt.Equal(tok, token.RETURN)
+		tmp164 = tok == token.RETURN
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6186,7 +6186,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:364
-		tmp165 = rt.Equal(tok, token.SELECT)
+		tmp165 = tok == token.SELECT
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6198,7 +6198,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:365
-		tmp166 = rt.Equal(tok, token.SWITCH)
+		tmp166 = tok == token.SWITCH
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6210,7 +6210,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:366
-		tmp167 = rt.Equal(tok, token.TYPE)
+		tmp167 = tok == token.TYPE
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:354
@@ -6220,7 +6220,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:354
 	} else {
 //line parser/parser.gom:367
-		return rt.Equal(tok, token.VAR)
+		return tok == token.VAR
 //line parser/parser.gom:354
 	}
 //line parser/parser.gom:353
@@ -6229,7 +6229,7 @@ func isStmtStart(tok token.Token) bool {
 //line parser/parser.gom:369
 func isDeclStart(tok token.Token) bool {
 //line parser/parser.gom:370
-	tmp168 := rt.Equal(tok, token.IMPORT)
+	tmp168 := tok == token.IMPORT
 //line parser/parser.gom:370
 	var tmp169 bool
 //line parser/parser.gom:370
@@ -6239,7 +6239,7 @@ func isDeclStart(tok token.Token) bool {
 //line parser/parser.gom:370
 	} else {
 //line parser/parser.gom:370
-		tmp169 = rt.Equal(tok, token.CONST)
+		tmp169 = tok == token.CONST
 //line parser/parser.gom:370
 	}
 //line parser/parser.gom:370
@@ -6251,7 +6251,7 @@ func isDeclStart(tok token.Token) bool {
 //line parser/parser.gom:370
 	} else {
 //line parser/parser.gom:370
-		tmp170 = rt.Equal(tok, token.TYPE)
+		tmp170 = tok == token.TYPE
 //line parser/parser.gom:370
 	}
 //line parser/parser.gom:370
@@ -6261,7 +6261,7 @@ func isDeclStart(tok token.Token) bool {
 //line parser/parser.gom:370
 	} else {
 //line parser/parser.gom:370
-		return rt.Equal(tok, token.VAR)
+		return tok == token.VAR
 //line parser/parser.gom:370
 	}
 //line parser/parser.gom:369
@@ -6270,7 +6270,7 @@ func isDeclStart(tok token.Token) bool {
 //line parser/parser.gom:372
 func isExprEnd(tok token.Token) bool {
 //line parser/parser.gom:373
-	tmp171 := rt.Equal(tok, token.COMMA)
+	tmp171 := tok == token.COMMA
 //line parser/parser.gom:373
 	var tmp172 bool
 //line parser/parser.gom:373
@@ -6280,7 +6280,7 @@ func isExprEnd(tok token.Token) bool {
 //line parser/parser.gom:373
 	} else {
 //line parser/parser.gom:374
-		tmp172 = rt.Equal(tok, token.COLON)
+		tmp172 = tok == token.COLON
 //line parser/parser.gom:373
 	}
 //line parser/parser.gom:373
@@ -6292,7 +6292,7 @@ func isExprEnd(tok token.Token) bool {
 //line parser/parser.gom:373
 	} else {
 //line parser/parser.gom:375
-		tmp173 = rt.Equal(tok, token.SEMICOLON)
+		tmp173 = tok == token.SEMICOLON
 //line parser/parser.gom:373
 	}
 //line parser/parser.gom:373
@@ -6304,7 +6304,7 @@ func isExprEnd(tok token.Token) bool {
 //line parser/parser.gom:373
 	} else {
 //line parser/parser.gom:376
-		tmp174 = rt.Equal(tok, token.RPAREN)
+		tmp174 = tok == token.RPAREN
 //line parser/parser.gom:373
 	}
 //line parser/parser.gom:373
@@ -6316,7 +6316,7 @@ func isExprEnd(tok token.Token) bool {
 //line parser/parser.gom:373
 	} else {
 //line parser/parser.gom:377
-		tmp175 = rt.Equal(tok, token.RBRACK)
+		tmp175 = tok == token.RBRACK
 //line parser/parser.gom:373
 	}
 //line parser/parser.gom:373
@@ -6326,7 +6326,7 @@ func isExprEnd(tok token.Token) bool {
 //line parser/parser.gom:373
 	} else {
 //line parser/parser.gom:378
-		return rt.Equal(tok, token.RBRACE)
+		return tok == token.RBRACE
 //line parser/parser.gom:373
 	}
 //line parser/parser.gom:372
@@ -6339,7 +6339,7 @@ func advanceLoop(p *parserState, pred func(token.Token) bool) struct{} {
 //line parser/parser.gom:381
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:382
-		tmp192 := rt.Equal(s.Tok, token.EOF)
+		tmp192 := s.Tok == token.EOF
 //line parser/parser.gom:382
 		if tmp192 {
 //line parser/parser.gom:382
@@ -6375,7 +6375,7 @@ func advanceLoop(p *parserState, pred func(token.Token) bool) struct{} {
 //line parser/parser.gom:385
 					tmp181 := v3.V1
 //line parser/parser.gom:385
-					tmp187 := rt.Equal(s.Pos, tmp180)
+					tmp187 := s.Pos == tmp180
 //line parser/parser.gom:385
 					var tmp188 bool
 //line parser/parser.gom:385
@@ -6473,7 +6473,7 @@ func atComma(p *parserState, context string, follow token.Token) bool {
 //line parser/parser.gom:401
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:402
-	tmp199 := rt.Equal(s.Tok, token.COMMA)
+	tmp199 := s.Tok == token.COMMA
 //line parser/parser.gom:402
 	if tmp199 {
 //line parser/parser.gom:402
@@ -6481,11 +6481,11 @@ func atComma(p *parserState, context string, follow token.Token) bool {
 //line parser/parser.gom:402
 	} else {
 //line parser/parser.gom:403
-		tmp193 := !rt.Equal(s.Tok, follow)
+		tmp193 := s.Tok != follow
 //line parser/parser.gom:403
 		if tmp193 {
 //line parser/parser.gom:404
-			tmp194 := rt.Equal(s.Tok, token.SEMICOLON)
+			tmp194 := s.Tok == token.SEMICOLON
 //line parser/parser.gom:404
 			var tmp195 bool
 //line parser/parser.gom:404
@@ -6536,13 +6536,13 @@ func expectClosing(p *parserState, tok token.Token, context string) token.Pos {
 //line parser/parser.gom:414
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:415
-	tmp200 := !rt.Equal(s.Tok, tok)
+	tmp200 := s.Tok != tok
 //line parser/parser.gom:415
 	var tmp201 bool
 //line parser/parser.gom:415
 	if tmp200 {
 //line parser/parser.gom:415
-		tmp201 = rt.Equal(s.Tok, token.SEMICOLON)
+		tmp201 = s.Tok == token.SEMICOLON
 //line parser/parser.gom:415
 	} else {
 //line parser/parser.gom:415
@@ -6585,7 +6585,7 @@ func expectClosing(p *parserState, tok token.Token, context string) token.Pos {
 //line parser/parser.gom:422
 func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
-	tmp205 := rt.Equal(tok, token.IDENT)
+	tmp205 := tok == token.IDENT
 //line parser/parser.gom:423
 	var tmp206 bool
 //line parser/parser.gom:423
@@ -6595,7 +6595,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:424
-		tmp206 = rt.Equal(tok, token.INT)
+		tmp206 = tok == token.INT
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6607,7 +6607,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:425
-		tmp207 = rt.Equal(tok, token.FLOAT)
+		tmp207 = tok == token.FLOAT
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6619,7 +6619,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:426
-		tmp208 = rt.Equal(tok, token.IMAG)
+		tmp208 = tok == token.IMAG
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6631,7 +6631,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:427
-		tmp209 = rt.Equal(tok, token.CHAR)
+		tmp209 = tok == token.CHAR
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6643,7 +6643,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:428
-		tmp210 = rt.Equal(tok, token.STRING)
+		tmp210 = tok == token.STRING
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6655,7 +6655,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:429
-		tmp211 = rt.Equal(tok, token.FUNC)
+		tmp211 = tok == token.FUNC
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6667,7 +6667,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:430
-		tmp212 = rt.Equal(tok, token.LPAREN)
+		tmp212 = tok == token.LPAREN
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6679,7 +6679,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:431
-		tmp213 = rt.Equal(tok, token.LBRACK)
+		tmp213 = tok == token.LBRACK
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6691,7 +6691,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:432
-		tmp214 = rt.Equal(tok, token.STRUCT)
+		tmp214 = tok == token.STRUCT
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6703,7 +6703,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:433
-		tmp215 = rt.Equal(tok, token.MAP)
+		tmp215 = tok == token.MAP
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6715,7 +6715,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:434
-		tmp216 = rt.Equal(tok, token.CHAN)
+		tmp216 = tok == token.CHAN
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6727,7 +6727,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:435
-		tmp217 = rt.Equal(tok, token.INTERFACE)
+		tmp217 = tok == token.INTERFACE
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6739,7 +6739,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:436
-		tmp218 = rt.Equal(tok, token.ADD)
+		tmp218 = tok == token.ADD
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6751,7 +6751,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:437
-		tmp219 = rt.Equal(tok, token.SUB)
+		tmp219 = tok == token.SUB
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6763,7 +6763,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:438
-		tmp220 = rt.Equal(tok, token.MUL)
+		tmp220 = tok == token.MUL
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6775,7 +6775,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:439
-		tmp221 = rt.Equal(tok, token.AND)
+		tmp221 = tok == token.AND
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6787,7 +6787,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:440
-		tmp222 = rt.Equal(tok, token.XOR)
+		tmp222 = tok == token.XOR
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6799,7 +6799,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:441
-		tmp223 = rt.Equal(tok, token.ARROW)
+		tmp223 = tok == token.ARROW
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:423
@@ -6809,7 +6809,7 @@ func mayStartExpr(tok token.Token) bool {
 //line parser/parser.gom:423
 	} else {
 //line parser/parser.gom:442
-		return rt.Equal(tok, token.NOT)
+		return tok == token.NOT
 //line parser/parser.gom:423
 	}
 //line parser/parser.gom:422
@@ -6820,7 +6820,7 @@ func expect2(p *parserState, tok token.Token) token.Pos {
 //line parser/parser.gom:445
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:446
-	tmp225 := rt.Equal(s.Tok, tok)
+	tmp225 := s.Tok == tok
 //line parser/parser.gom:446
 	var pos token.Pos
 //line parser/parser.gom:446
@@ -6851,7 +6851,7 @@ func parseIdent(p *parserState) *ast.Ident {
 //line parser/parser.gom:456
 	pos := s.Pos
 //line parser/parser.gom:457
-	tmp228 := rt.Equal(s.Tok, token.IDENT)
+	tmp228 := s.Tok == token.IDENT
 //line parser/parser.gom:457
 	if tmp228 {
 //line parser/parser.gom:458
@@ -6884,7 +6884,7 @@ func parseImportName(p *parserState) parsedImportName {
 //line parser/parser.gom:485
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:486
-	tmp232 := rt.Equal(s.Tok, token.IDENT)
+	tmp232 := s.Tok == token.IDENT
 //line parser/parser.gom:486
 	if tmp232 {
 //line parser/parser.gom:487
@@ -6900,7 +6900,7 @@ func parseImportName(p *parserState) parsedImportName {
 //line parser/parser.gom:486
 	} else {
 //line parser/parser.gom:492
-		tmp231 := rt.Equal(s.Tok, token.PERIOD)
+		tmp231 := s.Tok == token.PERIOD
 //line parser/parser.gom:492
 		if tmp231 {
 //line parser/parser.gom:492
@@ -6962,7 +6962,7 @@ func parseImportPath(p *parserState) parsedImportPath {
 //line parser/parser.gom:507
 	pos := s0.Pos
 //line parser/parser.gom:508
-	tmp243 := rt.Equal(s0.Tok, token.STRING)
+	tmp243 := s0.Tok == token.STRING
 //line parser/parser.gom:508
 	if tmp243 {
 //line parser/parser.gom:509
@@ -7756,7 +7756,7 @@ func effectiveTokPrec(s parserState) rt.Tuple2[token.Token, int64] {
 //line parser/parser.gom:842
 	case rhsContext_RhsContextInside:
 //line parser/parser.gom:842
-		tmp332 := rt.Equal(s.Tok, token.ASSIGN)
+		tmp332 := s.Tok == token.ASSIGN
 //line parser/parser.gom:842
 		if tmp332 {
 //line parser/parser.gom:842
@@ -8084,7 +8084,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:953
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:954
-	tmp418 := rt.Equal(s.Tok, token.ARROW)
+	tmp418 := s.Tok == token.ARROW
 //line parser/parser.gom:954
 	if tmp418 {
 //line parser/parser.gom:955
@@ -8142,7 +8142,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:954
 	} else {
 //line parser/parser.gom:975
-		tmp407 := rt.Equal(s.Tok, token.ADD)
+		tmp407 := s.Tok == token.ADD
 //line parser/parser.gom:975
 		var tmp408 bool
 //line parser/parser.gom:975
@@ -8152,7 +8152,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:975
 		} else {
 //line parser/parser.gom:976
-			tmp408 = rt.Equal(s.Tok, token.SUB)
+			tmp408 = s.Tok == token.SUB
 //line parser/parser.gom:975
 		}
 //line parser/parser.gom:975
@@ -8164,7 +8164,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:975
 		} else {
 //line parser/parser.gom:977
-			tmp409 = rt.Equal(s.Tok, token.NOT)
+			tmp409 = s.Tok == token.NOT
 //line parser/parser.gom:975
 		}
 //line parser/parser.gom:975
@@ -8176,7 +8176,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:975
 		} else {
 //line parser/parser.gom:978
-			tmp410 = rt.Equal(s.Tok, token.XOR)
+			tmp410 = s.Tok == token.XOR
 //line parser/parser.gom:975
 		}
 //line parser/parser.gom:975
@@ -8188,7 +8188,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:975
 		} else {
 //line parser/parser.gom:979
-			tmp411 = rt.Equal(s.Tok, token.AND)
+			tmp411 = s.Tok == token.AND
 //line parser/parser.gom:975
 		}
 //line parser/parser.gom:975
@@ -8200,7 +8200,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:975
 		} else {
 //line parser/parser.gom:980
-			tmp412 = rt.Equal(s.Tok, token.TILDE)
+			tmp412 = s.Tok == token.TILDE
 //line parser/parser.gom:975
 		}
 //line parser/parser.gom:975
@@ -8220,7 +8220,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:985
 			unary := ast.Expr(ast.Expr_ExprUnary{V0: tmp415})
 //line parser/parser.gom:990
-			tmp416 := rt.Equal(op, token.TILDE)
+			tmp416 := op == token.TILDE
 //line parser/parser.gom:990
 			var unaryShape typeParamShape
 //line parser/parser.gom:990
@@ -8240,7 +8240,7 @@ func parseUnaryExprBody(p *parserState) parsedExpr {
 //line parser/parser.gom:975
 		} else {
 //line parser/parser.gom:993
-			tmp402 := rt.Equal(s.Tok, token.MUL)
+			tmp402 := s.Tok == token.MUL
 //line parser/parser.gom:993
 			if tmp402 {
 //line parser/parser.gom:994
@@ -8313,7 +8313,7 @@ func parseLiteralValueBody(p *parserState, typ option.Option[ast.Expr]) ast.Expr
 //line parser/parser.gom:1022
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1023
-	tmp432 := rt.Equal(s0.Tok, token.RBRACE)
+	tmp432 := s0.Tok == token.RBRACE
 //line parser/parser.gom:1023
 	var elts list_.List[ast.Expr]
 //line parser/parser.gom:1023
@@ -8348,7 +8348,7 @@ func parseValue(p *parserState) ast.Expr {
 //line parser/parser.gom:1036
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1037
-	tmp436 := rt.Equal(s.Tok, token.LBRACE)
+	tmp436 := s.Tok == token.LBRACE
 //line parser/parser.gom:1037
 	if tmp436 {
 //line parser/parser.gom:1037
@@ -8373,7 +8373,7 @@ func parseElement(p *parserState) ast.Expr {
 //line parser/parser.gom:1042
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1043
-	tmp439 := rt.Equal(s.Tok, token.COLON)
+	tmp439 := s.Tok == token.COLON
 //line parser/parser.gom:1043
 	if tmp439 {
 //line parser/parser.gom:1044
@@ -8404,7 +8404,7 @@ func parseElementListLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[a
 //line parser/parser.gom:1051
 		s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1052
-		tmp444 := rt.Equal(s0.Tok, token.RBRACE)
+		tmp444 := s0.Tok == token.RBRACE
 //line parser/parser.gom:1052
 		var tmp445 bool
 //line parser/parser.gom:1052
@@ -8414,7 +8414,7 @@ func parseElementListLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[a
 //line parser/parser.gom:1052
 		} else {
 //line parser/parser.gom:1052
-			tmp445 = rt.Equal(s0.Tok, token.EOF)
+			tmp445 = s0.Tok == token.EOF
 //line parser/parser.gom:1052
 		}
 //line parser/parser.gom:1052
@@ -8494,7 +8494,7 @@ func parsePrimaryTailCount(p *parserState, x0 parsedExpr, n int64) parsedExpr {
 //line parser/parser.gom:1070
 			s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1071
-			tmp463 := rt.Equal(s.Tok, token.PERIOD)
+			tmp463 := s.Tok == token.PERIOD
 //line parser/parser.gom:1071
 			if tmp463 {
 //line parser/parser.gom:1072
@@ -8502,7 +8502,7 @@ func parsePrimaryTailCount(p *parserState, x0 parsedExpr, n int64) parsedExpr {
 //line parser/parser.gom:1073
 				s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1074
-				tmp471 := rt.Equal(s1.Tok, token.IDENT)
+				tmp471 := s1.Tok == token.IDENT
 //line parser/parser.gom:1074
 				var x1 parsedExpr
 //line parser/parser.gom:1074
@@ -8520,7 +8520,7 @@ func parsePrimaryTailCount(p *parserState, x0 parsedExpr, n int64) parsedExpr {
 //line parser/parser.gom:1074
 				} else {
 //line parser/parser.gom:1081
-					tmp470 := rt.Equal(s1.Tok, token.LPAREN)
+					tmp470 := s1.Tok == token.LPAREN
 //line parser/parser.gom:1081
 					if tmp470 {
 //line parser/parser.gom:1081
@@ -8530,7 +8530,7 @@ func parsePrimaryTailCount(p *parserState, x0 parsedExpr, n int64) parsedExpr {
 //line parser/parser.gom:1082
 						errorExpected(p, s1.Pos, "selector or type assertion")
 //line parser/parser.gom:1083
-						tmp464 := !rt.Equal(s1.Tok, token.RBRACE)
+						tmp464 := s1.Tok != token.RBRACE
 //line parser/parser.gom:1083
 						if tmp464 {
 //line parser/parser.gom:1083
@@ -8568,7 +8568,7 @@ func parsePrimaryTailCount(p *parserState, x0 parsedExpr, n int64) parsedExpr {
 //line parser/parser.gom:1071
 			} else {
 //line parser/parser.gom:1093
-				tmp460 := rt.Equal(s.Tok, token.LBRACK)
+				tmp460 := s.Tok == token.LBRACK
 //line parser/parser.gom:1093
 				if tmp460 {
 //line parser/parser.gom:1094
@@ -8582,7 +8582,7 @@ func parsePrimaryTailCount(p *parserState, x0 parsedExpr, n int64) parsedExpr {
 //line parser/parser.gom:1093
 				} else {
 //line parser/parser.gom:1096
-					tmp457 := rt.Equal(s.Tok, token.LPAREN)
+					tmp457 := s.Tok == token.LPAREN
 //line parser/parser.gom:1096
 					if tmp457 {
 //line parser/parser.gom:1097
@@ -8596,7 +8596,7 @@ func parsePrimaryTailCount(p *parserState, x0 parsedExpr, n int64) parsedExpr {
 //line parser/parser.gom:1096
 					} else {
 //line parser/parser.gom:1099
-						tmp447 := rt.Equal(s.Tok, token.LBRACE)
+						tmp447 := s.Tok == token.LBRACE
 //line parser/parser.gom:1099
 						var tmp449 bool
 //line parser/parser.gom:1099
@@ -8718,7 +8718,7 @@ func parseTypeAssertion(p *parserState, x ast.Expr) parsedExpr {
 //line parser/parser.gom:1134
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1135
-	tmp485 := rt.Equal(s.Tok, token.TYPE)
+	tmp485 := s.Tok == token.TYPE
 //line parser/parser.gom:1135
 	var typeArg typeAssertTypeArg
 //line parser/parser.gom:1135
@@ -8767,13 +8767,13 @@ func parseSliceTail(p *parserState, x ast.Expr, lbrack token.Pos, low option.Opt
 //line parser/parser.gom:1153
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1154
-	tmp492 := !rt.Equal(s0.Tok, token.COLON)
+	tmp492 := s0.Tok != token.COLON
 //line parser/parser.gom:1154
 	var tmp493 bool
 //line parser/parser.gom:1154
 	if tmp492 {
 //line parser/parser.gom:1154
-		tmp493 = !rt.Equal(s0.Tok, token.RBRACK)
+		tmp493 = s0.Tok != token.RBRACK
 //line parser/parser.gom:1154
 	} else {
 //line parser/parser.gom:1154
@@ -8785,7 +8785,7 @@ func parseSliceTail(p *parserState, x ast.Expr, lbrack token.Pos, low option.Opt
 //line parser/parser.gom:1154
 	if tmp493 {
 //line parser/parser.gom:1154
-		tmp494 = !rt.Equal(s0.Tok, token.EOF)
+		tmp494 = s0.Tok != token.EOF
 //line parser/parser.gom:1154
 	} else {
 //line parser/parser.gom:1154
@@ -8809,7 +8809,7 @@ func parseSliceTail(p *parserState, x ast.Expr, lbrack token.Pos, low option.Opt
 //line parser/parser.gom:1157
 	s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1158
-	tmp498 := rt.Equal(s1.Tok, token.COLON)
+	tmp498 := s1.Tok == token.COLON
 //line parser/parser.gom:1158
 	var tmp504 rt.Tuple3[option.Option[ast.Expr], bool, option.Option[token.Pos]]
 //line parser/parser.gom:1158
@@ -8821,13 +8821,13 @@ func parseSliceTail(p *parserState, x ast.Expr, lbrack token.Pos, low option.Opt
 //line parser/parser.gom:1161
 		s2 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1162
-		tmp499 := !rt.Equal(s2.Tok, token.COLON)
+		tmp499 := s2.Tok != token.COLON
 //line parser/parser.gom:1162
 		var tmp500 bool
 //line parser/parser.gom:1162
 		if tmp499 {
 //line parser/parser.gom:1162
-			tmp500 = !rt.Equal(s2.Tok, token.RBRACK)
+			tmp500 = s2.Tok != token.RBRACK
 //line parser/parser.gom:1162
 		} else {
 //line parser/parser.gom:1162
@@ -8839,7 +8839,7 @@ func parseSliceTail(p *parserState, x ast.Expr, lbrack token.Pos, low option.Opt
 //line parser/parser.gom:1162
 		if tmp500 {
 //line parser/parser.gom:1162
-			tmp501 = !rt.Equal(s2.Tok, token.EOF)
+			tmp501 = s2.Tok != token.EOF
 //line parser/parser.gom:1162
 		} else {
 //line parser/parser.gom:1162
@@ -8984,7 +8984,7 @@ func parseIndexListLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[ast
 //line parser/parser.gom:1200
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1201
-		tmp521 := rt.Equal(s.Tok, token.COMMA)
+		tmp521 := s.Tok == token.COMMA
 //line parser/parser.gom:1201
 		if tmp521 {
 //line parser/parser.gom:1202
@@ -8992,13 +8992,13 @@ func parseIndexListLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[ast
 //line parser/parser.gom:1203
 			s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1204
-			tmp522 := !rt.Equal(s1.Tok, token.RBRACK)
+			tmp522 := s1.Tok != token.RBRACK
 //line parser/parser.gom:1204
 			var tmp523 bool
 //line parser/parser.gom:1204
 			if tmp522 {
 //line parser/parser.gom:1204
-				tmp523 = !rt.Equal(s1.Tok, token.EOF)
+				tmp523 = s1.Tok != token.EOF
 //line parser/parser.gom:1204
 			} else {
 //line parser/parser.gom:1204
@@ -9039,7 +9039,7 @@ func parseIndexOrSlice(p *parserState, x ast.Expr) parsedExpr {
 //line parser/parser.gom:1212
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1213
-	tmp541 := rt.Equal(s0.Tok, token.RBRACK)
+	tmp541 := s0.Tok == token.RBRACK
 //line parser/parser.gom:1213
 	if tmp541 {
 //line parser/parser.gom:1214
@@ -9067,7 +9067,7 @@ func parseIndexOrSlice(p *parserState, x ast.Expr) parsedExpr {
 //line parser/parser.gom:1224
 		exprLevelInc(p)
 //line parser/parser.gom:1225
-		tmp538 := rt.Equal(s0.Tok, token.COLON)
+		tmp538 := s0.Tok == token.COLON
 //line parser/parser.gom:1225
 		var result parsedExpr
 //line parser/parser.gom:1225
@@ -9085,7 +9085,7 @@ func parseIndexOrSlice(p *parserState, x ast.Expr) parsedExpr {
 //line parser/parser.gom:1227
 			s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1228
-			tmp535 := rt.Equal(s1.Tok, token.COLON)
+			tmp535 := s1.Tok == token.COLON
 //line parser/parser.gom:1228
 			if tmp535 {
 //line parser/parser.gom:1228
@@ -9097,7 +9097,7 @@ func parseIndexOrSlice(p *parserState, x ast.Expr) parsedExpr {
 //line parser/parser.gom:1228
 			} else {
 //line parser/parser.gom:1229
-				tmp529 := rt.Equal(s1.Tok, token.COMMA)
+				tmp529 := s1.Tok == token.COMMA
 //line parser/parser.gom:1229
 				if tmp529 {
 //line parser/parser.gom:1230
@@ -9150,7 +9150,7 @@ func parseCallArgsLoop(p *parserState, acc list_.List[parsedExpr], ellipsis opti
 //line parser/parser.gom:1258
 		s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1259
-		tmp553 := rt.Equal(s0.Tok, token.RPAREN)
+		tmp553 := s0.Tok == token.RPAREN
 //line parser/parser.gom:1259
 		var tmp554 bool
 //line parser/parser.gom:1259
@@ -9160,7 +9160,7 @@ func parseCallArgsLoop(p *parserState, acc list_.List[parsedExpr], ellipsis opti
 //line parser/parser.gom:1259
 		} else {
 //line parser/parser.gom:1259
-			tmp554 = rt.Equal(s0.Tok, token.EOF)
+			tmp554 = s0.Tok == token.EOF
 //line parser/parser.gom:1259
 		}
 //line parser/parser.gom:1259
@@ -9176,7 +9176,7 @@ func parseCallArgsLoop(p *parserState, acc list_.List[parsedExpr], ellipsis opti
 //line parser/parser.gom:1261
 			s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1262
-			tmp548 := rt.Equal(s1.Tok, token.ELLIPSIS)
+			tmp548 := s1.Tok == token.ELLIPSIS
 //line parser/parser.gom:1262
 			var ellipsis1 option.Option[token.Pos]
 //line parser/parser.gom:1262
@@ -9304,7 +9304,7 @@ func parseCallOrConversionAnnotated(p *parserState, fun parsedExpr) parsedExpr {
 //line parser/parser.gom:1317
 func isOperandTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1318
-	tmp569 := rt.Equal(tok, token.LBRACK)
+	tmp569 := tok == token.LBRACK
 //line parser/parser.gom:1318
 	var tmp570 bool
 //line parser/parser.gom:1318
@@ -9314,7 +9314,7 @@ func isOperandTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1318
 	} else {
 //line parser/parser.gom:1319
-		tmp570 = rt.Equal(tok, token.STRUCT)
+		tmp570 = tok == token.STRUCT
 //line parser/parser.gom:1318
 	}
 //line parser/parser.gom:1318
@@ -9326,7 +9326,7 @@ func isOperandTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1318
 	} else {
 //line parser/parser.gom:1320
-		tmp571 = rt.Equal(tok, token.FUNC)
+		tmp571 = tok == token.FUNC
 //line parser/parser.gom:1318
 	}
 //line parser/parser.gom:1318
@@ -9338,7 +9338,7 @@ func isOperandTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1318
 	} else {
 //line parser/parser.gom:1321
-		tmp572 = rt.Equal(tok, token.INTERFACE)
+		tmp572 = tok == token.INTERFACE
 //line parser/parser.gom:1318
 	}
 //line parser/parser.gom:1318
@@ -9350,7 +9350,7 @@ func isOperandTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1318
 	} else {
 //line parser/parser.gom:1322
-		tmp573 = rt.Equal(tok, token.MAP)
+		tmp573 = tok == token.MAP
 //line parser/parser.gom:1318
 	}
 //line parser/parser.gom:1318
@@ -9362,7 +9362,7 @@ func isOperandTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1318
 	} else {
 //line parser/parser.gom:1323
-		tmp574 = rt.Equal(tok, token.CHAN)
+		tmp574 = tok == token.CHAN
 //line parser/parser.gom:1318
 	}
 //line parser/parser.gom:1318
@@ -9372,7 +9372,7 @@ func isOperandTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1318
 	} else {
 //line parser/parser.gom:1324
-		return rt.Equal(tok, token.ARROW)
+		return tok == token.ARROW
 //line parser/parser.gom:1318
 	}
 //line parser/parser.gom:1317
@@ -9383,7 +9383,7 @@ func parseOperand(p *parserState) parsedExpr {
 //line parser/parser.gom:1327
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1328
-	tmp592 := rt.Equal(s.Tok, token.IDENT)
+	tmp592 := s.Tok == token.IDENT
 //line parser/parser.gom:1328
 	if tmp592 {
 //line parser/parser.gom:1328
@@ -9393,7 +9393,7 @@ func parseOperand(p *parserState) parsedExpr {
 //line parser/parser.gom:1328
 	} else {
 //line parser/parser.gom:1329
-		tmp584 := rt.Equal(s.Tok, token.INT)
+		tmp584 := s.Tok == token.INT
 //line parser/parser.gom:1329
 		var tmp585 bool
 //line parser/parser.gom:1329
@@ -9403,7 +9403,7 @@ func parseOperand(p *parserState) parsedExpr {
 //line parser/parser.gom:1329
 		} else {
 //line parser/parser.gom:1330
-			tmp585 = rt.Equal(s.Tok, token.FLOAT)
+			tmp585 = s.Tok == token.FLOAT
 //line parser/parser.gom:1329
 		}
 //line parser/parser.gom:1329
@@ -9415,7 +9415,7 @@ func parseOperand(p *parserState) parsedExpr {
 //line parser/parser.gom:1329
 		} else {
 //line parser/parser.gom:1331
-			tmp586 = rt.Equal(s.Tok, token.IMAG)
+			tmp586 = s.Tok == token.IMAG
 //line parser/parser.gom:1329
 		}
 //line parser/parser.gom:1329
@@ -9427,7 +9427,7 @@ func parseOperand(p *parserState) parsedExpr {
 //line parser/parser.gom:1329
 		} else {
 //line parser/parser.gom:1332
-			tmp587 = rt.Equal(s.Tok, token.CHAR)
+			tmp587 = s.Tok == token.CHAR
 //line parser/parser.gom:1329
 		}
 //line parser/parser.gom:1329
@@ -9439,7 +9439,7 @@ func parseOperand(p *parserState) parsedExpr {
 //line parser/parser.gom:1329
 		} else {
 //line parser/parser.gom:1333
-			tmp588 = rt.Equal(s.Tok, token.STRING)
+			tmp588 = s.Tok == token.STRING
 //line parser/parser.gom:1329
 		}
 //line parser/parser.gom:1329
@@ -9465,7 +9465,7 @@ func parseOperand(p *parserState) parsedExpr {
 //line parser/parser.gom:1329
 		} else {
 //line parser/parser.gom:1346
-			tmp582 := rt.Equal(s.Tok, token.FUNC)
+			tmp582 := s.Tok == token.FUNC
 //line parser/parser.gom:1346
 			if tmp582 {
 //line parser/parser.gom:1346
@@ -9475,7 +9475,7 @@ func parseOperand(p *parserState) parsedExpr {
 //line parser/parser.gom:1346
 			} else {
 //line parser/parser.gom:1347
-				tmp579 := rt.Equal(s.Tok, token.LPAREN)
+				tmp579 := s.Tok == token.LPAREN
 //line parser/parser.gom:1347
 				if tmp579 {
 //line parser/parser.gom:1348
@@ -9542,7 +9542,7 @@ func parseExprListTailLoop(p *parserState, acc list_.List[parsedExpr]) list_.Lis
 //line parser/parser.gom:1377
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1378
-		tmp593 := rt.Equal(s.Tok, token.COMMA)
+		tmp593 := s.Tok == token.COMMA
 //line parser/parser.gom:1378
 		if tmp593 {
 //line parser/parser.gom:1379
@@ -9638,7 +9638,7 @@ func parseIdentListLoop(p *parserState, acc list_.List[*ast.Ident]) list_.List[*
 //line parser/parser.gom:1412
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1413
-		tmp600 := rt.Equal(s.Tok, token.COMMA)
+		tmp600 := s.Tok == token.COMMA
 //line parser/parser.gom:1413
 		if tmp600 {
 //line parser/parser.gom:1413
@@ -9674,7 +9674,7 @@ func parseTypeArgsLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[ast.
 //line parser/parser.gom:1419
 		s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1420
-		tmp603 := rt.Equal(s0.Tok, token.RBRACK)
+		tmp603 := s0.Tok == token.RBRACK
 //line parser/parser.gom:1420
 		var tmp604 bool
 //line parser/parser.gom:1420
@@ -9684,7 +9684,7 @@ func parseTypeArgsLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[ast.
 //line parser/parser.gom:1420
 		} else {
 //line parser/parser.gom:1420
-			tmp604 = rt.Equal(s0.Tok, token.EOF)
+			tmp604 = s0.Tok == token.EOF
 //line parser/parser.gom:1420
 		}
 //line parser/parser.gom:1420
@@ -9978,7 +9978,7 @@ func parseTypeNameTree(p *parserState, ident0 option.Option[*ast.Ident]) typeNam
 //line parser/parser.gom:1539
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1540
-	tmp661 := rt.Equal(s.Tok, token.PERIOD)
+	tmp661 := s.Tok == token.PERIOD
 //line parser/parser.gom:1540
 	if tmp661 {
 //line parser/parser.gom:1540
@@ -10003,7 +10003,7 @@ func parseQualifiedIdentShape(p *parserState, ident0 option.Option[*ast.Ident]) 
 //line parser/parser.gom:1547
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1548
-	tmp662 := rt.Equal(s.Tok, token.LBRACK)
+	tmp662 := s.Tok == token.LBRACK
 //line parser/parser.gom:1548
 	if tmp662 {
 //line parser/parser.gom:1548
@@ -10024,7 +10024,7 @@ func finishArrayType(p *parserState, lbrack token.Pos, len_ option.Option[ast.Ex
 //line parser/parser.gom:1554
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1555
-	tmp664 := rt.Equal(s.Tok, token.COMMA)
+	tmp664 := s.Tok == token.COMMA
 //line parser/parser.gom:1555
 	if tmp664 {
 //line parser/parser.gom:1555
@@ -10057,7 +10057,7 @@ func parseArrayTypeAfterOpen(p *parserState, lbrack token.Pos) ast.Expr {
 //line parser/parser.gom:1563
 	exprLevelInc(p)
 //line parser/parser.gom:1564
-	tmp669 := rt.Equal(s0.Tok, token.ELLIPSIS)
+	tmp669 := s0.Tok == token.ELLIPSIS
 //line parser/parser.gom:1564
 	var len_ option.Option[ast.Expr]
 //line parser/parser.gom:1564
@@ -10079,7 +10079,7 @@ func parseArrayTypeAfterOpen(p *parserState, lbrack token.Pos) ast.Expr {
 //line parser/parser.gom:1564
 	} else {
 //line parser/parser.gom:1568
-		tmp667 := !rt.Equal(s0.Tok, token.RBRACK)
+		tmp667 := s0.Tok != token.RBRACK
 //line parser/parser.gom:1568
 		if tmp667 {
 //line parser/parser.gom:1568
@@ -10207,7 +10207,7 @@ func parseChanTypeAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:1620
 	pos := s0.Pos
 //line parser/parser.gom:1621
-	tmp697 := rt.Equal(s0.Tok, token.CHAN)
+	tmp697 := s0.Tok == token.CHAN
 //line parser/parser.gom:1621
 	if tmp697 {
 //line parser/parser.gom:1622
@@ -10215,7 +10215,7 @@ func parseChanTypeAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:1623
 		s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1624
-		tmp701 := rt.Equal(s1.Tok, token.ARROW)
+		tmp701 := s1.Tok == token.ARROW
 //line parser/parser.gom:1624
 		if tmp701 {
 //line parser/parser.gom:1625
@@ -10318,7 +10318,7 @@ func parseEllipsisType(p *parserState) paramType {
 //line parser/parser.gom:1676
 func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
-	tmp713 := rt.Equal(tok, token.IDENT)
+	tmp713 := tok == token.IDENT
 //line parser/parser.gom:1677
 	var tmp714 bool
 //line parser/parser.gom:1677
@@ -10328,7 +10328,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1678
-		tmp714 = rt.Equal(tok, token.MUL)
+		tmp714 = tok == token.MUL
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1677
@@ -10340,7 +10340,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1679
-		tmp715 = rt.Equal(tok, token.ARROW)
+		tmp715 = tok == token.ARROW
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1677
@@ -10352,7 +10352,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1680
-		tmp716 = rt.Equal(tok, token.FUNC)
+		tmp716 = tok == token.FUNC
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1677
@@ -10364,7 +10364,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1681
-		tmp717 = rt.Equal(tok, token.LBRACK)
+		tmp717 = tok == token.LBRACK
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1677
@@ -10376,7 +10376,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1682
-		tmp718 = rt.Equal(tok, token.CHAN)
+		tmp718 = tok == token.CHAN
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1677
@@ -10388,7 +10388,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1683
-		tmp719 = rt.Equal(tok, token.MAP)
+		tmp719 = tok == token.MAP
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1677
@@ -10400,7 +10400,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1684
-		tmp720 = rt.Equal(tok, token.STRUCT)
+		tmp720 = tok == token.STRUCT
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1677
@@ -10412,7 +10412,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1685
-		tmp721 = rt.Equal(tok, token.INTERFACE)
+		tmp721 = tok == token.INTERFACE
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1677
@@ -10422,7 +10422,7 @@ func isTypeStart(tok token.Token) bool {
 //line parser/parser.gom:1677
 	} else {
 //line parser/parser.gom:1686
-		return rt.Equal(tok, token.LPAREN)
+		return tok == token.LPAREN
 //line parser/parser.gom:1677
 	}
 //line parser/parser.gom:1676
@@ -10435,7 +10435,7 @@ func parseArrayFieldArgsLoop(p *parserState, acc list_.List[ast.Expr]) arrayFiel
 //line parser/parser.gom:1691
 		s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1692
-		tmp728 := rt.Equal(s0.Tok, token.RBRACK)
+		tmp728 := s0.Tok == token.RBRACK
 //line parser/parser.gom:1692
 		var tmp729 bool
 //line parser/parser.gom:1692
@@ -10445,7 +10445,7 @@ func parseArrayFieldArgsLoop(p *parserState, acc list_.List[ast.Expr]) arrayFiel
 //line parser/parser.gom:1692
 		} else {
 //line parser/parser.gom:1692
-			tmp729 = rt.Equal(s0.Tok, token.EOF)
+			tmp729 = s0.Tok == token.EOF
 //line parser/parser.gom:1692
 		}
 //line parser/parser.gom:1692
@@ -10465,7 +10465,7 @@ func parseArrayFieldArgsLoop(p *parserState, acc list_.List[ast.Expr]) arrayFiel
 //line parser/parser.gom:1697
 			s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1698
-			tmp724 := rt.Equal(s1.Tok, token.COMMA)
+			tmp724 := s1.Tok == token.COMMA
 //line parser/parser.gom:1698
 			if tmp724 {
 //line parser/parser.gom:1699
@@ -10475,7 +10475,7 @@ func parseArrayFieldArgsLoop(p *parserState, acc list_.List[ast.Expr]) arrayFiel
 //line parser/parser.gom:1701
 				s2 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1702
-				tmp725 := rt.Equal(s2.Tok, token.RBRACK)
+				tmp725 := s2.Tok == token.RBRACK
 //line parser/parser.gom:1702
 				if tmp725 {
 //line parser/parser.gom:1702
@@ -10621,7 +10621,7 @@ func parseTypeRoot(p *parserState) embeddedTypeRoot {
 //line parser/parser.gom:1775
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1776
-	tmp755 := rt.Equal(s.Tok, token.IDENT)
+	tmp755 := s.Tok == token.IDENT
 //line parser/parser.gom:1776
 	if tmp755 {
 //line parser/parser.gom:1777
@@ -10664,7 +10664,7 @@ func parseTypeOrTypeSet(p *parserState) ast.Expr {
 //line parser/parser.gom:1788
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1789
-	tmp759 := rt.Equal(s.Tok, token.OR)
+	tmp759 := s.Tok == token.OR
 //line parser/parser.gom:1789
 	if tmp759 {
 //line parser/parser.gom:1790
@@ -10691,7 +10691,7 @@ func typeSetTailType(p *parserState, typeSetsOk bool, typ ast.Expr) ast.Expr {
 //line parser/parser.gom:1796
 	if typeSetsOk {
 //line parser/parser.gom:1796
-		tmp762 = rt.Equal(s.Tok, token.OR)
+		tmp762 = s.Tok == token.OR
 //line parser/parser.gom:1796
 	} else {
 //line parser/parser.gom:1796
@@ -10731,7 +10731,7 @@ func parseTypeParamAfterName(p *parserState, name *ast.Ident) paramPart {
 //line parser/parser.gom:1807
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:1808
-	tmp782 := rt.Equal(s.Tok, token.TILDE)
+	tmp782 := s.Tok == token.TILDE
 //line parser/parser.gom:1808
 	if tmp782 {
 //line parser/parser.gom:1809
@@ -10745,7 +10745,7 @@ func parseTypeParamAfterName(p *parserState, name *ast.Ident) paramPart {
 //line parser/parser.gom:1808
 	} else {
 //line parser/parser.gom:1811
-		tmp772 := rt.Equal(s.Tok, token.LBRACK)
+		tmp772 := s.Tok == token.LBRACK
 //line parser/parser.gom:1811
 		if tmp772 {
 //line parser/parser.gom:1812
@@ -10787,7 +10787,7 @@ func parseTypeParamAfterName(p *parserState, name *ast.Ident) paramPart {
 //line parser/parser.gom:1819
 			} else {
 //line parser/parser.gom:1820
-				tmp767 := rt.Equal(s.Tok, token.ELLIPSIS)
+				tmp767 := s.Tok == token.ELLIPSIS
 //line parser/parser.gom:1820
 				if tmp767 {
 //line parser/parser.gom:1820
@@ -10818,7 +10818,7 @@ func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
 //line parser/parser.gom:1830
 	if typeSetsOk {
 //line parser/parser.gom:1830
-		tmp832 = rt.Equal(s0.Tok, token.TILDE)
+		tmp832 = s0.Tok == token.TILDE
 //line parser/parser.gom:1830
 	} else {
 //line parser/parser.gom:1830
@@ -10840,7 +10840,7 @@ func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
 //line parser/parser.gom:1830
 	} else {
 //line parser/parser.gom:1833
-		tmp794 := rt.Equal(s0.Tok, token.IDENT)
+		tmp794 := s0.Tok == token.IDENT
 //line parser/parser.gom:1833
 		if tmp794 {
 //line parser/parser.gom:1834
@@ -10848,7 +10848,7 @@ func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
 //line parser/parser.gom:1835
 			s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1836
-			tmp827 := rt.Equal(s1.Tok, token.PERIOD)
+			tmp827 := s1.Tok == token.PERIOD
 //line parser/parser.gom:1836
 			if tmp827 {
 //line parser/parser.gom:1837
@@ -10866,7 +10866,7 @@ func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
 //line parser/parser.gom:1836
 			} else {
 //line parser/parser.gom:1843
-				tmp815 := rt.Equal(s1.Tok, token.LBRACK)
+				tmp815 := s1.Tok == token.LBRACK
 //line parser/parser.gom:1843
 				if tmp815 {
 //line parser/parser.gom:1844
@@ -10900,7 +10900,7 @@ func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
 //line parser/parser.gom:1843
 				} else {
 //line parser/parser.gom:1854
-					tmp810 := rt.Equal(s1.Tok, token.TILDE)
+					tmp810 := s1.Tok == token.TILDE
 //line parser/parser.gom:1854
 					if tmp810 {
 //line parser/parser.gom:1857
@@ -10920,7 +10920,7 @@ func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
 //line parser/parser.gom:1859
 						if typeSetsOk {
 //line parser/parser.gom:1859
-							tmp803 = rt.Equal(s1.Tok, token.OR)
+							tmp803 = s1.Tok == token.OR
 //line parser/parser.gom:1859
 						} else {
 //line parser/parser.gom:1859
@@ -10964,7 +10964,7 @@ func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
 //line parser/parser.gom:1864
 							} else {
 //line parser/parser.gom:1867
-								tmp796 := rt.Equal(s1.Tok, token.ELLIPSIS)
+								tmp796 := s1.Tok == token.ELLIPSIS
 //line parser/parser.gom:1867
 								if tmp796 {
 //line parser/parser.gom:1867
@@ -10994,7 +10994,7 @@ func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
 //line parser/parser.gom:1833
 		} else {
 //line parser/parser.gom:1876
-			tmp791 := rt.Equal(s0.Tok, token.ELLIPSIS)
+			tmp791 := s0.Tok == token.ELLIPSIS
 //line parser/parser.gom:1876
 			if tmp791 {
 //line parser/parser.gom:1876
@@ -11045,7 +11045,7 @@ func parseParamPartsLoop(p *parserState, closing token.Token, acc list_.List[par
 //line parser/parser.gom:1890
 		s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:1891
-		tmp842 := rt.Equal(s0.Tok, closing)
+		tmp842 := s0.Tok == closing
 //line parser/parser.gom:1891
 		var tmp843 bool
 //line parser/parser.gom:1891
@@ -11055,7 +11055,7 @@ func parseParamPartsLoop(p *parserState, closing token.Token, acc list_.List[par
 //line parser/parser.gom:1891
 		} else {
 //line parser/parser.gom:1891
-			tmp843 = rt.Equal(s0.Tok, token.EOF)
+			tmp843 = s0.Tok == token.EOF
 //line parser/parser.gom:1891
 		}
 //line parser/parser.gom:1891
@@ -11065,7 +11065,7 @@ func parseParamPartsLoop(p *parserState, closing token.Token, acc list_.List[par
 //line parser/parser.gom:1891
 		} else {
 //line parser/parser.gom:1892
-			tmp837 := rt.Equal(closing, token.RBRACK)
+			tmp837 := closing == token.RBRACK
 //line parser/parser.gom:1892
 			tmp838 := parseParamDecl(p, tmp837)
 //line parser/parser.gom:1892
@@ -11758,7 +11758,7 @@ func paramsToFields(p *parserState, closing token.Token, policy ellipsisPolicy, 
 //line parser/parser.gom:2068
 	count := list_.Length[paramPart](parts)
 //line parser/parser.gom:2069
-	tparams := rt.Equal(closing, token.RBRACK)
+	tparams := closing == token.RBRACK
 //line parser/parser.gom:2070
 	tmp965 := countParamPartsLoop(parts, 0, 0)
 //line parser/parser.gom:2070
@@ -11852,7 +11852,7 @@ func paramsToFields(p *parserState, closing token.Token, policy ellipsisPolicy, 
 //line parser/parser.gom:2082
 			tmp976 := option.Option[token.Pos](option.Option_None[token.Pos]{})
 //line parser/parser.gom:2082
-			tmp977 = !gomEq10266b7df(errPos, tmp976)
+			tmp977 = errPos != tmp976
 //line parser/parser.gom:2082
 		} else {
 //line parser/parser.gom:2082
@@ -11990,7 +11990,7 @@ func parseParamPartsAfterFirstLoop(p *parserState, closing token.Token, acc list
 //line parser/parser.gom:2116
 			s2 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2117
-			tmp1003 := rt.Equal(s2.Tok, closing)
+			tmp1003 := s2.Tok == closing
 //line parser/parser.gom:2117
 			var tmp1004 bool
 //line parser/parser.gom:2117
@@ -12000,7 +12000,7 @@ func parseParamPartsAfterFirstLoop(p *parserState, closing token.Token, acc list
 //line parser/parser.gom:2117
 			} else {
 //line parser/parser.gom:2117
-				tmp1004 = rt.Equal(s2.Tok, token.EOF)
+				tmp1004 = s2.Tok == token.EOF
 //line parser/parser.gom:2117
 			}
 //line parser/parser.gom:2117
@@ -12010,7 +12010,7 @@ func parseParamPartsAfterFirstLoop(p *parserState, closing token.Token, acc list
 //line parser/parser.gom:2117
 			} else {
 //line parser/parser.gom:2118
-				tmp999 := rt.Equal(closing, token.RBRACK)
+				tmp999 := closing == token.RBRACK
 //line parser/parser.gom:2118
 				tmp1000 := parseParamDecl(p, tmp999)
 //line parser/parser.gom:2118
@@ -12055,7 +12055,7 @@ func parseTypeParameters(p *parserState) option.Option[*ast.FieldList] {
 //line parser/parser.gom:2129
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:2130
-	tmp1006 := rt.Equal(s.Tok, token.RBRACK)
+	tmp1006 := s.Tok == token.RBRACK
 //line parser/parser.gom:2130
 	var fields list_.List[*ast.Field]
 //line parser/parser.gom:2130
@@ -12180,7 +12180,7 @@ func parseParameters(p *parserState, role parameterListRole) parsedParameterList
 //line parser/parser.gom:2183
 	} else {
 //line parser/parser.gom:2183
-		tmp1033 = rt.Equal(s0.Tok, token.LPAREN)
+		tmp1033 = s0.Tok == token.LPAREN
 //line parser/parser.gom:2183
 	}
 //line parser/parser.gom:2183
@@ -12190,7 +12190,7 @@ func parseParameters(p *parserState, role parameterListRole) parsedParameterList
 //line parser/parser.gom:2185
 		s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2186
-		tmp1035 := rt.Equal(s1.Tok, token.RPAREN)
+		tmp1035 := s1.Tok == token.RPAREN
 //line parser/parser.gom:2186
 		var fields list_.List[*ast.Field]
 //line parser/parser.gom:2186
@@ -12257,7 +12257,7 @@ func parseFuncTypeAfterKeyword(p *parserState, pos token.Pos) *ast.FuncType {
 //line parser/parser.gom:2206
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2207
-	tmp1037 := rt.Equal(s0.Tok, token.LBRACK)
+	tmp1037 := s0.Tok == token.LBRACK
 //line parser/parser.gom:2207
 	if tmp1037 {
 //line parser/parser.gom:2208
@@ -12325,7 +12325,7 @@ func parseFuncTypeOrLit(p *parserState) ast.Expr {
 //line parser/parser.gom:2228
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:2229
-	tmp1048 := rt.Equal(s.Tok, token.LBRACE)
+	tmp1048 := s.Tok == token.LBRACE
 //line parser/parser.gom:2229
 	if tmp1048 {
 //line parser/parser.gom:2230
@@ -12356,7 +12356,7 @@ func parseFieldNamesTail(p *parserState, acc list_.List[*ast.Ident]) list_.List[
 //line parser/parser.gom:2238
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:2239
-		tmp1051 := rt.Equal(s.Tok, token.COMMA)
+		tmp1051 := s.Tok == token.COMMA
 //line parser/parser.gom:2239
 		if tmp1051 {
 //line parser/parser.gom:2239
@@ -12385,7 +12385,7 @@ func parseFieldTag(p *parserState) option.Option[*ast.BasicLit] {
 //line parser/parser.gom:2245
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:2246
-	tmp1054 := rt.Equal(s.Tok, token.STRING)
+	tmp1054 := s.Tok == token.STRING
 //line parser/parser.gom:2246
 	if tmp1054 {
 //line parser/parser.gom:2247
@@ -12540,7 +12540,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2300
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2301
-	tmp1097 := rt.Equal(s0.Tok, token.IDENT)
+	tmp1097 := s0.Tok == token.IDENT
 //line parser/parser.gom:2301
 	if tmp1097 {
 //line parser/parser.gom:2302
@@ -12548,7 +12548,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2303
 		s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2304
-		tmp1119 := rt.Equal(s1.Tok, token.COMMA)
+		tmp1119 := s1.Tok == token.COMMA
 //line parser/parser.gom:2304
 		if tmp1119 {
 //line parser/parser.gom:2305
@@ -12564,7 +12564,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2304
 		} else {
 //line parser/parser.gom:2308
-			tmp1115 := rt.Equal(s1.Tok, token.PERIOD)
+			tmp1115 := s1.Tok == token.PERIOD
 //line parser/parser.gom:2308
 			if tmp1115 {
 //line parser/parser.gom:2309
@@ -12580,7 +12580,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2308
 			} else {
 //line parser/parser.gom:2312
-				tmp1106 := rt.Equal(s1.Tok, token.LBRACK)
+				tmp1106 := s1.Tok == token.LBRACK
 //line parser/parser.gom:2312
 				if tmp1106 {
 //line parser/parser.gom:2313
@@ -12648,7 +12648,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2301
 	} else {
 //line parser/parser.gom:2333
-		tmp1090 := rt.Equal(s0.Tok, token.MUL)
+		tmp1090 := s0.Tok == token.MUL
 //line parser/parser.gom:2333
 		if tmp1090 {
 //line parser/parser.gom:2334
@@ -12658,7 +12658,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2336
 			s11 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2337
-			tmp1092 := rt.Equal(s11.Tok, token.LPAREN)
+			tmp1092 := s11.Tok == token.LPAREN
 //line parser/parser.gom:2337
 			var baseShape typeNameShape
 //line parser/parser.gom:2337
@@ -12674,7 +12674,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2341
 				s2 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2342
-				tmp1094 := rt.Equal(s2.Tok, token.RPAREN)
+				tmp1094 := s2.Tok == token.RPAREN
 //line parser/parser.gom:2342
 				if tmp1094 {
 //line parser/parser.gom:2342
@@ -12704,7 +12704,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2333
 		} else {
 //line parser/parser.gom:2347
-			tmp1082 := rt.Equal(s0.Tok, token.LPAREN)
+			tmp1082 := s0.Tok == token.LPAREN
 //line parser/parser.gom:2347
 			if tmp1082 {
 //line parser/parser.gom:2348
@@ -12714,7 +12714,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2350
 				s12 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2351
-				tmp1085 := rt.Equal(s12.Tok, token.MUL)
+				tmp1085 := s12.Tok == token.MUL
 //line parser/parser.gom:2351
 				var embedded structEmbeddedType
 //line parser/parser.gom:2351
@@ -12742,7 +12742,7 @@ func parseStructFieldDecl(p *parserState) parsedStructField {
 //line parser/parser.gom:2356
 				s21 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2357
-				tmp1088 := rt.Equal(s21.Tok, token.RPAREN)
+				tmp1088 := s21.Tok == token.RPAREN
 //line parser/parser.gom:2357
 				if tmp1088 {
 //line parser/parser.gom:2357
@@ -12791,7 +12791,7 @@ func parseStructFieldsLoop(p *parserState, acc list_.List[parsedStructField]) li
 //line parser/parser.gom:2371
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:2372
-		tmp1123 := rt.Equal(s.Tok, token.IDENT)
+		tmp1123 := s.Tok == token.IDENT
 //line parser/parser.gom:2372
 		var tmp1124 bool
 //line parser/parser.gom:2372
@@ -12801,7 +12801,7 @@ func parseStructFieldsLoop(p *parserState, acc list_.List[parsedStructField]) li
 //line parser/parser.gom:2372
 		} else {
 //line parser/parser.gom:2372
-			tmp1124 = rt.Equal(s.Tok, token.MUL)
+			tmp1124 = s.Tok == token.MUL
 //line parser/parser.gom:2372
 		}
 //line parser/parser.gom:2372
@@ -12813,7 +12813,7 @@ func parseStructFieldsLoop(p *parserState, acc list_.List[parsedStructField]) li
 //line parser/parser.gom:2372
 		} else {
 //line parser/parser.gom:2372
-			tmp1125 = rt.Equal(s.Tok, token.LPAREN)
+			tmp1125 = s.Tok == token.LPAREN
 //line parser/parser.gom:2372
 		}
 //line parser/parser.gom:2372
@@ -12900,7 +12900,7 @@ func parseInterfaceElementShape(p *parserState) interfaceElementShape {
 //line parser/parser.gom:2425
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2426
-	tmp1163 := rt.Equal(s0.Tok, token.LPAREN)
+	tmp1163 := s0.Tok == token.LPAREN
 //line parser/parser.gom:2426
 	if tmp1163 {
 //line parser/parser.gom:2427
@@ -12918,7 +12918,7 @@ func parseInterfaceElementShape(p *parserState) interfaceElementShape {
 //line parser/parser.gom:2426
 	} else {
 //line parser/parser.gom:2431
-		tmp1159 := rt.Equal(s0.Tok, token.PERIOD)
+		tmp1159 := s0.Tok == token.PERIOD
 //line parser/parser.gom:2431
 		if tmp1159 {
 //line parser/parser.gom:2432
@@ -12934,7 +12934,7 @@ func parseInterfaceElementShape(p *parserState) interfaceElementShape {
 //line parser/parser.gom:2431
 		} else {
 //line parser/parser.gom:2435
-			tmp1140 := rt.Equal(s0.Tok, token.LBRACK)
+			tmp1140 := s0.Tok == token.LBRACK
 //line parser/parser.gom:2435
 			if tmp1140 {
 //line parser/parser.gom:2436
@@ -12954,13 +12954,13 @@ func parseInterfaceElementShape(p *parserState) interfaceElementShape {
 //line parser/parser.gom:2442
 				case option.Option_Some[*ast.Ident]:
 //line parser/parser.gom:2442
-					tmp1149 := !rt.Equal(s1.Tok, token.COMMA)
+					tmp1149 := s1.Tok != token.COMMA
 //line parser/parser.gom:2442
 					var tmp1150 bool
 //line parser/parser.gom:2442
 					if tmp1149 {
 //line parser/parser.gom:2442
-						tmp1150 = !rt.Equal(s1.Tok, token.RBRACK)
+						tmp1150 = s1.Tok != token.RBRACK
 //line parser/parser.gom:2442
 					} else {
 //line parser/parser.gom:2442
@@ -13125,7 +13125,7 @@ func parseEmbeddedElemTail(p *parserState, x0 embeddedTypeElem) embeddedTypeElem
 //line parser/parser.gom:2499
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:2500
-		tmp1191 := rt.Equal(s.Tok, token.OR)
+		tmp1191 := s.Tok == token.OR
 //line parser/parser.gom:2500
 		if tmp1191 {
 //line parser/parser.gom:2501
@@ -13181,7 +13181,7 @@ func parseEmbeddedTerm(p *parserState) embeddedTypeElem {
 //line parser/parser.gom:2520
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:2521
-	tmp1210 := rt.Equal(s.Tok, token.TILDE)
+	tmp1210 := s.Tok == token.TILDE
 //line parser/parser.gom:2521
 	if tmp1210 {
 //line parser/parser.gom:2522
@@ -13195,7 +13195,7 @@ func parseEmbeddedTerm(p *parserState) embeddedTypeElem {
 //line parser/parser.gom:2521
 	} else {
 //line parser/parser.gom:2526
-		tmp1203 := rt.Equal(s.Tok, token.IDENT)
+		tmp1203 := s.Tok == token.IDENT
 //line parser/parser.gom:2526
 		var parsed option.Option[embeddedTypeElem]
 //line parser/parser.gom:2526
@@ -13287,7 +13287,7 @@ func parseInterfaceFieldsLoop(p *parserState, acc list_.List[parsedInterfaceFiel
 //line parser/parser.gom:2552
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:2553
-		tmp1217 := rt.Equal(s.Tok, token.IDENT)
+		tmp1217 := s.Tok == token.IDENT
 //line parser/parser.gom:2553
 		if tmp1217 {
 //line parser/parser.gom:2554
@@ -13309,7 +13309,7 @@ func parseInterfaceFieldsLoop(p *parserState, acc list_.List[parsedInterfaceFiel
 //line parser/parser.gom:2553
 		} else {
 //line parser/parser.gom:2559
-			tmp1212 := rt.Equal(s.Tok, token.TILDE)
+			tmp1212 := s.Tok == token.TILDE
 //line parser/parser.gom:2559
 			var tmp1213 bool
 //line parser/parser.gom:2559
@@ -13435,7 +13435,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 	tmp1234 := s.Tok
 //line parser/parser.gom:2601
-	tmp1235 := rt.Equal(tmp1234, token.IDENT)
+	tmp1235 := tmp1234 == token.IDENT
 //line parser/parser.gom:2601
 	if tmp1235 {
 //line parser/parser.gom:2602
@@ -13451,7 +13451,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 		tmp1239 := s.Tok
 //line parser/parser.gom:2603
-		tmp1240 := rt.Equal(tmp1239, token.LBRACK)
+		tmp1240 := tmp1239 == token.LBRACK
 //line parser/parser.gom:2603
 		if tmp1240 {
 //line parser/parser.gom:2603
@@ -13463,7 +13463,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 			tmp1242 := s.Tok
 //line parser/parser.gom:2604
-			tmp1243 := rt.Equal(tmp1242, token.MUL)
+			tmp1243 := tmp1242 == token.MUL
 //line parser/parser.gom:2604
 			if tmp1243 {
 //line parser/parser.gom:2604
@@ -13475,7 +13475,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 				tmp1245 := s.Tok
 //line parser/parser.gom:2605
-				tmp1246 := rt.Equal(tmp1245, token.MAP)
+				tmp1246 := tmp1245 == token.MAP
 //line parser/parser.gom:2605
 				if tmp1246 {
 //line parser/parser.gom:2605
@@ -13487,7 +13487,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 					tmp1248 := s.Tok
 //line parser/parser.gom:2606
-					tmp1249 := rt.Equal(tmp1248, token.FUNC)
+					tmp1249 := tmp1248 == token.FUNC
 //line parser/parser.gom:2606
 					if tmp1249 {
 //line parser/parser.gom:2607
@@ -13503,7 +13503,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 						tmp1253 := s.Tok
 //line parser/parser.gom:2608
-						tmp1254 := rt.Equal(tmp1253, token.STRUCT)
+						tmp1254 := tmp1253 == token.STRUCT
 //line parser/parser.gom:2608
 						if tmp1254 {
 //line parser/parser.gom:2608
@@ -13515,7 +13515,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 							tmp1256 := s.Tok
 //line parser/parser.gom:2609
-							tmp1257 := rt.Equal(tmp1256, token.INTERFACE)
+							tmp1257 := tmp1256 == token.INTERFACE
 //line parser/parser.gom:2609
 							if tmp1257 {
 //line parser/parser.gom:2609
@@ -13529,7 +13529,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 								tmp1260 := s.Tok
 //line parser/parser.gom:2610
-								tmp1261 := rt.Equal(tmp1260, token.CHAN)
+								tmp1261 := tmp1260 == token.CHAN
 //line parser/parser.gom:2610
 								var tmp1262 bool
 //line parser/parser.gom:2610
@@ -13539,7 +13539,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2610
 								} else {
 //line parser/parser.gom:2610
-									tmp1262 = rt.Equal(tmp1260, token.ARROW)
+									tmp1262 = tmp1260 == token.ARROW
 //line parser/parser.gom:2610
 								}
 //line parser/parser.gom:2610
@@ -13551,7 +13551,7 @@ func parseTypeDirectAnnotated(p *parserState) parsedExpr {
 //line parser/parser.gom:2600
 									tmp1263 := s.Tok
 //line parser/parser.gom:2611
-									tmp1264 := rt.Equal(tmp1263, token.LPAREN)
+									tmp1264 := tmp1263 == token.LPAREN
 //line parser/parser.gom:2611
 									if tmp1264 {
 //line parser/parser.gom:2612
@@ -13739,7 +13739,7 @@ func firstTwoExprsReport(p *parserState, xs list_.List[ast.Expr]) list_.List[ast
 //line parser/parser.gom:2644
 func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
-	tmp1290 := rt.Equal(tok, token.DEFINE)
+	tmp1290 := tok == token.DEFINE
 //line parser/parser.gom:2645
 	var tmp1291 bool
 //line parser/parser.gom:2645
@@ -13749,7 +13749,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2646
-		tmp1291 = rt.Equal(tok, token.ASSIGN)
+		tmp1291 = tok == token.ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13761,7 +13761,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2647
-		tmp1292 = rt.Equal(tok, token.ADD_ASSIGN)
+		tmp1292 = tok == token.ADD_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13773,7 +13773,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2648
-		tmp1293 = rt.Equal(tok, token.SUB_ASSIGN)
+		tmp1293 = tok == token.SUB_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13785,7 +13785,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2649
-		tmp1294 = rt.Equal(tok, token.MUL_ASSIGN)
+		tmp1294 = tok == token.MUL_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13797,7 +13797,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2650
-		tmp1295 = rt.Equal(tok, token.QUO_ASSIGN)
+		tmp1295 = tok == token.QUO_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13809,7 +13809,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2651
-		tmp1296 = rt.Equal(tok, token.REM_ASSIGN)
+		tmp1296 = tok == token.REM_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13821,7 +13821,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2652
-		tmp1297 = rt.Equal(tok, token.AND_ASSIGN)
+		tmp1297 = tok == token.AND_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13833,7 +13833,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2653
-		tmp1298 = rt.Equal(tok, token.OR_ASSIGN)
+		tmp1298 = tok == token.OR_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13845,7 +13845,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2654
-		tmp1299 = rt.Equal(tok, token.XOR_ASSIGN)
+		tmp1299 = tok == token.XOR_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13857,7 +13857,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2655
-		tmp1300 = rt.Equal(tok, token.SHL_ASSIGN)
+		tmp1300 = tok == token.SHL_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13869,7 +13869,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2656
-		tmp1301 = rt.Equal(tok, token.SHR_ASSIGN)
+		tmp1301 = tok == token.SHR_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2645
@@ -13879,7 +13879,7 @@ func isAssignOp(tok token.Token) bool {
 //line parser/parser.gom:2645
 	} else {
 //line parser/parser.gom:2657
-		return rt.Equal(tok, token.AND_NOT_ASSIGN)
+		return tok == token.AND_NOT_ASSIGN
 //line parser/parser.gom:2645
 	}
 //line parser/parser.gom:2644
@@ -14395,7 +14395,7 @@ func classifyRangeLhs(xs exprList1) rangeLhs {
 //line parser/parser.gom:2828
 func rangeAssignOpOpt(tok token.Token) option.Option[rangeAssignOp] {
 //line parser/parser.gom:2828
-	tmp1424 := rt.Equal(tok, token.DEFINE)
+	tmp1424 := tok == token.DEFINE
 //line parser/parser.gom:2828
 	if tmp1424 {
 //line parser/parser.gom:2829
@@ -14405,7 +14405,7 @@ func rangeAssignOpOpt(tok token.Token) option.Option[rangeAssignOp] {
 //line parser/parser.gom:2828
 	} else {
 //line parser/parser.gom:2830
-		tmp1422 := rt.Equal(tok, token.ASSIGN)
+		tmp1422 := tok == token.ASSIGN
 //line parser/parser.gom:2830
 		if tmp1422 {
 //line parser/parser.gom:2830
@@ -14446,7 +14446,7 @@ func parseSimpleNonassign(p *parserState, xs exprList1, mode simpleStmtMode) sim
 //line parser/parser.gom:2835
 	s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2836
-	tmp1435 := rt.Equal(s1.Tok, token.COLON)
+	tmp1435 := s1.Tok == token.COLON
 //line parser/parser.gom:2836
 	if tmp1435 {
 //line parser/parser.gom:2837
@@ -14496,7 +14496,7 @@ func parseSimpleNonassign(p *parserState, xs exprList1, mode simpleStmtMode) sim
 //line parser/parser.gom:2836
 	} else {
 //line parser/parser.gom:2853
-		tmp1432 := rt.Equal(s1.Tok, token.ARROW)
+		tmp1432 := s1.Tok == token.ARROW
 //line parser/parser.gom:2853
 		if tmp1432 {
 //line parser/parser.gom:2854
@@ -14512,7 +14512,7 @@ func parseSimpleNonassign(p *parserState, xs exprList1, mode simpleStmtMode) sim
 //line parser/parser.gom:2853
 		} else {
 //line parser/parser.gom:2858
-			tmp1429 := rt.Equal(s1.Tok, token.INC)
+			tmp1429 := s1.Tok == token.INC
 //line parser/parser.gom:2858
 			var tmp1430 bool
 //line parser/parser.gom:2858
@@ -14522,7 +14522,7 @@ func parseSimpleNonassign(p *parserState, xs exprList1, mode simpleStmtMode) sim
 //line parser/parser.gom:2858
 			} else {
 //line parser/parser.gom:2858
-				tmp1430 = rt.Equal(s1.Tok, token.DEC)
+				tmp1430 = s1.Tok == token.DEC
 //line parser/parser.gom:2858
 			}
 //line parser/parser.gom:2858
@@ -14625,7 +14625,7 @@ func parseRangeOrSimple(p *parserState) rangeOrSimple {
 //line parser/parser.gom:2893
 		case option.Option_Some[rangeAssignOp]:
 //line parser/parser.gom:2893
-			tmp1459 := rt.Equal(sr.Tok, token.RANGE)
+			tmp1459 := sr.Tok == token.RANGE
 //line parser/parser.gom:2893
 			if tmp1459 {
 //line parser/parser.gom:2894
@@ -14686,7 +14686,7 @@ func parseIfHeader(p *parserState) ifHeaderShape {
 //line parser/parser.gom:2931
 	sInitial := rt.RefGet[parserState](p)
 //line parser/parser.gom:2932
-	tmp1483 := rt.Equal(sInitial.Tok, token.LBRACE)
+	tmp1483 := sInitial.Tok == token.LBRACE
 //line parser/parser.gom:2932
 	if tmp1483 {
 //line parser/parser.gom:2933
@@ -14706,13 +14706,13 @@ func parseIfHeader(p *parserState) ifHeaderShape {
 //line parser/parser.gom:2938
 		s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2939
-		tmp1471 := !rt.Equal(s0.Tok, token.SEMICOLON)
+		tmp1471 := s0.Tok != token.SEMICOLON
 //line parser/parser.gom:2939
 		var init0 option.Option[simpleStatement]
 //line parser/parser.gom:2939
 		if tmp1471 {
 //line parser/parser.gom:2940
-			tmp1472 := rt.Equal(s0.Tok, token.VAR)
+			tmp1472 := s0.Tok == token.VAR
 //line parser/parser.gom:2940
 			if tmp1472 {
 //line parser/parser.gom:2941
@@ -14742,13 +14742,13 @@ func parseIfHeader(p *parserState) ifHeaderShape {
 //line parser/parser.gom:2947
 		s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2948
-		tmp1477 := !rt.Equal(s1.Tok, token.LBRACE)
+		tmp1477 := s1.Tok != token.LBRACE
 //line parser/parser.gom:2948
 		var parts ifHeaderParts
 //line parser/parser.gom:2948
 		if tmp1477 {
 //line parser/parser.gom:2949
-			tmp1478 := rt.Equal(s1.Tok, token.SEMICOLON)
+			tmp1478 := s1.Tok == token.SEMICOLON
 //line parser/parser.gom:2949
 			var semicolon option.Option[ifSemicolon]
 //line parser/parser.gom:2949
@@ -14770,7 +14770,7 @@ func parseIfHeader(p *parserState) ifHeaderShape {
 //line parser/parser.gom:2953
 			s2 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2954
-			tmp1480 := !rt.Equal(s2.Tok, token.LBRACE)
+			tmp1480 := s2.Tok != token.LBRACE
 //line parser/parser.gom:2954
 			var cond option.Option[simpleStatement]
 //line parser/parser.gom:2954
@@ -14935,7 +14935,7 @@ func parseIfStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:2996
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:2997
-	tmp1504 := rt.Equal(s0.Tok, token.ELSE)
+	tmp1504 := s0.Tok == token.ELSE
 //line parser/parser.gom:2997
 	var elseStmt option.Option[ast.Stmt]
 //line parser/parser.gom:2997
@@ -14945,7 +14945,7 @@ func parseIfStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:2999
 		s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3000
-		tmp1510 := rt.Equal(s1.Tok, token.IF)
+		tmp1510 := s1.Tok == token.IF
 //line parser/parser.gom:3000
 		if tmp1510 {
 //line parser/parser.gom:3000
@@ -14955,7 +14955,7 @@ func parseIfStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3000
 		} else {
 //line parser/parser.gom:3001
-			tmp1508 := rt.Equal(s1.Tok, token.LBRACE)
+			tmp1508 := s1.Tok == token.LBRACE
 //line parser/parser.gom:3001
 			if tmp1508 {
 //line parser/parser.gom:3002
@@ -15140,7 +15140,7 @@ func parseClassicForTail(p *parserState, first option.Option[simpleStatement]) f
 //line parser/parser.gom:3069
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:3070
-	tmp1544 := rt.Equal(s.Tok, token.SEMICOLON)
+	tmp1544 := s.Tok == token.SEMICOLON
 //line parser/parser.gom:3070
 	if tmp1544 {
 //line parser/parser.gom:3071
@@ -15148,7 +15148,7 @@ func parseClassicForTail(p *parserState, first option.Option[simpleStatement]) f
 //line parser/parser.gom:3072
 		sCond := rt.RefGet[parserState](p)
 //line parser/parser.gom:3073
-		tmp1545 := !rt.Equal(sCond.Tok, token.SEMICOLON)
+		tmp1545 := sCond.Tok != token.SEMICOLON
 //line parser/parser.gom:3073
 		var cond option.Option[simpleStatement]
 //line parser/parser.gom:3073
@@ -15170,7 +15170,7 @@ func parseClassicForTail(p *parserState, first option.Option[simpleStatement]) f
 //line parser/parser.gom:3077
 		sPost := rt.RefGet[parserState](p)
 //line parser/parser.gom:3078
-		tmp1548 := !rt.Equal(sPost.Tok, token.LBRACE)
+		tmp1548 := sPost.Tok != token.LBRACE
 //line parser/parser.gom:3078
 		var post option.Option[simpleStatement]
 //line parser/parser.gom:3078
@@ -15207,7 +15207,7 @@ func parseForHeader(p *parserState) forHeader {
 //line parser/parser.gom:3086
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3087
-	tmp1566 := rt.Equal(s0.Tok, token.LBRACE)
+	tmp1566 := s0.Tok == token.LBRACE
 //line parser/parser.gom:3087
 	if tmp1566 {
 //line parser/parser.gom:3087
@@ -15233,13 +15233,13 @@ func parseForHeader(p *parserState) forHeader {
 //line parser/parser.gom:3090
 		sh0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3091
-		tmp1555 := !rt.Equal(sh0.Tok, token.SEMICOLON)
+		tmp1555 := sh0.Tok != token.SEMICOLON
 //line parser/parser.gom:3091
 		var header forHeader
 //line parser/parser.gom:3091
 		if tmp1555 {
 //line parser/parser.gom:3092
-			tmp1563 := rt.Equal(sh0.Tok, token.RANGE)
+			tmp1563 := sh0.Tok == token.RANGE
 //line parser/parser.gom:3092
 			if tmp1563 {
 //line parser/parser.gom:3093
@@ -15436,7 +15436,7 @@ func parseCaseClause(p *parserState) parsedCaseClause {
 //line parser/parser.gom:3181
 	pos := s0.Pos
 //line parser/parser.gom:3182
-	tmp1609 := rt.Equal(s0.Tok, token.CASE)
+	tmp1609 := s0.Tok == token.CASE
 //line parser/parser.gom:3182
 	if tmp1609 {
 //line parser/parser.gom:3183
@@ -15481,7 +15481,7 @@ func parseCaseClauseListLoop(p *parserState, acc list_.List[parsedCaseClause]) l
 //line parser/parser.gom:3197
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:3198
-		tmp1613 := rt.Equal(s.Tok, token.CASE)
+		tmp1613 := s.Tok == token.CASE
 //line parser/parser.gom:3198
 		var tmp1614 bool
 //line parser/parser.gom:3198
@@ -15491,7 +15491,7 @@ func parseCaseClauseListLoop(p *parserState, acc list_.List[parsedCaseClause]) l
 //line parser/parser.gom:3198
 		} else {
 //line parser/parser.gom:3198
-			tmp1614 = rt.Equal(s.Tok, token.DEFAULT)
+			tmp1614 = s.Tok == token.DEFAULT
 //line parser/parser.gom:3198
 		}
 //line parser/parser.gom:3198
@@ -15570,7 +15570,7 @@ func typeSwitchAssertionExpr(assertion typeSwitchAssertion) ast.Expr {
 //line parser/parser.gom:3240
 func switchAssignOpOpt(tok token.Token) option.Option[switchAssignOp] {
 //line parser/parser.gom:3240
-	tmp1628 := rt.Equal(tok, token.ASSIGN)
+	tmp1628 := tok == token.ASSIGN
 //line parser/parser.gom:3240
 	if tmp1628 {
 //line parser/parser.gom:3241
@@ -15580,7 +15580,7 @@ func switchAssignOpOpt(tok token.Token) option.Option[switchAssignOp] {
 //line parser/parser.gom:3240
 	} else {
 //line parser/parser.gom:3242
-		tmp1626 := rt.Equal(tok, token.DEFINE)
+		tmp1626 := tok == token.DEFINE
 //line parser/parser.gom:3242
 		if tmp1626 {
 //line parser/parser.gom:3242
@@ -15796,7 +15796,7 @@ func parseSwitchNonassign(p *parserState, xs exprList1) switchSimple {
 //line parser/parser.gom:3321
 	s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3323
-	tmp1666 := rt.Equal(s1.Tok, token.COLON)
+	tmp1666 := s1.Tok == token.COLON
 //line parser/parser.gom:3323
 	var tmp1667 bool
 //line parser/parser.gom:3323
@@ -15806,7 +15806,7 @@ func parseSwitchNonassign(p *parserState, xs exprList1) switchSimple {
 //line parser/parser.gom:3323
 	} else {
 //line parser/parser.gom:3323
-		tmp1667 = rt.Equal(s1.Tok, token.ARROW)
+		tmp1667 = s1.Tok == token.ARROW
 //line parser/parser.gom:3323
 	}
 //line parser/parser.gom:3323
@@ -15818,7 +15818,7 @@ func parseSwitchNonassign(p *parserState, xs exprList1) switchSimple {
 //line parser/parser.gom:3323
 	} else {
 //line parser/parser.gom:3323
-		tmp1668 = rt.Equal(s1.Tok, token.INC)
+		tmp1668 = s1.Tok == token.INC
 //line parser/parser.gom:3323
 	}
 //line parser/parser.gom:3323
@@ -15830,7 +15830,7 @@ func parseSwitchNonassign(p *parserState, xs exprList1) switchSimple {
 //line parser/parser.gom:3323
 	} else {
 //line parser/parser.gom:3323
-		plainSuffix = rt.Equal(s1.Tok, token.DEC)
+		plainSuffix = s1.Tok == token.DEC
 //line parser/parser.gom:3323
 	}
 //line parser/parser.gom:3324
@@ -15916,7 +15916,7 @@ func parseSwitchHeader(p *parserState) switchHeader {
 //line parser/parser.gom:3341
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3342
-	tmp1697 := rt.Equal(s0.Tok, token.LBRACE)
+	tmp1697 := s0.Tok == token.LBRACE
 //line parser/parser.gom:3342
 	if tmp1697 {
 //line parser/parser.gom:3342
@@ -15938,7 +15938,7 @@ func parseSwitchHeader(p *parserState) switchHeader {
 //line parser/parser.gom:3345
 		sh0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3346
-		tmp1688 := !rt.Equal(sh0.Tok, token.SEMICOLON)
+		tmp1688 := sh0.Tok != token.SEMICOLON
 //line parser/parser.gom:3346
 		var first option.Option[switchSimple]
 //line parser/parser.gom:3346
@@ -15956,7 +15956,7 @@ func parseSwitchHeader(p *parserState) switchHeader {
 //line parser/parser.gom:3347
 		sh1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3348
-		tmp1691 := rt.Equal(sh1.Tok, token.SEMICOLON)
+		tmp1691 := sh1.Tok == token.SEMICOLON
 //line parser/parser.gom:3348
 		var header switchHeader
 //line parser/parser.gom:3348
@@ -15986,7 +15986,7 @@ func parseSwitchHeader(p *parserState) switchHeader {
 //line parser/parser.gom:3354
 			sh2 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3355
-			tmp1695 := !rt.Equal(sh2.Tok, token.LBRACE)
+			tmp1695 := sh2.Tok != token.LBRACE
 //line parser/parser.gom:3355
 			var guard option.Option[switchSimple]
 //line parser/parser.gom:3355
@@ -16212,7 +16212,7 @@ func classifyCommAssignLhs(p *parserState, xs exprList1) commAssignLhs {
 //line parser/parser.gom:3478
 func commAssignOpOpt(tok token.Token) option.Option[commAssignOp] {
 //line parser/parser.gom:3478
-	tmp1741 := rt.Equal(tok, token.ASSIGN)
+	tmp1741 := tok == token.ASSIGN
 //line parser/parser.gom:3478
 	if tmp1741 {
 //line parser/parser.gom:3479
@@ -16222,7 +16222,7 @@ func commAssignOpOpt(tok token.Token) option.Option[commAssignOp] {
 //line parser/parser.gom:3478
 	} else {
 //line parser/parser.gom:3480
-		tmp1739 := rt.Equal(tok, token.DEFINE)
+		tmp1739 := tok == token.DEFINE
 //line parser/parser.gom:3480
 		if tmp1739 {
 //line parser/parser.gom:3480
@@ -16414,7 +16414,7 @@ func parseCommClause(p *parserState) parsedCommClause {
 //line parser/parser.gom:3535
 	pos := s0.Pos
 //line parser/parser.gom:3536
-	tmp1788 := rt.Equal(s0.Tok, token.CASE)
+	tmp1788 := s0.Tok == token.CASE
 //line parser/parser.gom:3536
 	if tmp1788 {
 //line parser/parser.gom:3537
@@ -16426,7 +16426,7 @@ func parseCommClause(p *parserState) parsedCommClause {
 //line parser/parser.gom:3539
 		s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3540
-		tmp1796 := rt.Equal(s1.Tok, token.ARROW)
+		tmp1796 := s1.Tok == token.ARROW
 //line parser/parser.gom:3540
 		var comm commStatement
 //line parser/parser.gom:3540
@@ -16513,7 +16513,7 @@ func parseCommClauseListLoop(p *parserState, acc list_.List[parsedCommClause]) l
 //line parser/parser.gom:3568
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:3569
-		tmp1801 := rt.Equal(s.Tok, token.CASE)
+		tmp1801 := s.Tok == token.CASE
 //line parser/parser.gom:3569
 		var tmp1802 bool
 //line parser/parser.gom:3569
@@ -16523,7 +16523,7 @@ func parseCommClauseListLoop(p *parserState, acc list_.List[parsedCommClause]) l
 //line parser/parser.gom:3569
 		} else {
 //line parser/parser.gom:3569
-			tmp1802 = rt.Equal(s.Tok, token.DEFAULT)
+			tmp1802 = s.Tok == token.DEFAULT
 //line parser/parser.gom:3569
 		}
 //line parser/parser.gom:3569
@@ -16581,7 +16581,7 @@ func parseSelectStmt(p *parserState) ast.Stmt {
 //line parser/parser.gom:3586
 func callStmtBoundary(keyword token.Token, pos token.Pos, call parsedCall) ast.Stmt {
 //line parser/parser.gom:3586
-	tmp1813 := rt.Equal(keyword, token.GO)
+	tmp1813 := keyword == token.GO
 //line parser/parser.gom:3586
 	if tmp1813 {
 //line parser/parser.gom:3587
@@ -16616,7 +16616,7 @@ func parseCallStmt(p *parserState, keyword token.Token) ast.Stmt {
 //line parser/parser.gom:3594
 	expectSemi(p)
 //line parser/parser.gom:3595
-	tmp1817 := rt.Equal(keyword, token.GO)
+	tmp1817 := keyword == token.GO
 //line parser/parser.gom:3595
 	var callType string
 //line parser/parser.gom:3595
@@ -16630,7 +16630,7 @@ func parseCallStmt(p *parserState, keyword token.Token) ast.Stmt {
 //line parser/parser.gom:3595
 	}
 //line parser/parser.gom:3596
-	tmp1818 := rt.Equal(keyword, token.GO)
+	tmp1818 := keyword == token.GO
 //line parser/parser.gom:3596
 	var keywordLen token.Pos
 //line parser/parser.gom:3596
@@ -16739,7 +16739,7 @@ func parseReturnStmt(p *parserState) ast.Stmt {
 //line parser/parser.gom:3620
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:3621
-	tmp1841 := rt.Equal(s.Tok, token.SEMICOLON)
+	tmp1841 := s.Tok == token.SEMICOLON
 //line parser/parser.gom:3621
 	var tmp1842 bool
 //line parser/parser.gom:3621
@@ -16749,7 +16749,7 @@ func parseReturnStmt(p *parserState) ast.Stmt {
 //line parser/parser.gom:3621
 	} else {
 //line parser/parser.gom:3621
-		tmp1842 = rt.Equal(s.Tok, token.RBRACE)
+		tmp1842 = s.Tok == token.RBRACE
 //line parser/parser.gom:3621
 	}
 //line parser/parser.gom:3621
@@ -16792,7 +16792,7 @@ func parseBranchStmt(p *parserState) ast.Stmt {
 //line parser/parser.gom:3633
 	s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3634
-	tmp1846 := rt.Equal(tok, token.GOTO)
+	tmp1846 := tok == token.GOTO
 //line parser/parser.gom:3634
 	var tmp1849 bool
 //line parser/parser.gom:3634
@@ -16802,7 +16802,7 @@ func parseBranchStmt(p *parserState) ast.Stmt {
 //line parser/parser.gom:3634
 	} else {
 //line parser/parser.gom:3635
-		tmp1847 := rt.Equal(tok, token.CONTINUE)
+		tmp1847 := tok == token.CONTINUE
 //line parser/parser.gom:3635
 		var tmp1848 bool
 //line parser/parser.gom:3635
@@ -16812,13 +16812,13 @@ func parseBranchStmt(p *parserState) ast.Stmt {
 //line parser/parser.gom:3635
 		} else {
 //line parser/parser.gom:3635
-			tmp1848 = rt.Equal(tok, token.BREAK)
+			tmp1848 = tok == token.BREAK
 //line parser/parser.gom:3635
 		}
 //line parser/parser.gom:3635
 		if tmp1848 {
 //line parser/parser.gom:3635
-			tmp1849 = rt.Equal(s1.Tok, token.IDENT)
+			tmp1849 = s1.Tok == token.IDENT
 //line parser/parser.gom:3635
 		} else {
 //line parser/parser.gom:3635
@@ -16880,7 +16880,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 	tmp1853 := s.Tok
 //line parser/parser.gom:3650
-	tmp1854 := rt.Equal(tmp1853, token.CONST)
+	tmp1854 := tmp1853 == token.CONST
 //line parser/parser.gom:3650
 	var tmp1855 bool
 //line parser/parser.gom:3650
@@ -16890,7 +16890,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3650
 	} else {
 //line parser/parser.gom:3650
-		tmp1855 = rt.Equal(tmp1853, token.VAR)
+		tmp1855 = tmp1853 == token.VAR
 //line parser/parser.gom:3650
 	}
 //line parser/parser.gom:3650
@@ -16908,7 +16908,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 		tmp1858 := s.Tok
 //line parser/parser.gom:3654
-		tmp1859 := rt.Equal(tmp1858, token.TYPE)
+		tmp1859 := tmp1858 == token.TYPE
 //line parser/parser.gom:3654
 		if tmp1859 {
 //line parser/parser.gom:3655
@@ -16924,7 +16924,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 			tmp1862 := s.Tok
 //line parser/parser.gom:3658
-			tmp1863 := rt.Equal(tmp1862, token.GO)
+			tmp1863 := tmp1862 == token.GO
 //line parser/parser.gom:3658
 			var tmp1864 bool
 //line parser/parser.gom:3658
@@ -16934,7 +16934,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3658
 			} else {
 //line parser/parser.gom:3658
-				tmp1864 = rt.Equal(tmp1862, token.DEFER)
+				tmp1864 = tmp1862 == token.DEFER
 //line parser/parser.gom:3658
 			}
 //line parser/parser.gom:3658
@@ -16946,7 +16946,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 				tmp1865 := s.Tok
 //line parser/parser.gom:3659
-				tmp1866 := rt.Equal(tmp1865, token.RETURN)
+				tmp1866 := tmp1865 == token.RETURN
 //line parser/parser.gom:3659
 				if tmp1866 {
 //line parser/parser.gom:3659
@@ -16956,7 +16956,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 					tmp1867 := s.Tok
 //line parser/parser.gom:3660
-					tmp1868 := rt.Equal(tmp1867, token.BREAK)
+					tmp1868 := tmp1867 == token.BREAK
 //line parser/parser.gom:3660
 					var tmp1869 bool
 //line parser/parser.gom:3660
@@ -16966,7 +16966,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3660
 					} else {
 //line parser/parser.gom:3660
-						tmp1869 = rt.Equal(tmp1867, token.CONTINUE)
+						tmp1869 = tmp1867 == token.CONTINUE
 //line parser/parser.gom:3660
 					}
 //line parser/parser.gom:3660
@@ -16978,7 +16978,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3660
 					} else {
 //line parser/parser.gom:3660
-						tmp1870 = rt.Equal(tmp1867, token.GOTO)
+						tmp1870 = tmp1867 == token.GOTO
 //line parser/parser.gom:3660
 					}
 //line parser/parser.gom:3660
@@ -16990,7 +16990,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3660
 					} else {
 //line parser/parser.gom:3660
-						tmp1871 = rt.Equal(tmp1867, token.FALLTHROUGH)
+						tmp1871 = tmp1867 == token.FALLTHROUGH
 //line parser/parser.gom:3660
 					}
 //line parser/parser.gom:3660
@@ -17002,7 +17002,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 						tmp1872 := s.Tok
 //line parser/parser.gom:3662
-						tmp1873 := rt.Equal(tmp1872, token.LBRACE)
+						tmp1873 := tmp1872 == token.LBRACE
 //line parser/parser.gom:3662
 						if tmp1873 {
 //line parser/parser.gom:3663
@@ -17016,7 +17016,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 							tmp1874 := s.Tok
 //line parser/parser.gom:3667
-							tmp1875 := rt.Equal(tmp1874, token.IF)
+							tmp1875 := tmp1874 == token.IF
 //line parser/parser.gom:3667
 							if tmp1875 {
 //line parser/parser.gom:3667
@@ -17026,7 +17026,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 								tmp1876 := s.Tok
 //line parser/parser.gom:3668
-								tmp1877 := rt.Equal(tmp1876, token.SWITCH)
+								tmp1877 := tmp1876 == token.SWITCH
 //line parser/parser.gom:3668
 								if tmp1877 {
 //line parser/parser.gom:3668
@@ -17036,7 +17036,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 									tmp1878 := s.Tok
 //line parser/parser.gom:3669
-									tmp1879 := rt.Equal(tmp1878, token.SELECT)
+									tmp1879 := tmp1878 == token.SELECT
 //line parser/parser.gom:3669
 									if tmp1879 {
 //line parser/parser.gom:3669
@@ -17046,7 +17046,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 										tmp1880 := s.Tok
 //line parser/parser.gom:3670
-										tmp1881 := rt.Equal(tmp1880, token.FOR)
+										tmp1881 := tmp1880 == token.FOR
 //line parser/parser.gom:3670
 										if tmp1881 {
 //line parser/parser.gom:3670
@@ -17056,7 +17056,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3649
 											tmp1882 := s.Tok
 //line parser/parser.gom:3671
-											tmp1883 := rt.Equal(tmp1882, token.SEMICOLON)
+											tmp1883 := tmp1882 == token.SEMICOLON
 //line parser/parser.gom:3671
 											if tmp1883 {
 //line parser/parser.gom:3672
@@ -17128,7 +17128,7 @@ func parseStmtBody(p *parserState) ast.Stmt {
 //line parser/parser.gom:3678
 												} else {
 //line parser/parser.gom:3686
-													tmp1888 := rt.Equal(s.Tok, token.RBRACE)
+													tmp1888 := s.Tok == token.RBRACE
 //line parser/parser.gom:3686
 													if tmp1888 {
 //line parser/parser.gom:3687
@@ -17197,7 +17197,7 @@ func parseStmtListLoop(p *parserState, acc list_.List[ast.Stmt]) list_.List[ast.
 //line parser/parser.gom:3701
 		} else {
 //line parser/parser.gom:3702
-			tmp1897 = rt.Equal(s.Tok, token.CASE)
+			tmp1897 = s.Tok == token.CASE
 //line parser/parser.gom:3701
 		}
 //line parser/parser.gom:3701
@@ -17209,7 +17209,7 @@ func parseStmtListLoop(p *parserState, acc list_.List[ast.Stmt]) list_.List[ast.
 //line parser/parser.gom:3701
 		} else {
 //line parser/parser.gom:3703
-			tmp1898 = rt.Equal(s.Tok, token.DEFAULT)
+			tmp1898 = s.Tok == token.DEFAULT
 //line parser/parser.gom:3701
 		}
 //line parser/parser.gom:3701
@@ -17221,7 +17221,7 @@ func parseStmtListLoop(p *parserState, acc list_.List[ast.Stmt]) list_.List[ast.
 //line parser/parser.gom:3701
 		} else {
 //line parser/parser.gom:3704
-			tmp1899 = rt.Equal(s.Tok, token.RBRACE)
+			tmp1899 = s.Tok == token.RBRACE
 //line parser/parser.gom:3701
 		}
 //line parser/parser.gom:3701
@@ -17233,7 +17233,7 @@ func parseStmtListLoop(p *parserState, acc list_.List[ast.Stmt]) list_.List[ast.
 //line parser/parser.gom:3701
 		} else {
 //line parser/parser.gom:3705
-			tmp1900 = rt.Equal(s.Tok, token.EOF)
+			tmp1900 = s.Tok == token.EOF
 //line parser/parser.gom:3701
 		}
 //line parser/parser.gom:3701
@@ -17348,7 +17348,7 @@ func parseValueInitializerOpt(p *parserState, typ option.Option[ast.Expr]) value
 //line parser/parser.gom:3741
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:3742
-	tmp1910 := rt.Equal(s.Tok, token.ASSIGN)
+	tmp1910 := s.Tok == token.ASSIGN
 //line parser/parser.gom:3742
 	if tmp1910 {
 //line parser/parser.gom:3743
@@ -17375,17 +17375,17 @@ func parseValueTail(p *parserState, keyword token.Token) valueSpecTail {
 //line parser/parser.gom:3749
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3750
-	tmp1916 := rt.Equal(keyword, token.CONST)
+	tmp1916 := keyword == token.CONST
 //line parser/parser.gom:3750
 	if tmp1916 {
 //line parser/parser.gom:3751
-		tmp1918 := !rt.Equal(s0.Tok, token.EOF)
+		tmp1918 := s0.Tok != token.EOF
 //line parser/parser.gom:3751
 		var tmp1919 bool
 //line parser/parser.gom:3751
 		if tmp1918 {
 //line parser/parser.gom:3751
-			tmp1919 = !rt.Equal(s0.Tok, token.SEMICOLON)
+			tmp1919 = s0.Tok != token.SEMICOLON
 //line parser/parser.gom:3751
 		} else {
 //line parser/parser.gom:3751
@@ -17397,7 +17397,7 @@ func parseValueTail(p *parserState, keyword token.Token) valueSpecTail {
 //line parser/parser.gom:3751
 		if tmp1919 {
 //line parser/parser.gom:3751
-			tmp1920 = !rt.Equal(s0.Tok, token.RPAREN)
+			tmp1920 = s0.Tok != token.RPAREN
 //line parser/parser.gom:3751
 		} else {
 //line parser/parser.gom:3751
@@ -17421,7 +17421,7 @@ func parseValueTail(p *parserState, keyword token.Token) valueSpecTail {
 //line parser/parser.gom:3750
 	} else {
 //line parser/parser.gom:3756
-		tmp1914 := !rt.Equal(s0.Tok, token.ASSIGN)
+		tmp1914 := s0.Tok != token.ASSIGN
 //line parser/parser.gom:3756
 		var typ1 option.Option[ast.Expr]
 //line parser/parser.gom:3756
@@ -17504,7 +17504,7 @@ func parseImportSpecListLoop(p *parserState, acc list_.List[ast.Spec]) list_.Lis
 //line parser/parser.gom:3780
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:3781
-		tmp1936 := rt.Equal(s.Tok, token.RPAREN)
+		tmp1936 := s.Tok == token.RPAREN
 //line parser/parser.gom:3781
 		var tmp1937 bool
 //line parser/parser.gom:3781
@@ -17514,7 +17514,7 @@ func parseImportSpecListLoop(p *parserState, acc list_.List[ast.Spec]) list_.Lis
 //line parser/parser.gom:3781
 		} else {
 //line parser/parser.gom:3781
-			tmp1937 = rt.Equal(s.Tok, token.EOF)
+			tmp1937 = s.Tok == token.EOF
 //line parser/parser.gom:3781
 		}
 //line parser/parser.gom:3781
@@ -17592,7 +17592,7 @@ func parseGenImport(p *parserState) ast.Decl {
 //line parser/parser.gom:3821
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3822
-	tmp1949 := rt.Equal(s0.Tok, token.LPAREN)
+	tmp1949 := s0.Tok == token.LPAREN
 //line parser/parser.gom:3822
 	var shape genDeclShape
 //line parser/parser.gom:3822
@@ -17637,7 +17637,7 @@ func parseValueSpecListLoop(p *parserState, keyword token.Token, acc list_.List[
 //line parser/parser.gom:3834
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:3835
-		tmp1956 := rt.Equal(s.Tok, token.RPAREN)
+		tmp1956 := s.Tok == token.RPAREN
 //line parser/parser.gom:3835
 		var tmp1957 bool
 //line parser/parser.gom:3835
@@ -17647,7 +17647,7 @@ func parseValueSpecListLoop(p *parserState, keyword token.Token, acc list_.List[
 //line parser/parser.gom:3835
 		} else {
 //line parser/parser.gom:3835
-			tmp1957 = rt.Equal(s.Tok, token.EOF)
+			tmp1957 = s.Tok == token.EOF
 //line parser/parser.gom:3835
 		}
 //line parser/parser.gom:3835
@@ -17684,7 +17684,7 @@ func parseGenValue(p *parserState, keyword token.Token) ast.Decl {
 //line parser/parser.gom:3846
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3847
-	tmp1961 := rt.Equal(s0.Tok, token.LPAREN)
+	tmp1961 := s0.Tok == token.LPAREN
 //line parser/parser.gom:3847
 	var shape genDeclShape
 //line parser/parser.gom:3847
@@ -17742,7 +17742,7 @@ func parseArrayLenAfterIdent(p *parserState, ident *ast.Ident) parsedExpr {
 //line parser/parser.gom:3866
 func typeParamSuffixStart(tok token.Token) bool {
 //line parser/parser.gom:3867
-	tmp1966 := rt.Equal(tok, token.COMMA)
+	tmp1966 := tok == token.COMMA
 //line parser/parser.gom:3867
 	var tmp1967 bool
 //line parser/parser.gom:3867
@@ -17752,7 +17752,7 @@ func typeParamSuffixStart(tok token.Token) bool {
 //line parser/parser.gom:3867
 	} else {
 //line parser/parser.gom:3867
-		tmp1967 = rt.Equal(tok, token.TILDE)
+		tmp1967 = tok == token.TILDE
 //line parser/parser.gom:3867
 	}
 //line parser/parser.gom:3867
@@ -17785,7 +17785,7 @@ func extractTypeNameShape(shape typeParamShape, force bool) option.Option[typeNa
 //line parser/parser.gom:3873
 		tmp1973 := v104.V0
 //line parser/parser.gom:3873
-		tmp1987 := rt.Equal(tmp1973.Op, token.MUL)
+		tmp1987 := tmp1973.Op == token.MUL
 //line parser/parser.gom:3873
 		if tmp1987 {
 //line parser/parser.gom:3874
@@ -17851,7 +17851,7 @@ func extractTypeNameShape(shape typeParamShape, force bool) option.Option[typeNa
 //line parser/parser.gom:3873
 		} else {
 //line parser/parser.gom:3884
-			tmp1974 := rt.Equal(tmp1973.Op, token.OR)
+			tmp1974 := tmp1973.Op == token.OR
 //line parser/parser.gom:3884
 			if tmp1974 {
 //line parser/parser.gom:3886
@@ -18079,7 +18079,7 @@ func parseTypeSpecBody(p *parserState, name *ast.Ident) typeSpecParts {
 //line parser/parser.gom:3952
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3953
-	tmp2021 := rt.Equal(s0.Tok, token.LBRACK)
+	tmp2021 := s0.Tok == token.LBRACK
 //line parser/parser.gom:3953
 	if tmp2021 {
 //line parser/parser.gom:3954
@@ -18089,7 +18089,7 @@ func parseTypeSpecBody(p *parserState, name *ast.Ident) typeSpecParts {
 //line parser/parser.gom:3956
 		s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3957
-		tmp2025 := rt.Equal(s1.Tok, token.IDENT)
+		tmp2025 := s1.Tok == token.IDENT
 //line parser/parser.gom:3957
 		if tmp2025 {
 //line parser/parser.gom:3958
@@ -18097,7 +18097,7 @@ func parseTypeSpecBody(p *parserState, name *ast.Ident) typeSpecParts {
 //line parser/parser.gom:3959
 			s2 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3960
-			tmp2026 := rt.Equal(s2.Tok, token.LBRACK)
+			tmp2026 := s2.Tok == token.LBRACK
 //line parser/parser.gom:3960
 			var x parsedExpr
 //line parser/parser.gom:3960
@@ -18113,7 +18113,7 @@ func parseTypeSpecBody(p *parserState, name *ast.Ident) typeSpecParts {
 //line parser/parser.gom:3963
 			s3 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3964
-			tmp2027 := rt.Equal(s3.Tok, token.COMMA)
+			tmp2027 := s3.Tok == token.COMMA
 //line parser/parser.gom:3964
 			tmp2028 := extractName(x, tmp2027)
 //line parser/parser.gom:3964
@@ -18131,7 +18131,7 @@ func parseTypeSpecBody(p *parserState, name *ast.Ident) typeSpecParts {
 //line parser/parser.gom:3965
 			case typeNameExtraction_ExtractedNameOnly:
 //line parser/parser.gom:3966
-				tmp2036 := !rt.Equal(s3.Tok, token.RBRACK)
+				tmp2036 := s3.Tok != token.RBRACK
 //line parser/parser.gom:3966
 				if tmp2036 {
 //line parser/parser.gom:3967
@@ -18179,7 +18179,7 @@ func parseTypeSpecBody(p *parserState, name *ast.Ident) typeSpecParts {
 //line parser/parser.gom:3983
 				s4 := rt.RefGet[parserState](p)
 //line parser/parser.gom:3984
-				tmp2046 := rt.Equal(s4.Tok, token.ASSIGN)
+				tmp2046 := s4.Tok == token.ASSIGN
 //line parser/parser.gom:3984
 				var assign option.Option[token.Pos]
 //line parser/parser.gom:3984
@@ -18235,7 +18235,7 @@ func parseTypeSpecBody(p *parserState, name *ast.Ident) typeSpecParts {
 //line parser/parser.gom:3953
 	} else {
 //line parser/parser.gom:4004
-		tmp2018 := rt.Equal(s0.Tok, token.ASSIGN)
+		tmp2018 := s0.Tok == token.ASSIGN
 //line parser/parser.gom:4004
 		var assign1 option.Option[token.Pos]
 //line parser/parser.gom:4004
@@ -18323,7 +18323,7 @@ func parseTypeSpecListLoop(p *parserState, acc list_.List[ast.Spec]) list_.List[
 //line parser/parser.gom:4032
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:4033
-		tmp2062 := rt.Equal(s.Tok, token.RPAREN)
+		tmp2062 := s.Tok == token.RPAREN
 //line parser/parser.gom:4033
 		var tmp2063 bool
 //line parser/parser.gom:4033
@@ -18333,7 +18333,7 @@ func parseTypeSpecListLoop(p *parserState, acc list_.List[ast.Spec]) list_.List[
 //line parser/parser.gom:4033
 		} else {
 //line parser/parser.gom:4033
-			tmp2063 = rt.Equal(s.Tok, token.EOF)
+			tmp2063 = s.Tok == token.EOF
 //line parser/parser.gom:4033
 		}
 //line parser/parser.gom:4033
@@ -18370,7 +18370,7 @@ func parseGenType(p *parserState) ast.Decl {
 //line parser/parser.gom:4041
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:4042
-	tmp2067 := rt.Equal(s0.Tok, token.LPAREN)
+	tmp2067 := s0.Tok == token.LPAREN
 //line parser/parser.gom:4042
 	var shape genDeclShape
 //line parser/parser.gom:4042
@@ -18488,7 +18488,7 @@ func parseFuncDecl(p *parserState) parsedFuncDecl {
 //line parser/parser.gom:4099
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:4100
-	tmp2081 := rt.Equal(s0.Tok, token.LPAREN)
+	tmp2081 := s0.Tok == token.LPAREN
 //line parser/parser.gom:4100
 	var recv option.Option[*ast.FieldList]
 //line parser/parser.gom:4100
@@ -18512,7 +18512,7 @@ func parseFuncDecl(p *parserState) parsedFuncDecl {
 //line parser/parser.gom:4104
 	sTp := rt.RefGet[parserState](p)
 //line parser/parser.gom:4105
-	tmp2085 := rt.Equal(sTp.Tok, token.LBRACK)
+	tmp2085 := sTp.Tok == token.LBRACK
 //line parser/parser.gom:4105
 	var typeParams option.Option[*ast.FieldList]
 //line parser/parser.gom:4105
@@ -18540,7 +18540,7 @@ func parseFuncDecl(p *parserState) parsedFuncDecl {
 //line parser/parser.gom:4108
 	s1 := rt.RefGet[parserState](p)
 //line parser/parser.gom:4109
-	tmp2092 := rt.Equal(s1.Tok, token.LBRACE)
+	tmp2092 := s1.Tok == token.LBRACE
 //line parser/parser.gom:4109
 	var body option.Option[*ast.BlockStmt]
 //line parser/parser.gom:4109
@@ -18554,7 +18554,7 @@ func parseFuncDecl(p *parserState) parsedFuncDecl {
 //line parser/parser.gom:4109
 	} else {
 //line parser/parser.gom:4114
-		tmp2090 := rt.Equal(s1.Tok, token.SEMICOLON)
+		tmp2090 := s1.Tok == token.SEMICOLON
 //line parser/parser.gom:4114
 		if tmp2090 {
 //line parser/parser.gom:4115
@@ -18562,7 +18562,7 @@ func parseFuncDecl(p *parserState) parsedFuncDecl {
 //line parser/parser.gom:4116
 			s2 := rt.RefGet[parserState](p)
 //line parser/parser.gom:4117
-			tmp2091 := rt.Equal(s2.Tok, token.LBRACE)
+			tmp2091 := s2.Tok == token.LBRACE
 //line parser/parser.gom:4117
 			if tmp2091 {
 //line parser/parser.gom:4118
@@ -18599,7 +18599,7 @@ func parseDecl(p *parserState) ast.Decl {
 //line parser/parser.gom:4138
 	s := rt.RefGet[parserState](p)
 //line parser/parser.gom:4139
-	tmp2100 := rt.Equal(s.Tok, token.IMPORT)
+	tmp2100 := s.Tok == token.IMPORT
 //line parser/parser.gom:4139
 	if tmp2100 {
 //line parser/parser.gom:4139
@@ -18607,7 +18607,7 @@ func parseDecl(p *parserState) ast.Decl {
 //line parser/parser.gom:4139
 	} else {
 //line parser/parser.gom:4140
-		tmp2098 := rt.Equal(s.Tok, token.CONST)
+		tmp2098 := s.Tok == token.CONST
 //line parser/parser.gom:4140
 		var tmp2099 bool
 //line parser/parser.gom:4140
@@ -18617,7 +18617,7 @@ func parseDecl(p *parserState) ast.Decl {
 //line parser/parser.gom:4140
 		} else {
 //line parser/parser.gom:4140
-			tmp2099 = rt.Equal(s.Tok, token.VAR)
+			tmp2099 = s.Tok == token.VAR
 //line parser/parser.gom:4140
 		}
 //line parser/parser.gom:4140
@@ -18627,7 +18627,7 @@ func parseDecl(p *parserState) ast.Decl {
 //line parser/parser.gom:4140
 		} else {
 //line parser/parser.gom:4141
-			tmp2097 := rt.Equal(s.Tok, token.TYPE)
+			tmp2097 := s.Tok == token.TYPE
 //line parser/parser.gom:4141
 			if tmp2097 {
 //line parser/parser.gom:4141
@@ -18635,7 +18635,7 @@ func parseDecl(p *parserState) ast.Decl {
 //line parser/parser.gom:4141
 			} else {
 //line parser/parser.gom:4142
-				tmp2095 := rt.Equal(s.Tok, token.FUNC)
+				tmp2095 := s.Tok == token.FUNC
 //line parser/parser.gom:4142
 				if tmp2095 {
 //line parser/parser.gom:4142
@@ -18674,7 +18674,7 @@ func parseImportsLoop(p *parserState, acc list_.List[ast.Decl]) list_.List[ast.D
 //line parser/parser.gom:4154
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:4155
-		tmp2101 := rt.Equal(s.Tok, token.IMPORT)
+		tmp2101 := s.Tok == token.IMPORT
 //line parser/parser.gom:4155
 		if tmp2101 {
 //line parser/parser.gom:4155
@@ -18703,7 +18703,7 @@ func parseBodyDeclsLoop(p *parserState, prev token.Token, acc list_.List[ast.Dec
 //line parser/parser.gom:4161
 		s := rt.RefGet[parserState](p)
 //line parser/parser.gom:4162
-		tmp2108 := rt.Equal(s.Tok, token.EOF)
+		tmp2108 := s.Tok == token.EOF
 //line parser/parser.gom:4162
 		if tmp2108 {
 //line parser/parser.gom:4162
@@ -18711,13 +18711,13 @@ func parseBodyDeclsLoop(p *parserState, prev token.Token, acc list_.List[ast.Dec
 //line parser/parser.gom:4162
 		} else {
 //line parser/parser.gom:4163
-			tmp2104 := rt.Equal(s.Tok, token.IMPORT)
+			tmp2104 := s.Tok == token.IMPORT
 //line parser/parser.gom:4163
 			var tmp2105 bool
 //line parser/parser.gom:4163
 			if tmp2104 {
 //line parser/parser.gom:4163
-				tmp2105 = !rt.Equal(prev, token.IMPORT)
+				tmp2105 = prev != token.IMPORT
 //line parser/parser.gom:4163
 			} else {
 //line parser/parser.gom:4163
@@ -18846,7 +18846,7 @@ func ParseExpr(file *token.File, src string, mode int64) ParseExprResult {
 //line parser/parser.gom:4184
 	s0 := rt.RefGet[parserState](p)
 //line parser/parser.gom:4185
-	tmp2134 := rt.Equal(s0.Tok, token.SEMICOLON)
+	tmp2134 := s0.Tok == token.SEMICOLON
 //line parser/parser.gom:4185
 	var tmp2135 bool
 //line parser/parser.gom:4185
@@ -19088,35 +19088,4 @@ func ParseFile(file *token.File, src string, mode int64) ParseResult {
 //line parser/parser.gom:4210
 	}
 //line parser/parser.gom:4207
-}
-
-//line parser/parser.gom:2082
-func gomEq10266b7df(a, b option.Option[token.Pos]) bool {
-//line parser/parser.gom:2082
-	if a == nil || b == nil {
-//line parser/parser.gom:2082
-		return a == nil && b == nil
-//line parser/parser.gom:2082
-	}
-//line parser/parser.gom:2082
-	switch av := a.(type) {
-//line parser/parser.gom:2082
-	case option.Option_Some[token.Pos]:
-//line parser/parser.gom:2082
-		bv, ok := b.(option.Option_Some[token.Pos])
-//line parser/parser.gom:2082
-		return ok && rt.Equal(av.V0, bv.V0)
-//line parser/parser.gom:2082
-	case option.Option_None[token.Pos]:
-//line parser/parser.gom:2082
-		_, ok := b.(option.Option_None[token.Pos])
-//line parser/parser.gom:2082
-		return ok
-//line parser/parser.gom:2082
-	default:
-//line parser/parser.gom:2082
-		return false
-//line parser/parser.gom:2082
-	}
-//line parser/parser.gom:2082
 }
