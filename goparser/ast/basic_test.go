@@ -70,13 +70,13 @@ func TestIdentAndBinaryExprPositions(t *testing.T) {
 //line ast/basic_test.gom:17
 	tmp15 := testPos(10)
 //line ast/basic_test.gom:17
-	testutil.AssertEq(t, rt.Equal(tmp14, tmp15), strconv.FormatInt(int64(tmp14), 10), strconv.FormatInt(int64(tmp15), 10), tmp14, tmp15)
+	testutil.AssertEq(t, tmp14 == tmp15, strconv.FormatInt(int64(tmp14), 10), strconv.FormatInt(int64(tmp15), 10), tmp14, tmp15)
 //line ast/basic_test.gom:18
 	tmp16 := identEnd(x, struct{}{})
 //line ast/basic_test.gom:18
 	tmp17 := testPos(13)
 //line ast/basic_test.gom:18
-	testutil.AssertEq(t, rt.Equal(tmp16, tmp17), strconv.FormatInt(int64(tmp16), 10), strconv.FormatInt(int64(tmp17), 10), tmp16, tmp17)
+	testutil.AssertEq(t, tmp16 == tmp17, strconv.FormatInt(int64(tmp16), 10), strconv.FormatInt(int64(tmp17), 10), tmp16, tmp17)
 //line ast/basic_test.gom:19
 	tmp18 := testPos(16)
 //line ast/basic_test.gom:19
@@ -100,13 +100,13 @@ func TestIdentAndBinaryExprPositions(t *testing.T) {
 //line ast/basic_test.gom:21
 	tmp26 := testPos(10)
 //line ast/basic_test.gom:21
-	testutil.AssertEq(t, rt.Equal(tmp25, tmp26), strconv.FormatInt(int64(tmp25), 10), strconv.FormatInt(int64(tmp26), 10), tmp25, tmp26)
+	testutil.AssertEq(t, tmp25 == tmp26, strconv.FormatInt(int64(tmp25), 10), strconv.FormatInt(int64(tmp26), 10), tmp25, tmp26)
 //line ast/basic_test.gom:22
 	tmp27 := binaryExprEnd(bin, struct{}{})
 //line ast/basic_test.gom:22
 	tmp28 := testPos(17)
 //line ast/basic_test.gom:22
-	testutil.AssertEq(t, rt.Equal(tmp27, tmp28), strconv.FormatInt(int64(tmp27), 10), strconv.FormatInt(int64(tmp28), 10), tmp27, tmp28)
+	testutil.AssertEq(t, tmp27 == tmp28, strconv.FormatInt(int64(tmp27), 10), strconv.FormatInt(int64(tmp28), 10), tmp27, tmp28)
 //line ast/basic_test.gom:15
 }
 
@@ -706,7 +706,7 @@ func TestScopeInsertLookupAndObjectPosition(t *testing.T) {
 //line ast/basic_test.gom:140
 	tmp147 := objectPos(found, struct{}{})
 //line ast/basic_test.gom:140
-	testutil.AssertEq(t, rt.Equal(tmp147, token.NoPos), strconv.FormatInt(int64(tmp147), 10), strconv.FormatInt(int64(token.NoPos), 10), tmp147, token.NoPos)
+	testutil.AssertEq(t, tmp147 == token.NoPos, strconv.FormatInt(int64(tmp147), 10), strconv.FormatInt(int64(token.NoPos), 10), tmp147, token.NoPos)
 //line ast/basic_test.gom:124
 }
 
@@ -749,7 +749,7 @@ func TestUnparenRemovesNestedParens(t *testing.T) {
 //line ast/basic_test.gom:148
 	tmp161 := testPos(8)
 //line ast/basic_test.gom:148
-	testutil.AssertEq(t, rt.Equal(tmp160, tmp161), strconv.FormatInt(int64(tmp160), 10), strconv.FormatInt(int64(tmp161), 10), tmp160, tmp161)
+	testutil.AssertEq(t, tmp160 == tmp161, strconv.FormatInt(int64(tmp160), 10), strconv.FormatInt(int64(tmp161), 10), tmp160, tmp161)
 //line ast/basic_test.gom:143
 }
 
@@ -884,7 +884,7 @@ func gomEq26cd81148(a, b list.List[token.Pos]) bool {
 //line ast/basic_test.gom:121
 	for i := range a {
 //line ast/basic_test.gom:121
-		if !(rt.Equal(a[i], b[i])) {
+		if !(a[i] == b[i]) {
 //line ast/basic_test.gom:121
 			return false
 //line ast/basic_test.gom:121
