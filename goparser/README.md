@@ -40,9 +40,10 @@ go run ./cmd/goparser-inspect -gom ../.tmp-latest-gom/gom -root . defs parser/pa
 ```
 
 `refs` はsemantically verifyできたoccurrenceとdefinitionを1行ずつ出し、`defs` はdefinitionをdedupeして出す。
-`-format json` でmachine-readable output、`-max 0` でoccurrence数の上限を外せる。occurrence探索はlexicalなので、
-string中の同名文字列は候補に混ざり得るが、実際のdefinition解決は `gom inspect` 側に委ねる。comment中は候補から外す。
-宣言名そのものの位置は現行 `gom inspect` では `found:false` になるため、出力はreference occurrence中心である。
+`-format json` でmachine-readable output、`-max 0` でoccurrence数の上限を外せる。同じpackage unitのpositionsは
+repeated `--loc` の1回のbatch inspectionへまとめるため、大きなfileでoccurrence数比例のcompiler process起動を避ける。
+occurrence探索はlexicalなので、string中の同名文字列は候補に混ざり得るが、実際のdefinition解決は `gom inspect` 側に委ねる。comment中は候補から外す。
+宣言名そのものもtype/constructorについては `gom inspect` のdeclaration hitとして解決される。
 
 ## Upstream corpus coverage audit
 

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -37,6 +38,22 @@ fn use (p: ParserState) -> Unit = {
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("occurrences = %#v, want %#v", got, want)
+	}
+}
+
+func TestScanOccurrencesCountsColumnsAsUnicodeCodePoints(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "sample.gom")
+	source := "package main\nlet あ = ParserState\n"
+	if err := os.WriteFile(path, []byte(source), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got, err := scanOccurrences(path, "ParserState")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || got[0].Line != 2 || got[0].Col != 9 {
+		t.Fatalf("occurrences = %#v, want line 2 col 9", got)
 	}
 }
 
@@ -92,5 +109,58 @@ func TestDefinitionResultsDedupesAndCountsHits(t *testing.T) {
 	}
 	if got[0].Hits != 2 || got[0].Name != "ParserState" || got[0].Kind != "type" {
 		t.Fatalf("definition = %#v", got[0])
+	}
+}
+
+func TestInspectAllBatchesByPackageUnitAndPreservesOrder(t *testing.T) {
+	dir := t.TempDir()
+	log := filepath.Join(dir, "invocations")
+	fake := filepath.Join(dir, "fake-gom")
+	script := `#!/usr/bin/env python3
+import json
+import os
+import sys
+
+with open(os.environ["INSPECT_FAKE_LOG"], "a") as log:
+    log.write("batch\n")
+locs = []
+for i, arg in enumerate(sys.argv):
+    if arg == "--loc" and i + 1 < len(sys.argv):
+        locs.append(sys.argv[i + 1])
+for loc in locs:
+    file = loc.rsplit(":", 2)[0]
+    print(json.dumps({
+        "command": "peek-def",
+        "found": True,
+        "compile_ok": True,
+        "type": file,
+        "span": {"file": file, "start": {"line": 1, "col": 1}, "end": {"line": 1, "col": 2}},
+        "symbol": {"name": "X", "kind": "func", "definition": {"file": file, "start": {"line": 1, "col": 1}, "end": {"line": 1, "col": 2}}},
+    }))
+`
+	if err := os.WriteFile(fake, []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("INSPECT_FAKE_LOG", log)
+	occurrences := []occurrence{
+		{File: "a/one.gom", Line: 1, Col: 1},
+		{File: "b/two.gom", Line: 2, Col: 1},
+		{File: "a/helper.gom", Line: 3, Col: 1},
+	}
+	got := inspectAll(context.Background(), fake, dir, occurrences, 2)
+	if len(got) != len(occurrences) {
+		t.Fatalf("results len = %d", len(got))
+	}
+	for i, res := range got {
+		if res.Err != "" || res.Inspect.Type != occurrences[i].File {
+			t.Fatalf("result %d = %#v, want type %q", i, res, occurrences[i].File)
+		}
+	}
+	data, err := os.ReadFile(log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(data) != "batch\nbatch\n" {
+		t.Fatalf("batch invocations = %q", data)
 	}
 }

@@ -2074,7 +2074,7 @@ func importSpecEnd(x *ImportSpec, _ struct{}) token.Pos {
 //line ast/positions.gom:425
 	v := rt.PtrGet[ImportSpec](x)
 //line ast/positions.gom:426
-	tmp133 := !rt.Equal(v.EndPos, token.Pos(0))
+	tmp133 := v.EndPos != token.Pos(0)
 //line ast/positions.gom:426
 	if tmp133 {
 //line ast/positions.gom:426
