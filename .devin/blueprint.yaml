@@ -1,0 +1,25 @@
+# https://docs.devin.ai/onboard-devin/environment-yaml
+# Commands run from the repo root.
+# One-time toolchain setup.
+initialize: |
+  # Go 1.27 toolchain (goparser/go.mod requires 1.27)
+  curl -sL https://go.dev/dl/go1.27.1.linux-amd64.tar.gz -o /tmp/go.tar.gz
+  sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf /tmp/go.tar.gz
+  sudo ln -sf /usr/local/go/bin/go /usr/local/bin/go
+  sudo ln -sf /usr/local/go/bin/gofmt /usr/local/bin/gofmt
+# Install project dependencies (runs during builds, surfaced to agent at session start).
+maintenance: |
+  # Refresh the latest-Gom toolchain and goparser module dependencies.
+  . scripts/lib-latest-gom.sh && prepare_latest_gom "$PWD" 0
+  (cd goparser && go mod download)
+# Reference info for agent
+knowledge:
+  - name: test
+    contents: |
+      sh scripts/check-goparser.sh
+  - name: sync-check
+    contents: |
+      sh scripts/check-goparser-sync.sh
+  - name: local-check
+    contents: |
+      cd goparser && ../.tmp-latest-gom/gom check -format text parser && ../.tmp-latest-gom/gom test ast scanner parser
