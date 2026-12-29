@@ -1,0 +1,98 @@
+package main
+
+import go "github.com/egoist/mygo"
+import go s "github.com/egoist/mygo/style"
+import go "github.com/egoist/mygo/ui"
+import go "github.com/podhmo/gom-usecases/mygo/bridge"
+import go "log"
+import go "strings"
+
+type TodoApp = {
+  input: Ptr bridge.StringSignal,
+  items: Ptr bridge.ItemListSignal,
+  next_id: Ref Int,
+}
+
+fn new_app () -> TodoApp = {
+  input = bridge.NewStringSignal "",
+  items = bridge.NewItemListSignal (),
+  next_id = Ref.new 0,
+}
+
+fn trimmed_input (app: TodoApp) -> String = strings.TrimSpace (app.input.Peek ())
+
+// bridge.ItemListSignal.Set is a replacing setter and never mutates the
+// copied slice in place, so the generic W0501 copy warning is intentional here.
+//gom:allow W0501
+fn add_item (app: TodoApp) -> Unit = {
+  let title = trimmed_input app
+  if title == "" { () } else {
+    Ref.set app.next_id (Ref.get app.next_id + 1)
+    let item = bridge.NewItem (Ref.get app.next_id) title
+    app.items.Set (List.append (app.items.Peek ()) [item])
+    app.input.Set ""
+    ()
+  }
+}
+
+// See add_item: replacing the list through Set is the intended ownership transfer.
+//gom:allow W0501
+fn remove_item (app: TodoApp) (target: Ptr bridge.Item) -> Unit = {
+  app.items.Set (List.filter (fn it -> it.ID != target.ID) (app.items.Peek ()))
+  ()
+}
+
+fn count_remaining (items: List (Ptr bridge.Item)) -> Int =
+  List.fold (fn acc it -> if it.Done.Get () { acc } else { acc + 1 }) 0 items
+
+fn todo_view (app: TodoApp) -> Unit = {
+  let total = bridge.NewIntMemo (Go.func0 (fn () -> List.length (app.items.Get ())))
+  let remaining = bridge.NewIntMemo (Go.func0 (fn () -> count_remaining (app.items.Get ())))
+  ignore ((ui.Column ()).Style (s.Size s.Fill, s.PaddingX 16.0, s.PaddingY 16.0, s.Gap 12.0)).Children (Go.func0 (fn () -> {
+    ignore (ui.Text "Todo").Style (s.FontSize 22.0, s.FontWeight s.Bold)
+    ignore ((ui.Row ()).Style (s.Gap 8.0)).Children (Go.func0 (fn () -> {
+      ignore (((bridge.Placeholder (bridge.TextInput app.input) "What needs to be done?").OnSubmit (Go.func0 (fn () ->
+        add_item app))).AutoFocus ()).Style (s.Grow 1.0)
+      ignore (ui.PrimaryButton "Add").OnClick (Go.func0 (fn () -> add_item app))
+      ()
+    }))
+    ignore ((ui.ScrollView ()).Style (s.Grow 1.0)).Children (Go.func0 (fn () -> {
+      ignore ((ui.Column ()).Style (s.Gap 6.0)).Children (Go.func0 (fn () -> {
+        (bridge.ForItems
+          app.items
+          (Go.func1 (fn it -> it.ID))
+          (Go.func1 (fn it -> {
+            ignore ((ui.Row ()).Style (s.Gap 8.0)).Children (Go.func0 (fn () -> {
+              ignore (bridge.Checkbox it.Done it.Title).Style (s.Grow 1.0)
+              ignore (bridge.Label (ui.Button "Delete") "Delete ${it.Title}").OnClick (Go.func0 (fn () ->
+                remove_item app it))
+              ()
+            }))
+            ()
+          })))
+        ()
+      }))
+      ()
+    }))
+    ignore (ui.Textf ("%d / %d remaining", remaining, total)).Style (s.TextColor s.Palette.TextMuted)
+    ()
+  }))
+  ()
+}
+
+fn main () -> Unit = {
+  let app = new_app ()
+  mygo.App.WhenReady (Go.func0 (fn () -> {
+    let opts: Ptr mygo.WindowOptions = Ptr.new ()
+    opts.Title = "Todo"
+    opts.Width = 420
+    opts.Height = 480
+    opts.Content = ui.View (Go.func0 (fn () -> todo_view app))
+    ignore mygo.NewWindow (Ptr.get opts)
+    ()
+  }))
+  match mygo.App.Run () {
+    Ok _ -> ()
+    Err err -> log.Fatal err
+  }
+}
