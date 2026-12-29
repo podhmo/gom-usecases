@@ -108,6 +108,34 @@ fn sign (n: Int) -> Int = {
   at a byte index, `str.slice` takes a byte range (panics out of range
   like Go), and `str.runes` explicitly decodes UTF-8 to `List Char`.
 
+## String assembly and fmt
+
+Gom string interpolation already assembles the final text. Do not pass
+that assembled string as the format argument of `fmt.Fprintf` and
+friends: Go vet reports `non-constant format string` (surfaced as
+E0001), and any `%` in the value would be read as a format verb. Use
+the matching non-format function when the string is already complete —
+`fmt.Fprint` for `fmt.Fprintf`, `fmt.Print` for `fmt.Printf`, and
+`fmt.Sprint` for `fmt.Sprintf` — or keep the format string constant and
+pass the dynamic values as arguments.
+
+```gom
+package main
+
+import go "fmt"
+import go "os"
+
+fn show (name: String) -> Unit = {
+  let message = "hello ${name}"
+  ignore (fmt.Fprint(os.Stdout, message))                 // already assembled
+  ignore (fmt.Fprintf(os.Stdout, "hello %s", name))       // constant format + args
+}
+```
+
+Gom deliberately has no language format feature, `String + String`
+operator, or printf-like stdlib helper. Use interpolation for display
+text, or the Go `fmt` contract explicitly when a Go API expects it.
+
 ## Functions and currying
 
 ```gom
@@ -377,9 +405,14 @@ fn add (a: Int) (b: Int) -> Int = a + b
 @test
 fn fixture () -> Int = 3          // visible only to tests/@test defs
 
+@test
+fn assert_sum (a: Int) (b: Int) (want: Int) -> Unit =
+  assert_eq (add a b) want        // helpers receive *testing.T implicitly
+
 test "add works" {
   assert (add 1 1 == 2)
   assert_eq (add 1 (fixture ())) 4
+  assert_sum 1 1 2
   snapshot [1, 2] "items"
 }
 
@@ -394,16 +427,35 @@ fn add_res (a: Int) (b: Int) -> Result Int String = Ok (a + b)
 
 - `test "name" { ... }`: body type `Unit` or `Result Unit e`
   (`Err` fails the test); anything else is E0801.
-- `assert cond`, `assert_eq actual expected`, `snapshot value key` —
-  only inside `test` (E0803); `assert_eq` needs `==`-able types and
-  adds a go-cmp diff on failure when the raw values are inspectable.
-  `snapshot` records the value's display text in `__snapshot__/`;
-  `gom test --update` / `-u` writes or refreshes it.
+- `assert cond` and `assert_eq actual expected` work inside `test`
+  and inside test-only helper functions; the helper receives the
+  caller's `*testing.T` through a hidden parameter, including through
+  nested helpers, partial application, function values, and
+  table-driven loops. A helper assertion failure points at the
+  assertion line and adds the caller chain under `called from:`.
+  Ordinary-code use is E0803: assertions are test oracles, not a
+  validation or error-handling form. Return `Result` for input/state
+  validation, keep `todo` for unfinished holes, and reserve panic for
+  contract failures at representation or Go boundaries. A
+  `@test let f = fn ...` helper works when the ordinary top-level
+  lambda-let rule makes it a function; other `@test let` initializers
+  cannot capture a context-needing helper (E0804).
+- `snapshot value key` stays test-block-only because its namespace is
+  the enclosing test name. It records the value's display text in
+  `__snapshot__/`; `gom test --update` / `-u` writes or refreshes it.
+  `assert_eq` needs `==`-able types and adds a go-cmp diff on failure
+  when the raw values are inspectable.
 - `@test` defs are test-scope-only (E0802), share the package
   namespace, never appear in `.gomi`.
 - `gom build`/`gom check` type-check tests but emit no test code;
   `gom test` writes `<name>_test.go` next to the generated `.go`
   and runs the whole package's tests via `go test -json`.
+- Generated tests import `rt/testutil`, whose go-cmp dependency is
+  fetched once per module. If the first `gom test` reports a missing
+  go.sum entry, run the exact `go get
+  github.com/podhmo/gom/rt/testutil@...` command from that module;
+  `gom init` does not pre-fetch this test-only dependency and `gom
+  test` does not mutate `go.mod`/`go.sum` itself.
 
 ## Compiler-registered helpers
 
@@ -420,6 +472,9 @@ Their important semantic constraints are:
   ADT elements have no zero value, so `Array.make n init` copies the
   supplied initial value into every slot.
 - **`Ref a`** is the mutable cell: always initialized, no nil form.
+  `Ref.as_ptr r` explicitly shares the same cell as `Ptr a` for a Go
+  `*T` boundary; writes through either view reach the cell. There is
+  no implicit `Ref` → `Ptr` conversion and no reverse conversion.
 
 Some cross-layer conversions are compiler-registered for the same
 layering reason and do not appear in `.gomi`: `List.view`,

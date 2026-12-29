@@ -7,7 +7,10 @@ description: Use when designing, reviewing, or refactoring Gom application code 
 
 This is the design judgment skill for codebases that have already chosen
 Gom. Read [`gom-agent-guide`](../gom-agent-guide/SKILL.md) first for
-syntax and toolchain facts. This file assumes that reference instead of
+syntax and toolchain facts. The two skills are references, not mutually
+exclusive modes: if the agent runtime activates only one, read the other
+through its file path or through `gom guide` in the installed binary.
+This file assumes that reference instead of
 repeating it. It intentionally does not carry the pre-adoption pitch:
 whether Gom is a good fit for a project or component belongs to the
 user-facing [Why Gom](https://github.com/podhmo/gom/blob/main/docs/why.md)
@@ -101,6 +104,12 @@ mutation is clear:
 A useful review question is: "Who may mutate this, and when does that
 permission end?" If the answer is unclear, the ownership boundary needs
 to be redesigned or documented.
+
+`Ref.as_ptr` is for the narrow case where a cell primarily owned by
+Gom must be shared with a Go `*T` API. Treat the conversion as the
+point where Go gains write access. If the object is a Go-owned output
+cell from the start — flag parsing is the typical case — allocate it as
+`Ptr` instead of converting a `Ref`.
 
 ## Design concurrency around ownership
 

@@ -24,7 +24,11 @@ toolchain itself can tell you.
 This guide is the syntax/toolchain reference. When the task is design
 judgment — domain modeling, error/nil boundaries, Go interop ownership,
 or performance trade-offs — use
-[`idiomatic-gom`](../idiomatic-gom/SKILL.md) alongside it.
+[`idiomatic-gom`](../idiomatic-gom/SKILL.md) alongside it. The two
+skills are references, not mutually exclusive modes: if the agent
+runtime activates only one, read the other through its file path or
+through `gom guide` in the installed binary. Use this guide for exact
+syntax/tool facts and `idiomatic-gom` for design judgment.
 
 Every `gom`-fenced block in this skill is verified by `gom check` in
 CI; blocks marked `fail` are verified to produce a diagnostic.
@@ -51,8 +55,9 @@ CI; blocks marked `fail` are verified to produce a diagnostic.
    To hide an implementation type durably, write `//gom:private type T`
    rather than copying its whole type declaration. If regeneration
    warns W0005, an exact private claim no longer matches and the member
-   returned to the public draft. W0006 means a public declaration and a
-   private claim contradict each other; remove one side rather than
+   returned to the public draft. Multi-name implementation `let` claims
+   are per expanded interface member. W0006 means a public declaration
+   and a private claim contradict each other; remove one side rather than
    assuming the claim won. E0006 means an existing public member now
    references a hidden type; regeneration stops without rewriting the
    `.gomi` until visibility is made explicit. The repair playbook is
@@ -123,6 +128,47 @@ the `go.mod`/`main.gom` pair and never overwrites existing files.
    time); `"safe"` edits are mechanical.
 4. Most newcomer errors are habit collisions — check
    `# Common LLM Mistakes` below before debugging deeply.
+
+## Preserve exit status and logs in shell pipelines
+
+`cmd | head; echo $?` reports the exit status of `head`, not of `cmd`.
+A compiler can print `summary.ok=false` and still look successful when
+truncation was the last pipeline command. Preserve the compiler status
+and the full diagnostic stream:
+
+```sh
+set -o pipefail
+logdir=$(mktemp -d)
+gom check -format text . 2>&1 | tee "$logdir/gom-check.log"
+```
+
+In bash, `PIPESTATUS` is the precise per-command alternative:
+
+```sh
+gom check . 2>&1 | tee "$logdir/gom-check.log"
+test ${PIPESTATUS[0]} -eq 0
+```
+
+Do not discard compiler output in verification loops. Save one log per
+package and print its tail only on failure, so the failing package, the
+compiler diagnostic, and the log path all survive:
+
+```sh
+logdir=$(mktemp -d)
+for pkg in "${packages[@]}"; do
+  echo "== $pkg"
+  log="$logdir/gom-test-${pkg//\//_}.log"
+  if ! gom test "$pkg" >"$log" 2>&1; then
+    tail -80 "$log"
+    exit 1
+  fi
+done
+```
+
+Keep `gom fmt` output separate from the following `gom check`/`gom test`
+run. `fmt` writes its message stream to stderr while stdout carries the
+artifact, so chaining commands into one shell output can make a fmt
+success summary look as if it belonged to the later failure.
 
 ## Read generated Go
 
@@ -262,8 +308,10 @@ Go defined function type; construct with `{ visit = ... }` and call
   lowers to a Go loop; `@tailrec` on a `fn` *requires* it and
   errors otherwise.
 - **Tests live in the same file:** `test "name" { ... }` body is
-  `Unit` or `Result Unit e`; `assert`/`assert_eq`/`snapshot` exist
-  only inside `test`; `@test` marks test-only helpers. `@method` on a `fn`
+  `Unit` or `Result Unit e`; `assert`/`assert_eq` work inside `test`
+  and test-only helper functions (the caller's test context is passed
+  implicitly); `snapshot` exists only inside `test`; `@test` marks
+  test-only helpers. `@method` on a `fn`
   adds a Go method to the receiver record so it satisfies Go
   interfaces, including `error`-returning signatures — a
   `Result _ GoError` return unwraps to `(T, error)`/`error`
@@ -273,7 +321,8 @@ Go defined function type; construct with `{ visit = ... }` and call
   see go-interop). `gom test FILE|DIR ...`
   writes the `.go` plus a `_test.go` beside each input and runs the
   package's tests through `go test -json`; a failed `assert_eq`
-  reports both values plus a go-cmp structural diff when available.
+  reports both values plus a go-cmp structural diff when available;
+  helper failures also carry the `called from:` chain.
   `snapshot value key` records the value's display text under
   `__snapshot__/`; use `gom test --update` (or `-u`) to write or
   refresh snapshot files.
@@ -501,7 +550,8 @@ field-writes pattern replaces Go composite literals; anything else
 as the target is E0511. Other mutable state is explicit: `Array a`
 is the build buffer (`Array.make`/`get`/`set`, freeze with
 `Array.to_list`); `Ref a` is the mutable cell (`Ref.new`/`get`/
-`set`). Imported types whose implementation is invisible
+`set`, or explicit sharing as a Go pointer with `Ref.as_ptr`).
+Imported types whose implementation is invisible
 (extern-backed or abstract-exported) are marked mutable via a
 `//gom:mutable Name` directive in their `.gomi` (spec §10).
 Default to immutability.
@@ -1061,7 +1111,8 @@ fn main () -> Unit = ()
 # Toolchain
 
 Implemented today: `build`, `check`, `dump`, `test`, `run`, `fmt`,
-`fix`, `info`, `init`, `list`, `guide`, `explain`, `schema`, `inspect`. `gomi` was renamed `info` (`gom gomi`
+`fix`, `info`, `init`, `list`, `guide`, `explain`, `schema`, `inspect`,
+`version`. `gomi` was renamed `info` (`gom gomi`
 prints the pointer and exits 2).
 
 | Command | Use |
@@ -1079,6 +1130,7 @@ prints the pointer and exits 2).
 | `gom explain [CODE]` | Error-code explanations; no argument lists them all. `--concepts` lists the concept index, `--concept NAME` prints one concept card, and `--search QUERY` searches concepts by keyword/alias/related code. |
 | `gom inspect hover\|peek-def --loc FILE:LINE:COL --json` | Exact-position compiler-aware inspection as one JSON object per position; repeat `--loc` for a batch within one package unit, compiling once and returning input-ordered JSON Lines (type/doc/hit span and a same-package or dependency definition span). Hits include value expressions/binders, type/constructor declaration names, type annotations, the written constructor name in constructor patterns, and non-punned field names in record literals/patterns (jumping to the field definition; imported fields jump through their owner type when the name is unique inside that owner; named variant payload slots also use their declaring constructor so same-named slots of sibling variants jump to the exact variant, falling back to `.gomi` when ambiguous). Builtin `Option`/`Result` constructors resolve to the compiler-owned `stdlib/prelude.gom` logical declarations; declarationless builtin types such as `Int`/`List` show a short spec 3.1 hover doc but no definition, and qualified builtin types `Go.Slice`/`Go.Map`/`Go.Any`/`Go.FuncN` show short spec 8.3/8.8 hover docs but no definition. Dependency definitions jump to a matching `.gom` implementation declaration (including function-valued `let`) when available and fall back to `.gomi`; references, rename, and workspace search are out of scope. |
 | `gom schema` | JSON Schema of the diagnostic stream. |
+| `gom version` | Print the compiler binary's main module version. Release-installed binaries print the release version; source-checkout builds print `(devel)` or an unpublished VCS pseudo-version, with full VCS/build settings left to `go version -m BINARY`. |
 | `gom list` | Print the current importable stdlib short names, one per line — query this rather than copying the list into notes. `-external` instead lists importable Gom packages of the working dir's module (main module + build list; walks the FS — module vendoring and workspace vendoring `go work vendor` both honored). |
 | `gom check -format text` | Human rendering instead of JSON Lines. `GOM_REPORT_FORMAT=text` makes text the default when `-format` is absent; explicit `-format` wins, and an invalid env value warns on stderr then falls back to JSON. |
 

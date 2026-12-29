@@ -8,7 +8,16 @@ prepare_latest_gom "$ROOT" 1
 cd "$ROOT/goparser"
 GOPROXY=direct go get github.com/podhmo/gom@"$GOM_MODULE_REF"
 go mod tidy
-"$GOM_BIN" guide -o "$ROOT/.devin/skills"
+
+# `gom guide -o` intentionally refuses to overwrite differing files.
+# The embedded guides are generated copies here, so replace those two
+# directories through a temporary extraction instead of disabling the guard.
+GUIDE_TMP=$(mktemp -d "${TMPDIR:-/tmp}/gom-guide.XXXXXX")
+trap 'rm -rf "$GUIDE_TMP"' EXIT HUP INT TERM
+"$GOM_BIN" guide -o "$GUIDE_TMP/guide" >/dev/null
+rm -rf "$ROOT/.devin/skills/gom-agent-guide" "$ROOT/.devin/skills/idiomatic-gom"
+cp -R "$GUIDE_TMP/guide/gom-agent-guide" "$GUIDE_TMP/guide/idiomatic-gom" "$ROOT/.devin/skills/"
+
 "$GOM_BIN" fmt -w ast scanner parser
 "$GOM_BIN" check -format text parser
 "$GOM_BIN" test ast scanner parser

@@ -139,9 +139,12 @@ they hide does not. There are two forms:
   `T`.
 - `//gom:private <full canonical declaration>` is exact. It is the
   only private form for `fn` and `let` helpers; there is no durable
-  name-only value claim. Regeneration auto-writes this form for a new
-  lowercase `fn` or single-name `let` absent from the prior public
-  surface and private claims.
+  name-only value claim. An implementation `let` binding multiple names
+  expands to one interface `let` per member, so exact claims also apply
+  per member and may hide only part of that implementation binding.
+  Regeneration auto-writes this form for a new lowercase `fn` or
+  single-name `let` absent from the prior public surface and private
+  claims.
 
 When adding an internal type, write the durable claim before the next
 `gom info` regeneration:
@@ -245,3 +248,15 @@ from other modules in the build list and the stdlib short names
 cycle members are blamed); a cycle that exists only between
 `.gomi` files surfaces as an ordinary E0203 import-load failure
 instead.
+
+When a plain `import "path"` fails, read the E0203 `class` before
+editing source: `missing_gomi` means the package has no interface (for
+a main-module package with `.gom` sources the diagnostic usually carries
+`fix_command` such as `gom info lib`); `unreadable_gomi` means the file
+exists but cannot be read; `not_in_module_graph` means the owning module
+is missing from `require`/`replace`/workspace `use`;
+`module_graph_unavailable` means `go list -m` itself failed; and
+`no_go_module` means the project needs `gom init` at the intended module
+root. The raw loader or toolchain error remains in `reason` /
+`underlying_error`; do not treat the classification as a dependency
+resolution change.

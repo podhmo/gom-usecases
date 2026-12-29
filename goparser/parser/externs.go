@@ -10,29 +10,29 @@ import (
 	token "go/token"
 )
 
-//line parser/externs.gom:3
+//line externs.gom:3
 func sliceOfList[A any](xs list.List[A]) []A {
-//line parser/externs.gom:3
+//line externs.gom:3
 	tmp1 := list.IsEmpty[A](xs)
-//line parser/externs.gom:3
+//line externs.gom:3
 	if tmp1 {
-//line parser/externs.gom:4
+//line externs.gom:4
 		z := rt.Nil[[]A]()
-//line parser/externs.gom:5
+//line externs.gom:5
 		return z
-//line parser/externs.gom:3
+//line externs.gom:3
 	} else {
-//line parser/externs.gom:6
+//line externs.gom:6
 		return xs.ToSlice()
-//line parser/externs.gom:3
+//line externs.gom:3
 	}
-//line parser/externs.gom:3
+//line externs.gom:3
 }
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ func(string) string = goBuildVersion
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[*parsedChanType]](),
 	rt.ADTConstructor{
@@ -54,7 +54,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[*ast.BasicLit]](),
 	rt.ADTConstructor{
@@ -76,7 +76,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[*ast.BlockStmt]](),
 	rt.ADTConstructor{
@@ -98,7 +98,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[*ast.CommentGroup]](),
 	rt.ADTConstructor{
@@ -120,7 +120,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[*ast.FieldList]](),
 	rt.ADTConstructor{
@@ -142,7 +142,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[*ast.Ident]](),
 	rt.ADTConstructor{
@@ -164,7 +164,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[callWitness]](),
 	rt.ADTConstructor{
@@ -186,7 +186,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[commAssignOp]](),
 	rt.ADTConstructor{
@@ -208,7 +208,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[embeddedTypeElem]](),
 	rt.ADTConstructor{
@@ -230,7 +230,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[ifSemicolon]](),
 	rt.ADTConstructor{
@@ -252,7 +252,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[paramPart]](),
 	rt.ADTConstructor{
@@ -274,7 +274,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[paramType]](),
 	rt.ADTConstructor{
@@ -296,7 +296,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[parsedExpr]](),
 	rt.ADTConstructor{
@@ -318,7 +318,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[rangeAssignOp]](),
 	rt.ADTConstructor{
@@ -340,7 +340,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[rangeAssignment]](),
 	rt.ADTConstructor{
@@ -362,7 +362,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[simpleStatement]](),
 	rt.ADTConstructor{
@@ -384,7 +384,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[switchAssignOp]](),
 	rt.ADTConstructor{
@@ -406,7 +406,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[switchSimple]](),
 	rt.ADTConstructor{
@@ -428,7 +428,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[typeAssertion]](),
 	rt.ADTConstructor{
@@ -450,7 +450,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[typeNameSplit]](),
 	rt.ADTConstructor{
@@ -472,7 +472,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[typeSwitchAssertion]](),
 	rt.ADTConstructor{
@@ -494,7 +494,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[ast.Expr]](),
 	rt.ADTConstructor{
@@ -516,7 +516,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[ast.Stmt]](),
 	rt.ADTConstructor{
@@ -538,7 +538,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line parser/externs.gom:9
+//line externs.gom:9
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[token.Pos]](),
 	rt.ADTConstructor{
