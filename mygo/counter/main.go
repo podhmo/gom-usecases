@@ -6,217 +6,220 @@ import (
 	mygo "github.com/egoist/mygo"
 	s "github.com/egoist/mygo/style"
 	ui "github.com/egoist/mygo/ui"
-	bridge "github.com/podhmo/gom-usecases/mygo/bridge"
 	rt "github.com/podhmo/gom/rt"
 	result "github.com/podhmo/gom/stdlib/result"
 	log "log"
 )
 
-//line main.gom:9
+//line main.gom:8
 func nextCount(v, d int64) int64 {
-//line main.gom:9
+//line main.gom:8
 	return v + d
-//line main.gom:9
+//line main.gom:8
 }
 
-//line main.gom:11
+//line main.gom:10
 func view(_ struct{}) struct{} {
+//line main.gom:11
+	n := ui.NewSignal[int64](0)
 //line main.gom:12
-	n := bridge.NewIntSignal(0)
-//line main.gom:13
 	increment := func(d int64) struct{} {
-//line main.gom:13
+//line main.gom:12
 		tmp1 := func(v int64) int64 {
-//line main.gom:13
+//line main.gom:12
 			return nextCount(v, d)
-//line main.gom:13
+//line main.gom:12
 		}
-//line main.gom:13
+//line main.gom:12
 		tmp3 := func(tmp2 int64) int64 {
-//line main.gom:13
+//line main.gom:12
 			return tmp1(tmp2)
-//line main.gom:13
+//line main.gom:12
 		}
-//line main.gom:13
+//line main.gom:12
 		n.Update(tmp3)
-//line main.gom:13
+//line main.gom:12
 		return struct{}{}
-//line main.gom:13
+//line main.gom:12
 	}
-//line main.gom:14
+//line main.gom:13
 	tmp4 := ui.Column()
 //line main.gom:14
 	tmp5 := s.Size[s.Length](s.Fill)
-//line main.gom:14
+//line main.gom:15
 	tmp6 := s.Align[s.Alignment](s.Center)
-//line main.gom:14
+//line main.gom:16
 	tmp7 := s.Justify[s.Alignment](s.Center)
-//line main.gom:14
-	tmp8 := s.Gap[float64](12.0)
-//line main.gom:14
-	tmp9 := tmp4.Style(tmp5, tmp6, tmp7, tmp8)
-//line main.gom:14
-	tmp30 := func(_ struct{}) struct{} {
-//line main.gom:15
-		tmp10 := ui.Textf("%d", n)
-//line main.gom:15
-		tmp11 := s.FontSize[float64](48.0)
-//line main.gom:15
-		tmp12 := s.FontWeight[s.Weight](s.Bold)
-//line main.gom:15
-		tmp10.Style(tmp11, tmp12)
-//line main.gom:16
-		tmp13 := ui.Row()
-//line main.gom:16
-		tmp14 := s.Gap[float64](8.0)
-//line main.gom:16
-		tmp15 := tmp13.Style(tmp14)
-//line main.gom:16
-		tmp28 := func(_ struct{}) struct{} {
 //line main.gom:17
-			tmp16 := ui.Button[string]("-1")
+	tmp8 := int(12)
 //line main.gom:17
-			tmp19 := func(_ struct{}) struct{} {
-//line main.gom:17
-				tmp17 := int64(0)
-//line main.gom:17
-				tmp18 := tmp17 - 1
-//line main.gom:17
-				return increment(tmp18)
-//line main.gom:17
-			}
-//line main.gom:17
-			tmp20 := func() {
-//line main.gom:17
-				tmp19(struct{}{})
-//line main.gom:17
-			}
-//line main.gom:17
-			tmp21 := tmp16.OnClick(tmp20)
-//line main.gom:17
-			tmp22 := any("dec")
-//line main.gom:17
-			tmp21.Key(tmp22)
+	tmp9 := s.Gap[int](tmp8)
+//line main.gom:13
+	tmp10 := tmp4.Style(tmp5, tmp6, tmp7, tmp9)
 //line main.gom:18
-			tmp23 := ui.PrimaryButton[string]("+1")
-//line main.gom:18
-			tmp24 := func(_ struct{}) struct{} {
-//line main.gom:18
-				return increment(1)
-//line main.gom:18
-			}
-//line main.gom:18
-			tmp25 := func() {
-//line main.gom:18
-				tmp24(struct{}{})
-//line main.gom:18
-			}
-//line main.gom:18
-			tmp26 := tmp23.OnClick(tmp25)
-//line main.gom:18
-			tmp27 := any("inc")
-//line main.gom:18
-			tmp26.Key(tmp27)
+	tmp32 := func(_ struct{}) struct{} {
 //line main.gom:19
-			return struct{}{}
-//line main.gom:16
-		}
-//line main.gom:16
-		tmp29 := func() {
-//line main.gom:16
-			tmp28(struct{}{})
-//line main.gom:16
-		}
-//line main.gom:16
-		tmp15.Children(tmp29)
+		tmp11 := ui.Textf("%d", n)
+//line main.gom:19
+		tmp12 := s.FontSize[float64](48.0)
+//line main.gom:19
+		tmp13 := s.FontWeight[s.Weight](s.Bold)
+//line main.gom:19
+		tmp11.Style(tmp12, tmp13)
+//line main.gom:20
+		tmp14 := ui.Row()
+//line main.gom:20
+		tmp15 := int(8)
+//line main.gom:20
+		tmp16 := s.Gap[int](tmp15)
+//line main.gom:20
+		tmp17 := tmp14.Style(tmp16)
+//line main.gom:20
+		tmp30 := func(_ struct{}) struct{} {
 //line main.gom:21
-		return struct{}{}
-//line main.gom:14
-	}
-//line main.gom:14
-	tmp31 := func() {
-//line main.gom:14
-		tmp30(struct{}{})
-//line main.gom:14
-	}
-//line main.gom:14
-	tmp9.Children(tmp31)
+			tmp18 := ui.Button[string]("-1")
+//line main.gom:21
+			tmp21 := func(_ struct{}) struct{} {
+//line main.gom:21
+				tmp19 := int64(0)
+//line main.gom:21
+				tmp20 := tmp19 - 1
+//line main.gom:21
+				return increment(tmp20)
+//line main.gom:21
+			}
+//line main.gom:21
+			tmp22 := func() {
+//line main.gom:21
+				tmp21(struct{}{})
+//line main.gom:21
+			}
+//line main.gom:21
+			tmp23 := tmp18.OnClick(tmp22)
+//line main.gom:21
+			tmp24 := any("dec")
+//line main.gom:21
+			tmp23.Key(tmp24)
+//line main.gom:22
+			tmp25 := ui.PrimaryButton[string]("+1")
+//line main.gom:22
+			tmp26 := func(_ struct{}) struct{} {
+//line main.gom:22
+				return increment(1)
+//line main.gom:22
+			}
+//line main.gom:22
+			tmp27 := func() {
+//line main.gom:22
+				tmp26(struct{}{})
+//line main.gom:22
+			}
+//line main.gom:22
+			tmp28 := tmp25.OnClick(tmp27)
+//line main.gom:22
+			tmp29 := any("inc")
+//line main.gom:22
+			tmp28.Key(tmp29)
 //line main.gom:23
+			return struct{}{}
+//line main.gom:20
+		}
+//line main.gom:20
+		tmp31 := func() {
+//line main.gom:20
+			tmp30(struct{}{})
+//line main.gom:20
+		}
+//line main.gom:20
+		tmp17.Children(tmp31)
+//line main.gom:25
+		return struct{}{}
+//line main.gom:18
+	}
+//line main.gom:18
+	tmp33 := func() {
+//line main.gom:18
+		tmp32(struct{}{})
+//line main.gom:18
+	}
+//line main.gom:13
+	tmp10.Children(tmp33)
+//line main.gom:27
 	return struct{}{}
-//line main.gom:11
+//line main.gom:10
 }
 
-//line main.gom:26
+//line main.gom:30
 func main() {
-//line main.gom:27
-	tmp38 := func(_ struct{}) struct{} {
-//line main.gom:28
+//line main.gom:31
+	tmp40 := func(_ struct{}) struct{} {
+//line main.gom:32
 		opts := rt.PtrNew[mygo.WindowOptions]()
-//line main.gom:29
+//line main.gom:33
 		opts.Title = "Counter"
-//line main.gom:30
-		tmp32 := int(320)
-//line main.gom:30
-		opts.Width = tmp32
-//line main.gom:31
-		tmp33 := int(220)
-//line main.gom:31
-		opts.Height = tmp33
-//line main.gom:32
-		tmp34 := func() {
-//line main.gom:32
-			view(struct{}{})
-//line main.gom:32
-		}
-//line main.gom:32
-		tmp35 := ui.View(tmp34)
-//line main.gom:32
-		tmp36 := mygo.Content(tmp35)
-//line main.gom:32
-		opts.Content = tmp36
-//line main.gom:33
-		tmp37 := rt.PtrGet[mygo.WindowOptions](opts)
-//line main.gom:33
-		mygo.NewWindow(tmp37)
 //line main.gom:34
+		tmp34 := int(320)
+//line main.gom:34
+		opts.Width = tmp34
+//line main.gom:35
+		tmp35 := int(220)
+//line main.gom:35
+		opts.Height = tmp35
+//line main.gom:36
+		tmp36 := func() {
+//line main.gom:36
+			view(struct{}{})
+//line main.gom:36
+		}
+//line main.gom:36
+		tmp37 := ui.View(tmp36)
+//line main.gom:36
+		tmp38 := mygo.Content(tmp37)
+//line main.gom:36
+		opts.Content = tmp38
+//line main.gom:37
+		tmp39 := rt.PtrGet[mygo.WindowOptions](opts)
+//line main.gom:37
+		mygo.NewWindow(tmp39)
+//line main.gom:38
 		return struct{}{}
-//line main.gom:27
+//line main.gom:31
 	}
-//line main.gom:27
-	tmp39 := func() {
-//line main.gom:27
-		tmp38(struct{}{})
-//line main.gom:27
+//line main.gom:31
+	tmp41 := func() {
+//line main.gom:31
+		tmp40(struct{}{})
+//line main.gom:31
 	}
-//line main.gom:27
-	mygo.App.WhenReady(tmp39)
-//line main.gom:36
-	var tmp40 result.Result[struct{}, error]
-//line main.gom:36
+//line main.gom:31
+	mygo.App.WhenReady(tmp41)
+//line main.gom:40
+	var tmp42 result.Result[struct{}, error]
+//line main.gom:40
 	err := mygo.App.Run()
-//line main.gom:36
-	tmp40 = result.FromErr(err)
-//line main.gom:37
-	switch tmp40.Tag() {
-//line main.gom:37
+//line main.gom:40
+	tmp42 = result.FromErr(err)
+//line main.gom:41
+	switch tmp42.Tag() {
+//line main.gom:41
 	case result.ResultTagOk:
-//line main.gom:37
+//line main.gom:41
 		_ = struct{}{}
-//line main.gom:37
+//line main.gom:41
 	case result.ResultTagErr:
-//line main.gom:37
-		tmp42 := tmp40.Error
-//line main.gom:37
-		tmp43 := tmp42
-//line main.gom:38
-		log.Fatal(tmp43)
-//line main.gom:38
+//line main.gom:41
+		tmp44 := tmp42.Error
+//line main.gom:41
+		tmp45 := tmp44
+//line main.gom:42
+		log.Fatal(tmp45)
+//line main.gom:42
 		_ = struct{}{}
-//line main.gom:38
+//line main.gom:42
 	default:
-//line main.gom:36
-		panic(rt.InvalidVariant("Result", tmp40))
-//line main.gom:37
+//line main.gom:40
+		panic(rt.InvalidVariant("Result", tmp42))
+//line main.gom:41
 	}
-//line main.gom:26
+//line main.gom:30
 }

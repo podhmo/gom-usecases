@@ -1,4 +1,4 @@
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
-github.com/podhmo/gom v0.1.2-0.20261219095751-3743e9de68d0 h1:CyGERUDMt18JMGw1dKbEnjlIVAj7DoVCgItAPvmTVT4=
-github.com/podhmo/gom v0.1.2-0.20261219095751-3743e9de68d0/go.mod h1:iEdN1XuTYUP6H8OesDx1tyJm+wE/096txzqf1l5Jr2U=
+github.com/podhmo/gom v0.1.2-0.20261229160417-6b15b3b1723e h1:XmeYtnElYII5Q0aW4tb20S1+vz3WMiz4mDpMTygTZNQ=
+github.com/podhmo/gom v0.1.2-0.20261229160417-6b15b3b1723e/go.mod h1:iEdN1XuTYUP6H8OesDx1tyJm+wE/096txzqf1l5Jr2U=

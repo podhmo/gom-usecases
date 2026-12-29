@@ -76,7 +76,7 @@ wrap; Gom values still box as before.
 
 | Go | Gom |
 | --- | --- |
-| `int` / `int64` / `int32` / `float64` | `Int` / `Int` / `Int32` / `Float` |
+| `int` / `int64` / `int32` / `float64` / `float32` | `Int` / `Int` / `Int32` / `Float` / `Float32` |
 | `uint` / `uint64` | `Uint` / `Uint` |
 | `byte` / `uint8` | `Byte` — `List Byte` is `[]byte` (byte I/O); no literals or arithmetic, `==`/`!=` only, convert with `Go.conv` |
 | `string` / `bool` / `rune` | `String` / `Bool` / `Char` |
@@ -87,12 +87,15 @@ wrap; Gom values still box as before.
 | `error` | `GoError` |
 | `interface{}` / `any` | `Go.Any` |
 | named type (`type UserID int64`) | nominal `pkg.UserID`; convert with `Go.conv`; if the underlying is numeric, `+ - * / %` and comparisons work on two values of the same named type, and an untyped literal conforms — `30 * time.Second` is `time.Duration` (mixing with `Int` is E0401, same as Go) |
+| instantiated generic named type (`type Signal[T]`, used as `Signal[string]`) | nominal `pkg.Signal String`; type arguments are part of identity. Constructor results, annotations, fields, callbacks, and methods keep the same instantiation; write type application with exactly the declared arity |
 | named struct | nominal `pkg.T`; exported fields read `v.Field` |
 | interface (`io.Reader`) | nominal `io.Reader`; Go-assignable values pass |
 
 - Implicit numeric conversion only where lossless: `Int ↔
-  int/int64`, `Float ↔ float64`. Anything else is E0401 — write
-  `Go.conv x : Int32` (checked against Go's conversion rules;
+  int/int64`, `Float ↔ float64`, `Float32 ↔ float32`. `Float` and
+  `Float32` do not mix implicitly — write `Go.conv x : Float32` or
+  `Go.conv x : Float` when crossing widths. Anything else is E0401 —
+  write `Go.conv x : Int32` (checked against Go's conversion rules;
   invalid pairs are E0507). A one-field record (`type UserId = {
   value: Int }`) peels to its field type first — `Go.conv u : Int`
   and `Go.conv n : UserId` both work (emits `int64(u)` /
@@ -105,6 +108,13 @@ wrap; Gom values still box as before.
   with one literally-spelled side — List↔Go.Slice copies,
   named-to-named chan direction changes, and interface
   satisfaction still reject.
+- `Go.Int` is a boundary-only spelling for raw Go `int` identity,
+  mainly when a generic exact `int` union term must be selected.
+  Create one explicitly with `Go.conv x : Go.Int` and convert back
+  with `Go.conv x : Int`; integer literals do not default to it and
+  it is not an arithmetic/ordering type. Ordinary imported `int`
+  parameters/results still read as `Int` (`int64` in generated code)
+  with boundary conversions inserted.
 - `any`-typed parameters accept any Gom value — the only implicit
   boxing site.
 - Go interface params accept Go-derived values satisfying `go/types`
@@ -122,8 +132,8 @@ wrap; Gom values still box as before.
   serve_http ...`. `Unit` params drop out of
   the method; `Ptr T` receivers land on the pointer only.
   Constraints (E0420): the receiver must be a record of the same
-  package (no generics — Go methods take no type args), no
-  `@extern`. A one-field record whose Go emission is a defined type
+  package (generic receiver types are outside the current
+  emission surface), no `@extern`. A one-field record whose Go emission is a defined type
   with an interface underlying type is rejected at check time (Go
   methods cannot use that receiver base type); use a multi-field
   record wrapper there.
@@ -159,8 +169,8 @@ wrap; Gom values still box as before.
   which with `Ptr.new ()` covers construction like
   `http.Client{Timeout: ...}`; composite literals still don't exist
   (decisions/2026-11-19-struct-field-write).
-- Not representable → hidden + reason on use (E0501): `uint16`/`uint32`/`uintptr`, `int8`/`int16`, `float32`,
-  complex, `[N]T` arrays, `unsafe.Pointer`, generic types, funcs
+- Not representable → hidden + reason on use (E0501): `uint16`/`uint32`/`uintptr`, `int8`/`int16`,
+  complex, `[N]T` arrays, `unsafe.Pointer`, constrained generic type constructors, instantiated generic types whose type arguments cannot be represented, funcs
   with arity > 3 or labeled params, anonymous interfaces with
   methods, 3+ return values. Func params/returns of arity 0–3
   surface as `Go.FuncN` raw views — a `func(...)` param accepts a
@@ -219,7 +229,7 @@ wrap; Gom values still box as before.
   callback adapter with domain errors, write a small `@extern fn`
   whose backing is hand-written Go, convert the error at that
   boundary, and keep the adapter thin.
-- Generic Go fns: callable when every constraint is `any`,
+- Generic Go functions and methods: callable when every constraint is `any`,
   `comparable`, a structural constraint (`S ~[]E`, `M ~map[K]V`),
   or a type-param-free union (`cmp.Ordered` and friends — including
   unions wrapped in a named interface). So `slices`/`maps`/`cmp`
@@ -231,24 +241,59 @@ wrap; Gom values still box as before.
   - Constraint-only type params (`maps.Equal`'s K/V) infer from
     ordinary argument conformance; union terms are judged on the
     emitted Go type — `Int` is `int64`, so `~int64` fits, `~int`
-    does not. `~` approx terms also peel declared types that emit
-    as defined types (`type UserId = {v: Int}` → `type UserId
-    int64` fits `~int64`); exact terms and type-param unions
-    reject them.
+    does not. For an exact `int` term, select raw `int` identity
+    explicitly with `Go.conv x : Go.Int`; `Float32` likewise fits an
+    exact `float32` term, while a bare float literal still defaults
+    to `Float` (`float64`) during type-argument inference. `~` approx
+    terms also peel declared types that emit as defined types
+    (`type UserId = {v: Int}` → `type UserId int64` fits `~int64`);
+    exact terms and type-param unions reject that peel.
   - `comparable` folds declared types' emitted shapes: a sum is
     comparable only when every variant's payload is, `Option A`
     when `A` is, `Task` always (handle compare), imported decls'
     fields count too — so `slices.Contains` over a sum that
     carries a `List` payload is E0508, not a runtime panic.
+  - Instantiated generic named types are opaque nominal types. Use
+    Gom type application in annotations — `pkg.Signal String` for Go's
+    `pkg.Signal[string]` — with exactly the declared arity. Methods and
+    fields resolve through the instantiation. A generic type constructor
+    itself is visible only when every type parameter constraint is
+    `any`; constrained constructors stay E0501, while concrete
+    instantiations already present in compiled Go signatures can be
+    used. If a type argument cannot be represented at the Go boundary
+    (for example a Gom-declared type), the method set is unavailable
+    and reports E0501 rather than pretending the method is absent.
+  - Generic methods use the same declared-order inference and E0508
+    constraint validation as generic functions. Generated calls carry
+    explicit method type arguments, so result-only type parameters do
+    not depend on Go inference.
+  - A public alias re-export such as
+    `ui.Signal[T] = internal/reactive.Signal[T]` or
+    `style.Attr = internal/styleattr.Attr` keeps the public alias
+    spelling in generated code and `.gomi` output; the unimportable
+    internal target is not emitted. Direct use of an exported public
+    alias keeps that spelling for generic and non-generic aliases.
   - A `List` type arg cannot satisfy a slice/map union term
     (`~[]byte`, `[]byte | string`) → E0508 — the output is named
     `list.List[T]` outside the term; write `Go.Slice Byte` where
     you need the anonymous form. Forwarding a Gom-generic's type
     var into a Go generic is also E0508 (no Go repr).
+  - A union term may contain the callee's type parameter only in the
+    narrow exact shapes needed by reactive/list APIs: slices,
+    pointers, non-variadic non-generic func signatures, instantiated
+    named types, and generic aliases — for example `[]T`,
+    `func() []T`, or `*pkg.Signal[[]T]`. Validation happens after
+    call-site inference substitutes the type arguments. `List` is a
+    named `list.List` at type-argument positions, so it does not fit
+    an anonymous exact `[]T` term; use `Go.Slice`, a callback, or a
+    signal/reactive holder shape.
   - Still hidden (E0506): constraints with methods, intersections
-    of approx/union terms, unions containing type params,
-    recursive `S ~[]S`. Instantiated generic result types like
-    `iter.Seq` are a separate gap → E0501 (e.g. `maps.Keys`).
+    of approx/union terms, approx terms containing type params,
+    type params inside map/chan/array/struct/interface shapes,
+    variadic/generic func shapes, recursive `S ~[]S`, and other type-set
+    shapes. Type-parameter-free union terms may be instantiated generic
+    named types; they match the exact emitted type including type
+    arguments.
 - `error` return values become `Result Unit GoError` (or `GoError`/
   `Option GoError` under a declared view — see the result table);
   call `.Error ()` for the message or wrap via `|?>`'s auto-wrap.
@@ -399,7 +444,25 @@ Go call that could only matter by mutating that parameter
 at the argument. Read-only consumers return values
 (`strings.Join`), so they stay silent; `signal.Notify`-style
 Unit-but-non-mutating calls can still warn (wording is
-conditional). The same warning applies when a `List` chains into a
+conditional). When you own the Go callee, declare the narrow contract
+in its doc comment instead of suppressing every caller:
+
+```go
+// Set stores items without mutating the backing array.
+//
+//gom:slice-nonmutating items
+func (s *Store) Set(items []int64) { s.items = items }
+```
+
+Only copied slices passed to the named parameters are exempted; other
+parameters still warn, and the copy itself does not disappear. The
+compiler scans only the non-test Go files `go list` selected for the
+compile (`GoFiles` plus `CgoFiles`), so custom build tags and GOFLAGS
+follow the real file selection and directives in inactive files are not
+read. Unknown or malformed parameter names fail closed back to the warning. For
+third-party callees, or a callee that intentionally mutates its own
+copy, use caller-side `//gom:allow W0501` as before. The same warning
+applies when a `List` chains into a
 named Go slice parameter: that conversion also hands over a copy.
 The escape hatch is verbatim `Go.Slice`: declare the
 parameter `Go.Slice` via `extern` and pass a `Go.Slice` value, or

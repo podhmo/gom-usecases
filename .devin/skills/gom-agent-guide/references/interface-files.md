@@ -60,9 +60,9 @@ Rules:
   doesn't match its package (or a second `.gomi`) is stray (E0604).
 - `fn` signatures use the same parameter syntax as `.gom` —
   argument count, names, and labels are interface surface.
-- A sum type with full constructors is **transparent** (callers may
+- A sum type with full constructors is **transparent** (Gom callers may
   construct and `match`); a bare `type Canvas` is **abstract**
-  (opaque to callers).
+  (opaque to Gom callers).
 - Implementation types must agree with the interface — v1 allows
   only type-variable renaming (E0603). A `let` signature MAY
   quantify type variables: `let empty : List a` publishes the
@@ -102,8 +102,10 @@ Rules:
   same package directory. `//gom:abstract Name` attached to a bare
   `type Name` keeps the implementation body hidden on regeneration;
   file-level `//gom:private <declaration>` omits the unchanged member;
-  when the implementation declaration drifts and the member returns to
-  the public draft, `gom info` warns W0005 at the stale claim.
+  when the implementation declaration drifts, ordinary regeneration drops
+  the stale claim, returns the member to the public draft, and warns
+  W0005. `gom info --positive-only` instead keeps the member hidden,
+  carries the stale claim for review, and still warns W0005.
   `//gom:private type T` is a durable name-only claim for an
   implementation type: it keeps hiding the same-named type even when
   its body shape or type parameter count changes. If the same member is
@@ -123,15 +125,43 @@ Rules:
   short name (for example `gom info list`) prints the existing
   interface read-only when no same-named file/dir exists. `gom
   gomi` is a rename stub — it prints the pointer and exits 2.
+  `gom info --positive-only FILE|DIR...` is the opt-in regeneration
+  mode for an existing interface: it preserves the public member set,
+  type abstraction, and method contracts; updates existing signatures
+  from the implementation; and omits new members instead of publishing
+  them or writing new private claims. A first draft with no prior `.gomi`
+  remains maximal. If an existing public member or method contract
+  disappears, a positive `@method` Go name changes, or an abstract
+  type's parameter shape changes, E0610 stops the update instead of
+  silently narrowing the contract. An existing `.gomi` that does not
+  compile as an interface, or whose package clause does not match the
+  implementation package, is not treated as an empty public surface:
+  E0610 stops the update until the interface is repaired.
+  `gom info --drop-private-claims FILE|DIR...` is the explicit migration
+  from claim-based hiding to positive-only absence. It requires an
+  existing `.gomi`, removes private claims, and verifies that the
+  compiled before/after public API is identical — member set,
+  signatures, arity, method contracts, type parameter shape, type
+  abstraction, and the `//gom:noescape` / `//gom:result-notaint`
+  contracts read by importers. If implementation drift would also change
+  the public signature or those metadata contracts, E0611 stops the
+  migration; first regenerate with `--positive-only` and review that API
+  change, then run the migration. Positive-only contract violations such
+  as a missing public member stop earlier as E0610.
 
 Importers spell members `pkg.Name`; variant constructors spell
 `pkg.Ctor` or the explicit `pkg.Type.Ctor`.
 
 ## Private claim operations
 
-Use `//gom:private` claims when regeneration would otherwise publish
-implementation details. They live in the `.gomi` even though the member
-they hide does not. There are two forms:
+Use `//gom:private` claims when ordinary regeneration would otherwise
+publish implementation details. They live in the `.gomi` even though the
+member they hide does not. For packages regenerated with
+`gom info --positive-only`, absence is enough for new implementation
+details: the mode does not publish them and does not write new claims,
+while existing claims remain readable for compatibility. Once a package
+has migrated with `--drop-private-claims`, do not add new claims: absence
+is the hiding mechanism. There are two legacy forms:
 
 - `//gom:private type T` is the durable name-only claim for an
   implementation type. Prefer it for internal types: record fields,
@@ -161,8 +191,10 @@ and leave the durable claim; do not keep both.
 ### Repairing W0005
 
 W0005 means an exact claim no longer matches the canonical
-implementation declaration, so the stale claim was dropped and the
-member returned to the public draft. First decide intent:
+implementation declaration. Ordinary regeneration drops the stale claim
+and returns the member to the public draft; `--positive-only` keeps it
+hidden and carries the stale claim for author review. First decide
+intent:
 
 1. **Keep private:** run `gom info --repair-private <pkg>` to rewrite
    the stale exact claim to the current canonical declaration without
@@ -173,8 +205,10 @@ member returned to the public draft. First decide intent:
    generated public declaration block, and rerun `gom info`. For an
    implementation type, consider replacing the exact claim with
    durable `//gom:private type T` instead.
-2. **Make public:** keep the generated public declaration and let the
-   stale claim disappear.
+2. **Make public:** with ordinary regeneration, keep the generated
+   public declaration and let the stale claim disappear. With
+   `--positive-only`, write the public declaration explicitly and remove
+   the stale claim.
 
 Never edit only the `.gom` implementation to match the old exact
 claim merely to silence W0005; the claim describes the current
@@ -225,6 +259,47 @@ keep or restore the intended claim, then rerun `gom info`. Do not
 assume the private claim won: the public declaration always wins the
 contradiction.
 
+### Repairing E0610
+
+E0610 is positive-only regeneration refusing to narrow an existing
+public contract. `data.reason` says which contract broke:
+`missing_public_member` means the implementation no longer provides a
+prior public member, `method_contract_lost` means a positive `@method`
+declaration lost its old Go method contract (including a rename through
+`@method(GoName)`), `abstract_shape_changed` means a bare abstract
+type's implementation type-parameter count changed, and
+`invalid_prior_interface` means the existing `.gomi` could not be
+verified as this package's interface. Restore the implementation
+contract or repair the existing interface, or edit the `.gomi`
+deliberately before rerunning `gom info --positive-only`. Do not bypass
+this by removing the prior public member silently; the diagnostic is
+the review point.
+
+### Repairing E0611
+
+E0611 means `gom info --drop-private-claims` could not prove that the
+migration only removed private claims. `data.reason` names the failed
+check: `missing_prior_interface` means there was no `.gomi` to migrate;
+`prior_interface_unverified` or `migrated_interface_unverified` means
+one side did not compile for comparison (the underlying compile
+diagnostic is emitted too); `missing_member`, `added_member`,
+`signature_changed`, `arity_changed`, `method_contract_changed`,
+`type_shape_changed`, and `abstraction_changed` mean the compiled public
+API would differ; `noescape_contract_changed` and
+`result_notaint_contract_changed` mean the importer-visible escape or
+result-taint metadata would differ. A missing prior public member,
+lost/renamed method contract, or abstract shape change stops earlier as
+E0610 rather than reaching E0611. When the difference is intended
+implementation drift, first run `gom info --positive-only` and review
+the public `.gomi` update, then rerun the migration. The migrated file
+is not written on E0611.
+
+After a successful migration, W0008 is the toolchain-floor reminder:
+v0.1.1 is not sufficient. Regenerate the package only with the first
+release containing positive-only regeneration, or — before that release
+is tagged — a source build whose `gom info -h` lists both
+`--positive-only` and `--drop-private-claims`.
+
 ## Visibility
 
 A `.gomi`-listed member exports as its capitalized Go name. An
@@ -234,7 +309,10 @@ its emitted name lowers the first letter of the exported spelling
 (`Protected` → `protected`), with the ordinary deterministic numeric
 suffix when package-scope generated names collide. Variants of a
 transparent public sum stay exported (`Shape_Circle`); variants of an
-abstract or unlisted sum are package-private (`shape_Circle`).
+abstract or unlisted sum are package-private (`shape_Circle`). A bare
+abstract type is representation hiding for Gom importers, not complete
+physical hiding from handwritten Go callers: public records still expose
+fields or defined-type conversions in generated Go.
 Visibility is not inferred from the case of the
 Gom name: lowercase public functions and values are normal when listed
 in the `.gomi`. The file is more than a visibility list — it also
