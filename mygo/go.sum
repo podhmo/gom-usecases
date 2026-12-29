@@ -10,8 +10,8 @@ github.com/go-text/typesetting-utils v0.0.0-20260419141703-4ffe8874dabc h1:8FGo2
 github.com/go-text/typesetting-utils v0.0.0-20260419141703-4ffe8874dabc/go.mod h1:3/62I4La/HBRX9TcTpBj4eipLiwzf+vhI+7whTc9V7o=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
-github.com/podhmo/gom v0.1.2-0.20261219095751-3743e9de68d0 h1:CyGERUDMt18JMGw1dKbEnjlIVAj7DoVCgItAPvmTVT4=
-github.com/podhmo/gom v0.1.2-0.20261219095751-3743e9de68d0/go.mod h1:iEdN1XuTYUP6H8OesDx1tyJm+wE/096txzqf1l5Jr2U=
+github.com/podhmo/gom v0.1.2-0.20261229160417-6b15b3b1723e h1:XmeYtnElYII5Q0aW4tb20S1+vz3WMiz4mDpMTygTZNQ=
+github.com/podhmo/gom v0.1.2-0.20261229160417-6b15b3b1723e/go.mod h1:iEdN1XuTYUP6H8OesDx1tyJm+wE/096txzqf1l5Jr2U=
 golang.org/x/crypto v0.57.0 h1:3ZVCjf8Ggz7zneR/EHRVx68Ctf+2pmIMP2UFhh9cC6M=
 golang.org/x/crypto v0.57.0/go.mod h1:Fdz0i5U6CoizGwLda9DttjSk6qlZo25zYNtR+ycvuZA=
 golang.org/x/image v0.46.0 h1:b1+oYj0Jbp6K5MDT4i4/eZpYlk3V8SJhhDKh6LBHAyQ=
