@@ -127,6 +127,16 @@ wrap; Gom values still box as before.
   with an interface underlying type is rejected at check time (Go
   methods cannot use that receiver base type); use a multi-field
   record wrapper there.
+  Inside the same package, call the emitted plain Gom function
+  (`file_path c name`), not method syntax. A cross-package Gom caller
+  does not get receiver-method syntax for the emitted Go method, and the
+  method is not automatically part of the `.gomi` call surface. When the
+  operation itself may be public, declare the `@method` fn's ordinary
+  signature in `.gomi`; consumers then call `pkg.file_path c name`. Use
+  a thin exported wrapper only when the public name/signature should
+  differ or the method body should stay private (receiver-method syntax
+  and automatic method export remain open questions, gom#673). Keep the
+  wrapper narrow rather than duplicating the method implementation.
   `Result _ GoError` returns are allowed and unwrap —
   `Result T GoError` emits `(T, error)`, `Result Unit GoError` /
   `Result (Option T) GoError` emit `error`/`(T, error)`, covering
@@ -164,9 +174,34 @@ wrap; Gom values still box as before.
   A method-less named func type (`context.CancelFunc`,
   `fs.WalkDirFunc`) reads as its `Go.FuncN`, so `Go.fn0 stop` calls
   `WithCancel`'s stop directly and a `Go.func0` value feeds a named
-  param; a method-bearing one (`http.HandlerFunc`) stays a named
-  type — `Go.fnN` rejects it, its methods work, and `Go.conv f :
-  pkg.F` casts a `Go.FuncN` into it.
+  param. Where the nominal spelling survives inside a container —
+  commonly a variadic option element such as `opts ...OptionFunc` —
+  a raw `Go.FuncN` value converts implicitly at the value position
+  (arguments, annotations, record fields, returns). The reverse —
+  a method-less named func value at a raw `Go.FuncN` position —
+  also needs no user-written cast. This does not
+  make `[]func(...)` and `[]OptionFunc` the same type. A
+  method-bearing one (`http.HandlerFunc`) stays a named type —
+  `Go.fnN` rejects it, its methods work, and `Go.conv f : pkg.F`
+  casts a `Go.FuncN` into it; that explicit conversion is also the
+  way to satisfy a method interface.
+  Named Go slice/map types follow the same value-position
+  assignability for their whole underlying collection: a raw
+  `Go.Slice T` value converts implicitly to `type S []T`, and a raw
+  `Go.Map K V` to `type M map[K]V` (and back to the raw spelling).
+  Thus `Go.Slice.empty ()` can directly satisfy `sort.Float64Slice`
+  and `Go.Map.make ()` can directly satisfy `http.Header`. A `List T`
+  value — commonly the Gom view of a Go `[]T` result — also converts
+  one way into a named Go slice type whose whole underlying is `[]T`;
+  the compiler first copies it across the `List` → `Go.Slice`
+  boundary, then applies the named conversion, so mutation of the
+  named slice cannot reach the original `List`. This also applies to
+  method-bearing collections, but not inside other type constructors
+  and never with element covariance or width conversion. Neither the
+  raw nor the `List` chain converts into a method-interface expected
+  type — bind the named collection first or use `Go.conv` there. The
+  reverse named-slice → `List` chain is not implicit; write `Go.conv`
+  when that copy is intentional.
   `Go.funcN` is deliberately narrower than "any thunk": only the
   supported `Result _ GoError` shapes remap to Go `(T, error)` results.
   Type variables inside an expected `Go.FuncN` parameter do participate
@@ -250,6 +285,13 @@ contract. Passing a `Ptr` to an `any`/`Go.Any`
 parameter is verbatim — `Ptr.new ()` + an annotation is the
 `errors.As` target shape.
 
+`Ref.as_ptr r` is the explicit one-way bridge from a Gom mutable
+cell to this pointer surface. It is an identity conversion, not a
+copy: use it when a Go `*T` API must write through the same cell,
+and keep using `Ref.get`/`Ref.set` for the Gom-side view. It does
+not make `Ref` implicitly assignable to `Ptr`, and there is no
+reverse `Ptr` → `Ref` conversion.
+
 ## `Go.Any` extraction
 
 ```gom
@@ -286,6 +328,9 @@ length work, set panics.
 ## `Go.Slice` ops (read-only)
 
 ```gom
+fn empty_strings () -> Go.Slice String =
+  Go.Slice.empty ()                     // []T{} — non-nil; JSON []
+
 fn slice_ops (gs: Go.Slice Int) -> Int = {
   let n = Go.Slice.length gs            // len(s) — nil is 0
   let first = match Go.Slice.get gs 0 { // None on out-of-bounds / negative
@@ -299,11 +344,44 @@ fn slice_ops (gs: Go.Slice Int) -> Int = {
 }
 ```
 
-Every member is a read — `to_list` is the only one that copies.
-`for x in gs { ... }` iterates a `Go.Slice` directly — index order,
-nil iterates zero times, same as Go's `range []T` — so
-`Go.Slice.append` is Go's `append`: it returns the appended slice and
-shares backing when capacity allows. `Go.Slice.fold` /
+`Go.Slice.empty ()` is the constructor for a non-nil empty slice
+(`len`/`cap` 0); use `Go.nil ()` only when nil itself is meaningful.
+Like `Go.Map.make ()`, the element type comes from an annotation,
+return type, or argument expectation — an unannotated `let xs =
+Go.Slice.empty ()` is E0407. A named Go collection expected type
+(`type S []T`, `type M map[K]V`) also supplies that element type
+through its underlying collection, so the empty constructors satisfy
+it directly:
+
+```gom
+import go "sort"
+import go "net/http"
+
+fn empty_float_slice () -> sort.Float64Slice =
+  Go.Slice.empty ()                         // JSON []
+
+fn empty_header () -> http.Header =
+  Go.Map.make ()                            // JSON {}
+```
+
+When a Go API returns an unnamed `[]T`, Gom reads the result as
+`List T`. That value can be passed where a named Go slice type is
+expected; the conversion copies the list before handing the mutable
+named slice to Go. When the value came directly from a Go `[]T` result, both boundary copies happen: the import first materializes an immutable `List`, and the chain copies it back into a Go-owned slice:
+
+```gom
+import go "sort"
+import go "strings"
+
+fn imported_strings () -> sort.StringSlice =
+  strings.Split "a,b" ","                   // []string result → copy → sort.StringSlice
+```
+
+The read members do not mutate;
+`to_list` is the only one that copies. `for x in gs { ... }` iterates
+a `Go.Slice` directly — index order, nil iterates zero times, same as
+Go's `range []T` — so `Go.Slice.append` is Go's `append`: it returns
+the appended slice and shares backing when capacity allows. `Go.Slice.fold` /
 `Go.Slice.to_list` are needed only for the fold result or a snapshot.
 The exclusions: `Go.Map` stays E0401, named
 Go slice types (`Go.Named`-style handles) are out of scope, and
@@ -321,7 +399,9 @@ Go call that could only matter by mutating that parameter
 at the argument. Read-only consumers return values
 (`strings.Join`), so they stay silent; `signal.Notify`-style
 Unit-but-non-mutating calls can still warn (wording is
-conditional). The escape hatch is verbatim `Go.Slice`: declare the
+conditional). The same warning applies when a `List` chains into a
+named Go slice parameter: that conversion also hands over a copy.
+The escape hatch is verbatim `Go.Slice`: declare the
 parameter `Go.Slice` via `extern` and pass a `Go.Slice` value, or
 spread/fill with `..gs` / `...[]T` element — bare `Go.Slice`
 arguments never copy. A `List` argument warns even into a
@@ -363,11 +443,38 @@ raw shape admits — `(T, bool)` → `Option T` or `(T, Bool)`, `*T` →
 default), `Option GoError` (nil-able value, same
 `option.FromGo(v, v != nil)` materialization), or `GoError` (a
 never-nil claim — the call emits `if v == nil { panic(...) }`), and
-`(A, B)` → `(A, B)`. The generated call stays `pkg.F(args)`;
-`Option` over `*T` materializes as `option.FromGo(v, v != nil)`.
-Type/var/const/method members cannot be overridden; generics
-neither. A zero-parameter Go function is declared `fn F () -> T`
-(or `(u: Unit)`), and the call spells `pkg.F ()` like any Go call.
+`(A, B)` → `(A, B)`. Parameter and result positions also admit the
+named/raw collection equivalence of ordinary value positions: a raw
+`Go.Slice T` / `Go.Map K V` spelling pairs with a named Go collection
+whose whole underlying matches, including method-bearing collections.
+Elements, keys and values stay invariant, and the `List` copy
+conversion does not chain through this rule. The generated call stays
+`pkg.F(args)`; `Option` over `*T` materializes as
+`option.FromGo(v, v != nil)`, and a named collection contract emits
+the Go type conversion `pkg.S(x)` / `pkg.M(x)` — a backing-sharing
+type conversion, not a collection copy. Type/var/const/method members
+cannot be overridden; generics neither. A zero-parameter Go function
+is declared `fn F () -> T` (or `(u: Unit)`), and the call spells
+`pkg.F ()` like any Go call.
+
+The override is shared by the whole package unit: declare it in one
+sibling `.gom` file and every sibling importing that Go package sees
+the declared signature view. An override declared in a `_test.gom`
+file is the test-only exception: only references from test-only files
+use it, while production files keep the raw Go signature and do not
+fail with E0802 merely because the test file declared the override.
+This is file-based rather than test-context-based: a `test` block or
+`@test` helper in an ordinary `.gom` file does not use the `_test.gom`
+override either. If production code needs the adjusted signature,
+declare the override in an ordinary `.gom` file.
+The import alias itself remains file-local, so each file that
+references the member still writes its own `import go`. Do not copy
+the same override into sibling files — a duplicate override of the
+same Go function is E0202 even when the spelling is identical,
+because unqualified names inside the signature are resolved in each
+file's local scope and identical text need not mean identical types.
+The one-override-per-package-unit rule also applies across ordinary
+and test-only files.
 
 **Standard bindings** are compiler-curated declared views through
 the same admission: `errors.New` and `fmt.Errorf` are `-> GoError`,

@@ -88,6 +88,12 @@ if [ -s "$TMPDIR_CHECK/guide.diff" ]; then
   if [ "$update_guides" = 1 ]; then
     printf 'embedded guides: updating\n'
     sed -n '1,20p' "$TMPDIR_CHECK/guide.diff"
+    GUIDE_DIRS=".devin/skills/gom-agent-guide .devin/skills/idiomatic-gom"
+    if [ -n "$(git -C "$ROOT" status --porcelain --ignored -- $GUIDE_DIRS)" ]; then
+      printf 'embedded guide directories have uncommitted, untracked, or ignored files; refusing to replace them\n' >&2
+      git -C "$ROOT" status --short --ignored -- $GUIDE_DIRS >&2
+      exit 1
+    fi
     sync_guide_dir "$TMPDIR_CHECK/guide/gom-agent-guide" "$ROOT/.devin/skills/gom-agent-guide"
     sync_guide_dir "$TMPDIR_CHECK/guide/idiomatic-gom" "$ROOT/.devin/skills/idiomatic-gom"
 

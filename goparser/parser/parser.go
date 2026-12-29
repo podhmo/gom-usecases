@@ -12,96 +12,96 @@ import (
 	token "go/token"
 )
 
-//line parser/parser.gom:11
+//line parser.gom:11
 type ParseError struct {
-//line parser/parser.gom:11
+//line parser.gom:11
 	Pos token.Position
-//line parser/parser.gom:11
+//line parser.gom:11
 	Message string
-//line parser/parser.gom:11
+//line parser.gom:11
 }
 
-//line parser/parser.gom:11
+//line parser.gom:11
 func gomShowInit_ParseError() {
-//line parser/parser.gom:11
+//line parser.gom:11
 	_ = rt.RegisterShowRecord(rt.TypeOf[ParseError](), false, "pos", "message")
-//line parser/parser.gom:11
+//line parser.gom:11
 }
 
-//line parser/parser.gom:11
+//line parser.gom:11
 var _ = func() bool { gomShowInit_ParseError(); return true }()
 
-//line parser/parser.gom:13
+//line parser.gom:13
 type ParseResult struct {
-//line parser/parser.gom:13
+//line parser.gom:13
 	File *ast.File
-//line parser/parser.gom:13
+//line parser.gom:13
 	Errors list_.List[ParseError]
-//line parser/parser.gom:13
+//line parser.gom:13
 }
 
-//line parser/parser.gom:13
+//line parser.gom:13
 func gomShowInit_ParseResult() {
-//line parser/parser.gom:13
+//line parser.gom:13
 	_ = rt.RegisterShowRecord(rt.TypeOf[ParseResult](), false, "file", "errors")
-//line parser/parser.gom:13
+//line parser.gom:13
 }
 
-//line parser/parser.gom:13
+//line parser.gom:13
 var _ = func() bool { gomShowInit_ParseResult(); return true }()
 
-//line parser/parser.gom:15
+//line parser.gom:15
 type ParseExprResult struct {
-//line parser/parser.gom:15
+//line parser.gom:15
 	Expr option.Option[ast.Expr]
-//line parser/parser.gom:15
+//line parser.gom:15
 	Errors list_.List[ParseError]
-//line parser/parser.gom:15
+//line parser.gom:15
 }
 
-//line parser/parser.gom:15
+//line parser.gom:15
 func gomShowInit_ParseExprResult() {
-//line parser/parser.gom:15
+//line parser.gom:15
 	_ = rt.RegisterShowRecord(rt.TypeOf[ParseExprResult](), false, "expr", "errors")
-//line parser/parser.gom:15
+//line parser.gom:15
 }
 
-//line parser/parser.gom:15
+//line parser.gom:15
 var _ = func() bool { gomShowInit_ParseExprResult(); return true }()
 
-//line parser/parser.gom:17
+//line parser.gom:17
 type Mode = int64
 
-//line parser/parser.gom:31
+//line parser.gom:31
 type bailout interface{ isbailout() }
 
-//line parser/parser.gom:32
+//line parser.gom:32
 type bailout_BailoutNone struct{}
 
-//line parser/parser.gom:32
+//line parser.gom:32
 func (bailout_BailoutNone) isbailout() {}
 
-//line parser/parser.gom:33
+//line parser.gom:33
 type bailout_BailoutNesting struct{}
 
-//line parser/parser.gom:33
+//line parser.gom:33
 func (bailout_BailoutNesting) isbailout() {}
 
-//line parser/parser.gom:34
+//line parser.gom:34
 type bailout_BailoutErrorCap struct{}
 
-//line parser/parser.gom:34
+//line parser.gom:34
 func (bailout_BailoutErrorCap) isbailout() {}
 
-//line parser/parser.gom:34
+//line parser.gom:34
 func gomShowInit_bailout() {
-//line parser/parser.gom:34
+//line parser.gom:34
 	_ = rt.RegisterShowVariant(rt.TypeOf[bailout_BailoutNone](), "BailoutNone")
-//line parser/parser.gom:34
+//line parser.gom:34
 	_ = rt.RegisterShowVariant(rt.TypeOf[bailout_BailoutNesting](), "BailoutNesting")
-//line parser/parser.gom:34
+//line parser.gom:34
 	_ = rt.RegisterShowVariant(rt.TypeOf[bailout_BailoutErrorCap](), "BailoutErrorCap")
-//line parser/parser.gom:34
+//line parser.gom:34
 	_ = rt.RegisterADT(
 		rt.TypeOf[bailout](),
 		0,
@@ -121,40 +121,40 @@ func gomShowInit_bailout() {
 			Construct: func(args ...any) any { return bailout_BailoutErrorCap{} },
 		},
 	)
-//line parser/parser.gom:34
+//line parser.gom:34
 }
 
-//line parser/parser.gom:34
+//line parser.gom:34
 var _ = func() bool { gomShowInit_bailout(); return true }()
 
-//line parser/parser.gom:42
+//line parser.gom:42
 type syncState interface{ issyncState() }
 
-//line parser/parser.gom:43
+//line parser.gom:43
 type syncState_SyncUnset struct{}
 
-//line parser/parser.gom:43
+//line parser.gom:43
 func (syncState_SyncUnset) issyncState() {}
 
-//line parser/parser.gom:44
+//line parser.gom:44
 type syncState_SyncAt struct {
-//line parser/parser.gom:44
+//line parser.gom:44
 	V0 token.Pos
-//line parser/parser.gom:44
+//line parser.gom:44
 	V1 int64
-//line parser/parser.gom:44
+//line parser.gom:44
 }
 
-//line parser/parser.gom:44
+//line parser.gom:44
 func (syncState_SyncAt) issyncState() {}
 
-//line parser/parser.gom:44
+//line parser.gom:44
 func gomShowInit_syncState() {
-//line parser/parser.gom:44
+//line parser.gom:44
 	_ = rt.RegisterShowVariant(rt.TypeOf[syncState_SyncUnset](), "SyncUnset")
-//line parser/parser.gom:44
+//line parser.gom:44
 	_ = rt.RegisterShowVariant(rt.TypeOf[syncState_SyncAt](), "SyncAt", "", "")
-//line parser/parser.gom:44
+//line parser.gom:44
 	_ = rt.RegisterADT(
 		rt.TypeOf[syncState](),
 		0,
@@ -178,34 +178,34 @@ func gomShowInit_syncState() {
 			},
 		},
 	)
-//line parser/parser.gom:44
+//line parser.gom:44
 }
 
-//line parser/parser.gom:44
+//line parser.gom:44
 var _ = func() bool { gomShowInit_syncState(); return true }()
 
-//line parser/parser.gom:46
+//line parser.gom:46
 type rhsContext interface{ isrhsContext() }
 
-//line parser/parser.gom:47
+//line parser.gom:47
 type rhsContext_RhsContextOutside struct{}
 
-//line parser/parser.gom:47
+//line parser.gom:47
 func (rhsContext_RhsContextOutside) isrhsContext() {}
 
-//line parser/parser.gom:48
+//line parser.gom:48
 type rhsContext_RhsContextInside struct{}
 
-//line parser/parser.gom:48
+//line parser.gom:48
 func (rhsContext_RhsContextInside) isrhsContext() {}
 
-//line parser/parser.gom:48
+//line parser.gom:48
 func gomShowInit_rhsContext() {
-//line parser/parser.gom:48
+//line parser.gom:48
 	_ = rt.RegisterShowVariant(rt.TypeOf[rhsContext_RhsContextOutside](), "RhsContextOutside")
-//line parser/parser.gom:48
+//line parser.gom:48
 	_ = rt.RegisterShowVariant(rt.TypeOf[rhsContext_RhsContextInside](), "RhsContextInside")
-//line parser/parser.gom:48
+//line parser.gom:48
 	_ = rt.RegisterADT(
 		rt.TypeOf[rhsContext](),
 		0,
@@ -220,122 +220,122 @@ func gomShowInit_rhsContext() {
 			Construct: func(args ...any) any { return rhsContext_RhsContextInside{} },
 		},
 	)
-//line parser/parser.gom:48
+//line parser.gom:48
 }
 
-//line parser/parser.gom:48
+//line parser.gom:48
 var _ = func() bool { gomShowInit_rhsContext(); return true }()
 
-//line parser/parser.gom:50
+//line parser.gom:50
 type parserState struct {
-//line parser/parser.gom:51
+//line parser.gom:51
 	File *token.File
-//line parser/parser.gom:52
+//line parser.gom:52
 	Sc *scanner.ScannerState
-//line parser/parser.gom:53
+//line parser.gom:53
 	Mode int64
-//line parser/parser.gom:54
+//line parser.gom:54
 	ScanErrorCount int64
-//line parser/parser.gom:55
+//line parser.gom:55
 	Pos token.Pos
-//line parser/parser.gom:56
+//line parser.gom:56
 	Tok token.Token
-//line parser/parser.gom:57
+//line parser.gom:57
 	Lit string
-//line parser/parser.gom:58
+//line parser.gom:58
 	ExprLev int64
-//line parser/parser.gom:59
+//line parser.gom:59
 	NestLev int64
-//line parser/parser.gom:60
+//line parser.gom:60
 	Bailout bailout
-//line parser/parser.gom:61
+//line parser.gom:61
 	ErrorsRev list_.List[ParseError]
-//line parser/parser.gom:62
+//line parser.gom:62
 	ImportsRev list_.List[*ast.ImportSpec]
-//line parser/parser.gom:63
+//line parser.gom:63
 	CommentsRev list_.List[*ast.CommentGroup]
-//line parser/parser.gom:64
+//line parser.gom:64
 	LeadComment option.Option[*ast.CommentGroup]
-//line parser/parser.gom:65
+//line parser.gom:65
 	LineComment option.Option[*ast.CommentGroup]
-//line parser/parser.gom:66
+//line parser.gom:66
 	SyncState syncState
-//line parser/parser.gom:67
+//line parser.gom:67
 	RhsContext rhsContext
-//line parser/parser.gom:68
+//line parser.gom:68
 	Top bool
-//line parser/parser.gom:69
+//line parser.gom:69
 	GoVersion string
-//line parser/parser.gom:50
+//line parser.gom:50
 }
 
-//line parser/parser.gom:50
+//line parser.gom:50
 func gomShowInit_parserState() {
-//line parser/parser.gom:50
+//line parser.gom:50
 	_ = rt.RegisterShowRecord(rt.TypeOf[parserState](), false, "file", "sc", "mode", "scan_error_count", "pos", "tok", "lit", "expr_lev", "nest_lev", "bailout", "errors_rev", "imports_rev", "comments_rev", "lead_comment", "line_comment", "sync_state", "rhs_context", "top", "go_version")
-//line parser/parser.gom:50
+//line parser.gom:50
 }
 
-//line parser/parser.gom:50
+//line parser.gom:50
 var _ = func() bool { gomShowInit_parserState(); return true }()
 
-//line parser/parser.gom:470
+//line parser.gom:470
 type importLocalName struct {
-//line parser/parser.gom:470
+//line parser.gom:470
 	NamePos token.Pos
-//line parser/parser.gom:470
+//line parser.gom:470
 	Name string
-//line parser/parser.gom:470
+//line parser.gom:470
 }
 
-//line parser/parser.gom:470
+//line parser.gom:470
 func gomShowInit_importLocalName() {
-//line parser/parser.gom:470
+//line parser.gom:470
 	_ = rt.RegisterShowRecord(rt.TypeOf[importLocalName](), false, "name_pos", "name")
-//line parser/parser.gom:470
+//line parser.gom:470
 }
 
-//line parser/parser.gom:470
+//line parser.gom:470
 var _ = func() bool { gomShowInit_importLocalName(); return true }()
 
-//line parser/parser.gom:472
+//line parser.gom:472
 type parsedImportName interface{ isparsedImportName() }
 
-//line parser/parser.gom:473
+//line parser.gom:473
 type parsedImportName_ImportNameAbsent struct{}
 
-//line parser/parser.gom:473
+//line parser.gom:473
 func (parsedImportName_ImportNameAbsent) isparsedImportName() {}
 
-//line parser/parser.gom:474
+//line parser.gom:474
 type parsedImportName_ImportNameNamed struct {
-//line parser/parser.gom:474
+//line parser.gom:474
 	V0 importLocalName
-//line parser/parser.gom:474
+//line parser.gom:474
 }
 
-//line parser/parser.gom:474
+//line parser.gom:474
 func (parsedImportName_ImportNameNamed) isparsedImportName() {}
 
-//line parser/parser.gom:475
+//line parser.gom:475
 type parsedImportName_ImportNameDot struct {
-//line parser/parser.gom:475
+//line parser.gom:475
 	V0 token.Pos
-//line parser/parser.gom:475
+//line parser.gom:475
 }
 
-//line parser/parser.gom:475
+//line parser.gom:475
 func (parsedImportName_ImportNameDot) isparsedImportName() {}
 
-//line parser/parser.gom:475
+//line parser.gom:475
 func gomShowInit_parsedImportName() {
-//line parser/parser.gom:475
+//line parser.gom:475
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedImportName_ImportNameAbsent](), "ImportNameAbsent")
-//line parser/parser.gom:475
+//line parser.gom:475
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedImportName_ImportNameNamed](), "ImportNameNamed", "")
-//line parser/parser.gom:475
+//line parser.gom:475
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedImportName_ImportNameDot](), "ImportNameDot", "")
-//line parser/parser.gom:475
+//line parser.gom:475
 	_ = rt.RegisterADT(
 		rt.TypeOf[parsedImportName](),
 		0,
@@ -369,75 +369,75 @@ func gomShowInit_parsedImportName() {
 			},
 		},
 	)
-//line parser/parser.gom:475
+//line parser.gom:475
 }
 
-//line parser/parser.gom:475
+//line parser.gom:475
 var _ = func() bool { gomShowInit_parsedImportName(); return true }()
 
-//line parser/parser.gom:477
+//line parser.gom:477
 type importStringPath struct {
-//line parser/parser.gom:477
+//line parser.gom:477
 	ValuePos token.Pos
-//line parser/parser.gom:477
+//line parser.gom:477
 	ValueEnd token.Pos
-//line parser/parser.gom:477
+//line parser.gom:477
 	Value string
-//line parser/parser.gom:477
+//line parser.gom:477
 }
 
-//line parser/parser.gom:477
+//line parser.gom:477
 func gomShowInit_importStringPath() {
-//line parser/parser.gom:477
+//line parser.gom:477
 	_ = rt.RegisterShowRecord(rt.TypeOf[importStringPath](), false, "value_pos", "value_end", "value")
-//line parser/parser.gom:477
+//line parser.gom:477
 }
 
-//line parser/parser.gom:477
+//line parser.gom:477
 var _ = func() bool { gomShowInit_importStringPath(); return true }()
 
-//line parser/parser.gom:479
+//line parser.gom:479
 type parsedImportPath interface{ isparsedImportPath() }
 
-//line parser/parser.gom:480
+//line parser.gom:480
 type parsedImportPath_ImportPathString struct {
-//line parser/parser.gom:480
+//line parser.gom:480
 	V0 importStringPath
-//line parser/parser.gom:480
+//line parser.gom:480
 }
 
-//line parser/parser.gom:480
+//line parser.gom:480
 func (parsedImportPath_ImportPathString) isparsedImportPath() {}
 
-//line parser/parser.gom:481
+//line parser.gom:481
 type parsedImportPath_ImportPathNonString struct {
-//line parser/parser.gom:481
+//line parser.gom:481
 	V0 token.Pos
-//line parser/parser.gom:481
+//line parser.gom:481
 }
 
-//line parser/parser.gom:481
+//line parser.gom:481
 func (parsedImportPath_ImportPathNonString) isparsedImportPath() {}
 
-//line parser/parser.gom:482
+//line parser.gom:482
 type parsedImportPath_ImportPathMissing struct {
-//line parser/parser.gom:482
+//line parser.gom:482
 	V0 token.Pos
-//line parser/parser.gom:482
+//line parser.gom:482
 }
 
-//line parser/parser.gom:482
+//line parser.gom:482
 func (parsedImportPath_ImportPathMissing) isparsedImportPath() {}
 
-//line parser/parser.gom:482
+//line parser.gom:482
 func gomShowInit_parsedImportPath() {
-//line parser/parser.gom:482
+//line parser.gom:482
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedImportPath_ImportPathString](), "ImportPathString", "")
-//line parser/parser.gom:482
+//line parser.gom:482
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedImportPath_ImportPathNonString](), "ImportPathNonString", "")
-//line parser/parser.gom:482
+//line parser.gom:482
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedImportPath_ImportPathMissing](), "ImportPathMissing", "")
-//line parser/parser.gom:482
+//line parser.gom:482
 	_ = rt.RegisterADT(
 		rt.TypeOf[parsedImportPath](),
 		0,
@@ -478,42 +478,42 @@ func gomShowInit_parsedImportPath() {
 			},
 		},
 	)
-//line parser/parser.gom:482
+//line parser.gom:482
 }
 
-//line parser/parser.gom:482
+//line parser.gom:482
 var _ = func() bool { gomShowInit_parsedImportPath(); return true }()
 
-//line parser/parser.gom:559
+//line parser.gom:559
 type typeAssertTypeArg interface{ istypeAssertTypeArg() }
 
-//line parser/parser.gom:560
+//line parser.gom:560
 type typeAssertTypeArg_TypeAssertConcreteType struct {
-//line parser/parser.gom:560
+//line parser.gom:560
 	V0 ast.Expr
-//line parser/parser.gom:560
+//line parser.gom:560
 }
 
-//line parser/parser.gom:560
+//line parser.gom:560
 func (typeAssertTypeArg_TypeAssertConcreteType) istypeAssertTypeArg() {}
 
-//line parser/parser.gom:561
+//line parser.gom:561
 type typeAssertTypeArg_TypeAssertTypeKeyword struct {
-//line parser/parser.gom:561
+//line parser.gom:561
 	V0 token.Pos
-//line parser/parser.gom:561
+//line parser.gom:561
 }
 
-//line parser/parser.gom:561
+//line parser.gom:561
 func (typeAssertTypeArg_TypeAssertTypeKeyword) istypeAssertTypeArg() {}
 
-//line parser/parser.gom:561
+//line parser.gom:561
 func gomShowInit_typeAssertTypeArg() {
-//line parser/parser.gom:561
+//line parser.gom:561
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeAssertTypeArg_TypeAssertConcreteType](), "TypeAssertConcreteType", "")
-//line parser/parser.gom:561
+//line parser.gom:561
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeAssertTypeArg_TypeAssertTypeKeyword](), "TypeAssertTypeKeyword", "")
-//line parser/parser.gom:561
+//line parser.gom:561
 	_ = rt.RegisterADT(
 		rt.TypeOf[typeAssertTypeArg](),
 		0,
@@ -542,65 +542,65 @@ func gomShowInit_typeAssertTypeArg() {
 			},
 		},
 	)
-//line parser/parser.gom:561
+//line parser.gom:561
 }
 
-//line parser/parser.gom:561
+//line parser.gom:561
 var _ = func() bool { gomShowInit_typeAssertTypeArg(); return true }()
 
-//line parser/parser.gom:563
+//line parser.gom:563
 type typeAssertion struct {
-//line parser/parser.gom:564
+//line parser.gom:564
 	X ast.Expr
-//line parser/parser.gom:565
+//line parser.gom:565
 	Lparen token.Pos
-//line parser/parser.gom:566
+//line parser.gom:566
 	TypeArg typeAssertTypeArg
-//line parser/parser.gom:567
+//line parser.gom:567
 	Rparen token.Pos
-//line parser/parser.gom:563
+//line parser.gom:563
 }
 
-//line parser/parser.gom:563
+//line parser.gom:563
 func gomShowInit_typeAssertion() {
-//line parser/parser.gom:563
+//line parser.gom:563
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeAssertion](), false, "x", "lparen", "type_arg", "rparen")
-//line parser/parser.gom:563
+//line parser.gom:563
 }
 
-//line parser/parser.gom:563
+//line parser.gom:563
 var _ = func() bool { gomShowInit_typeAssertion(); return true }()
 
-//line parser/parser.gom:574
+//line parser.gom:574
 type chanTypeValue interface{ ischanTypeValue() }
 
-//line parser/parser.gom:575
+//line parser.gom:575
 type chanTypeValue_ChanValueExpr struct {
-//line parser/parser.gom:575
+//line parser.gom:575
 	V0 ast.Expr
-//line parser/parser.gom:575
+//line parser.gom:575
 }
 
-//line parser/parser.gom:575
+//line parser.gom:575
 func (chanTypeValue_ChanValueExpr) ischanTypeValue() {}
 
-//line parser/parser.gom:576
+//line parser.gom:576
 type chanTypeValue_ChanValueNested struct {
-//line parser/parser.gom:576
+//line parser.gom:576
 	V0 *parsedChanType
-//line parser/parser.gom:576
+//line parser.gom:576
 }
 
-//line parser/parser.gom:576
+//line parser.gom:576
 func (chanTypeValue_ChanValueNested) ischanTypeValue() {}
 
-//line parser/parser.gom:576
+//line parser.gom:576
 func gomShowInit_chanTypeValue() {
-//line parser/parser.gom:576
+//line parser.gom:576
 	_ = rt.RegisterShowVariant(rt.TypeOf[chanTypeValue_ChanValueExpr](), "ChanValueExpr", "")
-//line parser/parser.gom:576
+//line parser.gom:576
 	_ = rt.RegisterShowVariant(rt.TypeOf[chanTypeValue_ChanValueNested](), "ChanValueNested", "")
-//line parser/parser.gom:576
+//line parser.gom:576
 	_ = rt.RegisterADT(
 		rt.TypeOf[chanTypeValue](),
 		0,
@@ -629,94 +629,94 @@ func gomShowInit_chanTypeValue() {
 			},
 		},
 	)
-//line parser/parser.gom:576
+//line parser.gom:576
 }
 
-//line parser/parser.gom:576
+//line parser.gom:576
 var _ = func() bool { gomShowInit_chanTypeValue(); return true }()
 
-//line parser/parser.gom:578
+//line parser.gom:578
 type directedChanTypeData struct {
-//line parser/parser.gom:578
+//line parser.gom:578
 	Begin token.Pos
-//line parser/parser.gom:578
+//line parser.gom:578
 	Arrow token.Pos
-//line parser/parser.gom:578
+//line parser.gom:578
 	Value chanTypeValue
-//line parser/parser.gom:578
+//line parser.gom:578
 }
 
-//line parser/parser.gom:578
+//line parser.gom:578
 func gomShowInit_directedChanTypeData() {
-//line parser/parser.gom:578
+//line parser.gom:578
 	_ = rt.RegisterShowRecord(rt.TypeOf[directedChanTypeData](), false, "begin", "arrow", "value")
-//line parser/parser.gom:578
+//line parser.gom:578
 }
 
-//line parser/parser.gom:578
+//line parser.gom:578
 var _ = func() bool { gomShowInit_directedChanTypeData(); return true }()
 
-//line parser/parser.gom:580
+//line parser.gom:580
 type bothChanTypeData struct {
-//line parser/parser.gom:580
+//line parser.gom:580
 	Begin token.Pos
-//line parser/parser.gom:580
+//line parser.gom:580
 	Value chanTypeValue
-//line parser/parser.gom:580
+//line parser.gom:580
 }
 
-//line parser/parser.gom:580
+//line parser.gom:580
 func gomShowInit_bothChanTypeData() {
-//line parser/parser.gom:580
+//line parser.gom:580
 	_ = rt.RegisterShowRecord(rt.TypeOf[bothChanTypeData](), false, "begin", "value")
-//line parser/parser.gom:580
+//line parser.gom:580
 }
 
-//line parser/parser.gom:580
+//line parser.gom:580
 var _ = func() bool { gomShowInit_bothChanTypeData(); return true }()
 
-//line parser/parser.gom:582
+//line parser.gom:582
 type parsedChanType interface{ isparsedChanType() }
 
-//line parser/parser.gom:583
+//line parser.gom:583
 type parsedChanType_ParsedChanSend struct {
-//line parser/parser.gom:583
+//line parser.gom:583
 	V0 directedChanTypeData
-//line parser/parser.gom:583
+//line parser.gom:583
 }
 
-//line parser/parser.gom:583
+//line parser.gom:583
 func (parsedChanType_ParsedChanSend) isparsedChanType() {}
 
-//line parser/parser.gom:584
+//line parser.gom:584
 type parsedChanType_ParsedChanRecv struct {
-//line parser/parser.gom:584
+//line parser.gom:584
 	V0 directedChanTypeData
-//line parser/parser.gom:584
+//line parser.gom:584
 }
 
-//line parser/parser.gom:584
+//line parser.gom:584
 func (parsedChanType_ParsedChanRecv) isparsedChanType() {}
 
-//line parser/parser.gom:585
+//line parser.gom:585
 type parsedChanType_ParsedChanBoth struct {
-//line parser/parser.gom:585
+//line parser.gom:585
 	V0 bothChanTypeData
-//line parser/parser.gom:585
+//line parser.gom:585
 }
 
-//line parser/parser.gom:585
+//line parser.gom:585
 func (parsedChanType_ParsedChanBoth) isparsedChanType() {}
 
-//line parser/parser.gom:585
+//line parser.gom:585
 func gomShowInit_parsedChanType() {
-//line parser/parser.gom:585
+//line parser.gom:585
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedChanType_ParsedChanSend](), "ParsedChanSend", "")
-//line parser/parser.gom:585
+//line parser.gom:585
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedChanType_ParsedChanRecv](), "ParsedChanRecv", "")
-//line parser/parser.gom:585
+//line parser.gom:585
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedChanType_ParsedChanBoth](), "ParsedChanBoth", "")
-//line parser/parser.gom:585
+//line parser.gom:585
 	_ = rt.RegisterADT(
 		rt.TypeOf[parsedChanType](),
 		0,
@@ -757,67 +757,67 @@ func gomShowInit_parsedChanType() {
 			},
 		},
 	)
-//line parser/parser.gom:585
+//line parser.gom:585
 }
 
-//line parser/parser.gom:585
+//line parser.gom:585
 var _ = func() bool { gomShowInit_parsedChanType(); return true }()
 
-//line parser/parser.gom:589
+//line parser.gom:589
 type parsedCall struct {
-//line parser/parser.gom:590
+//line parser.gom:590
 	Fun ast.Expr
-//line parser/parser.gom:591
+//line parser.gom:591
 	Lparen token.Pos
-//line parser/parser.gom:592
+//line parser.gom:592
 	Args list_.List[ast.Expr]
-//line parser/parser.gom:593
+//line parser.gom:593
 	Ellipsis option.Option[token.Pos]
-//line parser/parser.gom:594
+//line parser.gom:594
 	Rparen token.Pos
-//line parser/parser.gom:589
+//line parser.gom:589
 }
 
-//line parser/parser.gom:589
+//line parser.gom:589
 func gomShowInit_parsedCall() {
-//line parser/parser.gom:589
+//line parser.gom:589
 	_ = rt.RegisterShowRecord(rt.TypeOf[parsedCall](), false, "fun", "lparen", "args", "ellipsis", "rparen")
-//line parser/parser.gom:589
+//line parser.gom:589
 }
 
-//line parser/parser.gom:589
+//line parser.gom:589
 var _ = func() bool { gomShowInit_parsedCall(); return true }()
 
-//line parser/parser.gom:597
+//line parser.gom:597
 type callWitness interface{ iscallWitness() }
 
-//line parser/parser.gom:598
+//line parser.gom:598
 type callWitness_CallRoot struct {
-//line parser/parser.gom:598
+//line parser.gom:598
 	V0 parsedCall
-//line parser/parser.gom:598
+//line parser.gom:598
 }
 
-//line parser/parser.gom:598
+//line parser.gom:598
 func (callWitness_CallRoot) iscallWitness() {}
 
-//line parser/parser.gom:599
+//line parser.gom:599
 type callWitness_CallParenthesized struct {
-//line parser/parser.gom:599
+//line parser.gom:599
 	V0 parsedCall
-//line parser/parser.gom:599
+//line parser.gom:599
 }
 
-//line parser/parser.gom:599
+//line parser.gom:599
 func (callWitness_CallParenthesized) iscallWitness() {}
 
-//line parser/parser.gom:599
+//line parser.gom:599
 func gomShowInit_callWitness() {
-//line parser/parser.gom:599
+//line parser.gom:599
 	_ = rt.RegisterShowVariant(rt.TypeOf[callWitness_CallRoot](), "CallRoot", "")
-//line parser/parser.gom:599
+//line parser.gom:599
 	_ = rt.RegisterShowVariant(rt.TypeOf[callWitness_CallParenthesized](), "CallParenthesized", "")
-//line parser/parser.gom:599
+//line parser.gom:599
 	_ = rt.RegisterADT(
 		rt.TypeOf[callWitness](),
 		0,
@@ -846,42 +846,42 @@ func gomShowInit_callWitness() {
 			},
 		},
 	)
-//line parser/parser.gom:599
+//line parser.gom:599
 }
 
-//line parser/parser.gom:599
+//line parser.gom:599
 var _ = func() bool { gomShowInit_callWitness(); return true }()
 
-//line parser/parser.gom:605
+//line parser.gom:605
 type compositeLitHead interface{ iscompositeLitHead() }
 
-//line parser/parser.gom:606
+//line parser.gom:606
 type compositeLitHead_CompositeHeadConditional struct{}
 
-//line parser/parser.gom:606
+//line parser.gom:606
 func (compositeLitHead_CompositeHeadConditional) iscompositeLitHead() {}
 
-//line parser/parser.gom:607
+//line parser.gom:607
 type compositeLitHead_CompositeHeadType struct{}
 
-//line parser/parser.gom:607
+//line parser.gom:607
 func (compositeLitHead_CompositeHeadType) iscompositeLitHead() {}
 
-//line parser/parser.gom:608
+//line parser.gom:608
 type compositeLitHead_CompositeHeadOther struct{}
 
-//line parser/parser.gom:608
+//line parser.gom:608
 func (compositeLitHead_CompositeHeadOther) iscompositeLitHead() {}
 
-//line parser/parser.gom:608
+//line parser.gom:608
 func gomShowInit_compositeLitHead() {
-//line parser/parser.gom:608
+//line parser.gom:608
 	_ = rt.RegisterShowVariant(rt.TypeOf[compositeLitHead_CompositeHeadConditional](), "CompositeHeadConditional")
-//line parser/parser.gom:608
+//line parser.gom:608
 	_ = rt.RegisterShowVariant(rt.TypeOf[compositeLitHead_CompositeHeadType](), "CompositeHeadType")
-//line parser/parser.gom:608
+//line parser.gom:608
 	_ = rt.RegisterShowVariant(rt.TypeOf[compositeLitHead_CompositeHeadOther](), "CompositeHeadOther")
-//line parser/parser.gom:608
+//line parser.gom:608
 	_ = rt.RegisterADT(
 		rt.TypeOf[compositeLitHead](),
 		0,
@@ -901,62 +901,62 @@ func gomShowInit_compositeLitHead() {
 			Construct: func(args ...any) any { return compositeLitHead_CompositeHeadOther{} },
 		},
 	)
-//line parser/parser.gom:608
+//line parser.gom:608
 }
 
-//line parser/parser.gom:608
+//line parser.gom:608
 var _ = func() bool { gomShowInit_compositeLitHead(); return true }()
 
-//line parser/parser.gom:614
+//line parser.gom:614
 type compositeHeadWitness interface{ iscompositeHeadWitness() }
 
-//line parser/parser.gom:615
+//line parser.gom:615
 type compositeHeadWitness_CompositeHeadUnparenthesized struct {
-//line parser/parser.gom:615
+//line parser.gom:615
 	V0 compositeLitHead
-//line parser/parser.gom:615
+//line parser.gom:615
 }
 
-//line parser/parser.gom:615
+//line parser.gom:615
 func (compositeHeadWitness_CompositeHeadUnparenthesized) iscompositeHeadWitness() {}
 
-//line parser/parser.gom:616
+//line parser.gom:616
 type compositeHeadWitness_CompositeHeadParenOther struct{}
 
-//line parser/parser.gom:616
+//line parser.gom:616
 func (compositeHeadWitness_CompositeHeadParenOther) iscompositeHeadWitness() {}
 
-//line parser/parser.gom:617
+//line parser.gom:617
 type compositeHeadWitness_CompositeHeadParenConditional struct {
-//line parser/parser.gom:617
+//line parser.gom:617
 	V0 token.Pos
-//line parser/parser.gom:617
+//line parser.gom:617
 }
 
-//line parser/parser.gom:617
+//line parser.gom:617
 func (compositeHeadWitness_CompositeHeadParenConditional) iscompositeHeadWitness() {}
 
-//line parser/parser.gom:618
+//line parser.gom:618
 type compositeHeadWitness_CompositeHeadParenType struct {
-//line parser/parser.gom:618
+//line parser.gom:618
 	V0 token.Pos
-//line parser/parser.gom:618
+//line parser.gom:618
 }
 
-//line parser/parser.gom:618
+//line parser.gom:618
 func (compositeHeadWitness_CompositeHeadParenType) iscompositeHeadWitness() {}
 
-//line parser/parser.gom:618
+//line parser.gom:618
 func gomShowInit_compositeHeadWitness() {
-//line parser/parser.gom:618
+//line parser.gom:618
 	_ = rt.RegisterShowVariant(rt.TypeOf[compositeHeadWitness_CompositeHeadUnparenthesized](), "CompositeHeadUnparenthesized", "")
-//line parser/parser.gom:618
+//line parser.gom:618
 	_ = rt.RegisterShowVariant(rt.TypeOf[compositeHeadWitness_CompositeHeadParenOther](), "CompositeHeadParenOther")
-//line parser/parser.gom:618
+//line parser.gom:618
 	_ = rt.RegisterShowVariant(rt.TypeOf[compositeHeadWitness_CompositeHeadParenConditional](), "CompositeHeadParenConditional", "")
-//line parser/parser.gom:618
+//line parser.gom:618
 	_ = rt.RegisterShowVariant(rt.TypeOf[compositeHeadWitness_CompositeHeadParenType](), "CompositeHeadParenType", "")
-//line parser/parser.gom:618
+//line parser.gom:618
 	_ = rt.RegisterADT(
 		rt.TypeOf[compositeHeadWitness](),
 		0,
@@ -1002,34 +1002,34 @@ func gomShowInit_compositeHeadWitness() {
 			},
 		},
 	)
-//line parser/parser.gom:618
+//line parser.gom:618
 }
 
-//line parser/parser.gom:618
+//line parser.gom:618
 var _ = func() bool { gomShowInit_compositeHeadWitness(); return true }()
 
-//line parser/parser.gom:645
+//line parser.gom:645
 type typeElemWitness interface{ istypeElemWitness() }
 
-//line parser/parser.gom:646
+//line parser.gom:646
 type typeElemWitness_TypeElemDefinitely struct{}
 
-//line parser/parser.gom:646
+//line parser.gom:646
 func (typeElemWitness_TypeElemDefinitely) istypeElemWitness() {}
 
-//line parser/parser.gom:647
+//line parser.gom:647
 type typeElemWitness_TypeElemAmbiguous struct{}
 
-//line parser/parser.gom:647
+//line parser.gom:647
 func (typeElemWitness_TypeElemAmbiguous) istypeElemWitness() {}
 
-//line parser/parser.gom:647
+//line parser.gom:647
 func gomShowInit_typeElemWitness() {
-//line parser/parser.gom:647
+//line parser.gom:647
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeElemWitness_TypeElemDefinitely](), "TypeElemDefinitely")
-//line parser/parser.gom:647
+//line parser.gom:647
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeElemWitness_TypeElemAmbiguous](), "TypeElemAmbiguous")
-//line parser/parser.gom:647
+//line parser.gom:647
 	_ = rt.RegisterADT(
 		rt.TypeOf[typeElemWitness](),
 		0,
@@ -1044,139 +1044,139 @@ func gomShowInit_typeElemWitness() {
 			Construct: func(args ...any) any { return typeElemWitness_TypeElemAmbiguous{} },
 		},
 	)
-//line parser/parser.gom:647
+//line parser.gom:647
 }
 
-//line parser/parser.gom:647
+//line parser.gom:647
 var _ = func() bool { gomShowInit_typeElemWitness(); return true }()
 
-//line parser/parser.gom:649
+//line parser.gom:649
 type typeParamCallArg struct {
-//line parser/parser.gom:649
+//line parser.gom:649
 	Expr ast.Expr
-//line parser/parser.gom:649
+//line parser.gom:649
 	TypeElem typeElemWitness
-//line parser/parser.gom:649
+//line parser.gom:649
 }
 
-//line parser/parser.gom:649
+//line parser.gom:649
 func gomShowInit_typeParamCallArg() {
-//line parser/parser.gom:649
+//line parser.gom:649
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeParamCallArg](), false, "expr", "type_elem")
-//line parser/parser.gom:649
+//line parser.gom:649
 }
 
-//line parser/parser.gom:649
+//line parser.gom:649
 var _ = func() bool { gomShowInit_typeParamCallArg(); return true }()
 
-//line parser/parser.gom:651
+//line parser.gom:651
 type typeParamBinaryShape struct {
-//line parser/parser.gom:652
+//line parser.gom:652
 	XShape *typeParamShape
-//line parser/parser.gom:653
+//line parser.gom:653
 	OpPos token.Pos
-//line parser/parser.gom:654
+//line parser.gom:654
 	Op token.Token
-//line parser/parser.gom:655
+//line parser.gom:655
 	Y ast.Expr
-//line parser/parser.gom:656
+//line parser.gom:656
 	YTypeElem typeElemWitness
-//line parser/parser.gom:651
+//line parser.gom:651
 }
 
-//line parser/parser.gom:651
+//line parser.gom:651
 func gomShowInit_typeParamBinaryShape() {
-//line parser/parser.gom:651
+//line parser.gom:651
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeParamBinaryShape](), false, "x_shape", "op_pos", "op", "y", "y_type_elem")
-//line parser/parser.gom:651
+//line parser.gom:651
 }
 
-//line parser/parser.gom:651
+//line parser.gom:651
 var _ = func() bool { gomShowInit_typeParamBinaryShape(); return true }()
 
-//line parser/parser.gom:659
+//line parser.gom:659
 type typeParamCallShape struct {
-//line parser/parser.gom:660
+//line parser.gom:660
 	FunIdent option.Option[*ast.Ident]
-//line parser/parser.gom:661
+//line parser.gom:661
 	Lparen token.Pos
-//line parser/parser.gom:662
+//line parser.gom:662
 	Args list_.List[typeParamCallArg]
-//line parser/parser.gom:663
+//line parser.gom:663
 	Ellipsis option.Option[token.Pos]
-//line parser/parser.gom:664
+//line parser.gom:664
 	Rparen token.Pos
-//line parser/parser.gom:659
+//line parser.gom:659
 }
 
-//line parser/parser.gom:659
+//line parser.gom:659
 func gomShowInit_typeParamCallShape() {
-//line parser/parser.gom:659
+//line parser.gom:659
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeParamCallShape](), false, "fun_ident", "lparen", "args", "ellipsis", "rparen")
-//line parser/parser.gom:659
+//line parser.gom:659
 }
 
-//line parser/parser.gom:659
+//line parser.gom:659
 var _ = func() bool { gomShowInit_typeParamCallShape(); return true }()
 
-//line parser/parser.gom:671
+//line parser.gom:671
 type typeParamShape interface{ istypeParamShape() }
 
-//line parser/parser.gom:672
+//line parser.gom:672
 type typeParamShape_TypeShapeIdent struct {
-//line parser/parser.gom:672
+//line parser.gom:672
 	V0 *ast.Ident
-//line parser/parser.gom:672
+//line parser.gom:672
 }
 
-//line parser/parser.gom:672
+//line parser.gom:672
 func (typeParamShape_TypeShapeIdent) istypeParamShape() {}
 
-//line parser/parser.gom:673
+//line parser.gom:673
 type typeParamShape_TypeShapeBinary struct {
-//line parser/parser.gom:673
+//line parser.gom:673
 	V0 typeParamBinaryShape
-//line parser/parser.gom:673
+//line parser.gom:673
 }
 
-//line parser/parser.gom:673
+//line parser.gom:673
 func (typeParamShape_TypeShapeBinary) istypeParamShape() {}
 
-//line parser/parser.gom:674
+//line parser.gom:674
 type typeParamShape_TypeShapeCall struct {
-//line parser/parser.gom:674
+//line parser.gom:674
 	V0 typeParamCallShape
-//line parser/parser.gom:674
+//line parser.gom:674
 }
 
-//line parser/parser.gom:674
+//line parser.gom:674
 func (typeParamShape_TypeShapeCall) istypeParamShape() {}
 
-//line parser/parser.gom:675
+//line parser.gom:675
 type typeParamShape_TypeShapeTypeElement struct{}
 
-//line parser/parser.gom:675
+//line parser.gom:675
 func (typeParamShape_TypeShapeTypeElement) istypeParamShape() {}
 
-//line parser/parser.gom:676
+//line parser.gom:676
 type typeParamShape_TypeShapeOther struct{}
 
-//line parser/parser.gom:676
+//line parser.gom:676
 func (typeParamShape_TypeShapeOther) istypeParamShape() {}
 
-//line parser/parser.gom:676
+//line parser.gom:676
 func gomShowInit_typeParamShape() {
-//line parser/parser.gom:676
+//line parser.gom:676
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeParamShape_TypeShapeIdent](), "TypeShapeIdent", "")
-//line parser/parser.gom:676
+//line parser.gom:676
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeParamShape_TypeShapeBinary](), "TypeShapeBinary", "")
-//line parser/parser.gom:676
+//line parser.gom:676
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeParamShape_TypeShapeCall](), "TypeShapeCall", "")
-//line parser/parser.gom:676
+//line parser.gom:676
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeParamShape_TypeShapeTypeElement](), "TypeShapeTypeElement")
-//line parser/parser.gom:676
+//line parser.gom:676
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeParamShape_TypeShapeOther](), "TypeShapeOther")
-//line parser/parser.gom:676
+//line parser.gom:676
 	_ = rt.RegisterADT(
 		rt.TypeOf[typeParamShape](),
 		0,
@@ -1227,82 +1227,82 @@ func gomShowInit_typeParamShape() {
 			Construct: func(args ...any) any { return typeParamShape_TypeShapeOther{} },
 		},
 	)
-//line parser/parser.gom:676
+//line parser.gom:676
 }
 
-//line parser/parser.gom:676
+//line parser.gom:676
 var _ = func() bool { gomShowInit_typeParamShape(); return true }()
 
-//line parser/parser.gom:702
+//line parser.gom:702
 type exprRootWitness interface{ isexprRootWitness() }
 
-//line parser/parser.gom:703
+//line parser.gom:703
 type exprRootWitness_ExprRootNone struct{}
 
-//line parser/parser.gom:703
+//line parser.gom:703
 func (exprRootWitness_ExprRootNone) isexprRootWitness() {}
 
-//line parser/parser.gom:704
+//line parser.gom:704
 type exprRootWitness_ExprRootTypeAssertion struct {
-//line parser/parser.gom:704
+//line parser.gom:704
 	V0 typeAssertion
-//line parser/parser.gom:704
+//line parser.gom:704
 }
 
-//line parser/parser.gom:704
+//line parser.gom:704
 func (exprRootWitness_ExprRootTypeAssertion) isexprRootWitness() {}
 
-//line parser/parser.gom:705
+//line parser.gom:705
 type exprRootWitness_ExprRootChanType struct {
-//line parser/parser.gom:705
+//line parser.gom:705
 	V0 *parsedChanType
-//line parser/parser.gom:705
+//line parser.gom:705
 }
 
-//line parser/parser.gom:705
+//line parser.gom:705
 func (exprRootWitness_ExprRootChanType) isexprRootWitness() {}
 
-//line parser/parser.gom:706
+//line parser.gom:706
 type exprRootWitness_ExprRootCall struct {
-//line parser/parser.gom:706
+//line parser.gom:706
 	V0 callWitness
-//line parser/parser.gom:706
+//line parser.gom:706
 }
 
-//line parser/parser.gom:706
+//line parser.gom:706
 func (exprRootWitness_ExprRootCall) isexprRootWitness() {}
 
-//line parser/parser.gom:707
+//line parser.gom:707
 type exprRootWitness_ExprRootIdent struct {
-//line parser/parser.gom:707
+//line parser.gom:707
 	V0 *ast.Ident
-//line parser/parser.gom:707
+//line parser.gom:707
 }
 
-//line parser/parser.gom:707
+//line parser.gom:707
 func (exprRootWitness_ExprRootIdent) isexprRootWitness() {}
 
-//line parser/parser.gom:708
+//line parser.gom:708
 type exprRootWitness_ExprRootBadUnparen struct{}
 
-//line parser/parser.gom:708
+//line parser.gom:708
 func (exprRootWitness_ExprRootBadUnparen) isexprRootWitness() {}
 
-//line parser/parser.gom:708
+//line parser.gom:708
 func gomShowInit_exprRootWitness() {
-//line parser/parser.gom:708
+//line parser.gom:708
 	_ = rt.RegisterShowVariant(rt.TypeOf[exprRootWitness_ExprRootNone](), "ExprRootNone")
-//line parser/parser.gom:708
+//line parser.gom:708
 	_ = rt.RegisterShowVariant(rt.TypeOf[exprRootWitness_ExprRootTypeAssertion](), "ExprRootTypeAssertion", "")
-//line parser/parser.gom:708
+//line parser.gom:708
 	_ = rt.RegisterShowVariant(rt.TypeOf[exprRootWitness_ExprRootChanType](), "ExprRootChanType", "")
-//line parser/parser.gom:708
+//line parser.gom:708
 	_ = rt.RegisterShowVariant(rt.TypeOf[exprRootWitness_ExprRootCall](), "ExprRootCall", "")
-//line parser/parser.gom:708
+//line parser.gom:708
 	_ = rt.RegisterShowVariant(rt.TypeOf[exprRootWitness_ExprRootIdent](), "ExprRootIdent", "")
-//line parser/parser.gom:708
+//line parser.gom:708
 	_ = rt.RegisterShowVariant(rt.TypeOf[exprRootWitness_ExprRootBadUnparen](), "ExprRootBadUnparen")
-//line parser/parser.gom:708
+//line parser.gom:708
 	_ = rt.RegisterADT(
 		rt.TypeOf[exprRootWitness](),
 		0,
@@ -1365,61 +1365,61 @@ func gomShowInit_exprRootWitness() {
 			Construct: func(args ...any) any { return exprRootWitness_ExprRootBadUnparen{} },
 		},
 	)
-//line parser/parser.gom:708
+//line parser.gom:708
 }
 
-//line parser/parser.gom:708
+//line parser.gom:708
 var _ = func() bool { gomShowInit_exprRootWitness(); return true }()
 
-//line parser/parser.gom:710
+//line parser.gom:710
 type parsedExpr struct {
-//line parser/parser.gom:711
+//line parser.gom:711
 	Expr ast.Expr
-//line parser/parser.gom:712
+//line parser.gom:712
 	RootWitness exprRootWitness
-//line parser/parser.gom:713
+//line parser.gom:713
 	CompositeHead compositeHeadWitness
-//line parser/parser.gom:714
+//line parser.gom:714
 	TypeParamShape typeParamShape
-//line parser/parser.gom:710
+//line parser.gom:710
 }
 
-//line parser/parser.gom:710
+//line parser.gom:710
 func gomShowInit_parsedExpr() {
-//line parser/parser.gom:710
+//line parser.gom:710
 	_ = rt.RegisterShowRecord(rt.TypeOf[parsedExpr](), false, "expr", "root_witness", "composite_head", "type_param_shape")
-//line parser/parser.gom:710
+//line parser.gom:710
 }
 
-//line parser/parser.gom:710
+//line parser.gom:710
 var _ = func() bool { gomShowInit_parsedExpr(); return true }()
 
-//line parser/parser.gom:884
+//line parser.gom:884
 type chanReassocEnd interface{ ischanReassocEnd() }
 
-//line parser/parser.gom:885
+//line parser.gom:885
 type chanReassocEnd_ChanReassocEndSend struct {
-//line parser/parser.gom:885
+//line parser.gom:885
 	V0 token.Pos
-//line parser/parser.gom:885
+//line parser.gom:885
 }
 
-//line parser/parser.gom:885
+//line parser.gom:885
 func (chanReassocEnd_ChanReassocEndSend) ischanReassocEnd() {}
 
-//line parser/parser.gom:886
+//line parser.gom:886
 type chanReassocEnd_ChanReassocEndOther struct{}
 
-//line parser/parser.gom:886
+//line parser.gom:886
 func (chanReassocEnd_ChanReassocEndOther) ischanReassocEnd() {}
 
-//line parser/parser.gom:886
+//line parser.gom:886
 func gomShowInit_chanReassocEnd() {
-//line parser/parser.gom:886
+//line parser.gom:886
 	_ = rt.RegisterShowVariant(rt.TypeOf[chanReassocEnd_ChanReassocEndSend](), "ChanReassocEndSend", "")
-//line parser/parser.gom:886
+//line parser.gom:886
 	_ = rt.RegisterShowVariant(rt.TypeOf[chanReassocEnd_ChanReassocEndOther](), "ChanReassocEndOther")
-//line parser/parser.gom:886
+//line parser.gom:886
 	_ = rt.RegisterADT(
 		rt.TypeOf[chanReassocEnd](),
 		0,
@@ -1441,82 +1441,82 @@ func gomShowInit_chanReassocEnd() {
 			Construct: func(args ...any) any { return chanReassocEnd_ChanReassocEndOther{} },
 		},
 	)
-//line parser/parser.gom:886
+//line parser.gom:886
 }
 
-//line parser/parser.gom:886
+//line parser.gom:886
 var _ = func() bool { gomShowInit_chanReassocEnd(); return true }()
 
-//line parser/parser.gom:888
+//line parser.gom:888
 type chanReassocResult struct {
-//line parser/parser.gom:888
+//line parser.gom:888
 	Tree parsedChanType
-//line parser/parser.gom:888
+//line parser.gom:888
 	End chanReassocEnd
-//line parser/parser.gom:888
+//line parser.gom:888
 }
 
-//line parser/parser.gom:888
+//line parser.gom:888
 func gomShowInit_chanReassocResult() {
-//line parser/parser.gom:888
+//line parser.gom:888
 	_ = rt.RegisterShowRecord(rt.TypeOf[chanReassocResult](), false, "tree", "end")
-//line parser/parser.gom:888
+//line parser.gom:888
 }
 
-//line parser/parser.gom:888
+//line parser.gom:888
 var _ = func() bool { gomShowInit_chanReassocResult(); return true }()
 
-//line parser/parser.gom:1374
+//line parser.gom:1374
 type exprList1 struct {
-//line parser/parser.gom:1374
+//line parser.gom:1374
 	First parsedExpr
-//line parser/parser.gom:1374
+//line parser.gom:1374
 	Rest list_.List[parsedExpr]
-//line parser/parser.gom:1374
+//line parser.gom:1374
 }
 
-//line parser/parser.gom:1374
+//line parser.gom:1374
 func gomShowInit_exprList1() {
-//line parser/parser.gom:1374
+//line parser.gom:1374
 	_ = rt.RegisterShowRecord(rt.TypeOf[exprList1](), false, "first", "rest")
-//line parser/parser.gom:1374
+//line parser.gom:1374
 }
 
-//line parser/parser.gom:1374
+//line parser.gom:1374
 var _ = func() bool { gomShowInit_exprList1(); return true }()
 
-//line parser/parser.gom:1445
+//line parser.gom:1445
 type typeNameTree interface{ istypeNameTree() }
 
-//line parser/parser.gom:1446
+//line parser.gom:1446
 type typeNameTree_TypeNameIdent struct {
-//line parser/parser.gom:1446
+//line parser.gom:1446
 	V0 *ast.Ident
-//line parser/parser.gom:1446
+//line parser.gom:1446
 }
 
-//line parser/parser.gom:1446
+//line parser.gom:1446
 func (typeNameTree_TypeNameIdent) istypeNameTree() {}
 
-//line parser/parser.gom:1447
+//line parser.gom:1447
 type typeNameTree_TypeNameQualified struct {
-//line parser/parser.gom:1447
+//line parser.gom:1447
 	V0 *ast.Ident
-//line parser/parser.gom:1447
+//line parser.gom:1447
 	V1 *ast.Ident
-//line parser/parser.gom:1447
+//line parser.gom:1447
 }
 
-//line parser/parser.gom:1447
+//line parser.gom:1447
 func (typeNameTree_TypeNameQualified) istypeNameTree() {}
 
-//line parser/parser.gom:1447
+//line parser.gom:1447
 func gomShowInit_typeNameTree() {
-//line parser/parser.gom:1447
+//line parser.gom:1447
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeNameTree_TypeNameIdent](), "TypeNameIdent", "")
-//line parser/parser.gom:1447
+//line parser.gom:1447
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeNameTree_TypeNameQualified](), "TypeNameQualified", "", "")
-//line parser/parser.gom:1447
+//line parser.gom:1447
 	_ = rt.RegisterADT(
 		rt.TypeOf[typeNameTree](),
 		0,
@@ -1547,65 +1547,65 @@ func gomShowInit_typeNameTree() {
 			},
 		},
 	)
-//line parser/parser.gom:1447
+//line parser.gom:1447
 }
 
-//line parser/parser.gom:1447
+//line parser.gom:1447
 var _ = func() bool { gomShowInit_typeNameTree(); return true }()
 
-//line parser/parser.gom:1449
+//line parser.gom:1449
 type typeInstanceTree struct {
-//line parser/parser.gom:1450
+//line parser.gom:1450
 	X typeNameTree
-//line parser/parser.gom:1451
+//line parser.gom:1451
 	Lbrack token.Pos
-//line parser/parser.gom:1452
+//line parser.gom:1452
 	Args list_.List[ast.Expr]
-//line parser/parser.gom:1453
+//line parser.gom:1453
 	Rbrack token.Pos
-//line parser/parser.gom:1449
+//line parser.gom:1449
 }
 
-//line parser/parser.gom:1449
+//line parser.gom:1449
 func gomShowInit_typeInstanceTree() {
-//line parser/parser.gom:1449
+//line parser.gom:1449
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeInstanceTree](), false, "x", "lbrack", "args", "rbrack")
-//line parser/parser.gom:1449
+//line parser.gom:1449
 }
 
-//line parser/parser.gom:1449
+//line parser.gom:1449
 var _ = func() bool { gomShowInit_typeInstanceTree(); return true }()
 
-//line parser/parser.gom:1456
+//line parser.gom:1456
 type typeNameShape interface{ istypeNameShape() }
 
-//line parser/parser.gom:1457
+//line parser.gom:1457
 type typeNameShape_TypeNameOnly struct {
-//line parser/parser.gom:1457
+//line parser.gom:1457
 	V0 typeNameTree
-//line parser/parser.gom:1457
+//line parser.gom:1457
 }
 
-//line parser/parser.gom:1457
+//line parser.gom:1457
 func (typeNameShape_TypeNameOnly) istypeNameShape() {}
 
-//line parser/parser.gom:1458
+//line parser.gom:1458
 type typeNameShape_TypeNameInstance struct {
-//line parser/parser.gom:1458
+//line parser.gom:1458
 	V0 typeInstanceTree
-//line parser/parser.gom:1458
+//line parser.gom:1458
 }
 
-//line parser/parser.gom:1458
+//line parser.gom:1458
 func (typeNameShape_TypeNameInstance) istypeNameShape() {}
 
-//line parser/parser.gom:1458
+//line parser.gom:1458
 func gomShowInit_typeNameShape() {
-//line parser/parser.gom:1458
+//line parser.gom:1458
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeNameShape_TypeNameOnly](), "TypeNameOnly", "")
-//line parser/parser.gom:1458
+//line parser.gom:1458
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeNameShape_TypeNameInstance](), "TypeNameInstance", "")
-//line parser/parser.gom:1458
+//line parser.gom:1458
 	_ = rt.RegisterADT(
 		rt.TypeOf[typeNameShape](),
 		0,
@@ -1634,63 +1634,63 @@ func gomShowInit_typeNameShape() {
 			},
 		},
 	)
-//line parser/parser.gom:1458
+//line parser.gom:1458
 }
 
-//line parser/parser.gom:1458
+//line parser.gom:1458
 var _ = func() bool { gomShowInit_typeNameShape(); return true }()
 
-//line parser/parser.gom:1489
+//line parser.gom:1489
 type embeddedUnionData struct {
-//line parser/parser.gom:1489
+//line parser.gom:1489
 	X embeddedTypeElem
-//line parser/parser.gom:1489
+//line parser.gom:1489
 	OpPos token.Pos
-//line parser/parser.gom:1489
+//line parser.gom:1489
 	Y embeddedTypeElem
-//line parser/parser.gom:1489
+//line parser.gom:1489
 }
 
-//line parser/parser.gom:1489
+//line parser.gom:1489
 func gomShowInit_embeddedUnionData() {
-//line parser/parser.gom:1489
+//line parser.gom:1489
 	_ = rt.RegisterShowRecord(rt.TypeOf[embeddedUnionData](), false, "x", "op_pos", "y")
-//line parser/parser.gom:1489
+//line parser.gom:1489
 }
 
-//line parser/parser.gom:1489
+//line parser.gom:1489
 var _ = func() bool { gomShowInit_embeddedUnionData(); return true }()
 
-//line parser/parser.gom:1491
+//line parser.gom:1491
 type embeddedTypeRoot interface{ isembeddedTypeRoot() }
 
-//line parser/parser.gom:1492
+//line parser.gom:1492
 type embeddedTypeRoot_EmbeddedTypeRootName struct {
-//line parser/parser.gom:1492
+//line parser.gom:1492
 	V0 typeNameShape
-//line parser/parser.gom:1492
+//line parser.gom:1492
 }
 
-//line parser/parser.gom:1492
+//line parser.gom:1492
 func (embeddedTypeRoot_EmbeddedTypeRootName) isembeddedTypeRoot() {}
 
-//line parser/parser.gom:1493
+//line parser.gom:1493
 type embeddedTypeRoot_EmbeddedTypeRootOther struct {
-//line parser/parser.gom:1493
+//line parser.gom:1493
 	V0 ast.Expr
-//line parser/parser.gom:1493
+//line parser.gom:1493
 }
 
-//line parser/parser.gom:1493
+//line parser.gom:1493
 func (embeddedTypeRoot_EmbeddedTypeRootOther) isembeddedTypeRoot() {}
 
-//line parser/parser.gom:1493
+//line parser.gom:1493
 func gomShowInit_embeddedTypeRoot() {
-//line parser/parser.gom:1493
+//line parser.gom:1493
 	_ = rt.RegisterShowVariant(rt.TypeOf[embeddedTypeRoot_EmbeddedTypeRootName](), "EmbeddedTypeRootName", "")
-//line parser/parser.gom:1493
+//line parser.gom:1493
 	_ = rt.RegisterShowVariant(rt.TypeOf[embeddedTypeRoot_EmbeddedTypeRootOther](), "EmbeddedTypeRootOther", "")
-//line parser/parser.gom:1493
+//line parser.gom:1493
 	_ = rt.RegisterADT(
 		rt.TypeOf[embeddedTypeRoot](),
 		0,
@@ -1719,56 +1719,56 @@ func gomShowInit_embeddedTypeRoot() {
 			},
 		},
 	)
-//line parser/parser.gom:1493
+//line parser.gom:1493
 }
 
-//line parser/parser.gom:1493
+//line parser.gom:1493
 var _ = func() bool { gomShowInit_embeddedTypeRoot(); return true }()
 
-//line parser/parser.gom:1495
+//line parser.gom:1495
 type embeddedTypeElem interface{ isembeddedTypeElem() }
 
-//line parser/parser.gom:1496
+//line parser.gom:1496
 type embeddedTypeElem_EmbeddedTermType struct {
-//line parser/parser.gom:1496
+//line parser.gom:1496
 	V0 embeddedTypeRoot
-//line parser/parser.gom:1496
+//line parser.gom:1496
 }
 
-//line parser/parser.gom:1496
+//line parser.gom:1496
 func (embeddedTypeElem_EmbeddedTermType) isembeddedTypeElem() {}
 
-//line parser/parser.gom:1497
+//line parser.gom:1497
 type embeddedTypeElem_EmbeddedTermTilde struct {
-//line parser/parser.gom:1497
+//line parser.gom:1497
 	V0 token.Pos
-//line parser/parser.gom:1497
+//line parser.gom:1497
 	V1 embeddedTypeRoot
-//line parser/parser.gom:1497
+//line parser.gom:1497
 }
 
-//line parser/parser.gom:1497
+//line parser.gom:1497
 func (embeddedTypeElem_EmbeddedTermTilde) isembeddedTypeElem() {}
 
-//line parser/parser.gom:1498
+//line parser.gom:1498
 type embeddedTypeElem_EmbeddedTypeUnion struct {
-//line parser/parser.gom:1498
+//line parser.gom:1498
 	V0 *embeddedUnionData
-//line parser/parser.gom:1498
+//line parser.gom:1498
 }
 
-//line parser/parser.gom:1498
+//line parser.gom:1498
 func (embeddedTypeElem_EmbeddedTypeUnion) isembeddedTypeElem() {}
 
-//line parser/parser.gom:1498
+//line parser.gom:1498
 func gomShowInit_embeddedTypeElem() {
-//line parser/parser.gom:1498
+//line parser.gom:1498
 	_ = rt.RegisterShowVariant(rt.TypeOf[embeddedTypeElem_EmbeddedTermType](), "EmbeddedTermType", "")
-//line parser/parser.gom:1498
+//line parser.gom:1498
 	_ = rt.RegisterShowVariant(rt.TypeOf[embeddedTypeElem_EmbeddedTermTilde](), "EmbeddedTermTilde", "", "")
-//line parser/parser.gom:1498
+//line parser.gom:1498
 	_ = rt.RegisterShowVariant(rt.TypeOf[embeddedTypeElem_EmbeddedTypeUnion](), "EmbeddedTypeUnion", "")
-//line parser/parser.gom:1498
+//line parser.gom:1498
 	_ = rt.RegisterADT(
 		rt.TypeOf[embeddedTypeElem](),
 		0,
@@ -1811,61 +1811,61 @@ func gomShowInit_embeddedTypeElem() {
 			},
 		},
 	)
-//line parser/parser.gom:1498
+//line parser.gom:1498
 }
 
-//line parser/parser.gom:1498
+//line parser.gom:1498
 var _ = func() bool { gomShowInit_embeddedTypeElem(); return true }()
 
-//line parser/parser.gom:1646
+//line parser.gom:1646
 type ellipsisTypeData struct {
-//line parser/parser.gom:1646
+//line parser.gom:1646
 	Ellipsis token.Pos
-//line parser/parser.gom:1646
+//line parser.gom:1646
 	Elt ast.Expr
-//line parser/parser.gom:1646
+//line parser.gom:1646
 }
 
-//line parser/parser.gom:1646
+//line parser.gom:1646
 func gomShowInit_ellipsisTypeData() {
-//line parser/parser.gom:1646
+//line parser.gom:1646
 	_ = rt.RegisterShowRecord(rt.TypeOf[ellipsisTypeData](), false, "ellipsis", "elt")
-//line parser/parser.gom:1646
+//line parser.gom:1646
 }
 
-//line parser/parser.gom:1646
+//line parser.gom:1646
 var _ = func() bool { gomShowInit_ellipsisTypeData(); return true }()
 
-//line parser/parser.gom:1648
+//line parser.gom:1648
 type paramType interface{ isparamType() }
 
-//line parser/parser.gom:1649
+//line parser.gom:1649
 type paramType_ParamRegularType struct {
-//line parser/parser.gom:1649
+//line parser.gom:1649
 	V0 ast.Expr
-//line parser/parser.gom:1649
+//line parser.gom:1649
 }
 
-//line parser/parser.gom:1649
+//line parser.gom:1649
 func (paramType_ParamRegularType) isparamType() {}
 
-//line parser/parser.gom:1650
+//line parser.gom:1650
 type paramType_ParamEllipsisType struct {
-//line parser/parser.gom:1650
+//line parser.gom:1650
 	V0 ellipsisTypeData
-//line parser/parser.gom:1650
+//line parser.gom:1650
 }
 
-//line parser/parser.gom:1650
+//line parser.gom:1650
 func (paramType_ParamEllipsisType) isparamType() {}
 
-//line parser/parser.gom:1650
+//line parser.gom:1650
 func gomShowInit_paramType() {
-//line parser/parser.gom:1650
+//line parser.gom:1650
 	_ = rt.RegisterShowVariant(rt.TypeOf[paramType_ParamRegularType](), "ParamRegularType", "")
-//line parser/parser.gom:1650
+//line parser.gom:1650
 	_ = rt.RegisterShowVariant(rt.TypeOf[paramType_ParamEllipsisType](), "ParamEllipsisType", "")
-//line parser/parser.gom:1650
+//line parser.gom:1650
 	_ = rt.RegisterADT(
 		rt.TypeOf[paramType](),
 		0,
@@ -1894,56 +1894,56 @@ func gomShowInit_paramType() {
 			},
 		},
 	)
-//line parser/parser.gom:1650
+//line parser.gom:1650
 }
 
-//line parser/parser.gom:1650
+//line parser.gom:1650
 var _ = func() bool { gomShowInit_paramType(); return true }()
 
-//line parser/parser.gom:1667
+//line parser.gom:1667
 type paramPart interface{ isparamPart() }
 
-//line parser/parser.gom:1668
+//line parser.gom:1668
 type paramPart_ParamNamed struct {
-//line parser/parser.gom:1668
+//line parser.gom:1668
 	V0 *ast.Ident
-//line parser/parser.gom:1668
+//line parser.gom:1668
 	V1 paramType
-//line parser/parser.gom:1668
+//line parser.gom:1668
 }
 
-//line parser/parser.gom:1668
+//line parser.gom:1668
 func (paramPart_ParamNamed) isparamPart() {}
 
-//line parser/parser.gom:1669
+//line parser.gom:1669
 type paramPart_ParamNameOnly struct {
-//line parser/parser.gom:1669
+//line parser.gom:1669
 	V0 *ast.Ident
-//line parser/parser.gom:1669
+//line parser.gom:1669
 }
 
-//line parser/parser.gom:1669
+//line parser.gom:1669
 func (paramPart_ParamNameOnly) isparamPart() {}
 
-//line parser/parser.gom:1670
+//line parser.gom:1670
 type paramPart_ParamTypeOnly struct {
-//line parser/parser.gom:1670
+//line parser.gom:1670
 	V0 paramType
-//line parser/parser.gom:1670
+//line parser.gom:1670
 }
 
-//line parser/parser.gom:1670
+//line parser.gom:1670
 func (paramPart_ParamTypeOnly) isparamPart() {}
 
-//line parser/parser.gom:1670
+//line parser.gom:1670
 func gomShowInit_paramPart() {
-//line parser/parser.gom:1670
+//line parser.gom:1670
 	_ = rt.RegisterShowVariant(rt.TypeOf[paramPart_ParamNamed](), "ParamNamed", "", "")
-//line parser/parser.gom:1670
+//line parser.gom:1670
 	_ = rt.RegisterShowVariant(rt.TypeOf[paramPart_ParamNameOnly](), "ParamNameOnly", "")
-//line parser/parser.gom:1670
+//line parser.gom:1670
 	_ = rt.RegisterShowVariant(rt.TypeOf[paramPart_ParamTypeOnly](), "ParamTypeOnly", "")
-//line parser/parser.gom:1670
+//line parser.gom:1670
 	_ = rt.RegisterADT(
 		rt.TypeOf[paramPart](),
 		0,
@@ -1986,82 +1986,82 @@ func gomShowInit_paramPart() {
 			},
 		},
 	)
-//line parser/parser.gom:1670
+//line parser.gom:1670
 }
 
-//line parser/parser.gom:1670
+//line parser.gom:1670
 var _ = func() bool { gomShowInit_paramPart(); return true }()
 
-//line parser/parser.gom:1674
+//line parser.gom:1674
 type namedParam struct {
-//line parser/parser.gom:1674
+//line parser.gom:1674
 	Name *ast.Ident
-//line parser/parser.gom:1674
+//line parser.gom:1674
 	Typ paramType
-//line parser/parser.gom:1674
+//line parser.gom:1674
 }
 
-//line parser/parser.gom:1674
+//line parser.gom:1674
 func gomShowInit_namedParam() {
-//line parser/parser.gom:1674
+//line parser.gom:1674
 	_ = rt.RegisterShowRecord(rt.TypeOf[namedParam](), false, "name", "typ")
-//line parser/parser.gom:1674
+//line parser.gom:1674
 }
 
-//line parser/parser.gom:1674
+//line parser.gom:1674
 var _ = func() bool { gomShowInit_namedParam(); return true }()
 
-//line parser/parser.gom:1688
+//line parser.gom:1688
 type arrayFieldArgs struct {
-//line parser/parser.gom:1688
+//line parser.gom:1688
 	Args list_.List[ast.Expr]
-//line parser/parser.gom:1688
+//line parser.gom:1688
 	TrailingComma option.Option[token.Pos]
-//line parser/parser.gom:1688
+//line parser.gom:1688
 }
 
-//line parser/parser.gom:1688
+//line parser.gom:1688
 func gomShowInit_arrayFieldArgs() {
-//line parser/parser.gom:1688
+//line parser.gom:1688
 	_ = rt.RegisterShowRecord(rt.TypeOf[arrayFieldArgs](), false, "args", "trailing_comma")
-//line parser/parser.gom:1688
+//line parser.gom:1688
 }
 
-//line parser/parser.gom:1688
+//line parser.gom:1688
 var _ = func() bool { gomShowInit_arrayFieldArgs(); return true }()
 
-//line parser/parser.gom:1712
+//line parser.gom:1712
 type arrayTypeInstanceShape interface{ isarrayTypeInstanceShape() }
 
-//line parser/parser.gom:1713
+//line parser.gom:1713
 type arrayTypeInstanceShape_ArrayTypeNamed struct {
-//line parser/parser.gom:1713
+//line parser.gom:1713
 	V0 *ast.Ident
-//line parser/parser.gom:1713
+//line parser.gom:1713
 	V1 ast.Expr
-//line parser/parser.gom:1713
+//line parser.gom:1713
 }
 
-//line parser/parser.gom:1713
+//line parser.gom:1713
 func (arrayTypeInstanceShape_ArrayTypeNamed) isarrayTypeInstanceShape() {}
 
-//line parser/parser.gom:1714
+//line parser.gom:1714
 type arrayTypeInstanceShape_TypeInstanceOnly struct {
-//line parser/parser.gom:1714
+//line parser.gom:1714
 	V0 typeInstanceTree
-//line parser/parser.gom:1714
+//line parser.gom:1714
 }
 
-//line parser/parser.gom:1714
+//line parser.gom:1714
 func (arrayTypeInstanceShape_TypeInstanceOnly) isarrayTypeInstanceShape() {}
 
-//line parser/parser.gom:1714
+//line parser.gom:1714
 func gomShowInit_arrayTypeInstanceShape() {
-//line parser/parser.gom:1714
+//line parser.gom:1714
 	_ = rt.RegisterShowVariant(rt.TypeOf[arrayTypeInstanceShape_ArrayTypeNamed](), "ArrayTypeNamed", "", "")
-//line parser/parser.gom:1714
+//line parser.gom:1714
 	_ = rt.RegisterShowVariant(rt.TypeOf[arrayTypeInstanceShape_TypeInstanceOnly](), "TypeInstanceOnly", "")
-//line parser/parser.gom:1714
+//line parser.gom:1714
 	_ = rt.RegisterADT(
 		rt.TypeOf[arrayTypeInstanceShape](),
 		0,
@@ -2092,63 +2092,63 @@ func gomShowInit_arrayTypeInstanceShape() {
 			},
 		},
 	)
-//line parser/parser.gom:1714
+//line parser.gom:1714
 }
 
-//line parser/parser.gom:1714
+//line parser.gom:1714
 var _ = func() bool { gomShowInit_arrayTypeInstanceShape(); return true }()
 
-//line parser/parser.gom:1719
+//line parser.gom:1719
 type structNamedFieldData struct {
-//line parser/parser.gom:1719
+//line parser.gom:1719
 	Names list_.List[*ast.Ident]
-//line parser/parser.gom:1719
+//line parser.gom:1719
 	Typ ast.Expr
-//line parser/parser.gom:1719
+//line parser.gom:1719
 }
 
-//line parser/parser.gom:1719
+//line parser.gom:1719
 func gomShowInit_structNamedFieldData() {
-//line parser/parser.gom:1719
+//line parser.gom:1719
 	_ = rt.RegisterShowRecord(rt.TypeOf[structNamedFieldData](), false, "names", "typ")
-//line parser/parser.gom:1719
+//line parser.gom:1719
 }
 
-//line parser/parser.gom:1719
+//line parser.gom:1719
 var _ = func() bool { gomShowInit_structNamedFieldData(); return true }()
 
-//line parser/parser.gom:1724
+//line parser.gom:1724
 type structEmbeddedType interface{ isstructEmbeddedType() }
 
-//line parser/parser.gom:1725
+//line parser.gom:1725
 type structEmbeddedType_StructEmbeddedTypeName struct {
-//line parser/parser.gom:1725
+//line parser.gom:1725
 	V0 typeNameShape
-//line parser/parser.gom:1725
+//line parser.gom:1725
 }
 
-//line parser/parser.gom:1725
+//line parser.gom:1725
 func (structEmbeddedType_StructEmbeddedTypeName) isstructEmbeddedType() {}
 
-//line parser/parser.gom:1726
+//line parser.gom:1726
 type structEmbeddedType_StructEmbeddedStar struct {
-//line parser/parser.gom:1726
+//line parser.gom:1726
 	V0 token.Pos
-//line parser/parser.gom:1726
+//line parser.gom:1726
 	V1 typeNameShape
-//line parser/parser.gom:1726
+//line parser.gom:1726
 }
 
-//line parser/parser.gom:1726
+//line parser.gom:1726
 func (structEmbeddedType_StructEmbeddedStar) isstructEmbeddedType() {}
 
-//line parser/parser.gom:1726
+//line parser.gom:1726
 func gomShowInit_structEmbeddedType() {
-//line parser/parser.gom:1726
+//line parser.gom:1726
 	_ = rt.RegisterShowVariant(rt.TypeOf[structEmbeddedType_StructEmbeddedTypeName](), "StructEmbeddedTypeName", "")
-//line parser/parser.gom:1726
+//line parser.gom:1726
 	_ = rt.RegisterShowVariant(rt.TypeOf[structEmbeddedType_StructEmbeddedStar](), "StructEmbeddedStar", "", "")
-//line parser/parser.gom:1726
+//line parser.gom:1726
 	_ = rt.RegisterADT(
 		rt.TypeOf[structEmbeddedType](),
 		0,
@@ -2179,54 +2179,54 @@ func gomShowInit_structEmbeddedType() {
 			},
 		},
 	)
-//line parser/parser.gom:1726
+//line parser.gom:1726
 }
 
-//line parser/parser.gom:1726
+//line parser.gom:1726
 var _ = func() bool { gomShowInit_structEmbeddedType(); return true }()
 
-//line parser/parser.gom:1728
+//line parser.gom:1728
 type structFieldShape interface{ isstructFieldShape() }
 
-//line parser/parser.gom:1729
+//line parser.gom:1729
 type structFieldShape_StructNamedField struct {
-//line parser/parser.gom:1729
+//line parser.gom:1729
 	V0 structNamedFieldData
-//line parser/parser.gom:1729
+//line parser.gom:1729
 }
 
-//line parser/parser.gom:1729
+//line parser.gom:1729
 func (structFieldShape_StructNamedField) isstructFieldShape() {}
 
-//line parser/parser.gom:1730
+//line parser.gom:1730
 type structFieldShape_StructEmbeddedField struct {
-//line parser/parser.gom:1730
+//line parser.gom:1730
 	V0 structEmbeddedType
-//line parser/parser.gom:1730
+//line parser.gom:1730
 }
 
-//line parser/parser.gom:1730
+//line parser.gom:1730
 func (structFieldShape_StructEmbeddedField) isstructFieldShape() {}
 
-//line parser/parser.gom:1731
+//line parser.gom:1731
 type structFieldShape_StructInvalidField struct {
-//line parser/parser.gom:1731
+//line parser.gom:1731
 	V0 ast.Expr
-//line parser/parser.gom:1731
+//line parser.gom:1731
 }
 
-//line parser/parser.gom:1731
+//line parser.gom:1731
 func (structFieldShape_StructInvalidField) isstructFieldShape() {}
 
-//line parser/parser.gom:1731
+//line parser.gom:1731
 func gomShowInit_structFieldShape() {
-//line parser/parser.gom:1731
+//line parser.gom:1731
 	_ = rt.RegisterShowVariant(rt.TypeOf[structFieldShape_StructNamedField](), "StructNamedField", "")
-//line parser/parser.gom:1731
+//line parser.gom:1731
 	_ = rt.RegisterShowVariant(rt.TypeOf[structFieldShape_StructEmbeddedField](), "StructEmbeddedField", "")
-//line parser/parser.gom:1731
+//line parser.gom:1731
 	_ = rt.RegisterShowVariant(rt.TypeOf[structFieldShape_StructInvalidField](), "StructInvalidField", "")
-//line parser/parser.gom:1731
+//line parser.gom:1731
 	_ = rt.RegisterADT(
 		rt.TypeOf[structFieldShape](),
 		0,
@@ -2267,57 +2267,57 @@ func gomShowInit_structFieldShape() {
 			},
 		},
 	)
-//line parser/parser.gom:1731
+//line parser.gom:1731
 }
 
-//line parser/parser.gom:1731
+//line parser.gom:1731
 var _ = func() bool { gomShowInit_structFieldShape(); return true }()
 
-//line parser/parser.gom:1733
+//line parser.gom:1733
 type parsedStructField struct {
-//line parser/parser.gom:1734
+//line parser.gom:1734
 	Doc *ast.CommentGroup
-//line parser/parser.gom:1735
+//line parser.gom:1735
 	Shape structFieldShape
-//line parser/parser.gom:1736
+//line parser.gom:1736
 	Tag option.Option[*ast.BasicLit]
-//line parser/parser.gom:1737
+//line parser.gom:1737
 	Comment *ast.CommentGroup
-//line parser/parser.gom:1733
+//line parser.gom:1733
 }
 
-//line parser/parser.gom:1733
+//line parser.gom:1733
 func gomShowInit_parsedStructField() {
-//line parser/parser.gom:1733
+//line parser.gom:1733
 	_ = rt.RegisterShowRecord(rt.TypeOf[parsedStructField](), false, "doc", "shape", "tag", "comment")
-//line parser/parser.gom:1733
+//line parser.gom:1733
 }
 
-//line parser/parser.gom:1733
+//line parser.gom:1733
 var _ = func() bool { gomShowInit_parsedStructField(); return true }()
 
-//line parser/parser.gom:1953
+//line parser.gom:1953
 type ellipsisPolicy interface{ isellipsisPolicy() }
 
-//line parser/parser.gom:1954
+//line parser.gom:1954
 type ellipsisPolicy_EllipsisPermitted struct{}
 
-//line parser/parser.gom:1954
+//line parser.gom:1954
 func (ellipsisPolicy_EllipsisPermitted) isellipsisPolicy() {}
 
-//line parser/parser.gom:1955
+//line parser.gom:1955
 type ellipsisPolicy_EllipsisRejected struct{}
 
-//line parser/parser.gom:1955
+//line parser.gom:1955
 func (ellipsisPolicy_EllipsisRejected) isellipsisPolicy() {}
 
-//line parser/parser.gom:1955
+//line parser.gom:1955
 func gomShowInit_ellipsisPolicy() {
-//line parser/parser.gom:1955
+//line parser.gom:1955
 	_ = rt.RegisterShowVariant(rt.TypeOf[ellipsisPolicy_EllipsisPermitted](), "EllipsisPermitted")
-//line parser/parser.gom:1955
+//line parser.gom:1955
 	_ = rt.RegisterShowVariant(rt.TypeOf[ellipsisPolicy_EllipsisRejected](), "EllipsisRejected")
-//line parser/parser.gom:1955
+//line parser.gom:1955
 	_ = rt.RegisterADT(
 		rt.TypeOf[ellipsisPolicy](),
 		0,
@@ -2332,34 +2332,34 @@ func gomShowInit_ellipsisPolicy() {
 			Construct: func(args ...any) any { return ellipsisPolicy_EllipsisRejected{} },
 		},
 	)
-//line parser/parser.gom:1955
+//line parser.gom:1955
 }
 
-//line parser/parser.gom:1955
+//line parser.gom:1955
 var _ = func() bool { gomShowInit_ellipsisPolicy(); return true }()
 
-//line parser/parser.gom:1957
+//line parser.gom:1957
 type ellipsisDiagnosticState interface{ isellipsisDiagnosticState() }
 
-//line parser/parser.gom:1958
+//line parser.gom:1958
 type ellipsisDiagnosticState_EllipsisUnreported struct{}
 
-//line parser/parser.gom:1958
+//line parser.gom:1958
 func (ellipsisDiagnosticState_EllipsisUnreported) isellipsisDiagnosticState() {}
 
-//line parser/parser.gom:1959
+//line parser.gom:1959
 type ellipsisDiagnosticState_EllipsisReported struct{}
 
-//line parser/parser.gom:1959
+//line parser.gom:1959
 func (ellipsisDiagnosticState_EllipsisReported) isellipsisDiagnosticState() {}
 
-//line parser/parser.gom:1959
+//line parser.gom:1959
 func gomShowInit_ellipsisDiagnosticState() {
-//line parser/parser.gom:1959
+//line parser.gom:1959
 	_ = rt.RegisterShowVariant(rt.TypeOf[ellipsisDiagnosticState_EllipsisUnreported](), "EllipsisUnreported")
-//line parser/parser.gom:1959
+//line parser.gom:1959
 	_ = rt.RegisterShowVariant(rt.TypeOf[ellipsisDiagnosticState_EllipsisReported](), "EllipsisReported")
-//line parser/parser.gom:1959
+//line parser.gom:1959
 	_ = rt.RegisterADT(
 		rt.TypeOf[ellipsisDiagnosticState](),
 		0,
@@ -2374,34 +2374,34 @@ func gomShowInit_ellipsisDiagnosticState() {
 			Construct: func(args ...any) any { return ellipsisDiagnosticState_EllipsisReported{} },
 		},
 	)
-//line parser/parser.gom:1959
+//line parser.gom:1959
 }
 
-//line parser/parser.gom:1959
+//line parser.gom:1959
 var _ = func() bool { gomShowInit_ellipsisDiagnosticState(); return true }()
 
-//line parser/parser.gom:2151
+//line parser.gom:2151
 type parameterListRole interface{ isparameterListRole() }
 
-//line parser/parser.gom:2152
+//line parser.gom:2152
 type parameterListRole_ParameterListParams struct{}
 
-//line parser/parser.gom:2152
+//line parser.gom:2152
 func (parameterListRole_ParameterListParams) isparameterListRole() {}
 
-//line parser/parser.gom:2153
+//line parser.gom:2153
 type parameterListRole_ParameterListResults struct{}
 
-//line parser/parser.gom:2153
+//line parser.gom:2153
 func (parameterListRole_ParameterListResults) isparameterListRole() {}
 
-//line parser/parser.gom:2153
+//line parser.gom:2153
 func gomShowInit_parameterListRole() {
-//line parser/parser.gom:2153
+//line parser.gom:2153
 	_ = rt.RegisterShowVariant(rt.TypeOf[parameterListRole_ParameterListParams](), "ParameterListParams")
-//line parser/parser.gom:2153
+//line parser.gom:2153
 	_ = rt.RegisterShowVariant(rt.TypeOf[parameterListRole_ParameterListResults](), "ParameterListResults")
-//line parser/parser.gom:2153
+//line parser.gom:2153
 	_ = rt.RegisterADT(
 		rt.TypeOf[parameterListRole](),
 		0,
@@ -2416,71 +2416,71 @@ func gomShowInit_parameterListRole() {
 			Construct: func(args ...any) any { return parameterListRole_ParameterListResults{} },
 		},
 	)
-//line parser/parser.gom:2153
+//line parser.gom:2153
 }
 
-//line parser/parser.gom:2153
+//line parser.gom:2153
 var _ = func() bool { gomShowInit_parameterListRole(); return true }()
 
-//line parser/parser.gom:2158
+//line parser.gom:2158
 type parameterListData struct {
-//line parser/parser.gom:2158
+//line parser.gom:2158
 	Opening token.Pos
-//line parser/parser.gom:2158
+//line parser.gom:2158
 	List list_.List[*ast.Field]
-//line parser/parser.gom:2158
+//line parser.gom:2158
 	Closing token.Pos
-//line parser/parser.gom:2158
+//line parser.gom:2158
 }
 
-//line parser/parser.gom:2158
+//line parser.gom:2158
 func gomShowInit_parameterListData() {
-//line parser/parser.gom:2158
+//line parser.gom:2158
 	_ = rt.RegisterShowRecord(rt.TypeOf[parameterListData](), false, "opening", "list", "closing")
-//line parser/parser.gom:2158
+//line parser.gom:2158
 }
 
-//line parser/parser.gom:2158
+//line parser.gom:2158
 var _ = func() bool { gomShowInit_parameterListData(); return true }()
 
-//line parser/parser.gom:2160
+//line parser.gom:2160
 type parsedParameterList interface{ isparsedParameterList() }
 
-//line parser/parser.gom:2161
+//line parser.gom:2161
 type parsedParameterList_ParameterListAbsent struct{}
 
-//line parser/parser.gom:2161
+//line parser.gom:2161
 func (parsedParameterList_ParameterListAbsent) isparsedParameterList() {}
 
-//line parser/parser.gom:2162
+//line parser.gom:2162
 type parsedParameterList_ParameterListParenthesized struct {
-//line parser/parser.gom:2162
+//line parser.gom:2162
 	V0 parameterListData
-//line parser/parser.gom:2162
+//line parser.gom:2162
 }
 
-//line parser/parser.gom:2162
+//line parser.gom:2162
 func (parsedParameterList_ParameterListParenthesized) isparsedParameterList() {}
 
-//line parser/parser.gom:2163
+//line parser.gom:2163
 type parsedParameterList_ParameterListSingleType struct {
-//line parser/parser.gom:2163
+//line parser.gom:2163
 	V0 ast.Expr
-//line parser/parser.gom:2163
+//line parser.gom:2163
 }
 
-//line parser/parser.gom:2163
+//line parser.gom:2163
 func (parsedParameterList_ParameterListSingleType) isparsedParameterList() {}
 
-//line parser/parser.gom:2163
+//line parser.gom:2163
 func gomShowInit_parsedParameterList() {
-//line parser/parser.gom:2163
+//line parser.gom:2163
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedParameterList_ParameterListAbsent](), "ParameterListAbsent")
-//line parser/parser.gom:2163
+//line parser.gom:2163
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedParameterList_ParameterListParenthesized](), "ParameterListParenthesized", "")
-//line parser/parser.gom:2163
+//line parser.gom:2163
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedParameterList_ParameterListSingleType](), "ParameterListSingleType", "")
-//line parser/parser.gom:2163
+//line parser.gom:2163
 	_ = rt.RegisterADT(
 		rt.TypeOf[parsedParameterList](),
 		0,
@@ -2514,63 +2514,63 @@ func gomShowInit_parsedParameterList() {
 			},
 		},
 	)
-//line parser/parser.gom:2163
+//line parser.gom:2163
 }
 
-//line parser/parser.gom:2163
+//line parser.gom:2163
 var _ = func() bool { gomShowInit_parsedParameterList(); return true }()
 
-//line parser/parser.gom:2398
+//line parser.gom:2398
 type interfaceMethodSpec struct {
-//line parser/parser.gom:2399
+//line parser.gom:2399
 	Name *ast.Ident
-//line parser/parser.gom:2400
+//line parser.gom:2400
 	Params parsedParameterList
-//line parser/parser.gom:2401
+//line parser.gom:2401
 	Results parsedParameterList
-//line parser/parser.gom:2398
+//line parser.gom:2398
 }
 
-//line parser/parser.gom:2398
+//line parser.gom:2398
 func gomShowInit_interfaceMethodSpec() {
-//line parser/parser.gom:2398
+//line parser.gom:2398
 	_ = rt.RegisterShowRecord(rt.TypeOf[interfaceMethodSpec](), false, "name", "params", "results")
-//line parser/parser.gom:2398
+//line parser.gom:2398
 }
 
-//line parser/parser.gom:2398
+//line parser.gom:2398
 var _ = func() bool { gomShowInit_interfaceMethodSpec(); return true }()
 
-//line parser/parser.gom:2404
+//line parser.gom:2404
 type interfaceElementShape interface{ isinterfaceElementShape() }
 
-//line parser/parser.gom:2405
+//line parser.gom:2405
 type interfaceElementShape_InterfaceMethod struct {
-//line parser/parser.gom:2405
+//line parser.gom:2405
 	V0 interfaceMethodSpec
-//line parser/parser.gom:2405
+//line parser.gom:2405
 }
 
-//line parser/parser.gom:2405
+//line parser.gom:2405
 func (interfaceElementShape_InterfaceMethod) isinterfaceElementShape() {}
 
-//line parser/parser.gom:2406
+//line parser.gom:2406
 type interfaceElementShape_InterfaceEmbedded struct {
-//line parser/parser.gom:2406
+//line parser.gom:2406
 	V0 embeddedTypeElem
-//line parser/parser.gom:2406
+//line parser.gom:2406
 }
 
-//line parser/parser.gom:2406
+//line parser.gom:2406
 func (interfaceElementShape_InterfaceEmbedded) isinterfaceElementShape() {}
 
-//line parser/parser.gom:2406
+//line parser.gom:2406
 func gomShowInit_interfaceElementShape() {
-//line parser/parser.gom:2406
+//line parser.gom:2406
 	_ = rt.RegisterShowVariant(rt.TypeOf[interfaceElementShape_InterfaceMethod](), "InterfaceMethod", "")
-//line parser/parser.gom:2406
+//line parser.gom:2406
 	_ = rt.RegisterShowVariant(rt.TypeOf[interfaceElementShape_InterfaceEmbedded](), "InterfaceEmbedded", "")
-//line parser/parser.gom:2406
+//line parser.gom:2406
 	_ = rt.RegisterADT(
 		rt.TypeOf[interfaceElementShape](),
 		0,
@@ -2599,55 +2599,55 @@ func gomShowInit_interfaceElementShape() {
 			},
 		},
 	)
-//line parser/parser.gom:2406
+//line parser.gom:2406
 }
 
-//line parser/parser.gom:2406
+//line parser.gom:2406
 var _ = func() bool { gomShowInit_interfaceElementShape(); return true }()
 
-//line parser/parser.gom:2408
+//line parser.gom:2408
 type parsedInterfaceField struct {
-//line parser/parser.gom:2409
+//line parser.gom:2409
 	Doc *ast.CommentGroup
-//line parser/parser.gom:2410
+//line parser.gom:2410
 	Shape interfaceElementShape
-//line parser/parser.gom:2411
+//line parser.gom:2411
 	Comment *ast.CommentGroup
-//line parser/parser.gom:2408
+//line parser.gom:2408
 }
 
-//line parser/parser.gom:2408
+//line parser.gom:2408
 func gomShowInit_parsedInterfaceField() {
-//line parser/parser.gom:2408
+//line parser.gom:2408
 	_ = rt.RegisterShowRecord(rt.TypeOf[parsedInterfaceField](), false, "doc", "shape", "comment")
-//line parser/parser.gom:2408
+//line parser.gom:2408
 }
 
-//line parser/parser.gom:2408
+//line parser.gom:2408
 var _ = func() bool { gomShowInit_parsedInterfaceField(); return true }()
 
-//line parser/parser.gom:2659
+//line parser.gom:2659
 type simpleStmtMode interface{ issimpleStmtMode() }
 
-//line parser/parser.gom:2660
+//line parser.gom:2660
 type simpleStmtMode_SimpleBasic struct{}
 
-//line parser/parser.gom:2660
+//line parser.gom:2660
 func (simpleStmtMode_SimpleBasic) issimpleStmtMode() {}
 
-//line parser/parser.gom:2661
+//line parser.gom:2661
 type simpleStmtMode_SimpleLabelOk struct{}
 
-//line parser/parser.gom:2661
+//line parser.gom:2661
 func (simpleStmtMode_SimpleLabelOk) issimpleStmtMode() {}
 
-//line parser/parser.gom:2661
+//line parser.gom:2661
 func gomShowInit_simpleStmtMode() {
-//line parser/parser.gom:2661
+//line parser.gom:2661
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStmtMode_SimpleBasic](), "SimpleBasic")
-//line parser/parser.gom:2661
+//line parser.gom:2661
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStmtMode_SimpleLabelOk](), "SimpleLabelOk")
-//line parser/parser.gom:2661
+//line parser.gom:2661
 	_ = rt.RegisterADT(
 		rt.TypeOf[simpleStmtMode](),
 		0,
@@ -2662,34 +2662,34 @@ func gomShowInit_simpleStmtMode() {
 			Construct: func(args ...any) any { return simpleStmtMode_SimpleLabelOk{} },
 		},
 	)
-//line parser/parser.gom:2661
+//line parser.gom:2661
 }
 
-//line parser/parser.gom:2661
+//line parser.gom:2661
 var _ = func() bool { gomShowInit_simpleStmtMode(); return true }()
 
-//line parser/parser.gom:2671
+//line parser.gom:2671
 type rangeAssignOp interface{ israngeAssignOp() }
 
-//line parser/parser.gom:2672
+//line parser.gom:2672
 type rangeAssignOp_RangeOpAssign struct{}
 
-//line parser/parser.gom:2672
+//line parser.gom:2672
 func (rangeAssignOp_RangeOpAssign) israngeAssignOp() {}
 
-//line parser/parser.gom:2673
+//line parser.gom:2673
 type rangeAssignOp_RangeOpDefine struct{}
 
-//line parser/parser.gom:2673
+//line parser.gom:2673
 func (rangeAssignOp_RangeOpDefine) israngeAssignOp() {}
 
-//line parser/parser.gom:2673
+//line parser.gom:2673
 func gomShowInit_rangeAssignOp() {
-//line parser/parser.gom:2673
+//line parser.gom:2673
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeAssignOp_RangeOpAssign](), "RangeOpAssign")
-//line parser/parser.gom:2673
+//line parser.gom:2673
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeAssignOp_RangeOpDefine](), "RangeOpDefine")
-//line parser/parser.gom:2673
+//line parser.gom:2673
 	_ = rt.RegisterADT(
 		rt.TypeOf[rangeAssignOp](),
 		0,
@@ -2704,98 +2704,98 @@ func gomShowInit_rangeAssignOp() {
 			Construct: func(args ...any) any { return rangeAssignOp_RangeOpDefine{} },
 		},
 	)
-//line parser/parser.gom:2673
+//line parser.gom:2673
 }
 
-//line parser/parser.gom:2673
+//line parser.gom:2673
 var _ = func() bool { gomShowInit_rangeAssignOp(); return true }()
 
-//line parser/parser.gom:2675
+//line parser.gom:2675
 type rangeAssignment struct {
-//line parser/parser.gom:2675
+//line parser.gom:2675
 	TokPos token.Pos
-//line parser/parser.gom:2675
+//line parser.gom:2675
 	Op rangeAssignOp
-//line parser/parser.gom:2675
+//line parser.gom:2675
 }
 
-//line parser/parser.gom:2675
+//line parser.gom:2675
 func gomShowInit_rangeAssignment() {
-//line parser/parser.gom:2675
+//line parser.gom:2675
 	_ = rt.RegisterShowRecord(rt.TypeOf[rangeAssignment](), false, "tok_pos", "op")
-//line parser/parser.gom:2675
+//line parser.gom:2675
 }
 
-//line parser/parser.gom:2675
+//line parser.gom:2675
 var _ = func() bool { gomShowInit_rangeAssignment(); return true }()
 
-//line parser/parser.gom:2677
+//line parser.gom:2677
 type rangeExcessLhs struct {
-//line parser/parser.gom:2677
+//line parser.gom:2677
 	Key ast.Expr
-//line parser/parser.gom:2677
+//line parser.gom:2677
 	Value ast.Expr
-//line parser/parser.gom:2677
+//line parser.gom:2677
 	Third ast.Expr
-//line parser/parser.gom:2677
+//line parser.gom:2677
 	Rest list_.List[ast.Expr]
-//line parser/parser.gom:2677
+//line parser.gom:2677
 }
 
-//line parser/parser.gom:2677
+//line parser.gom:2677
 func gomShowInit_rangeExcessLhs() {
-//line parser/parser.gom:2677
+//line parser.gom:2677
 	_ = rt.RegisterShowRecord(rt.TypeOf[rangeExcessLhs](), false, "key", "value", "third", "rest")
-//line parser/parser.gom:2677
+//line parser.gom:2677
 }
 
-//line parser/parser.gom:2677
+//line parser.gom:2677
 var _ = func() bool { gomShowInit_rangeExcessLhs(); return true }()
 
-//line parser/parser.gom:2679
+//line parser.gom:2679
 type rangeLhs interface{ israngeLhs() }
 
-//line parser/parser.gom:2680
+//line parser.gom:2680
 type rangeLhs_RangeKey struct {
-//line parser/parser.gom:2680
+//line parser.gom:2680
 	V0 ast.Expr
-//line parser/parser.gom:2680
+//line parser.gom:2680
 }
 
-//line parser/parser.gom:2680
+//line parser.gom:2680
 func (rangeLhs_RangeKey) israngeLhs() {}
 
-//line parser/parser.gom:2681
+//line parser.gom:2681
 type rangeLhs_RangeKeyValue struct {
-//line parser/parser.gom:2681
+//line parser.gom:2681
 	V0 ast.Expr
-//line parser/parser.gom:2681
+//line parser.gom:2681
 	V1 ast.Expr
-//line parser/parser.gom:2681
+//line parser.gom:2681
 }
 
-//line parser/parser.gom:2681
+//line parser.gom:2681
 func (rangeLhs_RangeKeyValue) israngeLhs() {}
 
-//line parser/parser.gom:2682
+//line parser.gom:2682
 type rangeLhs_RangeExcess struct {
-//line parser/parser.gom:2682
+//line parser.gom:2682
 	V0 rangeExcessLhs
-//line parser/parser.gom:2682
+//line parser.gom:2682
 }
 
-//line parser/parser.gom:2682
+//line parser.gom:2682
 func (rangeLhs_RangeExcess) israngeLhs() {}
 
-//line parser/parser.gom:2682
+//line parser.gom:2682
 func gomShowInit_rangeLhs() {
-//line parser/parser.gom:2682
+//line parser.gom:2682
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeLhs_RangeKey](), "RangeKey", "")
-//line parser/parser.gom:2682
+//line parser.gom:2682
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeLhs_RangeKeyValue](), "RangeKeyValue", "", "")
-//line parser/parser.gom:2682
+//line parser.gom:2682
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeLhs_RangeExcess](), "RangeExcess", "")
-//line parser/parser.gom:2682
+//line parser.gom:2682
 	_ = rt.RegisterADT(
 		rt.TypeOf[rangeLhs](),
 		0,
@@ -2838,40 +2838,40 @@ func gomShowInit_rangeLhs() {
 			},
 		},
 	)
-//line parser/parser.gom:2682
+//line parser.gom:2682
 }
 
-//line parser/parser.gom:2682
+//line parser.gom:2682
 var _ = func() bool { gomShowInit_rangeLhs(); return true }()
 
-//line parser/parser.gom:2684
+//line parser.gom:2684
 type rangeBinding interface{ israngeBinding() }
 
-//line parser/parser.gom:2685
+//line parser.gom:2685
 type rangeBinding_RangeBare struct{}
 
-//line parser/parser.gom:2685
+//line parser.gom:2685
 func (rangeBinding_RangeBare) israngeBinding() {}
 
-//line parser/parser.gom:2686
+//line parser.gom:2686
 type rangeBinding_RangeAssigned struct {
-//line parser/parser.gom:2686
+//line parser.gom:2686
 	V0 rangeAssignment
-//line parser/parser.gom:2686
+//line parser.gom:2686
 	V1 rangeLhs
-//line parser/parser.gom:2686
+//line parser.gom:2686
 }
 
-//line parser/parser.gom:2686
+//line parser.gom:2686
 func (rangeBinding_RangeAssigned) israngeBinding() {}
 
-//line parser/parser.gom:2686
+//line parser.gom:2686
 func gomShowInit_rangeBinding() {
-//line parser/parser.gom:2686
+//line parser.gom:2686
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeBinding_RangeBare](), "RangeBare")
-//line parser/parser.gom:2686
+//line parser.gom:2686
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeBinding_RangeAssigned](), "RangeAssigned", "", "")
-//line parser/parser.gom:2686
+//line parser.gom:2686
 	_ = rt.RegisterADT(
 		rt.TypeOf[rangeBinding](),
 		0,
@@ -2895,216 +2895,216 @@ func gomShowInit_rangeBinding() {
 			},
 		},
 	)
-//line parser/parser.gom:2686
+//line parser.gom:2686
 }
 
-//line parser/parser.gom:2686
+//line parser.gom:2686
 var _ = func() bool { gomShowInit_rangeBinding(); return true }()
 
-//line parser/parser.gom:2688
+//line parser.gom:2688
 type rangeClause struct {
-//line parser/parser.gom:2688
+//line parser.gom:2688
 	Binding rangeBinding
-//line parser/parser.gom:2688
+//line parser.gom:2688
 	RangePos token.Pos
-//line parser/parser.gom:2688
+//line parser.gom:2688
 	X ast.Expr
-//line parser/parser.gom:2688
+//line parser.gom:2688
 }
 
-//line parser/parser.gom:2688
+//line parser.gom:2688
 func gomShowInit_rangeClause() {
-//line parser/parser.gom:2688
+//line parser.gom:2688
 	_ = rt.RegisterShowRecord(rt.TypeOf[rangeClause](), false, "binding", "range_pos", "x")
-//line parser/parser.gom:2688
+//line parser.gom:2688
 }
 
-//line parser/parser.gom:2688
+//line parser.gom:2688
 var _ = func() bool { gomShowInit_rangeClause(); return true }()
 
-//line parser/parser.gom:2694
+//line parser.gom:2694
 type simpleAssignmentData struct {
-//line parser/parser.gom:2694
+//line parser.gom:2694
 	Lhs exprList1
-//line parser/parser.gom:2694
+//line parser.gom:2694
 	TokPos token.Pos
-//line parser/parser.gom:2694
+//line parser.gom:2694
 	Tok token.Token
-//line parser/parser.gom:2694
+//line parser.gom:2694
 	Rhs exprList1
-//line parser/parser.gom:2694
+//line parser.gom:2694
 }
 
-//line parser/parser.gom:2694
+//line parser.gom:2694
 func gomShowInit_simpleAssignmentData() {
-//line parser/parser.gom:2694
+//line parser.gom:2694
 	_ = rt.RegisterShowRecord(rt.TypeOf[simpleAssignmentData](), false, "lhs", "tok_pos", "tok", "rhs")
-//line parser/parser.gom:2694
+//line parser.gom:2694
 }
 
-//line parser/parser.gom:2694
+//line parser.gom:2694
 var _ = func() bool { gomShowInit_simpleAssignmentData(); return true }()
 
-//line parser/parser.gom:2696
+//line parser.gom:2696
 type simpleSendData struct {
-//line parser/parser.gom:2696
+//line parser.gom:2696
 	Chan ast.Expr
-//line parser/parser.gom:2696
+//line parser.gom:2696
 	Arrow token.Pos
-//line parser/parser.gom:2696
+//line parser.gom:2696
 	Value ast.Expr
-//line parser/parser.gom:2696
+//line parser.gom:2696
 }
 
-//line parser/parser.gom:2696
+//line parser.gom:2696
 func gomShowInit_simpleSendData() {
-//line parser/parser.gom:2696
+//line parser.gom:2696
 	_ = rt.RegisterShowRecord(rt.TypeOf[simpleSendData](), false, "chan", "arrow", "value")
-//line parser/parser.gom:2696
+//line parser.gom:2696
 }
 
-//line parser/parser.gom:2696
+//line parser.gom:2696
 var _ = func() bool { gomShowInit_simpleSendData(); return true }()
 
-//line parser/parser.gom:2698
+//line parser.gom:2698
 type simpleIncDecData struct {
-//line parser/parser.gom:2698
+//line parser.gom:2698
 	X ast.Expr
-//line parser/parser.gom:2698
+//line parser.gom:2698
 	TokPos token.Pos
-//line parser/parser.gom:2698
+//line parser.gom:2698
 	Tok token.Token
-//line parser/parser.gom:2698
+//line parser.gom:2698
 }
 
-//line parser/parser.gom:2698
+//line parser.gom:2698
 func gomShowInit_simpleIncDecData() {
-//line parser/parser.gom:2698
+//line parser.gom:2698
 	_ = rt.RegisterShowRecord(rt.TypeOf[simpleIncDecData](), false, "x", "tok_pos", "tok")
-//line parser/parser.gom:2698
+//line parser.gom:2698
 }
 
-//line parser/parser.gom:2698
+//line parser.gom:2698
 var _ = func() bool { gomShowInit_simpleIncDecData(); return true }()
 
-//line parser/parser.gom:2700
+//line parser.gom:2700
 type simpleLabelData struct {
-//line parser/parser.gom:2700
+//line parser.gom:2700
 	Label *ast.Ident
-//line parser/parser.gom:2700
+//line parser.gom:2700
 	Colon token.Pos
-//line parser/parser.gom:2700
+//line parser.gom:2700
 	Stmt ast.Stmt
-//line parser/parser.gom:2700
+//line parser.gom:2700
 }
 
-//line parser/parser.gom:2700
+//line parser.gom:2700
 func gomShowInit_simpleLabelData() {
-//line parser/parser.gom:2700
+//line parser.gom:2700
 	_ = rt.RegisterShowRecord(rt.TypeOf[simpleLabelData](), false, "label", "colon", "stmt")
-//line parser/parser.gom:2700
+//line parser.gom:2700
 }
 
-//line parser/parser.gom:2700
+//line parser.gom:2700
 var _ = func() bool { gomShowInit_simpleLabelData(); return true }()
 
-//line parser/parser.gom:2702
+//line parser.gom:2702
 type simpleBadLabelData struct {
-//line parser/parser.gom:2702
+//line parser.gom:2702
 	X ast.Expr
-//line parser/parser.gom:2702
+//line parser.gom:2702
 	Colon token.Pos
-//line parser/parser.gom:2702
+//line parser.gom:2702
 }
 
-//line parser/parser.gom:2702
+//line parser.gom:2702
 func gomShowInit_simpleBadLabelData() {
-//line parser/parser.gom:2702
+//line parser.gom:2702
 	_ = rt.RegisterShowRecord(rt.TypeOf[simpleBadLabelData](), false, "x", "colon")
-//line parser/parser.gom:2702
+//line parser.gom:2702
 }
 
-//line parser/parser.gom:2702
+//line parser.gom:2702
 var _ = func() bool { gomShowInit_simpleBadLabelData(); return true }()
 
-//line parser/parser.gom:2704
+//line parser.gom:2704
 type simpleStatement interface{ issimpleStatement() }
 
-//line parser/parser.gom:2705
+//line parser.gom:2705
 type simpleStatement_SimpleExpression struct {
-//line parser/parser.gom:2705
+//line parser.gom:2705
 	V0 ast.Expr
-//line parser/parser.gom:2705
+//line parser.gom:2705
 }
 
-//line parser/parser.gom:2705
+//line parser.gom:2705
 func (simpleStatement_SimpleExpression) issimpleStatement() {}
 
-//line parser/parser.gom:2706
+//line parser.gom:2706
 type simpleStatement_SimpleAssignment struct {
-//line parser/parser.gom:2706
+//line parser.gom:2706
 	V0 simpleAssignmentData
-//line parser/parser.gom:2706
+//line parser.gom:2706
 }
 
-//line parser/parser.gom:2706
+//line parser.gom:2706
 func (simpleStatement_SimpleAssignment) issimpleStatement() {}
 
-//line parser/parser.gom:2707
+//line parser.gom:2707
 type simpleStatement_SimpleSend struct {
-//line parser/parser.gom:2707
+//line parser.gom:2707
 	V0 simpleSendData
-//line parser/parser.gom:2707
+//line parser.gom:2707
 }
 
-//line parser/parser.gom:2707
+//line parser.gom:2707
 func (simpleStatement_SimpleSend) issimpleStatement() {}
 
-//line parser/parser.gom:2708
+//line parser.gom:2708
 type simpleStatement_SimpleIncDec struct {
-//line parser/parser.gom:2708
+//line parser.gom:2708
 	V0 simpleIncDecData
-//line parser/parser.gom:2708
+//line parser.gom:2708
 }
 
-//line parser/parser.gom:2708
+//line parser.gom:2708
 func (simpleStatement_SimpleIncDec) issimpleStatement() {}
 
-//line parser/parser.gom:2709
+//line parser.gom:2709
 type simpleStatement_SimpleLabeled struct {
-//line parser/parser.gom:2709
+//line parser.gom:2709
 	V0 simpleLabelData
-//line parser/parser.gom:2709
+//line parser.gom:2709
 }
 
-//line parser/parser.gom:2709
+//line parser.gom:2709
 func (simpleStatement_SimpleLabeled) issimpleStatement() {}
 
-//line parser/parser.gom:2710
+//line parser.gom:2710
 type simpleStatement_SimpleBadLabel struct {
-//line parser/parser.gom:2710
+//line parser.gom:2710
 	V0 simpleBadLabelData
-//line parser/parser.gom:2710
+//line parser.gom:2710
 }
 
-//line parser/parser.gom:2710
+//line parser.gom:2710
 func (simpleStatement_SimpleBadLabel) issimpleStatement() {}
 
-//line parser/parser.gom:2710
+//line parser.gom:2710
 func gomShowInit_simpleStatement() {
-//line parser/parser.gom:2710
+//line parser.gom:2710
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStatement_SimpleExpression](), "SimpleExpression", "")
-//line parser/parser.gom:2710
+//line parser.gom:2710
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStatement_SimpleAssignment](), "SimpleAssignment", "")
-//line parser/parser.gom:2710
+//line parser.gom:2710
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStatement_SimpleSend](), "SimpleSend", "")
-//line parser/parser.gom:2710
+//line parser.gom:2710
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStatement_SimpleIncDec](), "SimpleIncDec", "")
-//line parser/parser.gom:2710
+//line parser.gom:2710
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStatement_SimpleLabeled](), "SimpleLabeled", "")
-//line parser/parser.gom:2710
+//line parser.gom:2710
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStatement_SimpleBadLabel](), "SimpleBadLabel", "")
-//line parser/parser.gom:2710
+//line parser.gom:2710
 	_ = rt.RegisterADT(
 		rt.TypeOf[simpleStatement](),
 		0,
@@ -3181,42 +3181,42 @@ func gomShowInit_simpleStatement() {
 			},
 		},
 	)
-//line parser/parser.gom:2710
+//line parser.gom:2710
 }
 
-//line parser/parser.gom:2710
+//line parser.gom:2710
 var _ = func() bool { gomShowInit_simpleStatement(); return true }()
 
-//line parser/parser.gom:2712
+//line parser.gom:2712
 type rangeOrSimple interface{ israngeOrSimple() }
 
-//line parser/parser.gom:2713
+//line parser.gom:2713
 type rangeOrSimple_ParsedRangeClause struct {
-//line parser/parser.gom:2713
+//line parser.gom:2713
 	V0 rangeClause
-//line parser/parser.gom:2713
+//line parser.gom:2713
 }
 
-//line parser/parser.gom:2713
+//line parser.gom:2713
 func (rangeOrSimple_ParsedRangeClause) israngeOrSimple() {}
 
-//line parser/parser.gom:2714
+//line parser.gom:2714
 type rangeOrSimple_ParsedSimpleStmt struct {
-//line parser/parser.gom:2714
+//line parser.gom:2714
 	V0 simpleStatement
-//line parser/parser.gom:2714
+//line parser.gom:2714
 }
 
-//line parser/parser.gom:2714
+//line parser.gom:2714
 func (rangeOrSimple_ParsedSimpleStmt) israngeOrSimple() {}
 
-//line parser/parser.gom:2714
+//line parser.gom:2714
 func gomShowInit_rangeOrSimple() {
-//line parser/parser.gom:2714
+//line parser.gom:2714
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeOrSimple_ParsedRangeClause](), "ParsedRangeClause", "")
-//line parser/parser.gom:2714
+//line parser.gom:2714
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeOrSimple_ParsedSimpleStmt](), "ParsedSimpleStmt", "")
-//line parser/parser.gom:2714
+//line parser.gom:2714
 	_ = rt.RegisterADT(
 		rt.TypeOf[rangeOrSimple](),
 		0,
@@ -3245,46 +3245,46 @@ func gomShowInit_rangeOrSimple() {
 			},
 		},
 	)
-//line parser/parser.gom:2714
+//line parser.gom:2714
 }
 
-//line parser/parser.gom:2714
+//line parser.gom:2714
 var _ = func() bool { gomShowInit_rangeOrSimple(); return true }()
 
-//line parser/parser.gom:2716
+//line parser.gom:2716
 type simpleStmtStart interface{ issimpleStmtStart() }
 
-//line parser/parser.gom:2717
+//line parser.gom:2717
 type simpleStmtStart_SimpleAssignStart struct {
-//line parser/parser.gom:2717
+//line parser.gom:2717
 	V0 exprList1
-//line parser/parser.gom:2717
+//line parser.gom:2717
 	V1 token.Pos
-//line parser/parser.gom:2717
+//line parser.gom:2717
 	V2 token.Token
-//line parser/parser.gom:2717
+//line parser.gom:2717
 }
 
-//line parser/parser.gom:2717
+//line parser.gom:2717
 func (simpleStmtStart_SimpleAssignStart) issimpleStmtStart() {}
 
-//line parser/parser.gom:2718
+//line parser.gom:2718
 type simpleStmtStart_SimpleNonassignStart struct {
-//line parser/parser.gom:2718
+//line parser.gom:2718
 	V0 exprList1
-//line parser/parser.gom:2718
+//line parser.gom:2718
 }
 
-//line parser/parser.gom:2718
+//line parser.gom:2718
 func (simpleStmtStart_SimpleNonassignStart) issimpleStmtStart() {}
 
-//line parser/parser.gom:2718
+//line parser.gom:2718
 func gomShowInit_simpleStmtStart() {
-//line parser/parser.gom:2718
+//line parser.gom:2718
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStmtStart_SimpleAssignStart](), "SimpleAssignStart", "", "", "")
-//line parser/parser.gom:2718
+//line parser.gom:2718
 	_ = rt.RegisterShowVariant(rt.TypeOf[simpleStmtStart_SimpleNonassignStart](), "SimpleNonassignStart", "")
-//line parser/parser.gom:2718
+//line parser.gom:2718
 	_ = rt.RegisterADT(
 		rt.TypeOf[simpleStmtStart](),
 		0,
@@ -3317,82 +3317,82 @@ func gomShowInit_simpleStmtStart() {
 			},
 		},
 	)
-//line parser/parser.gom:2718
+//line parser.gom:2718
 }
 
-//line parser/parser.gom:2718
+//line parser.gom:2718
 var _ = func() bool { gomShowInit_simpleStmtStart(); return true }()
 
-//line parser/parser.gom:2916
+//line parser.gom:2916
 type ifSemicolon struct {
-//line parser/parser.gom:2916
+//line parser.gom:2916
 	Pos token.Pos
-//line parser/parser.gom:2916
+//line parser.gom:2916
 	Lit string
-//line parser/parser.gom:2916
+//line parser.gom:2916
 }
 
-//line parser/parser.gom:2916
+//line parser.gom:2916
 func gomShowInit_ifSemicolon() {
-//line parser/parser.gom:2916
+//line parser.gom:2916
 	_ = rt.RegisterShowRecord(rt.TypeOf[ifSemicolon](), false, "pos", "lit")
-//line parser/parser.gom:2916
+//line parser.gom:2916
 }
 
-//line parser/parser.gom:2916
+//line parser.gom:2916
 var _ = func() bool { gomShowInit_ifSemicolon(); return true }()
 
-//line parser/parser.gom:2918
+//line parser.gom:2918
 type ifHeaderParts struct {
-//line parser/parser.gom:2919
+//line parser.gom:2919
 	Init option.Option[simpleStatement]
-//line parser/parser.gom:2920
+//line parser.gom:2920
 	CondStmt option.Option[simpleStatement]
-//line parser/parser.gom:2921
+//line parser.gom:2921
 	Semicolon option.Option[ifSemicolon]
-//line parser/parser.gom:2918
+//line parser.gom:2918
 }
 
-//line parser/parser.gom:2918
+//line parser.gom:2918
 func gomShowInit_ifHeaderParts() {
-//line parser/parser.gom:2918
+//line parser.gom:2918
 	_ = rt.RegisterShowRecord(rt.TypeOf[ifHeaderParts](), false, "init", "cond_stmt", "semicolon")
-//line parser/parser.gom:2918
+//line parser.gom:2918
 }
 
-//line parser/parser.gom:2918
+//line parser.gom:2918
 var _ = func() bool { gomShowInit_ifHeaderParts(); return true }()
 
-//line parser/parser.gom:2926
+//line parser.gom:2926
 type ifHeaderShape interface{ isifHeaderShape() }
 
-//line parser/parser.gom:2927
+//line parser.gom:2927
 type ifHeaderShape_IfHeaderMissingCondition struct {
-//line parser/parser.gom:2927
+//line parser.gom:2927
 	V0 token.Pos
-//line parser/parser.gom:2927
+//line parser.gom:2927
 }
 
-//line parser/parser.gom:2927
+//line parser.gom:2927
 func (ifHeaderShape_IfHeaderMissingCondition) isifHeaderShape() {}
 
-//line parser/parser.gom:2928
+//line parser.gom:2928
 type ifHeaderShape_IfHeaderRegular struct {
-//line parser/parser.gom:2928
+//line parser.gom:2928
 	V0 ifHeaderParts
-//line parser/parser.gom:2928
+//line parser.gom:2928
 }
 
-//line parser/parser.gom:2928
+//line parser.gom:2928
 func (ifHeaderShape_IfHeaderRegular) isifHeaderShape() {}
 
-//line parser/parser.gom:2928
+//line parser.gom:2928
 func gomShowInit_ifHeaderShape() {
-//line parser/parser.gom:2928
+//line parser.gom:2928
 	_ = rt.RegisterShowVariant(rt.TypeOf[ifHeaderShape_IfHeaderMissingCondition](), "IfHeaderMissingCondition", "")
-//line parser/parser.gom:2928
+//line parser.gom:2928
 	_ = rt.RegisterShowVariant(rt.TypeOf[ifHeaderShape_IfHeaderRegular](), "IfHeaderRegular", "")
-//line parser/parser.gom:2928
+//line parser.gom:2928
 	_ = rt.RegisterADT(
 		rt.TypeOf[ifHeaderShape](),
 		0,
@@ -3421,63 +3421,63 @@ func gomShowInit_ifHeaderShape() {
 			},
 		},
 	)
-//line parser/parser.gom:2928
+//line parser.gom:2928
 }
 
-//line parser/parser.gom:2928
+//line parser.gom:2928
 var _ = func() bool { gomShowInit_ifHeaderShape(); return true }()
 
-//line parser/parser.gom:3020
+//line parser.gom:3020
 type rangeBoundaryBinding struct {
-//line parser/parser.gom:3021
+//line parser.gom:3021
 	Key option.Option[ast.Expr]
-//line parser/parser.gom:3022
+//line parser.gom:3022
 	Value option.Option[ast.Expr]
-//line parser/parser.gom:3023
+//line parser.gom:3023
 	Assignment option.Option[rangeAssignment]
-//line parser/parser.gom:3020
+//line parser.gom:3020
 }
 
-//line parser/parser.gom:3020
+//line parser.gom:3020
 func gomShowInit_rangeBoundaryBinding() {
-//line parser/parser.gom:3020
+//line parser.gom:3020
 	_ = rt.RegisterShowRecord(rt.TypeOf[rangeBoundaryBinding](), false, "key", "value", "assignment")
-//line parser/parser.gom:3020
+//line parser.gom:3020
 }
 
-//line parser/parser.gom:3020
+//line parser.gom:3020
 var _ = func() bool { gomShowInit_rangeBoundaryBinding(); return true }()
 
-//line parser/parser.gom:3026
+//line parser.gom:3026
 type rangeBindingCheck interface{ israngeBindingCheck() }
 
-//line parser/parser.gom:3027
+//line parser.gom:3027
 type rangeBindingCheck_RangeBindingValid struct {
-//line parser/parser.gom:3027
+//line parser.gom:3027
 	V0 rangeBoundaryBinding
-//line parser/parser.gom:3027
+//line parser.gom:3027
 }
 
-//line parser/parser.gom:3027
+//line parser.gom:3027
 func (rangeBindingCheck_RangeBindingValid) israngeBindingCheck() {}
 
-//line parser/parser.gom:3028
+//line parser.gom:3028
 type rangeBindingCheck_RangeBindingExcess struct {
-//line parser/parser.gom:3028
+//line parser.gom:3028
 	V0 rangeExcessLhs
-//line parser/parser.gom:3028
+//line parser.gom:3028
 }
 
-//line parser/parser.gom:3028
+//line parser.gom:3028
 func (rangeBindingCheck_RangeBindingExcess) israngeBindingCheck() {}
 
-//line parser/parser.gom:3028
+//line parser.gom:3028
 func gomShowInit_rangeBindingCheck() {
-//line parser/parser.gom:3028
+//line parser.gom:3028
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeBindingCheck_RangeBindingValid](), "RangeBindingValid", "")
-//line parser/parser.gom:3028
+//line parser.gom:3028
 	_ = rt.RegisterShowVariant(rt.TypeOf[rangeBindingCheck_RangeBindingExcess](), "RangeBindingExcess", "")
-//line parser/parser.gom:3028
+//line parser.gom:3028
 	_ = rt.RegisterADT(
 		rt.TypeOf[rangeBindingCheck](),
 		0,
@@ -3506,63 +3506,63 @@ func gomShowInit_rangeBindingCheck() {
 			},
 		},
 	)
-//line parser/parser.gom:3028
+//line parser.gom:3028
 }
 
-//line parser/parser.gom:3028
+//line parser.gom:3028
 var _ = func() bool { gomShowInit_rangeBindingCheck(); return true }()
 
-//line parser/parser.gom:3058
+//line parser.gom:3058
 type forClassicHeader struct {
-//line parser/parser.gom:3059
+//line parser.gom:3059
 	Init option.Option[simpleStatement]
-//line parser/parser.gom:3060
+//line parser.gom:3060
 	Cond option.Option[simpleStatement]
-//line parser/parser.gom:3061
+//line parser.gom:3061
 	Post option.Option[simpleStatement]
-//line parser/parser.gom:3058
+//line parser.gom:3058
 }
 
-//line parser/parser.gom:3058
+//line parser.gom:3058
 func gomShowInit_forClassicHeader() {
-//line parser/parser.gom:3058
+//line parser.gom:3058
 	_ = rt.RegisterShowRecord(rt.TypeOf[forClassicHeader](), false, "init", "cond", "post")
-//line parser/parser.gom:3058
+//line parser.gom:3058
 }
 
-//line parser/parser.gom:3058
+//line parser.gom:3058
 var _ = func() bool { gomShowInit_forClassicHeader(); return true }()
 
-//line parser/parser.gom:3064
+//line parser.gom:3064
 type forHeader interface{ isforHeader() }
 
-//line parser/parser.gom:3065
+//line parser.gom:3065
 type forHeader_ForClassic struct {
-//line parser/parser.gom:3065
+//line parser.gom:3065
 	V0 forClassicHeader
-//line parser/parser.gom:3065
+//line parser.gom:3065
 }
 
-//line parser/parser.gom:3065
+//line parser.gom:3065
 func (forHeader_ForClassic) isforHeader() {}
 
-//line parser/parser.gom:3066
+//line parser.gom:3066
 type forHeader_ForRange struct {
-//line parser/parser.gom:3066
+//line parser.gom:3066
 	V0 rangeClause
-//line parser/parser.gom:3066
+//line parser.gom:3066
 }
 
-//line parser/parser.gom:3066
+//line parser.gom:3066
 func (forHeader_ForRange) isforHeader() {}
 
-//line parser/parser.gom:3066
+//line parser.gom:3066
 func gomShowInit_forHeader() {
-//line parser/parser.gom:3066
+//line parser.gom:3066
 	_ = rt.RegisterShowVariant(rt.TypeOf[forHeader_ForClassic](), "ForClassic", "")
-//line parser/parser.gom:3066
+//line parser.gom:3066
 	_ = rt.RegisterShowVariant(rt.TypeOf[forHeader_ForRange](), "ForRange", "")
-//line parser/parser.gom:3066
+//line parser.gom:3066
 	_ = rt.RegisterADT(
 		rt.TypeOf[forHeader](),
 		0,
@@ -3591,86 +3591,86 @@ func gomShowInit_forHeader() {
 			},
 		},
 	)
-//line parser/parser.gom:3066
+//line parser.gom:3066
 }
 
-//line parser/parser.gom:3066
+//line parser.gom:3066
 var _ = func() bool { gomShowInit_forHeader(); return true }()
 
-//line parser/parser.gom:3149
+//line parser.gom:3149
 type caseExpressionClauseData struct {
-//line parser/parser.gom:3150
+//line parser.gom:3150
 	Case token.Pos
-//line parser/parser.gom:3151
+//line parser.gom:3151
 	List exprList1
-//line parser/parser.gom:3152
+//line parser.gom:3152
 	Colon token.Pos
-//line parser/parser.gom:3153
+//line parser.gom:3153
 	Body list_.List[ast.Stmt]
-//line parser/parser.gom:3149
+//line parser.gom:3149
 }
 
-//line parser/parser.gom:3149
+//line parser.gom:3149
 func gomShowInit_caseExpressionClauseData() {
-//line parser/parser.gom:3149
+//line parser.gom:3149
 	_ = rt.RegisterShowRecord(rt.TypeOf[caseExpressionClauseData](), false, "case", "list", "colon", "body")
-//line parser/parser.gom:3149
+//line parser.gom:3149
 }
 
-//line parser/parser.gom:3149
+//line parser.gom:3149
 var _ = func() bool { gomShowInit_caseExpressionClauseData(); return true }()
 
-//line parser/parser.gom:3156
+//line parser.gom:3156
 type caseDefaultClauseData struct {
-//line parser/parser.gom:3156
+//line parser.gom:3156
 	Case token.Pos
-//line parser/parser.gom:3156
+//line parser.gom:3156
 	Colon token.Pos
-//line parser/parser.gom:3156
+//line parser.gom:3156
 	Body list_.List[ast.Stmt]
-//line parser/parser.gom:3156
+//line parser.gom:3156
 }
 
-//line parser/parser.gom:3156
+//line parser.gom:3156
 func gomShowInit_caseDefaultClauseData() {
-//line parser/parser.gom:3156
+//line parser.gom:3156
 	_ = rt.RegisterShowRecord(rt.TypeOf[caseDefaultClauseData](), false, "case", "colon", "body")
-//line parser/parser.gom:3156
+//line parser.gom:3156
 }
 
-//line parser/parser.gom:3156
+//line parser.gom:3156
 var _ = func() bool { gomShowInit_caseDefaultClauseData(); return true }()
 
-//line parser/parser.gom:3158
+//line parser.gom:3158
 type parsedCaseClause interface{ isparsedCaseClause() }
 
-//line parser/parser.gom:3159
+//line parser.gom:3159
 type parsedCaseClause_ParsedCaseExpressions struct {
-//line parser/parser.gom:3159
+//line parser.gom:3159
 	V0 caseExpressionClauseData
-//line parser/parser.gom:3159
+//line parser.gom:3159
 }
 
-//line parser/parser.gom:3159
+//line parser.gom:3159
 func (parsedCaseClause_ParsedCaseExpressions) isparsedCaseClause() {}
 
-//line parser/parser.gom:3160
+//line parser.gom:3160
 type parsedCaseClause_ParsedCaseDefault struct {
-//line parser/parser.gom:3160
+//line parser.gom:3160
 	V0 caseDefaultClauseData
-//line parser/parser.gom:3160
+//line parser.gom:3160
 }
 
-//line parser/parser.gom:3160
+//line parser.gom:3160
 func (parsedCaseClause_ParsedCaseDefault) isparsedCaseClause() {}
 
-//line parser/parser.gom:3160
+//line parser.gom:3160
 func gomShowInit_parsedCaseClause() {
-//line parser/parser.gom:3160
+//line parser.gom:3160
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedCaseClause_ParsedCaseExpressions](), "ParsedCaseExpressions", "")
-//line parser/parser.gom:3160
+//line parser.gom:3160
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedCaseClause_ParsedCaseDefault](), "ParsedCaseDefault", "")
-//line parser/parser.gom:3160
+//line parser.gom:3160
 	_ = rt.RegisterADT(
 		rt.TypeOf[parsedCaseClause](),
 		0,
@@ -3699,57 +3699,57 @@ func gomShowInit_parsedCaseClause() {
 			},
 		},
 	)
-//line parser/parser.gom:3160
+//line parser.gom:3160
 }
 
-//line parser/parser.gom:3160
+//line parser.gom:3160
 var _ = func() bool { gomShowInit_parsedCaseClause(); return true }()
 
-//line parser/parser.gom:3206
+//line parser.gom:3206
 type typeSwitchAssertion struct {
-//line parser/parser.gom:3207
+//line parser.gom:3207
 	X ast.Expr
-//line parser/parser.gom:3208
+//line parser.gom:3208
 	Lparen token.Pos
-//line parser/parser.gom:3209
+//line parser.gom:3209
 	TypePos token.Pos
-//line parser/parser.gom:3210
+//line parser.gom:3210
 	Rparen token.Pos
-//line parser/parser.gom:3206
+//line parser.gom:3206
 }
 
-//line parser/parser.gom:3206
+//line parser.gom:3206
 func gomShowInit_typeSwitchAssertion() {
-//line parser/parser.gom:3206
+//line parser.gom:3206
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeSwitchAssertion](), false, "x", "lparen", "type_pos", "rparen")
-//line parser/parser.gom:3206
+//line parser.gom:3206
 }
 
-//line parser/parser.gom:3206
+//line parser.gom:3206
 var _ = func() bool { gomShowInit_typeSwitchAssertion(); return true }()
 
-//line parser/parser.gom:3236
+//line parser.gom:3236
 type switchAssignOp interface{ isswitchAssignOp() }
 
-//line parser/parser.gom:3237
+//line parser.gom:3237
 type switchAssignOp_SwitchOpAssign struct{}
 
-//line parser/parser.gom:3237
+//line parser.gom:3237
 func (switchAssignOp_SwitchOpAssign) isswitchAssignOp() {}
 
-//line parser/parser.gom:3238
+//line parser.gom:3238
 type switchAssignOp_SwitchOpDefine struct{}
 
-//line parser/parser.gom:3238
+//line parser.gom:3238
 func (switchAssignOp_SwitchOpDefine) isswitchAssignOp() {}
 
-//line parser/parser.gom:3238
+//line parser.gom:3238
 func gomShowInit_switchAssignOp() {
-//line parser/parser.gom:3238
+//line parser.gom:3238
 	_ = rt.RegisterShowVariant(rt.TypeOf[switchAssignOp_SwitchOpAssign](), "SwitchOpAssign")
-//line parser/parser.gom:3238
+//line parser.gom:3238
 	_ = rt.RegisterShowVariant(rt.TypeOf[switchAssignOp_SwitchOpDefine](), "SwitchOpDefine")
-//line parser/parser.gom:3238
+//line parser.gom:3238
 	_ = rt.RegisterADT(
 		rt.TypeOf[switchAssignOp](),
 		0,
@@ -3764,65 +3764,65 @@ func gomShowInit_switchAssignOp() {
 			Construct: func(args ...any) any { return switchAssignOp_SwitchOpDefine{} },
 		},
 	)
-//line parser/parser.gom:3238
+//line parser.gom:3238
 }
 
-//line parser/parser.gom:3238
+//line parser.gom:3238
 var _ = func() bool { gomShowInit_switchAssignOp(); return true }()
 
-//line parser/parser.gom:3249
+//line parser.gom:3249
 type typeSwitchAssignment struct {
-//line parser/parser.gom:3250
+//line parser.gom:3250
 	Lhs ast.Expr
-//line parser/parser.gom:3251
+//line parser.gom:3251
 	TokPos token.Pos
-//line parser/parser.gom:3252
+//line parser.gom:3252
 	Op switchAssignOp
-//line parser/parser.gom:3253
+//line parser.gom:3253
 	Assertion typeSwitchAssertion
-//line parser/parser.gom:3249
+//line parser.gom:3249
 }
 
-//line parser/parser.gom:3249
+//line parser.gom:3249
 func gomShowInit_typeSwitchAssignment() {
-//line parser/parser.gom:3249
+//line parser.gom:3249
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeSwitchAssignment](), false, "lhs", "tok_pos", "op", "assertion")
-//line parser/parser.gom:3249
+//line parser.gom:3249
 }
 
-//line parser/parser.gom:3249
+//line parser.gom:3249
 var _ = func() bool { gomShowInit_typeSwitchAssignment(); return true }()
 
-//line parser/parser.gom:3256
+//line parser.gom:3256
 type typeSwitchGuard interface{ istypeSwitchGuard() }
 
-//line parser/parser.gom:3257
+//line parser.gom:3257
 type typeSwitchGuard_TypeSwitchBare struct {
-//line parser/parser.gom:3257
+//line parser.gom:3257
 	V0 typeSwitchAssertion
-//line parser/parser.gom:3257
+//line parser.gom:3257
 }
 
-//line parser/parser.gom:3257
+//line parser.gom:3257
 func (typeSwitchGuard_TypeSwitchBare) istypeSwitchGuard() {}
 
-//line parser/parser.gom:3258
+//line parser.gom:3258
 type typeSwitchGuard_TypeSwitchAssigned struct {
-//line parser/parser.gom:3258
+//line parser.gom:3258
 	V0 typeSwitchAssignment
-//line parser/parser.gom:3258
+//line parser.gom:3258
 }
 
-//line parser/parser.gom:3258
+//line parser.gom:3258
 func (typeSwitchGuard_TypeSwitchAssigned) istypeSwitchGuard() {}
 
-//line parser/parser.gom:3258
+//line parser.gom:3258
 func gomShowInit_typeSwitchGuard() {
-//line parser/parser.gom:3258
+//line parser.gom:3258
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeSwitchGuard_TypeSwitchBare](), "TypeSwitchBare", "")
-//line parser/parser.gom:3258
+//line parser.gom:3258
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeSwitchGuard_TypeSwitchAssigned](), "TypeSwitchAssigned", "")
-//line parser/parser.gom:3258
+//line parser.gom:3258
 	_ = rt.RegisterADT(
 		rt.TypeOf[typeSwitchGuard](),
 		0,
@@ -3851,42 +3851,42 @@ func gomShowInit_typeSwitchGuard() {
 			},
 		},
 	)
-//line parser/parser.gom:3258
+//line parser.gom:3258
 }
 
-//line parser/parser.gom:3258
+//line parser.gom:3258
 var _ = func() bool { gomShowInit_typeSwitchGuard(); return true }()
 
-//line parser/parser.gom:3264
+//line parser.gom:3264
 type switchSimple interface{ isswitchSimple() }
 
-//line parser/parser.gom:3265
+//line parser.gom:3265
 type switchSimple_SwitchPlainStmt struct {
-//line parser/parser.gom:3265
+//line parser.gom:3265
 	V0 simpleStatement
-//line parser/parser.gom:3265
+//line parser.gom:3265
 }
 
-//line parser/parser.gom:3265
+//line parser.gom:3265
 func (switchSimple_SwitchPlainStmt) isswitchSimple() {}
 
-//line parser/parser.gom:3266
+//line parser.gom:3266
 type switchSimple_SwitchTypeGuardStmt struct {
-//line parser/parser.gom:3266
+//line parser.gom:3266
 	V0 typeSwitchGuard
-//line parser/parser.gom:3266
+//line parser.gom:3266
 }
 
-//line parser/parser.gom:3266
+//line parser.gom:3266
 func (switchSimple_SwitchTypeGuardStmt) isswitchSimple() {}
 
-//line parser/parser.gom:3266
+//line parser.gom:3266
 func gomShowInit_switchSimple() {
-//line parser/parser.gom:3266
+//line parser.gom:3266
 	_ = rt.RegisterShowVariant(rt.TypeOf[switchSimple_SwitchPlainStmt](), "SwitchPlainStmt", "")
-//line parser/parser.gom:3266
+//line parser.gom:3266
 	_ = rt.RegisterShowVariant(rt.TypeOf[switchSimple_SwitchTypeGuardStmt](), "SwitchTypeGuardStmt", "")
-//line parser/parser.gom:3266
+//line parser.gom:3266
 	_ = rt.RegisterADT(
 		rt.TypeOf[switchSimple](),
 		0,
@@ -3915,82 +3915,82 @@ func gomShowInit_switchSimple() {
 			},
 		},
 	)
-//line parser/parser.gom:3266
+//line parser.gom:3266
 }
 
-//line parser/parser.gom:3266
+//line parser.gom:3266
 var _ = func() bool { gomShowInit_switchSimple(); return true }()
 
-//line parser/parser.gom:3268
+//line parser.gom:3268
 type switchHeader struct {
-//line parser/parser.gom:3268
+//line parser.gom:3268
 	Init option.Option[ast.Stmt]
-//line parser/parser.gom:3268
+//line parser.gom:3268
 	Guard option.Option[switchSimple]
-//line parser/parser.gom:3268
+//line parser.gom:3268
 }
 
-//line parser/parser.gom:3268
+//line parser.gom:3268
 func gomShowInit_switchHeader() {
-//line parser/parser.gom:3268
+//line parser.gom:3268
 	_ = rt.RegisterShowRecord(rt.TypeOf[switchHeader](), false, "init", "guard")
-//line parser/parser.gom:3268
+//line parser.gom:3268
 }
 
-//line parser/parser.gom:3268
+//line parser.gom:3268
 var _ = func() bool { gomShowInit_switchHeader(); return true }()
 
-//line parser/parser.gom:3405
+//line parser.gom:3405
 type commSingleExcessData struct {
-//line parser/parser.gom:3405
+//line parser.gom:3405
 	First ast.Expr
-//line parser/parser.gom:3405
+//line parser.gom:3405
 	Second ast.Expr
-//line parser/parser.gom:3405
+//line parser.gom:3405
 	Rest list_.List[ast.Expr]
-//line parser/parser.gom:3405
+//line parser.gom:3405
 }
 
-//line parser/parser.gom:3405
+//line parser.gom:3405
 func gomShowInit_commSingleExcessData() {
-//line parser/parser.gom:3405
+//line parser.gom:3405
 	_ = rt.RegisterShowRecord(rt.TypeOf[commSingleExcessData](), false, "first", "second", "rest")
-//line parser/parser.gom:3405
+//line parser.gom:3405
 }
 
-//line parser/parser.gom:3405
+//line parser.gom:3405
 var _ = func() bool { gomShowInit_commSingleExcessData(); return true }()
 
-//line parser/parser.gom:3407
+//line parser.gom:3407
 type commSingleLhs interface{ iscommSingleLhs() }
 
-//line parser/parser.gom:3408
+//line parser.gom:3408
 type commSingleLhs_CommSingle struct {
-//line parser/parser.gom:3408
+//line parser.gom:3408
 	V0 ast.Expr
-//line parser/parser.gom:3408
+//line parser.gom:3408
 }
 
-//line parser/parser.gom:3408
+//line parser.gom:3408
 func (commSingleLhs_CommSingle) iscommSingleLhs() {}
 
-//line parser/parser.gom:3409
+//line parser.gom:3409
 type commSingleLhs_CommSingleExcess struct {
-//line parser/parser.gom:3409
+//line parser.gom:3409
 	V0 commSingleExcessData
-//line parser/parser.gom:3409
+//line parser.gom:3409
 }
 
-//line parser/parser.gom:3409
+//line parser.gom:3409
 func (commSingleLhs_CommSingleExcess) iscommSingleLhs() {}
 
-//line parser/parser.gom:3409
+//line parser.gom:3409
 func gomShowInit_commSingleLhs() {
-//line parser/parser.gom:3409
+//line parser.gom:3409
 	_ = rt.RegisterShowVariant(rt.TypeOf[commSingleLhs_CommSingle](), "CommSingle", "")
-//line parser/parser.gom:3409
+//line parser.gom:3409
 	_ = rt.RegisterShowVariant(rt.TypeOf[commSingleLhs_CommSingleExcess](), "CommSingleExcess", "")
-//line parser/parser.gom:3409
+//line parser.gom:3409
 	_ = rt.RegisterADT(
 		rt.TypeOf[commSingleLhs](),
 		0,
@@ -4019,79 +4019,79 @@ func gomShowInit_commSingleLhs() {
 			},
 		},
 	)
-//line parser/parser.gom:3409
+//line parser.gom:3409
 }
 
-//line parser/parser.gom:3409
+//line parser.gom:3409
 var _ = func() bool { gomShowInit_commSingleLhs(); return true }()
 
-//line parser/parser.gom:3411
+//line parser.gom:3411
 type commAssignExcessData struct {
-//line parser/parser.gom:3412
+//line parser.gom:3412
 	First ast.Expr
-//line parser/parser.gom:3413
+//line parser.gom:3413
 	Second ast.Expr
-//line parser/parser.gom:3414
+//line parser.gom:3414
 	Third ast.Expr
-//line parser/parser.gom:3415
+//line parser.gom:3415
 	Rest list_.List[ast.Expr]
-//line parser/parser.gom:3411
+//line parser.gom:3411
 }
 
-//line parser/parser.gom:3411
+//line parser.gom:3411
 func gomShowInit_commAssignExcessData() {
-//line parser/parser.gom:3411
+//line parser.gom:3411
 	_ = rt.RegisterShowRecord(rt.TypeOf[commAssignExcessData](), false, "first", "second", "third", "rest")
-//line parser/parser.gom:3411
+//line parser.gom:3411
 }
 
-//line parser/parser.gom:3411
+//line parser.gom:3411
 var _ = func() bool { gomShowInit_commAssignExcessData(); return true }()
 
-//line parser/parser.gom:3418
+//line parser.gom:3418
 type commAssignLhs interface{ iscommAssignLhs() }
 
-//line parser/parser.gom:3419
+//line parser.gom:3419
 type commAssignLhs_CommAssignOne struct {
-//line parser/parser.gom:3419
+//line parser.gom:3419
 	V0 ast.Expr
-//line parser/parser.gom:3419
+//line parser.gom:3419
 }
 
-//line parser/parser.gom:3419
+//line parser.gom:3419
 func (commAssignLhs_CommAssignOne) iscommAssignLhs() {}
 
-//line parser/parser.gom:3420
+//line parser.gom:3420
 type commAssignLhs_CommAssignPair struct {
-//line parser/parser.gom:3420
+//line parser.gom:3420
 	V0 ast.Expr
-//line parser/parser.gom:3420
+//line parser.gom:3420
 	V1 ast.Expr
-//line parser/parser.gom:3420
+//line parser.gom:3420
 }
 
-//line parser/parser.gom:3420
+//line parser.gom:3420
 func (commAssignLhs_CommAssignPair) iscommAssignLhs() {}
 
-//line parser/parser.gom:3421
+//line parser.gom:3421
 type commAssignLhs_CommAssignExcess struct {
-//line parser/parser.gom:3421
+//line parser.gom:3421
 	V0 commAssignExcessData
-//line parser/parser.gom:3421
+//line parser.gom:3421
 }
 
-//line parser/parser.gom:3421
+//line parser.gom:3421
 func (commAssignLhs_CommAssignExcess) iscommAssignLhs() {}
 
-//line parser/parser.gom:3421
+//line parser.gom:3421
 func gomShowInit_commAssignLhs() {
-//line parser/parser.gom:3421
+//line parser.gom:3421
 	_ = rt.RegisterShowVariant(rt.TypeOf[commAssignLhs_CommAssignOne](), "CommAssignOne", "")
-//line parser/parser.gom:3421
+//line parser.gom:3421
 	_ = rt.RegisterShowVariant(rt.TypeOf[commAssignLhs_CommAssignPair](), "CommAssignPair", "", "")
-//line parser/parser.gom:3421
+//line parser.gom:3421
 	_ = rt.RegisterShowVariant(rt.TypeOf[commAssignLhs_CommAssignExcess](), "CommAssignExcess", "")
-//line parser/parser.gom:3421
+//line parser.gom:3421
 	_ = rt.RegisterADT(
 		rt.TypeOf[commAssignLhs](),
 		0,
@@ -4134,34 +4134,34 @@ func gomShowInit_commAssignLhs() {
 			},
 		},
 	)
-//line parser/parser.gom:3421
+//line parser.gom:3421
 }
 
-//line parser/parser.gom:3421
+//line parser.gom:3421
 var _ = func() bool { gomShowInit_commAssignLhs(); return true }()
 
-//line parser/parser.gom:3423
+//line parser.gom:3423
 type commAssignOp interface{ iscommAssignOp() }
 
-//line parser/parser.gom:3424
+//line parser.gom:3424
 type commAssignOp_CommOpAssign struct{}
 
-//line parser/parser.gom:3424
+//line parser.gom:3424
 func (commAssignOp_CommOpAssign) iscommAssignOp() {}
 
-//line parser/parser.gom:3425
+//line parser.gom:3425
 type commAssignOp_CommOpDefine struct{}
 
-//line parser/parser.gom:3425
+//line parser.gom:3425
 func (commAssignOp_CommOpDefine) iscommAssignOp() {}
 
-//line parser/parser.gom:3425
+//line parser.gom:3425
 func gomShowInit_commAssignOp() {
-//line parser/parser.gom:3425
+//line parser.gom:3425
 	_ = rt.RegisterShowVariant(rt.TypeOf[commAssignOp_CommOpAssign](), "CommOpAssign")
-//line parser/parser.gom:3425
+//line parser.gom:3425
 	_ = rt.RegisterShowVariant(rt.TypeOf[commAssignOp_CommOpDefine](), "CommOpDefine")
-//line parser/parser.gom:3425
+//line parser.gom:3425
 	_ = rt.RegisterADT(
 		rt.TypeOf[commAssignOp](),
 		0,
@@ -4176,98 +4176,98 @@ func gomShowInit_commAssignOp() {
 			Construct: func(args ...any) any { return commAssignOp_CommOpDefine{} },
 		},
 	)
-//line parser/parser.gom:3425
+//line parser.gom:3425
 }
 
-//line parser/parser.gom:3425
+//line parser.gom:3425
 var _ = func() bool { gomShowInit_commAssignOp(); return true }()
 
-//line parser/parser.gom:3427
+//line parser.gom:3427
 type commSendData struct {
-//line parser/parser.gom:3427
+//line parser.gom:3427
 	Lhs commSingleLhs
-//line parser/parser.gom:3427
+//line parser.gom:3427
 	Arrow token.Pos
-//line parser/parser.gom:3427
+//line parser.gom:3427
 	Value ast.Expr
-//line parser/parser.gom:3427
+//line parser.gom:3427
 }
 
-//line parser/parser.gom:3427
+//line parser.gom:3427
 func gomShowInit_commSendData() {
-//line parser/parser.gom:3427
+//line parser.gom:3427
 	_ = rt.RegisterShowRecord(rt.TypeOf[commSendData](), false, "lhs", "arrow", "value")
-//line parser/parser.gom:3427
+//line parser.gom:3427
 }
 
-//line parser/parser.gom:3427
+//line parser.gom:3427
 var _ = func() bool { gomShowInit_commSendData(); return true }()
 
-//line parser/parser.gom:3429
+//line parser.gom:3429
 type commRecvAssignData struct {
-//line parser/parser.gom:3430
+//line parser.gom:3430
 	Lhs commAssignLhs
-//line parser/parser.gom:3431
+//line parser.gom:3431
 	TokPos token.Pos
-//line parser/parser.gom:3432
+//line parser.gom:3432
 	Op commAssignOp
-//line parser/parser.gom:3433
+//line parser.gom:3433
 	Rhs ast.Expr
-//line parser/parser.gom:3429
+//line parser.gom:3429
 }
 
-//line parser/parser.gom:3429
+//line parser.gom:3429
 func gomShowInit_commRecvAssignData() {
-//line parser/parser.gom:3429
+//line parser.gom:3429
 	_ = rt.RegisterShowRecord(rt.TypeOf[commRecvAssignData](), false, "lhs", "tok_pos", "op", "rhs")
-//line parser/parser.gom:3429
+//line parser.gom:3429
 }
 
-//line parser/parser.gom:3429
+//line parser.gom:3429
 var _ = func() bool { gomShowInit_commRecvAssignData(); return true }()
 
-//line parser/parser.gom:3436
+//line parser.gom:3436
 type commStatement interface{ iscommStatement() }
 
-//line parser/parser.gom:3437
+//line parser.gom:3437
 type commStatement_CommSend struct {
-//line parser/parser.gom:3437
+//line parser.gom:3437
 	V0 commSendData
-//line parser/parser.gom:3437
+//line parser.gom:3437
 }
 
-//line parser/parser.gom:3437
+//line parser.gom:3437
 func (commStatement_CommSend) iscommStatement() {}
 
-//line parser/parser.gom:3438
+//line parser.gom:3438
 type commStatement_CommRecvAssign struct {
-//line parser/parser.gom:3438
+//line parser.gom:3438
 	V0 commRecvAssignData
-//line parser/parser.gom:3438
+//line parser.gom:3438
 }
 
-//line parser/parser.gom:3438
+//line parser.gom:3438
 func (commStatement_CommRecvAssign) iscommStatement() {}
 
-//line parser/parser.gom:3439
+//line parser.gom:3439
 type commStatement_CommRecvExpr struct {
-//line parser/parser.gom:3439
+//line parser.gom:3439
 	V0 commSingleLhs
-//line parser/parser.gom:3439
+//line parser.gom:3439
 }
 
-//line parser/parser.gom:3439
+//line parser.gom:3439
 func (commStatement_CommRecvExpr) iscommStatement() {}
 
-//line parser/parser.gom:3439
+//line parser.gom:3439
 func gomShowInit_commStatement() {
-//line parser/parser.gom:3439
+//line parser.gom:3439
 	_ = rt.RegisterShowVariant(rt.TypeOf[commStatement_CommSend](), "CommSend", "")
-//line parser/parser.gom:3439
+//line parser.gom:3439
 	_ = rt.RegisterShowVariant(rt.TypeOf[commStatement_CommRecvAssign](), "CommRecvAssign", "")
-//line parser/parser.gom:3439
+//line parser.gom:3439
 	_ = rt.RegisterShowVariant(rt.TypeOf[commStatement_CommRecvExpr](), "CommRecvExpr", "")
-//line parser/parser.gom:3439
+//line parser.gom:3439
 	_ = rt.RegisterADT(
 		rt.TypeOf[commStatement](),
 		0,
@@ -4308,86 +4308,86 @@ func gomShowInit_commStatement() {
 			},
 		},
 	)
-//line parser/parser.gom:3439
+//line parser.gom:3439
 }
 
-//line parser/parser.gom:3439
+//line parser.gom:3439
 var _ = func() bool { gomShowInit_commStatement(); return true }()
 
-//line parser/parser.gom:3441
+//line parser.gom:3441
 type commCaseClauseData struct {
-//line parser/parser.gom:3442
+//line parser.gom:3442
 	Case token.Pos
-//line parser/parser.gom:3443
+//line parser.gom:3443
 	Comm commStatement
-//line parser/parser.gom:3444
+//line parser.gom:3444
 	Colon token.Pos
-//line parser/parser.gom:3445
+//line parser.gom:3445
 	Body list_.List[ast.Stmt]
-//line parser/parser.gom:3441
+//line parser.gom:3441
 }
 
-//line parser/parser.gom:3441
+//line parser.gom:3441
 func gomShowInit_commCaseClauseData() {
-//line parser/parser.gom:3441
+//line parser.gom:3441
 	_ = rt.RegisterShowRecord(rt.TypeOf[commCaseClauseData](), false, "case", "comm", "colon", "body")
-//line parser/parser.gom:3441
+//line parser.gom:3441
 }
 
-//line parser/parser.gom:3441
+//line parser.gom:3441
 var _ = func() bool { gomShowInit_commCaseClauseData(); return true }()
 
-//line parser/parser.gom:3448
+//line parser.gom:3448
 type commDefaultClauseData struct {
-//line parser/parser.gom:3448
+//line parser.gom:3448
 	Case token.Pos
-//line parser/parser.gom:3448
+//line parser.gom:3448
 	Colon token.Pos
-//line parser/parser.gom:3448
+//line parser.gom:3448
 	Body list_.List[ast.Stmt]
-//line parser/parser.gom:3448
+//line parser.gom:3448
 }
 
-//line parser/parser.gom:3448
+//line parser.gom:3448
 func gomShowInit_commDefaultClauseData() {
-//line parser/parser.gom:3448
+//line parser.gom:3448
 	_ = rt.RegisterShowRecord(rt.TypeOf[commDefaultClauseData](), false, "case", "colon", "body")
-//line parser/parser.gom:3448
+//line parser.gom:3448
 }
 
-//line parser/parser.gom:3448
+//line parser.gom:3448
 var _ = func() bool { gomShowInit_commDefaultClauseData(); return true }()
 
-//line parser/parser.gom:3450
+//line parser.gom:3450
 type parsedCommClause interface{ isparsedCommClause() }
 
-//line parser/parser.gom:3451
+//line parser.gom:3451
 type parsedCommClause_CommCaseClause struct {
-//line parser/parser.gom:3451
+//line parser.gom:3451
 	V0 commCaseClauseData
-//line parser/parser.gom:3451
+//line parser.gom:3451
 }
 
-//line parser/parser.gom:3451
+//line parser.gom:3451
 func (parsedCommClause_CommCaseClause) isparsedCommClause() {}
 
-//line parser/parser.gom:3452
+//line parser.gom:3452
 type parsedCommClause_CommDefaultClause struct {
-//line parser/parser.gom:3452
+//line parser.gom:3452
 	V0 commDefaultClauseData
-//line parser/parser.gom:3452
+//line parser.gom:3452
 }
 
-//line parser/parser.gom:3452
+//line parser.gom:3452
 func (parsedCommClause_CommDefaultClause) isparsedCommClause() {}
 
-//line parser/parser.gom:3452
+//line parser.gom:3452
 func gomShowInit_parsedCommClause() {
-//line parser/parser.gom:3452
+//line parser.gom:3452
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedCommClause_CommCaseClause](), "CommCaseClause", "")
-//line parser/parser.gom:3452
+//line parser.gom:3452
 	_ = rt.RegisterShowVariant(rt.TypeOf[parsedCommClause_CommDefaultClause](), "CommDefaultClause", "")
-//line parser/parser.gom:3452
+//line parser.gom:3452
 	_ = rt.RegisterADT(
 		rt.TypeOf[parsedCommClause](),
 		0,
@@ -4416,61 +4416,61 @@ func gomShowInit_parsedCommClause() {
 			},
 		},
 	)
-//line parser/parser.gom:3452
+//line parser.gom:3452
 }
 
-//line parser/parser.gom:3452
+//line parser.gom:3452
 var _ = func() bool { gomShowInit_parsedCommClause(); return true }()
 
-//line parser/parser.gom:3734
+//line parser.gom:3734
 type valueSpecInitializerData struct {
-//line parser/parser.gom:3734
+//line parser.gom:3734
 	Typ option.Option[ast.Expr]
-//line parser/parser.gom:3734
+//line parser.gom:3734
 	Values exprList1
-//line parser/parser.gom:3734
+//line parser.gom:3734
 }
 
-//line parser/parser.gom:3734
+//line parser.gom:3734
 func gomShowInit_valueSpecInitializerData() {
-//line parser/parser.gom:3734
+//line parser.gom:3734
 	_ = rt.RegisterShowRecord(rt.TypeOf[valueSpecInitializerData](), false, "typ", "values")
-//line parser/parser.gom:3734
+//line parser.gom:3734
 }
 
-//line parser/parser.gom:3734
+//line parser.gom:3734
 var _ = func() bool { gomShowInit_valueSpecInitializerData(); return true }()
 
-//line parser/parser.gom:3736
+//line parser.gom:3736
 type valueSpecTail interface{ isvalueSpecTail() }
 
-//line parser/parser.gom:3737
+//line parser.gom:3737
 type valueSpecTail_ValueSpecNoInitializer struct {
-//line parser/parser.gom:3737
+//line parser.gom:3737
 	V0 option.Option[ast.Expr]
-//line parser/parser.gom:3737
+//line parser.gom:3737
 }
 
-//line parser/parser.gom:3737
+//line parser.gom:3737
 func (valueSpecTail_ValueSpecNoInitializer) isvalueSpecTail() {}
 
-//line parser/parser.gom:3738
+//line parser.gom:3738
 type valueSpecTail_ValueSpecInitializer struct {
-//line parser/parser.gom:3738
+//line parser.gom:3738
 	V0 valueSpecInitializerData
-//line parser/parser.gom:3738
+//line parser.gom:3738
 }
 
-//line parser/parser.gom:3738
+//line parser.gom:3738
 func (valueSpecTail_ValueSpecInitializer) isvalueSpecTail() {}
 
-//line parser/parser.gom:3738
+//line parser.gom:3738
 func gomShowInit_valueSpecTail() {
-//line parser/parser.gom:3738
+//line parser.gom:3738
 	_ = rt.RegisterShowVariant(rt.TypeOf[valueSpecTail_ValueSpecNoInitializer](), "ValueSpecNoInitializer", "")
-//line parser/parser.gom:3738
+//line parser.gom:3738
 	_ = rt.RegisterShowVariant(rt.TypeOf[valueSpecTail_ValueSpecInitializer](), "ValueSpecInitializer", "")
-//line parser/parser.gom:3738
+//line parser.gom:3738
 	_ = rt.RegisterADT(
 		rt.TypeOf[valueSpecTail](),
 		0,
@@ -4499,63 +4499,63 @@ func gomShowInit_valueSpecTail() {
 			},
 		},
 	)
-//line parser/parser.gom:3738
+//line parser.gom:3738
 }
 
-//line parser/parser.gom:3738
+//line parser.gom:3738
 var _ = func() bool { gomShowInit_valueSpecTail(); return true }()
 
-//line parser/parser.gom:3789
+//line parser.gom:3789
 type genDeclGroupData struct {
-//line parser/parser.gom:3789
+//line parser.gom:3789
 	Lparen token.Pos
-//line parser/parser.gom:3789
+//line parser.gom:3789
 	Specs list_.List[ast.Spec]
-//line parser/parser.gom:3789
+//line parser.gom:3789
 	Rparen token.Pos
-//line parser/parser.gom:3789
+//line parser.gom:3789
 }
 
-//line parser/parser.gom:3789
+//line parser.gom:3789
 func gomShowInit_genDeclGroupData() {
-//line parser/parser.gom:3789
+//line parser.gom:3789
 	_ = rt.RegisterShowRecord(rt.TypeOf[genDeclGroupData](), false, "lparen", "specs", "rparen")
-//line parser/parser.gom:3789
+//line parser.gom:3789
 }
 
-//line parser/parser.gom:3789
+//line parser.gom:3789
 var _ = func() bool { gomShowInit_genDeclGroupData(); return true }()
 
-//line parser/parser.gom:3791
+//line parser.gom:3791
 type genDeclShape interface{ isgenDeclShape() }
 
-//line parser/parser.gom:3792
+//line parser.gom:3792
 type genDeclShape_GenDeclGroup struct {
-//line parser/parser.gom:3792
+//line parser.gom:3792
 	V0 genDeclGroupData
-//line parser/parser.gom:3792
+//line parser.gom:3792
 }
 
-//line parser/parser.gom:3792
+//line parser.gom:3792
 func (genDeclShape_GenDeclGroup) isgenDeclShape() {}
 
-//line parser/parser.gom:3793
+//line parser.gom:3793
 type genDeclShape_GenDeclSingle struct {
-//line parser/parser.gom:3793
+//line parser.gom:3793
 	V0 ast.Spec
-//line parser/parser.gom:3793
+//line parser.gom:3793
 }
 
-//line parser/parser.gom:3793
+//line parser.gom:3793
 func (genDeclShape_GenDeclSingle) isgenDeclShape() {}
 
-//line parser/parser.gom:3793
+//line parser.gom:3793
 func gomShowInit_genDeclShape() {
-//line parser/parser.gom:3793
+//line parser.gom:3793
 	_ = rt.RegisterShowVariant(rt.TypeOf[genDeclShape_GenDeclGroup](), "GenDeclGroup", "")
-//line parser/parser.gom:3793
+//line parser.gom:3793
 	_ = rt.RegisterShowVariant(rt.TypeOf[genDeclShape_GenDeclSingle](), "GenDeclSingle", "")
-//line parser/parser.gom:3793
+//line parser.gom:3793
 	_ = rt.RegisterADT(
 		rt.TypeOf[genDeclShape](),
 		0,
@@ -4584,98 +4584,98 @@ func gomShowInit_genDeclShape() {
 			},
 		},
 	)
-//line parser/parser.gom:3793
+//line parser.gom:3793
 }
 
-//line parser/parser.gom:3793
+//line parser.gom:3793
 var _ = func() bool { gomShowInit_genDeclShape(); return true }()
 
-//line parser/parser.gom:3795
+//line parser.gom:3795
 type parsedGenDecl struct {
-//line parser/parser.gom:3796
+//line parser.gom:3796
 	Doc *ast.CommentGroup
-//line parser/parser.gom:3797
+//line parser.gom:3797
 	TokPos token.Pos
-//line parser/parser.gom:3798
+//line parser.gom:3798
 	Tok token.Token
-//line parser/parser.gom:3799
+//line parser.gom:3799
 	Shape genDeclShape
-//line parser/parser.gom:3795
+//line parser.gom:3795
 }
 
-//line parser/parser.gom:3795
+//line parser.gom:3795
 func gomShowInit_parsedGenDecl() {
-//line parser/parser.gom:3795
+//line parser.gom:3795
 	_ = rt.RegisterShowRecord(rt.TypeOf[parsedGenDecl](), false, "doc", "tok_pos", "tok", "shape")
-//line parser/parser.gom:3795
+//line parser.gom:3795
 }
 
-//line parser/parser.gom:3795
+//line parser.gom:3795
 var _ = func() bool { gomShowInit_parsedGenDecl(); return true }()
 
-//line parser/parser.gom:3869
+//line parser.gom:3869
 type typeNameSplit struct {
-//line parser/parser.gom:3869
+//line parser.gom:3869
 	Name *ast.Ident
-//line parser/parser.gom:3869
+//line parser.gom:3869
 	Typ option.Option[ast.Expr]
-//line parser/parser.gom:3869
+//line parser.gom:3869
 }
 
-//line parser/parser.gom:3869
+//line parser.gom:3869
 func gomShowInit_typeNameSplit() {
-//line parser/parser.gom:3869
+//line parser.gom:3869
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeNameSplit](), false, "name", "typ")
-//line parser/parser.gom:3869
+//line parser.gom:3869
 }
 
-//line parser/parser.gom:3869
+//line parser.gom:3869
 var _ = func() bool { gomShowInit_typeNameSplit(); return true }()
 
-//line parser/parser.gom:3938
+//line parser.gom:3938
 type typeNameExtraction interface{ istypeNameExtraction() }
 
-//line parser/parser.gom:3939
+//line parser.gom:3939
 type typeNameExtraction_ExtractedNamedType struct {
-//line parser/parser.gom:3939
+//line parser.gom:3939
 	V0 *ast.Ident
-//line parser/parser.gom:3939
+//line parser.gom:3939
 	V1 ast.Expr
-//line parser/parser.gom:3939
+//line parser.gom:3939
 }
 
-//line parser/parser.gom:3939
+//line parser.gom:3939
 func (typeNameExtraction_ExtractedNamedType) istypeNameExtraction() {}
 
-//line parser/parser.gom:3940
+//line parser.gom:3940
 type typeNameExtraction_ExtractedNameOnly struct {
-//line parser/parser.gom:3940
+//line parser.gom:3940
 	V0 *ast.Ident
-//line parser/parser.gom:3940
+//line parser.gom:3940
 }
 
-//line parser/parser.gom:3940
+//line parser.gom:3940
 func (typeNameExtraction_ExtractedNameOnly) istypeNameExtraction() {}
 
-//line parser/parser.gom:3941
+//line parser.gom:3941
 type typeNameExtraction_ExtractedTypeExpr struct {
-//line parser/parser.gom:3941
+//line parser.gom:3941
 	V0 ast.Expr
-//line parser/parser.gom:3941
+//line parser.gom:3941
 }
 
-//line parser/parser.gom:3941
+//line parser.gom:3941
 func (typeNameExtraction_ExtractedTypeExpr) istypeNameExtraction() {}
 
-//line parser/parser.gom:3941
+//line parser.gom:3941
 func gomShowInit_typeNameExtraction() {
-//line parser/parser.gom:3941
+//line parser.gom:3941
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeNameExtraction_ExtractedNamedType](), "ExtractedNamedType", "", "")
-//line parser/parser.gom:3941
+//line parser.gom:3941
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeNameExtraction_ExtractedNameOnly](), "ExtractedNameOnly", "")
-//line parser/parser.gom:3941
+//line parser.gom:3941
 	_ = rt.RegisterShowVariant(rt.TypeOf[typeNameExtraction_ExtractedTypeExpr](), "ExtractedTypeExpr", "")
-//line parser/parser.gom:3941
+//line parser.gom:3941
 	_ = rt.RegisterADT(
 		rt.TypeOf[typeNameExtraction](),
 		0,
@@ -4718,14374 +4718,14374 @@ func gomShowInit_typeNameExtraction() {
 			},
 		},
 	)
-//line parser/parser.gom:3941
+//line parser.gom:3941
 }
 
-//line parser/parser.gom:3941
+//line parser.gom:3941
 var _ = func() bool { gomShowInit_typeNameExtraction(); return true }()
 
-//line parser/parser.gom:3945
+//line parser.gom:3945
 type typeSpecParts struct {
-//line parser/parser.gom:3946
+//line parser.gom:3946
 	TypeParams option.Option[*ast.FieldList]
-//line parser/parser.gom:3947
+//line parser.gom:3947
 	Assign option.Option[token.Pos]
-//line parser/parser.gom:3948
+//line parser.gom:3948
 	Typ ast.Expr
-//line parser/parser.gom:3945
+//line parser.gom:3945
 }
 
-//line parser/parser.gom:3945
+//line parser.gom:3945
 func gomShowInit_typeSpecParts() {
-//line parser/parser.gom:3945
+//line parser.gom:3945
 	_ = rt.RegisterShowRecord(rt.TypeOf[typeSpecParts](), false, "type_params", "assign", "typ")
-//line parser/parser.gom:3945
+//line parser.gom:3945
 }
 
-//line parser/parser.gom:3945
+//line parser.gom:3945
 var _ = func() bool { gomShowInit_typeSpecParts(); return true }()
 
-//line parser/parser.gom:4056
+//line parser.gom:4056
 type parsedFuncDecl struct {
-//line parser/parser.gom:4057
+//line parser.gom:4057
 	Doc *ast.CommentGroup
-//line parser/parser.gom:4058
+//line parser.gom:4058
 	FuncPos token.Pos
-//line parser/parser.gom:4059
+//line parser.gom:4059
 	Recv option.Option[*ast.FieldList]
-//line parser/parser.gom:4060
+//line parser.gom:4060
 	Name *ast.Ident
-//line parser/parser.gom:4061
+//line parser.gom:4061
 	TypeParams option.Option[*ast.FieldList]
-//line parser/parser.gom:4062
+//line parser.gom:4062
 	Params *ast.FieldList
-//line parser/parser.gom:4063
+//line parser.gom:4063
 	Results *ast.FieldList
-//line parser/parser.gom:4064
+//line parser.gom:4064
 	Body option.Option[*ast.BlockStmt]
-//line parser/parser.gom:4056
+//line parser.gom:4056
 }
 
-//line parser/parser.gom:4056
+//line parser.gom:4056
 func gomShowInit_parsedFuncDecl() {
-//line parser/parser.gom:4056
+//line parser.gom:4056
 	_ = rt.RegisterShowRecord(rt.TypeOf[parsedFuncDecl](), false, "doc", "func_pos", "recv", "name", "type_params", "params", "results", "body")
-//line parser/parser.gom:4056
+//line parser.gom:4056
 }
 
-//line parser/parser.gom:4056
+//line parser.gom:4056
 var _ = func() bool { gomShowInit_parsedFuncDecl(); return true }()
 
-//line parser/parser.gom:19
+//line parser.gom:19
 var PackageClauseOnly int64 = 1
 
-//line parser/parser.gom:21
+//line parser.gom:21
 var ImportsOnly int64 = 2
 
-//line parser/parser.gom:23
+//line parser.gom:23
 var ParseComments int64 = 4
 
-//line parser/parser.gom:25
+//line parser.gom:25
 var DeclarationErrors int64 = 16
 
-//line parser/parser.gom:27
+//line parser.gom:27
 var AllErrors int64 = 32
 
-//line parser/parser.gom:29
+//line parser.gom:29
 func modeHas(mode, bit int64) bool {
-//line parser/parser.gom:29
+//line parser.gom:29
 	tmp1 := mode & bit
-//line parser/parser.gom:29
+//line parser.gom:29
 	return tmp1 != 0
-//line parser/parser.gom:29
+//line parser.gom:29
 }
 
-//line parser/parser.gom:36
+//line parser.gom:36
 func bailoutActive(bailout1 bailout) bool {
-//line parser/parser.gom:37
+//line parser.gom:37
 	switch bailout1.(type) {
-//line parser/parser.gom:37
+//line parser.gom:37
 	case bailout_BailoutNone:
-//line parser/parser.gom:37
+//line parser.gom:37
 		return false
-//line parser/parser.gom:37
+//line parser.gom:37
 	case bailout_BailoutNesting:
-//line parser/parser.gom:38
+//line parser.gom:38
 		return true
-//line parser/parser.gom:37
+//line parser.gom:37
 	case bailout_BailoutErrorCap:
-//line parser/parser.gom:39
+//line parser.gom:39
 		return true
-//line parser/parser.gom:39
+//line parser.gom:39
 	default:
-//line parser/parser.gom:36
+//line parser.gom:36
 		panic(rt.InvalidVariant("Bailout", bailout1))
-//line parser/parser.gom:37
+//line parser.gom:37
 	}
-//line parser/parser.gom:36
+//line parser.gom:36
 }
 
-//line parser/parser.gom:72
+//line parser.gom:72
 func scanOptions(_ struct{}) scanner.ScanOptions {
-//line parser/parser.gom:72
+//line parser.gom:72
 	return scanner.ScanOptions{ScanComments: true, DontInsertSemis: false}
-//line parser/parser.gom:72
+//line parser.gom:72
 }
 
-//line parser/parser.gom:74
+//line parser.gom:74
 var maxNestLev int64 = 100000
 
-//line parser/parser.gom:76
+//line parser.gom:76
 func nestEnter(p *parserState) bool {
-//line parser/parser.gom:77
+//line parser.gom:77
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:78
+//line parser.gom:78
 	tmp6 := bailoutActive(s.Bailout)
-//line parser/parser.gom:78
+//line parser.gom:78
 	if tmp6 {
-//line parser/parser.gom:78
+//line parser.gom:78
 		return false
-//line parser/parser.gom:78
+//line parser.gom:78
 	} else {
-//line parser/parser.gom:79
+//line parser.gom:79
 		lev := s.NestLev + 1
-//line parser/parser.gom:80
+//line parser.gom:80
 		tmp3 := lev > maxNestLev
-//line parser/parser.gom:80
+//line parser.gom:80
 		if tmp3 {
-//line parser/parser.gom:81
+//line parser.gom:81
 			addError(p, s.Pos, "exceeded max nesting depth")
-//line parser/parser.gom:82
+//line parser.gom:82
 			s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:83
+//line parser.gom:83
 			tmp4 := bailout(bailout_BailoutNesting{})
-//line parser/parser.gom:83
+//line parser.gom:83
 			var tmp5 parserState
-//line parser/parser.gom:83
+//line parser.gom:83
 			u := s2
-//line parser/parser.gom:83
+//line parser.gom:83
 			u.NestLev = lev
-//line parser/parser.gom:83
+//line parser.gom:83
 			u.Bailout = tmp4
-//line parser/parser.gom:83
+//line parser.gom:83
 			tmp5 = u
-//line parser/parser.gom:83
+//line parser.gom:83
 			rt.RefSet[parserState](p, tmp5)
-//line parser/parser.gom:84
+//line parser.gom:84
 			return false
-//line parser/parser.gom:80
+//line parser.gom:80
 		} else {
-//line parser/parser.gom:85
+//line parser.gom:85
 			var tmp2 parserState
-//line parser/parser.gom:85
+//line parser.gom:85
 			u1 := s
-//line parser/parser.gom:85
+//line parser.gom:85
 			u1.NestLev = lev
-//line parser/parser.gom:85
+//line parser.gom:85
 			tmp2 = u1
-//line parser/parser.gom:85
+//line parser.gom:85
 			rt.RefSet[parserState](p, tmp2)
-//line parser/parser.gom:85
+//line parser.gom:85
 			return true
-//line parser/parser.gom:80
+//line parser.gom:80
 		}
-//line parser/parser.gom:78
+//line parser.gom:78
 	}
-//line parser/parser.gom:76
+//line parser.gom:76
 }
 
-//line parser/parser.gom:89
+//line parser.gom:89
 func nestDec(p *parserState) struct{} {
-//line parser/parser.gom:90
+//line parser.gom:90
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:91
+//line parser.gom:91
 	tmp7 := s.NestLev - 1
-//line parser/parser.gom:91
+//line parser.gom:91
 	var tmp8 parserState
-//line parser/parser.gom:91
+//line parser.gom:91
 	u2 := s
-//line parser/parser.gom:91
+//line parser.gom:91
 	u2.NestLev = tmp7
-//line parser/parser.gom:91
+//line parser.gom:91
 	tmp8 = u2
-//line parser/parser.gom:91
+//line parser.gom:91
 	rt.RefSet[parserState](p, tmp8)
-//line parser/parser.gom:91
+//line parser.gom:91
 	return struct{}{}
-//line parser/parser.gom:89
+//line parser.gom:89
 }
 
-//line parser/parser.gom:94
+//line parser.gom:94
 func nestDecMany(p *parserState, n int64) struct{} {
-//line parser/parser.gom:95
+//line parser.gom:95
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:96
+//line parser.gom:96
 	tmp9 := s.NestLev - n
-//line parser/parser.gom:96
+//line parser.gom:96
 	var tmp10 parserState
-//line parser/parser.gom:96
+//line parser.gom:96
 	u3 := s
-//line parser/parser.gom:96
+//line parser.gom:96
 	u3.NestLev = tmp9
-//line parser/parser.gom:96
+//line parser.gom:96
 	tmp10 = u3
-//line parser/parser.gom:96
+//line parser.gom:96
 	rt.RefSet[parserState](p, tmp10)
-//line parser/parser.gom:96
+//line parser.gom:96
 	return struct{}{}
-//line parser/parser.gom:94
+//line parser.gom:94
 }
 
-//line parser/parser.gom:99
+//line parser.gom:99
 func bailoutExpr(p *parserState) ast.Expr {
-//line parser/parser.gom:100
+//line parser.gom:100
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:101
+//line parser.gom:101
 	tmp11 := ast.BadExpr{From: s.Pos, To: s.Pos}
-//line parser/parser.gom:101
+//line parser.gom:101
 	tmp12 := rt.PtrMake[ast.BadExpr](tmp11)
-//line parser/parser.gom:101
+//line parser.gom:101
 	return ast.Expr_ExprBad{V0: tmp12}
-//line parser/parser.gom:99
+//line parser.gom:99
 }
 
-//line parser/parser.gom:104
+//line parser.gom:104
 func bailoutStmt(p *parserState) ast.Stmt {
-//line parser/parser.gom:105
+//line parser.gom:105
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:106
+//line parser.gom:106
 	tmp13 := ast.BadStmt{From: s.Pos, To: s.Pos}
-//line parser/parser.gom:106
+//line parser.gom:106
 	tmp14 := rt.PtrMake[ast.BadStmt](tmp13)
-//line parser/parser.gom:106
+//line parser.gom:106
 	return ast.Stmt_StmtBad{V0: tmp14}
-//line parser/parser.gom:104
+//line parser.gom:104
 }
 
-//line parser/parser.gom:109
+//line parser.gom:109
 func exprLevelInc(p *parserState) struct{} {
-//line parser/parser.gom:110
+//line parser.gom:110
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:111
+//line parser.gom:111
 	tmp15 := s.ExprLev + 1
-//line parser/parser.gom:111
+//line parser.gom:111
 	var tmp16 parserState
-//line parser/parser.gom:111
+//line parser.gom:111
 	u4 := s
-//line parser/parser.gom:111
+//line parser.gom:111
 	u4.ExprLev = tmp15
-//line parser/parser.gom:111
+//line parser.gom:111
 	tmp16 = u4
-//line parser/parser.gom:111
+//line parser.gom:111
 	rt.RefSet[parserState](p, tmp16)
-//line parser/parser.gom:111
+//line parser.gom:111
 	return struct{}{}
-//line parser/parser.gom:109
+//line parser.gom:109
 }
 
-//line parser/parser.gom:114
+//line parser.gom:114
 func exprLevelDec(p *parserState) struct{} {
-//line parser/parser.gom:115
+//line parser.gom:115
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:116
+//line parser.gom:116
 	tmp17 := s.ExprLev - 1
-//line parser/parser.gom:116
+//line parser.gom:116
 	var tmp18 parserState
-//line parser/parser.gom:116
+//line parser.gom:116
 	u5 := s
-//line parser/parser.gom:116
+//line parser.gom:116
 	u5.ExprLev = tmp17
-//line parser/parser.gom:116
+//line parser.gom:116
 	tmp18 = u5
-//line parser/parser.gom:116
+//line parser.gom:116
 	rt.RefSet[parserState](p, tmp18)
-//line parser/parser.gom:116
+//line parser.gom:116
 	return struct{}{}
-//line parser/parser.gom:114
+//line parser.gom:114
 }
 
-//line parser/parser.gom:119
+//line parser.gom:119
 func exprLevelSet(p *parserState, level int64) struct{} {
-//line parser/parser.gom:120
+//line parser.gom:120
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:121
+//line parser.gom:121
 	var tmp19 parserState
-//line parser/parser.gom:121
+//line parser.gom:121
 	u6 := s
-//line parser/parser.gom:121
+//line parser.gom:121
 	u6.ExprLev = level
-//line parser/parser.gom:121
+//line parser.gom:121
 	tmp19 = u6
-//line parser/parser.gom:121
+//line parser.gom:121
 	rt.RefSet[parserState](p, tmp19)
-//line parser/parser.gom:121
+//line parser.gom:121
 	return struct{}{}
-//line parser/parser.gom:119
+//line parser.gom:119
 }
 
-//line parser/parser.gom:124
+//line parser.gom:124
 func addError(p *parserState, pos token.Pos, message string) struct{} {
-//line parser/parser.gom:125
+//line parser.gom:125
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:126
+//line parser.gom:126
 	tmp38 := bailoutActive(s.Bailout)
-//line parser/parser.gom:126
+//line parser.gom:126
 	if tmp38 {
-//line parser/parser.gom:126
+//line parser.gom:126
 		return struct{}{}
-//line parser/parser.gom:126
+//line parser.gom:126
 	} else {
-//line parser/parser.gom:127
+//line parser.gom:127
 		epos := s.File.Position(pos)
-//line parser/parser.gom:128
+//line parser.gom:128
 		tmp34 := modeHas(s.Mode, AllErrors)
-//line parser/parser.gom:128
+//line parser.gom:128
 		if tmp34 {
-//line parser/parser.gom:129
+//line parser.gom:129
 			tmp35 := ParseError{Pos: epos, Message: message}
-//line parser/parser.gom:129
+//line parser.gom:129
 			tmp36 := append(list_.List[ParseError]{tmp35}, s.ErrorsRev...)
-//line parser/parser.gom:129
+//line parser.gom:129
 			var tmp37 parserState
-//line parser/parser.gom:129
+//line parser.gom:129
 			u7 := s
-//line parser/parser.gom:129
+//line parser.gom:129
 			u7.ErrorsRev = tmp36
-//line parser/parser.gom:129
+//line parser.gom:129
 			tmp37 = u7
-//line parser/parser.gom:129
+//line parser.gom:129
 			rt.RefSet[parserState](p, tmp37)
-//line parser/parser.gom:129
+//line parser.gom:129
 			return struct{}{}
-//line parser/parser.gom:128
+//line parser.gom:128
 		} else {
-//line parser/parser.gom:131
+//line parser.gom:131
 			var sameLine bool
-//line parser/parser.gom:132
+//line parser.gom:132
 			switch {
-//line parser/parser.gom:132
+//line parser.gom:132
 			case len(s.ErrorsRev) == 0:
-//line parser/parser.gom:133
+//line parser.gom:133
 				sameLine = false
-//line parser/parser.gom:132
+//line parser.gom:132
 			case len(s.ErrorsRev) != 0:
-//line parser/parser.gom:132
+//line parser.gom:132
 				tmp20 := s.ErrorsRev[0]
-//line parser/parser.gom:132
+//line parser.gom:132
 				tmp22 := tmp20
-//line parser/parser.gom:132
+//line parser.gom:132
 				tmp23 := tmp22.Pos.Line
-//line parser/parser.gom:132
+//line parser.gom:132
 				tmp24 := int64(tmp23)
-//line parser/parser.gom:132
+//line parser.gom:132
 				tmp25 := epos.Line
-//line parser/parser.gom:132
+//line parser.gom:132
 				tmp26 := int64(tmp25)
-//line parser/parser.gom:132
+//line parser.gom:132
 				sameLine = tmp24 == tmp26
-//line parser/parser.gom:132
+//line parser.gom:132
 			default:
-//line parser/parser.gom:131
+//line parser.gom:131
 				panic(rt.InvalidVariant("List", s.ErrorsRev))
-//line parser/parser.gom:132
+//line parser.gom:132
 			}
-//line parser/parser.gom:135
+//line parser.gom:135
 			if sameLine {
-//line parser/parser.gom:135
+//line parser.gom:135
 				return struct{}{}
-//line parser/parser.gom:135
+//line parser.gom:135
 			} else {
-//line parser/parser.gom:136
+//line parser.gom:136
 				tmp30 := list_.Length[ParseError](s.ErrorsRev)
-//line parser/parser.gom:136
+//line parser.gom:136
 				tmp31 := tmp30 > 10
-//line parser/parser.gom:136
+//line parser.gom:136
 				if tmp31 {
-//line parser/parser.gom:136
+//line parser.gom:136
 					tmp32 := bailout(bailout_BailoutErrorCap{})
-//line parser/parser.gom:136
+//line parser.gom:136
 					var tmp33 parserState
-//line parser/parser.gom:136
+//line parser.gom:136
 					u8 := s
-//line parser/parser.gom:136
+//line parser.gom:136
 					u8.Bailout = tmp32
-//line parser/parser.gom:136
+//line parser.gom:136
 					tmp33 = u8
-//line parser/parser.gom:136
+//line parser.gom:136
 					rt.RefSet[parserState](p, tmp33)
-//line parser/parser.gom:136
+//line parser.gom:136
 					return struct{}{}
-//line parser/parser.gom:136
+//line parser.gom:136
 				} else {
-//line parser/parser.gom:137
+//line parser.gom:137
 					tmp27 := ParseError{Pos: epos, Message: message}
-//line parser/parser.gom:137
+//line parser.gom:137
 					tmp28 := append(list_.List[ParseError]{tmp27}, s.ErrorsRev...)
-//line parser/parser.gom:137
+//line parser.gom:137
 					var tmp29 parserState
-//line parser/parser.gom:137
+//line parser.gom:137
 					u9 := s
-//line parser/parser.gom:137
+//line parser.gom:137
 					u9.ErrorsRev = tmp28
-//line parser/parser.gom:137
+//line parser.gom:137
 					tmp29 = u9
-//line parser/parser.gom:137
+//line parser.gom:137
 					rt.RefSet[parserState](p, tmp29)
-//line parser/parser.gom:137
+//line parser.gom:137
 					return struct{}{}
-//line parser/parser.gom:136
+//line parser.gom:136
 				}
-//line parser/parser.gom:135
+//line parser.gom:135
 			}
-//line parser/parser.gom:128
+//line parser.gom:128
 		}
-//line parser/parser.gom:126
+//line parser.gom:126
 	}
-//line parser/parser.gom:124
+//line parser.gom:124
 }
 
-//line parser/parser.gom:144
+//line parser.gom:144
 func drainScanErrorsLoop(xs list_.List[scanner.ScanError], acc list_.List[ParseError]) list_.List[ParseError] {
-//line parser/parser.gom:144
+//line parser.gom:144
 	for {
-//line parser/parser.gom:145
+//line parser.gom:145
 		switch {
-//line parser/parser.gom:145
+//line parser.gom:145
 		case len(xs) == 0:
-//line parser/parser.gom:145
+//line parser.gom:145
 			return acc
-//line parser/parser.gom:145
+//line parser.gom:145
 		case len(xs) != 0:
-//line parser/parser.gom:145
+//line parser.gom:145
 			tmp39 := xs[0]
-//line parser/parser.gom:145
+//line parser.gom:145
 			tmp40 := xs[1:]
-//line parser/parser.gom:145
+//line parser.gom:145
 			tmp41 := tmp39
-//line parser/parser.gom:145
+//line parser.gom:145
 			tmp42 := tmp40
-//line parser/parser.gom:146
+//line parser.gom:146
 			tmp43 := ParseError{Pos: tmp41.Pos, Message: tmp41.Message}
-//line parser/parser.gom:146
+//line parser.gom:146
 			tmp44 := append(list_.List[ParseError]{tmp43}, acc...)
-//line parser/parser.gom:146
+//line parser.gom:146
 			xs, acc = tmp42, tmp44
-//line parser/parser.gom:146
+//line parser.gom:146
 			continue
-//line parser/parser.gom:146
+//line parser.gom:146
 		default:
-//line parser/parser.gom:144
+//line parser.gom:144
 			panic(rt.InvalidVariant("List", xs))
-//line parser/parser.gom:145
+//line parser.gom:145
 		}
-//line parser/parser.gom:144
+//line parser.gom:144
 	}
-//line parser/parser.gom:144
+//line parser.gom:144
 }
 
-//line parser/parser.gom:149
+//line parser.gom:149
 func drainScanErrors(p *parserState) struct{} {
-//line parser/parser.gom:150
+//line parser.gom:150
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:151
+//line parser.gom:151
 	count := scanner.ErrorCount(s.Sc)
-//line parser/parser.gom:152
+//line parser.gom:152
 	tmp48 := count == s.ScanErrorCount
-//line parser/parser.gom:152
+//line parser.gom:152
 	if tmp48 {
-//line parser/parser.gom:152
+//line parser.gom:152
 		return struct{}{}
-//line parser/parser.gom:152
+//line parser.gom:152
 	} else {
-//line parser/parser.gom:153
+//line parser.gom:153
 		tmp45 := scanner.Errors(s.Sc)
-//line parser/parser.gom:153
+//line parser.gom:153
 		newErrors := list_.Drop[scanner.ScanError](s.ScanErrorCount, tmp45)
-//line parser/parser.gom:158
+//line parser.gom:158
 		tmp46 := drainScanErrorsLoop(newErrors, s.ErrorsRev)
-//line parser/parser.gom:156
+//line parser.gom:156
 		var tmp47 parserState
-//line parser/parser.gom:156
+//line parser.gom:156
 		u10 := s
-//line parser/parser.gom:157
+//line parser.gom:157
 		u10.ScanErrorCount = count
-//line parser/parser.gom:158
+//line parser.gom:158
 		u10.ErrorsRev = tmp46
-//line parser/parser.gom:158
+//line parser.gom:158
 		tmp47 = u10
-//line parser/parser.gom:154
+//line parser.gom:154
 		rt.RefSet[parserState](p, tmp47)
-//line parser/parser.gom:154
+//line parser.gom:154
 		return struct{}{}
-//line parser/parser.gom:152
+//line parser.gom:152
 	}
-//line parser/parser.gom:149
+//line parser.gom:149
 }
 
-//line parser/parser.gom:163
+//line parser.gom:163
 func commentGoVersion(s parserState, lit string) string {
-//line parser/parser.gom:163
+//line parser.gom:163
 	var tmp50 bool
-//line parser/parser.gom:163
+//line parser.gom:163
 	if s.Top {
-//line parser/parser.gom:164
+//line parser.gom:164
 		tmp49 := str.Length(lit)
-//line parser/parser.gom:164
+//line parser.gom:164
 		tmp50 = tmp49 >= 10
-//line parser/parser.gom:163
+//line parser.gom:163
 	} else {
-//line parser/parser.gom:163
+//line parser.gom:163
 		tmp50 = false
-//line parser/parser.gom:163
+//line parser.gom:163
 	}
-//line parser/parser.gom:163
+//line parser.gom:163
 	var tmp52 bool
-//line parser/parser.gom:163
+//line parser.gom:163
 	if tmp50 {
-//line parser/parser.gom:165
+//line parser.gom:165
 		tmp51 := str.Slice(0, 10, lit)
-//line parser/parser.gom:165
+//line parser.gom:165
 		tmp52 = tmp51 == "//go:build"
-//line parser/parser.gom:163
+//line parser.gom:163
 	} else {
-//line parser/parser.gom:163
+//line parser.gom:163
 		tmp52 = false
-//line parser/parser.gom:163
+//line parser.gom:163
 	}
-//line parser/parser.gom:163
+//line parser.gom:163
 	if tmp52 {
-//line parser/parser.gom:165
+//line parser.gom:165
 		return goBuildVersion(lit)
-//line parser/parser.gom:163
+//line parser.gom:163
 	} else {
-//line parser/parser.gom:165
+//line parser.gom:165
 		return s.GoVersion
-//line parser/parser.gom:163
+//line parser.gom:163
 	}
-//line parser/parser.gom:163
+//line parser.gom:163
 }
 
-//line parser/parser.gom:167
+//line parser.gom:167
 func scanNonComment(p *parserState) scanner.ScanToken {
-//line parser/parser.gom:167
+//line parser.gom:167
 	for {
-//line parser/parser.gom:168
+//line parser.gom:168
 		s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:169
+//line parser.gom:169
 		t_ := scanner.Scan(s0.Sc)
-//line parser/parser.gom:170
+//line parser.gom:170
 		drainScanErrors(p)
-//line parser/parser.gom:171
+//line parser.gom:171
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:172
+//line parser.gom:172
 		tmp53 := t_.Tok == token.COMMENT
-//line parser/parser.gom:172
+//line parser.gom:172
 		var tmp55 bool
-//line parser/parser.gom:172
+//line parser.gom:172
 		if tmp53 {
-//line parser/parser.gom:172
+//line parser.gom:172
 			tmp54 := modeHas(s.Mode, ParseComments)
-//line parser/parser.gom:172
+//line parser.gom:172
 			tmp55 = !tmp54
-//line parser/parser.gom:172
+//line parser.gom:172
 		} else {
-//line parser/parser.gom:172
+//line parser.gom:172
 			tmp55 = false
-//line parser/parser.gom:172
+//line parser.gom:172
 		}
-//line parser/parser.gom:172
+//line parser.gom:172
 		if tmp55 {
-//line parser/parser.gom:173
+//line parser.gom:173
 			tmp56 := commentGoVersion(s, t_.Lit)
-//line parser/parser.gom:173
+//line parser.gom:173
 			var tmp57 parserState
-//line parser/parser.gom:173
+//line parser.gom:173
 			u11 := s
-//line parser/parser.gom:173
+//line parser.gom:173
 			u11.GoVersion = tmp56
-//line parser/parser.gom:173
+//line parser.gom:173
 			tmp57 = u11
-//line parser/parser.gom:173
+//line parser.gom:173
 			rt.RefSet[parserState](p, tmp57)
-//line parser/parser.gom:174
+//line parser.gom:174
 			continue
-//line parser/parser.gom:172
+//line parser.gom:172
 		} else {
-//line parser/parser.gom:175
+//line parser.gom:175
 			return t_
-//line parser/parser.gom:172
+//line parser.gom:172
 		}
-//line parser/parser.gom:167
+//line parser.gom:167
 	}
-//line parser/parser.gom:167
+//line parser.gom:167
 }
 
-//line parser/parser.gom:178
+//line parser.gom:178
 func next0(p *parserState) struct{} {
-//line parser/parser.gom:179
+//line parser.gom:179
 	t_ := scanNonComment(p)
-//line parser/parser.gom:180
+//line parser.gom:180
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:181
+//line parser.gom:181
 	tmp59 := t_.Tok == token.COMMENT
-//line parser/parser.gom:181
+//line parser.gom:181
 	if tmp59 {
-//line parser/parser.gom:184
+//line parser.gom:184
 		tmp60 := commentGoVersion(s, t_.Lit)
-//line parser/parser.gom:184
+//line parser.gom:184
 		var tmp61 parserState
-//line parser/parser.gom:184
+//line parser.gom:184
 		u12 := s
-//line parser/parser.gom:184
+//line parser.gom:184
 		u12.Pos = t_.Pos
-//line parser/parser.gom:184
+//line parser.gom:184
 		u12.Tok = t_.Tok
-//line parser/parser.gom:184
+//line parser.gom:184
 		u12.Lit = t_.Lit
-//line parser/parser.gom:184
+//line parser.gom:184
 		u12.GoVersion = tmp60
-//line parser/parser.gom:184
+//line parser.gom:184
 		tmp61 = u12
-//line parser/parser.gom:182
+//line parser.gom:182
 		rt.RefSet[parserState](p, tmp61)
-//line parser/parser.gom:182
+//line parser.gom:182
 		return struct{}{}
-//line parser/parser.gom:181
+//line parser.gom:181
 	} else {
-//line parser/parser.gom:185
+//line parser.gom:185
 		var tmp58 parserState
-//line parser/parser.gom:185
+//line parser.gom:185
 		u13 := s
-//line parser/parser.gom:185
+//line parser.gom:185
 		u13.Pos = t_.Pos
-//line parser/parser.gom:185
+//line parser.gom:185
 		u13.Tok = t_.Tok
-//line parser/parser.gom:185
+//line parser.gom:185
 		u13.Lit = t_.Lit
-//line parser/parser.gom:185
+//line parser.gom:185
 		u13.Top = false
-//line parser/parser.gom:185
+//line parser.gom:185
 		tmp58 = u13
-//line parser/parser.gom:185
+//line parser.gom:185
 		rt.RefSet[parserState](p, tmp58)
-//line parser/parser.gom:185
+//line parser.gom:185
 		return struct{}{}
-//line parser/parser.gom:181
+//line parser.gom:181
 	}
-//line parser/parser.gom:178
+//line parser.gom:178
 }
 
-//line parser/parser.gom:188
+//line parser.gom:188
 func lineFor(p *parserState, pos token.Pos) int64 {
-//line parser/parser.gom:188
+//line parser.gom:188
 	tmp62 := rt.RefGet[parserState](p)
-//line parser/parser.gom:188
+//line parser.gom:188
 	tmp63 := tmp62.File.PositionFor(pos, false)
-//line parser/parser.gom:188
+//line parser.gom:188
 	tmp64 := tmp63.Line
-//line parser/parser.gom:188
+//line parser.gom:188
 	return int64(tmp64)
-//line parser/parser.gom:188
+//line parser.gom:188
 }
 
-//line parser/parser.gom:193
+//line parser.gom:193
 func commentNewlineCountLoop(lit string, i, acc int64) int64 {
-//line parser/parser.gom:193
+//line parser.gom:193
 	for {
-//line parser/parser.gom:193
+//line parser.gom:193
 		tmp71 := str.Length(lit)
-//line parser/parser.gom:193
+//line parser.gom:193
 		tmp72 := i >= tmp71
-//line parser/parser.gom:193
+//line parser.gom:193
 		if tmp72 {
-//line parser/parser.gom:194
+//line parser.gom:194
 			return acc
-//line parser/parser.gom:193
+//line parser.gom:193
 		} else {
-//line parser/parser.gom:196
+//line parser.gom:196
 			tmp65 := str.Get(i, lit)
-//line parser/parser.gom:196
+//line parser.gom:196
 			var n int64
-//line parser/parser.gom:197
+//line parser.gom:197
 			switch v := tmp65.(type) {
-//line parser/parser.gom:197
+//line parser.gom:197
 			case option.Option_Some[byte]:
-//line parser/parser.gom:197
+//line parser.gom:197
 				tmp68 := int64(v.V0)
-//line parser/parser.gom:197
+//line parser.gom:197
 				tmp69 := tmp68 == 10
-//line parser/parser.gom:197
+//line parser.gom:197
 				if tmp69 {
-//line parser/parser.gom:197
+//line parser.gom:197
 					n = acc + 1
-//line parser/parser.gom:197
+//line parser.gom:197
 				} else {
-//line parser/parser.gom:197
+//line parser.gom:197
 					n = acc
-//line parser/parser.gom:197
+//line parser.gom:197
 				}
-//line parser/parser.gom:197
+//line parser.gom:197
 			case option.Option_None[byte]:
-//line parser/parser.gom:198
+//line parser.gom:198
 				n = acc
-//line parser/parser.gom:198
+//line parser.gom:198
 			default:
-//line parser/parser.gom:196
+//line parser.gom:196
 				panic(rt.InvalidVariant("Option", tmp65))
-//line parser/parser.gom:197
+//line parser.gom:197
 			}
-//line parser/parser.gom:200
+//line parser.gom:200
 			tmp70 := i + 1
-//line parser/parser.gom:200
+//line parser.gom:200
 			i, acc = tmp70, n
-//line parser/parser.gom:200
+//line parser.gom:200
 			continue
-//line parser/parser.gom:193
+//line parser.gom:193
 		}
-//line parser/parser.gom:193
+//line parser.gom:193
 	}
-//line parser/parser.gom:193
+//line parser.gom:193
 }
 
-//line parser/parser.gom:203
+//line parser.gom:203
 func consumeComment(p *parserState) rt.Tuple2[*ast.Comment, int64] {
-//line parser/parser.gom:204
+//line parser.gom:204
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:205
+//line parser.gom:205
 	endline0 := lineFor(p, s.Pos)
-//line parser/parser.gom:206
+//line parser.gom:206
 	tmp73 := str.Get(1, s.Lit)
-//line parser/parser.gom:206
+//line parser.gom:206
 	var isBlock bool
-//line parser/parser.gom:207
+//line parser.gom:207
 	switch v1 := tmp73.(type) {
-//line parser/parser.gom:207
+//line parser.gom:207
 	case option.Option_Some[byte]:
-//line parser/parser.gom:207
+//line parser.gom:207
 		tmp76 := int64(v1.V0)
-//line parser/parser.gom:207
+//line parser.gom:207
 		isBlock = tmp76 == 42
-//line parser/parser.gom:207
+//line parser.gom:207
 	case option.Option_None[byte]:
-//line parser/parser.gom:208
+//line parser.gom:208
 		isBlock = false
-//line parser/parser.gom:208
+//line parser.gom:208
 	default:
-//line parser/parser.gom:206
+//line parser.gom:206
 		panic(rt.InvalidVariant("Option", tmp73))
-//line parser/parser.gom:207
+//line parser.gom:207
 	}
-//line parser/parser.gom:210
+//line parser.gom:210
 	var endline int64
-//line parser/parser.gom:210
+//line parser.gom:210
 	if isBlock {
-//line parser/parser.gom:210
+//line parser.gom:210
 		tmp77 := commentNewlineCountLoop(s.Lit, 0, 0)
-//line parser/parser.gom:210
+//line parser.gom:210
 		endline = endline0 + tmp77
-//line parser/parser.gom:210
+//line parser.gom:210
 	} else {
-//line parser/parser.gom:210
+//line parser.gom:210
 		endline = endline0
-//line parser/parser.gom:210
+//line parser.gom:210
 	}
-//line parser/parser.gom:211
+//line parser.gom:211
 	tmp78 := ast.Comment{Slash: s.Pos, Text: s.Lit}
-//line parser/parser.gom:211
+//line parser.gom:211
 	comment := rt.PtrMake[ast.Comment](tmp78)
-//line parser/parser.gom:212
+//line parser.gom:212
 	next0(p)
-//line parser/parser.gom:213
+//line parser.gom:213
 	return rt.Tuple2[*ast.Comment, int64]{V0: comment, V1: endline}
-//line parser/parser.gom:203
+//line parser.gom:203
 }
 
-//line parser/parser.gom:216
+//line parser.gom:216
 func consumeCommentGroupLoop(p *parserState, n, endline int64, acc list_.List[*ast.Comment]) rt.Tuple2[list_.List[*ast.Comment], int64] {
-//line parser/parser.gom:216
+//line parser.gom:216
 	for {
-//line parser/parser.gom:220
+//line parser.gom:220
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:221
+//line parser.gom:221
 		tmp80 := s.Tok == token.COMMENT
-//line parser/parser.gom:221
+//line parser.gom:221
 		var tmp83 bool
-//line parser/parser.gom:221
+//line parser.gom:221
 		if tmp80 {
-//line parser/parser.gom:221
+//line parser.gom:221
 			tmp81 := lineFor(p, s.Pos)
-//line parser/parser.gom:221
+//line parser.gom:221
 			tmp82 := endline + n
-//line parser/parser.gom:221
+//line parser.gom:221
 			tmp83 = tmp81 <= tmp82
-//line parser/parser.gom:221
+//line parser.gom:221
 		} else {
-//line parser/parser.gom:221
+//line parser.gom:221
 			tmp83 = false
-//line parser/parser.gom:221
+//line parser.gom:221
 		}
-//line parser/parser.gom:221
+//line parser.gom:221
 		if tmp83 {
-//line parser/parser.gom:222
+//line parser.gom:222
 			tmp84 := consumeComment(p)
-//line parser/parser.gom:222
+//line parser.gom:222
 			comment := tmp84.V0
-//line parser/parser.gom:222
+//line parser.gom:222
 			endline2 := tmp84.V1
-//line parser/parser.gom:223
+//line parser.gom:223
 			tmp85 := append(list_.List[*ast.Comment]{comment}, acc...)
-//line parser/parser.gom:223
+//line parser.gom:223
 			endline, acc = endline2, tmp85
-//line parser/parser.gom:223
+//line parser.gom:223
 			continue
-//line parser/parser.gom:221
+//line parser.gom:221
 		} else {
-//line parser/parser.gom:224
+//line parser.gom:224
 			tmp79 := list_.Rev[*ast.Comment](acc)
-//line parser/parser.gom:224
+//line parser.gom:224
 			return rt.Tuple2[list_.List[*ast.Comment], int64]{V0: tmp79, V1: endline}
-//line parser/parser.gom:221
+//line parser.gom:221
 		}
-//line parser/parser.gom:216
+//line parser.gom:216
 	}
-//line parser/parser.gom:216
+//line parser.gom:216
 }
 
-//line parser/parser.gom:227
+//line parser.gom:227
 func consumeCommentGroup(p *parserState, n int64) rt.Tuple2[*ast.CommentGroup, int64] {
-//line parser/parser.gom:228
+//line parser.gom:228
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:229
+//line parser.gom:229
 	endline0 := lineFor(p, s0.Pos)
-//line parser/parser.gom:230
+//line parser.gom:230
 	tmp86 := list_.List[*ast.Comment]{}
-//line parser/parser.gom:230
+//line parser.gom:230
 	tmp87 := consumeCommentGroupLoop(p, n, endline0, tmp86)
-//line parser/parser.gom:230
+//line parser.gom:230
 	comments := tmp87.V0
-//line parser/parser.gom:230
+//line parser.gom:230
 	endline := tmp87.V1
-//line parser/parser.gom:231
+//line parser.gom:231
 	tmp88 := sliceOfList[*ast.Comment](comments)
-//line parser/parser.gom:231
+//line parser.gom:231
 	tmp89 := ast.CommentGroup{List: tmp88, GomNode: false}
-//line parser/parser.gom:231
+//line parser.gom:231
 	group := rt.PtrMake[ast.CommentGroup](tmp89)
-//line parser/parser.gom:232
+//line parser.gom:232
 	s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:233
+//line parser.gom:233
 	tmp90 := append(list_.List[*ast.CommentGroup]{group}, s1.CommentsRev...)
-//line parser/parser.gom:233
+//line parser.gom:233
 	var tmp91 parserState
-//line parser/parser.gom:233
+//line parser.gom:233
 	u14 := s1
-//line parser/parser.gom:233
+//line parser.gom:233
 	u14.CommentsRev = tmp90
-//line parser/parser.gom:233
+//line parser.gom:233
 	tmp91 = u14
-//line parser/parser.gom:233
+//line parser.gom:233
 	rt.RefSet[parserState](p, tmp91)
-//line parser/parser.gom:234
+//line parser.gom:234
 	return rt.Tuple2[*ast.CommentGroup, int64]{V0: group, V1: endline}
-//line parser/parser.gom:227
+//line parser.gom:227
 }
 
-//line parser/parser.gom:237
+//line parser.gom:237
 func consumeSuccessorCommentsLoop(p *parserState, endline int64, comment option.Option[*ast.CommentGroup]) rt.Tuple2[option.Option[*ast.CommentGroup], int64] {
-//line parser/parser.gom:237
+//line parser.gom:237
 	for {
-//line parser/parser.gom:241
+//line parser.gom:241
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:242
+//line parser.gom:242
 		tmp92 := s.Tok == token.COMMENT
-//line parser/parser.gom:242
+//line parser.gom:242
 		if tmp92 {
-//line parser/parser.gom:243
+//line parser.gom:243
 			tmp93 := consumeCommentGroup(p, 1)
-//line parser/parser.gom:243
+//line parser.gom:243
 			group := tmp93.V0
-//line parser/parser.gom:243
+//line parser.gom:243
 			endline2 := tmp93.V1
-//line parser/parser.gom:244
+//line parser.gom:244
 			tmp94 := option.Option[*ast.CommentGroup](option.Option_Some[*ast.CommentGroup]{V0: group})
-//line parser/parser.gom:244
+//line parser.gom:244
 			endline, comment = endline2, tmp94
-//line parser/parser.gom:244
+//line parser.gom:244
 			continue
-//line parser/parser.gom:242
+//line parser.gom:242
 		} else {
-//line parser/parser.gom:245
+//line parser.gom:245
 			return rt.Tuple2[option.Option[*ast.CommentGroup], int64]{V0: comment, V1: endline}
-//line parser/parser.gom:242
+//line parser.gom:242
 		}
-//line parser/parser.gom:237
+//line parser.gom:237
 	}
-//line parser/parser.gom:237
+//line parser.gom:237
 }
 
-//line parser/parser.gom:248
+//line parser.gom:248
 func commentGroupPtr(comment option.Option[*ast.CommentGroup]) *ast.CommentGroup {
-//line parser/parser.gom:249
+//line parser.gom:249
 	switch v2 := comment.(type) {
-//line parser/parser.gom:249
+//line parser.gom:249
 	case option.Option_Some[*ast.CommentGroup]:
-//line parser/parser.gom:249
+//line parser.gom:249
 		return v2.V0
-//line parser/parser.gom:249
+//line parser.gom:249
 	case option.Option_None[*ast.CommentGroup]:
-//line parser/parser.gom:250
+//line parser.gom:250
 		return rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:250
+//line parser.gom:250
 	default:
-//line parser/parser.gom:248
+//line parser.gom:248
 		panic(rt.InvalidVariant("Option", comment))
-//line parser/parser.gom:249
+//line parser.gom:249
 	}
-//line parser/parser.gom:248
+//line parser.gom:248
 }
 
-//line parser/parser.gom:253
+//line parser.gom:253
 func next(p *parserState) struct{} {
-//line parser/parser.gom:254
+//line parser.gom:254
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:255
+//line parser.gom:255
 	tmp118 := bailoutActive(s0.Bailout)
-//line parser/parser.gom:255
+//line parser.gom:255
 	if tmp118 {
-//line parser/parser.gom:256
+//line parser.gom:256
 		tmp119 := option.Option[*ast.CommentGroup](option.Option_None[*ast.CommentGroup]{})
-//line parser/parser.gom:256
+//line parser.gom:256
 		tmp120 := option.Option[*ast.CommentGroup](option.Option_None[*ast.CommentGroup]{})
-//line parser/parser.gom:256
+//line parser.gom:256
 		var tmp121 parserState
-//line parser/parser.gom:256
+//line parser.gom:256
 		u15 := s0
-//line parser/parser.gom:256
+//line parser.gom:256
 		u15.Tok = token.EOF
-//line parser/parser.gom:256
+//line parser.gom:256
 		u15.Lit = ""
-//line parser/parser.gom:256
+//line parser.gom:256
 		u15.LeadComment = tmp119
-//line parser/parser.gom:256
+//line parser.gom:256
 		u15.LineComment = tmp120
-//line parser/parser.gom:256
+//line parser.gom:256
 		tmp121 = u15
-//line parser/parser.gom:256
+//line parser.gom:256
 		rt.RefSet[parserState](p, tmp121)
-//line parser/parser.gom:256
+//line parser.gom:256
 		return struct{}{}
-//line parser/parser.gom:255
+//line parser.gom:255
 	} else {
-//line parser/parser.gom:258
+//line parser.gom:258
 		prev := s0.Pos
-//line parser/parser.gom:259
+//line parser.gom:259
 		tmp97 := option.Option[*ast.CommentGroup](option.Option_None[*ast.CommentGroup]{})
-//line parser/parser.gom:259
+//line parser.gom:259
 		tmp98 := option.Option[*ast.CommentGroup](option.Option_None[*ast.CommentGroup]{})
-//line parser/parser.gom:259
+//line parser.gom:259
 		var tmp99 parserState
-//line parser/parser.gom:259
+//line parser.gom:259
 		u16 := s0
-//line parser/parser.gom:259
+//line parser.gom:259
 		u16.LeadComment = tmp97
-//line parser/parser.gom:259
+//line parser.gom:259
 		u16.LineComment = tmp98
-//line parser/parser.gom:259
+//line parser.gom:259
 		tmp99 = u16
-//line parser/parser.gom:259
+//line parser.gom:259
 		rt.RefSet[parserState](p, tmp99)
-//line parser/parser.gom:260
+//line parser.gom:260
 		next0(p)
-//line parser/parser.gom:261
+//line parser.gom:261
 		s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:262
+//line parser.gom:262
 		tmp100 := s1.Tok == token.COMMENT
-//line parser/parser.gom:262
+//line parser.gom:262
 		if tmp100 {
-//line parser/parser.gom:263
+//line parser.gom:263
 			tmp101 := lineFor(p, s1.Pos)
-//line parser/parser.gom:263
+//line parser.gom:263
 			tmp102 := lineFor(p, prev)
-//line parser/parser.gom:263
+//line parser.gom:263
 			tmp103 := tmp101 == tmp102
-//line parser/parser.gom:263
+//line parser.gom:263
 			if tmp103 {
-//line parser/parser.gom:264
+//line parser.gom:264
 				tmp104 := consumeCommentGroup(p, 0)
-//line parser/parser.gom:264
+//line parser.gom:264
 				comment := tmp104.V0
-//line parser/parser.gom:264
+//line parser.gom:264
 				endline := tmp104.V1
-//line parser/parser.gom:265
+//line parser.gom:265
 				s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:266
+//line parser.gom:266
 				tmp105 := lineFor(p, s2.Pos)
-//line parser/parser.gom:266
+//line parser.gom:266
 				tmp106 := tmp105 != endline
-//line parser/parser.gom:266
+//line parser.gom:266
 				var tmp107 bool
-//line parser/parser.gom:266
+//line parser.gom:266
 				if tmp106 {
-//line parser/parser.gom:266
+//line parser.gom:266
 					tmp107 = true
-//line parser/parser.gom:266
+//line parser.gom:266
 				} else {
-//line parser/parser.gom:266
+//line parser.gom:266
 					tmp107 = s2.Tok == token.SEMICOLON
-//line parser/parser.gom:266
+//line parser.gom:266
 				}
-//line parser/parser.gom:266
+//line parser.gom:266
 				var tmp108 bool
-//line parser/parser.gom:266
+//line parser.gom:266
 				if tmp107 {
-//line parser/parser.gom:266
+//line parser.gom:266
 					tmp108 = true
-//line parser/parser.gom:266
+//line parser.gom:266
 				} else {
-//line parser/parser.gom:266
+//line parser.gom:266
 					tmp108 = s2.Tok == token.EOF
-//line parser/parser.gom:266
+//line parser.gom:266
 				}
-//line parser/parser.gom:266
+//line parser.gom:266
 				if tmp108 {
-//line parser/parser.gom:267
+//line parser.gom:267
 					tmp109 := option.Option[*ast.CommentGroup](option.Option_Some[*ast.CommentGroup]{V0: comment})
-//line parser/parser.gom:267
+//line parser.gom:267
 					var tmp110 parserState
-//line parser/parser.gom:267
+//line parser.gom:267
 					u17 := s2
-//line parser/parser.gom:267
+//line parser.gom:267
 					u17.LineComment = tmp109
-//line parser/parser.gom:267
+//line parser.gom:267
 					tmp110 = u17
-//line parser/parser.gom:267
+//line parser.gom:267
 					rt.RefSet[parserState](p, tmp110)
-//line parser/parser.gom:267
+//line parser.gom:267
 					_ = struct{}{}
-//line parser/parser.gom:266
+//line parser.gom:266
 				} else {
-//line parser/parser.gom:268
+//line parser.gom:268
 					_ = struct{}{}
-//line parser/parser.gom:266
+//line parser.gom:266
 				}
-//line parser/parser.gom:263
+//line parser.gom:263
 			} else {
-//line parser/parser.gom:269
+//line parser.gom:269
 				_ = struct{}{}
-//line parser/parser.gom:263
+//line parser.gom:263
 			}
-//line parser/parser.gom:270
+//line parser.gom:270
 			tmp111 := int64(-1)
-//line parser/parser.gom:270
+//line parser.gom:270
 			tmp112 := option.Option[*ast.CommentGroup](option.Option_None[*ast.CommentGroup]{})
-//line parser/parser.gom:270
+//line parser.gom:270
 			tmp113 := consumeSuccessorCommentsLoop(p, tmp111, tmp112)
-//line parser/parser.gom:270
+//line parser.gom:270
 			comment1 := tmp113.V0
-//line parser/parser.gom:270
+//line parser.gom:270
 			endline1 := tmp113.V1
-//line parser/parser.gom:271
+//line parser.gom:271
 			s4 := rt.RefGet[parserState](p)
-//line parser/parser.gom:272
+//line parser.gom:272
 			tmp114 := endline1 + 1
-//line parser/parser.gom:272
+//line parser.gom:272
 			tmp115 := lineFor(p, s4.Pos)
-//line parser/parser.gom:272
+//line parser.gom:272
 			tmp116 := tmp114 == tmp115
-//line parser/parser.gom:272
+//line parser.gom:272
 			if tmp116 {
-//line parser/parser.gom:272
+//line parser.gom:272
 				var tmp117 parserState
-//line parser/parser.gom:272
+//line parser.gom:272
 				u18 := s4
-//line parser/parser.gom:272
+//line parser.gom:272
 				u18.LeadComment = comment1
-//line parser/parser.gom:272
+//line parser.gom:272
 				tmp117 = u18
-//line parser/parser.gom:272
+//line parser.gom:272
 				rt.RefSet[parserState](p, tmp117)
-//line parser/parser.gom:272
+//line parser.gom:272
 				return struct{}{}
-//line parser/parser.gom:272
+//line parser.gom:272
 			} else {
-//line parser/parser.gom:273
+//line parser.gom:273
 				return struct{}{}
-//line parser/parser.gom:272
+//line parser.gom:272
 			}
-//line parser/parser.gom:262
+//line parser.gom:262
 		} else {
-//line parser/parser.gom:275
+//line parser.gom:275
 			return struct{}{}
-//line parser/parser.gom:262
+//line parser.gom:262
 		}
-//line parser/parser.gom:255
+//line parser.gom:255
 	}
-//line parser/parser.gom:253
+//line parser.gom:253
 }
 
-//line parser/parser.gom:279
+//line parser.gom:279
 func initParser(file *token.File, src string, mode int64) *parserState {
-//line parser/parser.gom:280
+//line parser.gom:280
 	tmp122 := scanOptions(struct{}{})
-//line parser/parser.gom:280
+//line parser.gom:280
 	sc := scanner.InitScanner(file, src, tmp122)
-//line parser/parser.gom:292
+//line parser.gom:292
 	tmp123 := bailout(bailout_BailoutNone{})
-//line parser/parser.gom:293
+//line parser.gom:293
 	tmp124 := list_.List[ParseError]{}
-//line parser/parser.gom:294
+//line parser.gom:294
 	tmp125 := list_.List[*ast.ImportSpec]{}
-//line parser/parser.gom:295
+//line parser.gom:295
 	tmp126 := list_.List[*ast.CommentGroup]{}
-//line parser/parser.gom:296
+//line parser.gom:296
 	tmp127 := option.Option[*ast.CommentGroup](option.Option_None[*ast.CommentGroup]{})
-//line parser/parser.gom:297
+//line parser.gom:297
 	tmp128 := option.Option[*ast.CommentGroup](option.Option_None[*ast.CommentGroup]{})
-//line parser/parser.gom:298
+//line parser.gom:298
 	tmp129 := syncState(syncState_SyncUnset{})
-//line parser/parser.gom:299
+//line parser.gom:299
 	tmp130 := rhsContext(rhsContext_RhsContextOutside{})
-//line parser/parser.gom:282
+//line parser.gom:282
 	tmp131 := parserState{File: file, Sc: sc, Mode: mode, ScanErrorCount: 0, Pos: token.NoPos, Tok: token.ILLEGAL, Lit: "", ExprLev: 0, NestLev: 0, Bailout: tmp123, ErrorsRev: tmp124, ImportsRev: tmp125, CommentsRev: tmp126, LeadComment: tmp127, LineComment: tmp128, SyncState: tmp129, RhsContext: tmp130, Top: true, GoVersion: ""}
-//line parser/parser.gom:282
+//line parser.gom:282
 	p := rt.RefNew[parserState](tmp131)
-//line parser/parser.gom:303
+//line parser.gom:303
 	next(p)
-//line parser/parser.gom:304
+//line parser.gom:304
 	return p
-//line parser/parser.gom:279
+//line parser.gom:279
 }
 
-//line parser/parser.gom:307
+//line parser.gom:307
 func endPos(p *parserState) token.Pos {
-//line parser/parser.gom:307
+//line parser.gom:307
 	tmp132 := rt.RefGet[parserState](p)
-//line parser/parser.gom:307
+//line parser.gom:307
 	return scanner.End(tmp132.Sc)
-//line parser/parser.gom:307
+//line parser.gom:307
 }
 
-//line parser/parser.gom:309
+//line parser.gom:309
 func quotedTokenString(tok token.Token) string {
-//line parser/parser.gom:309
+//line parser.gom:309
 	tokstr := tok.String()
-//line parser/parser.gom:309
+//line parser.gom:309
 	tmp133 := tokstr
-//line parser/parser.gom:309
+//line parser.gom:309
 	return "'" + tmp133 + "'"
-//line parser/parser.gom:309
+//line parser.gom:309
 }
 
-//line parser/parser.gom:311
+//line parser.gom:311
 func errorExpected(p *parserState, pos token.Pos, msg string) struct{} {
-//line parser/parser.gom:312
+//line parser.gom:312
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:313
+//line parser.gom:313
 	tmp134 := msg
-//line parser/parser.gom:313
+//line parser.gom:313
 	base := "expected " + tmp134
-//line parser/parser.gom:314
+//line parser.gom:314
 	tmp135 := pos == s.Pos
-//line parser/parser.gom:314
+//line parser.gom:314
 	var message string
-//line parser/parser.gom:314
+//line parser.gom:314
 	if tmp135 {
-//line parser/parser.gom:315
+//line parser.gom:315
 		tmp141 := s.Tok == token.SEMICOLON
-//line parser/parser.gom:315
+//line parser.gom:315
 		var tmp142 bool
-//line parser/parser.gom:315
+//line parser.gom:315
 		if tmp141 {
-//line parser/parser.gom:315
+//line parser.gom:315
 			tmp142 = s.Lit == "\n"
-//line parser/parser.gom:315
+//line parser.gom:315
 		} else {
-//line parser/parser.gom:315
+//line parser.gom:315
 			tmp142 = false
-//line parser/parser.gom:315
+//line parser.gom:315
 		}
-//line parser/parser.gom:315
+//line parser.gom:315
 		if tmp142 {
-//line parser/parser.gom:315
+//line parser.gom:315
 			tmp143 := base
-//line parser/parser.gom:315
+//line parser.gom:315
 			message = tmp143 + ", found newline"
-//line parser/parser.gom:315
+//line parser.gom:315
 		} else {
-//line parser/parser.gom:316
+//line parser.gom:316
 			tmp138 := s.Tok.IsLiteral()
-//line parser/parser.gom:316
+//line parser.gom:316
 			if tmp138 {
-//line parser/parser.gom:316
+//line parser.gom:316
 				tmp139 := base
-//line parser/parser.gom:316
+//line parser.gom:316
 				tmp140 := s.Lit
-//line parser/parser.gom:316
+//line parser.gom:316
 				message = tmp139 + ", found " + tmp140
-//line parser/parser.gom:316
+//line parser.gom:316
 			} else {
-//line parser/parser.gom:317
+//line parser.gom:317
 				tokstr := s.Tok.String()
-//line parser/parser.gom:318
+//line parser.gom:318
 				tmp136 := base
-//line parser/parser.gom:318
+//line parser.gom:318
 				tmp137 := tokstr
-//line parser/parser.gom:318
+//line parser.gom:318
 				message = tmp136 + ", found '" + tmp137 + "'"
-//line parser/parser.gom:316
+//line parser.gom:316
 			}
-//line parser/parser.gom:315
+//line parser.gom:315
 		}
-//line parser/parser.gom:314
+//line parser.gom:314
 	} else {
-//line parser/parser.gom:321
+//line parser.gom:321
 		message = base
-//line parser/parser.gom:314
+//line parser.gom:314
 	}
-//line parser/parser.gom:322
+//line parser.gom:322
 	return addError(p, pos, message)
-//line parser/parser.gom:311
+//line parser.gom:311
 }
 
-//line parser/parser.gom:325
+//line parser.gom:325
 func expect(p *parserState, tok token.Token) token.Pos {
-//line parser/parser.gom:326
+//line parser.gom:326
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:327
+//line parser.gom:327
 	pos := s.Pos
-//line parser/parser.gom:328
+//line parser.gom:328
 	tmp144 := s.Tok != tok
-//line parser/parser.gom:328
+//line parser.gom:328
 	if tmp144 {
-//line parser/parser.gom:328
+//line parser.gom:328
 		tmp145 := quotedTokenString(tok)
-//line parser/parser.gom:328
+//line parser.gom:328
 		errorExpected(p, pos, tmp145)
-//line parser/parser.gom:328
+//line parser.gom:328
 	} else {
-//line parser/parser.gom:328
+//line parser.gom:328
 		_ = struct{}{}
-//line parser/parser.gom:328
+//line parser.gom:328
 	}
-//line parser/parser.gom:329
+//line parser.gom:329
 	next(p)
-//line parser/parser.gom:330
+//line parser.gom:330
 	return pos
-//line parser/parser.gom:325
+//line parser.gom:325
 }
 
-//line parser/parser.gom:333
+//line parser.gom:333
 func expectSemi(p *parserState) *ast.CommentGroup {
-//line parser/parser.gom:334
+//line parser.gom:334
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:335
+//line parser.gom:335
 	tmp149 := s.Tok == token.SEMICOLON
-//line parser/parser.gom:335
+//line parser.gom:335
 	var tmp150 bool
-//line parser/parser.gom:335
+//line parser.gom:335
 	if tmp149 {
-//line parser/parser.gom:335
+//line parser.gom:335
 		tmp150 = true
-//line parser/parser.gom:335
+//line parser.gom:335
 	} else {
-//line parser/parser.gom:335
+//line parser.gom:335
 		tmp150 = s.Tok == token.COMMA
-//line parser/parser.gom:335
+//line parser.gom:335
 	}
-//line parser/parser.gom:335
+//line parser.gom:335
 	if tmp150 {
-//line parser/parser.gom:336
+//line parser.gom:336
 		tmp151 := s.Tok == token.COMMA
-//line parser/parser.gom:336
+//line parser.gom:336
 		if tmp151 {
-//line parser/parser.gom:336
+//line parser.gom:336
 			tmp152 := quotedTokenString(token.SEMICOLON)
-//line parser/parser.gom:336
+//line parser.gom:336
 			errorExpected(p, s.Pos, tmp152)
-//line parser/parser.gom:336
+//line parser.gom:336
 		} else {
-//line parser/parser.gom:337
+//line parser.gom:337
 			_ = struct{}{}
-//line parser/parser.gom:336
+//line parser.gom:336
 		}
-//line parser/parser.gom:339
+//line parser.gom:339
 		tmp153 := s.Lit == ";"
-//line parser/parser.gom:339
+//line parser.gom:339
 		if tmp153 {
-//line parser/parser.gom:339
+//line parser.gom:339
 			next(p)
-//line parser/parser.gom:339
+//line parser.gom:339
 			tmp154 := rt.RefGet[parserState](p)
-//line parser/parser.gom:339
+//line parser.gom:339
 			return commentGroupPtr(tmp154.LineComment)
-//line parser/parser.gom:339
+//line parser.gom:339
 		} else {
-//line parser/parser.gom:340
+//line parser.gom:340
 			comment := commentGroupPtr(s.LineComment)
-//line parser/parser.gom:341
+//line parser.gom:341
 			next(p)
-//line parser/parser.gom:342
+//line parser.gom:342
 			return comment
-//line parser/parser.gom:339
+//line parser.gom:339
 		}
-//line parser/parser.gom:335
+//line parser.gom:335
 	} else {
-//line parser/parser.gom:345
+//line parser.gom:345
 		tmp147 := s.Tok == token.RPAREN
-//line parser/parser.gom:345
+//line parser.gom:345
 		var tmp148 bool
-//line parser/parser.gom:345
+//line parser.gom:345
 		if tmp147 {
-//line parser/parser.gom:345
+//line parser.gom:345
 			tmp148 = true
-//line parser/parser.gom:345
+//line parser.gom:345
 		} else {
-//line parser/parser.gom:345
+//line parser.gom:345
 			tmp148 = s.Tok == token.RBRACE
-//line parser/parser.gom:345
+//line parser.gom:345
 		}
-//line parser/parser.gom:345
+//line parser.gom:345
 		if tmp148 {
-//line parser/parser.gom:345
+//line parser.gom:345
 			return rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:345
+//line parser.gom:345
 		} else {
-//line parser/parser.gom:346
+//line parser.gom:346
 			tmp146 := quotedTokenString(token.SEMICOLON)
-//line parser/parser.gom:346
+//line parser.gom:346
 			errorExpected(p, s.Pos, tmp146)
-//line parser/parser.gom:347
+//line parser.gom:347
 			advance(p, isStmtStart)
-//line parser/parser.gom:348
+//line parser.gom:348
 			return rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:345
+//line parser.gom:345
 		}
-//line parser/parser.gom:335
+//line parser.gom:335
 	}
-//line parser/parser.gom:333
+//line parser.gom:333
 }
 
-//line parser/parser.gom:353
+//line parser.gom:353
 func isStmtStart(tok token.Token) bool {
-//line parser/parser.gom:354
+//line parser.gom:354
 	tmp155 := tok == token.BREAK
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp156 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp155 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp156 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:355
+//line parser.gom:355
 		tmp156 = tok == token.CONST
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp157 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp156 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp157 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:356
+//line parser.gom:356
 		tmp157 = tok == token.CONTINUE
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp158 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp157 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp158 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:357
+//line parser.gom:357
 		tmp158 = tok == token.DEFER
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp159 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp158 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp159 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:358
+//line parser.gom:358
 		tmp159 = tok == token.FALLTHROUGH
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp160 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp159 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp160 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:359
+//line parser.gom:359
 		tmp160 = tok == token.FOR
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp161 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp160 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp161 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:360
+//line parser.gom:360
 		tmp161 = tok == token.GO
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp162 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp161 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp162 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:361
+//line parser.gom:361
 		tmp162 = tok == token.GOTO
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp163 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp162 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp163 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:362
+//line parser.gom:362
 		tmp163 = tok == token.IF
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp164 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp163 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp164 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:363
+//line parser.gom:363
 		tmp164 = tok == token.RETURN
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp165 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp164 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp165 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:364
+//line parser.gom:364
 		tmp165 = tok == token.SELECT
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp166 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp165 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp166 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:365
+//line parser.gom:365
 		tmp166 = tok == token.SWITCH
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	var tmp167 bool
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp166 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		tmp167 = true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:366
+//line parser.gom:366
 		tmp167 = tok == token.TYPE
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:354
+//line parser.gom:354
 	if tmp167 {
-//line parser/parser.gom:354
+//line parser.gom:354
 		return true
-//line parser/parser.gom:354
+//line parser.gom:354
 	} else {
-//line parser/parser.gom:367
+//line parser.gom:367
 		return tok == token.VAR
-//line parser/parser.gom:354
+//line parser.gom:354
 	}
-//line parser/parser.gom:353
+//line parser.gom:353
 }
 
-//line parser/parser.gom:369
+//line parser.gom:369
 func isDeclStart(tok token.Token) bool {
-//line parser/parser.gom:370
+//line parser.gom:370
 	tmp168 := tok == token.IMPORT
-//line parser/parser.gom:370
+//line parser.gom:370
 	var tmp169 bool
-//line parser/parser.gom:370
+//line parser.gom:370
 	if tmp168 {
-//line parser/parser.gom:370
+//line parser.gom:370
 		tmp169 = true
-//line parser/parser.gom:370
+//line parser.gom:370
 	} else {
-//line parser/parser.gom:370
+//line parser.gom:370
 		tmp169 = tok == token.CONST
-//line parser/parser.gom:370
+//line parser.gom:370
 	}
-//line parser/parser.gom:370
+//line parser.gom:370
 	var tmp170 bool
-//line parser/parser.gom:370
+//line parser.gom:370
 	if tmp169 {
-//line parser/parser.gom:370
+//line parser.gom:370
 		tmp170 = true
-//line parser/parser.gom:370
+//line parser.gom:370
 	} else {
-//line parser/parser.gom:370
+//line parser.gom:370
 		tmp170 = tok == token.TYPE
-//line parser/parser.gom:370
+//line parser.gom:370
 	}
-//line parser/parser.gom:370
+//line parser.gom:370
 	if tmp170 {
-//line parser/parser.gom:370
+//line parser.gom:370
 		return true
-//line parser/parser.gom:370
+//line parser.gom:370
 	} else {
-//line parser/parser.gom:370
+//line parser.gom:370
 		return tok == token.VAR
-//line parser/parser.gom:370
+//line parser.gom:370
 	}
-//line parser/parser.gom:369
+//line parser.gom:369
 }
 
-//line parser/parser.gom:372
+//line parser.gom:372
 func isExprEnd(tok token.Token) bool {
-//line parser/parser.gom:373
+//line parser.gom:373
 	tmp171 := tok == token.COMMA
-//line parser/parser.gom:373
+//line parser.gom:373
 	var tmp172 bool
-//line parser/parser.gom:373
+//line parser.gom:373
 	if tmp171 {
-//line parser/parser.gom:373
+//line parser.gom:373
 		tmp172 = true
-//line parser/parser.gom:373
+//line parser.gom:373
 	} else {
-//line parser/parser.gom:374
+//line parser.gom:374
 		tmp172 = tok == token.COLON
-//line parser/parser.gom:373
+//line parser.gom:373
 	}
-//line parser/parser.gom:373
+//line parser.gom:373
 	var tmp173 bool
-//line parser/parser.gom:373
+//line parser.gom:373
 	if tmp172 {
-//line parser/parser.gom:373
+//line parser.gom:373
 		tmp173 = true
-//line parser/parser.gom:373
+//line parser.gom:373
 	} else {
-//line parser/parser.gom:375
+//line parser.gom:375
 		tmp173 = tok == token.SEMICOLON
-//line parser/parser.gom:373
+//line parser.gom:373
 	}
-//line parser/parser.gom:373
+//line parser.gom:373
 	var tmp174 bool
-//line parser/parser.gom:373
+//line parser.gom:373
 	if tmp173 {
-//line parser/parser.gom:373
+//line parser.gom:373
 		tmp174 = true
-//line parser/parser.gom:373
+//line parser.gom:373
 	} else {
-//line parser/parser.gom:376
+//line parser.gom:376
 		tmp174 = tok == token.RPAREN
-//line parser/parser.gom:373
+//line parser.gom:373
 	}
-//line parser/parser.gom:373
+//line parser.gom:373
 	var tmp175 bool
-//line parser/parser.gom:373
+//line parser.gom:373
 	if tmp174 {
-//line parser/parser.gom:373
+//line parser.gom:373
 		tmp175 = true
-//line parser/parser.gom:373
+//line parser.gom:373
 	} else {
-//line parser/parser.gom:377
+//line parser.gom:377
 		tmp175 = tok == token.RBRACK
-//line parser/parser.gom:373
+//line parser.gom:373
 	}
-//line parser/parser.gom:373
+//line parser.gom:373
 	if tmp175 {
-//line parser/parser.gom:373
+//line parser.gom:373
 		return true
-//line parser/parser.gom:373
+//line parser.gom:373
 	} else {
-//line parser/parser.gom:378
+//line parser.gom:378
 		return tok == token.RBRACE
-//line parser/parser.gom:373
+//line parser.gom:373
 	}
-//line parser/parser.gom:372
+//line parser.gom:372
 }
 
-//line parser/parser.gom:380
+//line parser.gom:380
 func advanceLoop(p *parserState, pred func(token.Token) bool) struct{} {
-//line parser/parser.gom:380
+//line parser.gom:380
 	for {
-//line parser/parser.gom:381
+//line parser.gom:381
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:382
+//line parser.gom:382
 		tmp192 := s.Tok == token.EOF
-//line parser/parser.gom:382
+//line parser.gom:382
 		if tmp192 {
-//line parser/parser.gom:382
+//line parser.gom:382
 			return struct{}{}
-//line parser/parser.gom:382
+//line parser.gom:382
 		} else {
-//line parser/parser.gom:383
+//line parser.gom:383
 			tmp176 := pred(s.Tok)
-//line parser/parser.gom:383
+//line parser.gom:383
 			if tmp176 {
-//line parser/parser.gom:385
+//line parser.gom:385
 				switch v3 := s.SyncState.(type) {
-//line parser/parser.gom:385
+//line parser.gom:385
 				case syncState_SyncUnset:
-//line parser/parser.gom:392
+//line parser.gom:392
 					tmp177 := syncState(syncState_SyncAt{V0: s.Pos, V1: 0})
-//line parser/parser.gom:392
+//line parser.gom:392
 					var tmp178 parserState
-//line parser/parser.gom:392
+//line parser.gom:392
 					u19 := s
-//line parser/parser.gom:392
+//line parser.gom:392
 					u19.SyncState = tmp177
-//line parser/parser.gom:392
+//line parser.gom:392
 					tmp178 = u19
-//line parser/parser.gom:392
+//line parser.gom:392
 					rt.RefSet[parserState](p, tmp178)
-//line parser/parser.gom:392
+//line parser.gom:392
 					return struct{}{}
-//line parser/parser.gom:385
+//line parser.gom:385
 				case syncState_SyncAt:
-//line parser/parser.gom:385
+//line parser.gom:385
 					tmp180 := v3.V0
-//line parser/parser.gom:385
+//line parser.gom:385
 					tmp181 := v3.V1
-//line parser/parser.gom:385
+//line parser.gom:385
 					tmp187 := s.Pos == tmp180
-//line parser/parser.gom:385
+//line parser.gom:385
 					var tmp188 bool
-//line parser/parser.gom:385
+//line parser.gom:385
 					if tmp187 {
-//line parser/parser.gom:385
+//line parser.gom:385
 						tmp188 = tmp181 < 10
-//line parser/parser.gom:385
+//line parser.gom:385
 					} else {
-//line parser/parser.gom:385
+//line parser.gom:385
 						tmp188 = false
-//line parser/parser.gom:385
+//line parser.gom:385
 					}
-//line parser/parser.gom:385
+//line parser.gom:385
 					if tmp188 {
-//line parser/parser.gom:386
+//line parser.gom:386
 						tmp189 := tmp181 + 1
-//line parser/parser.gom:386
+//line parser.gom:386
 						tmp190 := syncState(syncState_SyncAt{V0: tmp180, V1: tmp189})
-//line parser/parser.gom:386
+//line parser.gom:386
 						var tmp191 parserState
-//line parser/parser.gom:386
+//line parser.gom:386
 						u20 := s
-//line parser/parser.gom:386
+//line parser.gom:386
 						u20.SyncState = tmp190
-//line parser/parser.gom:386
+//line parser.gom:386
 						tmp191 = u20
-//line parser/parser.gom:386
+//line parser.gom:386
 						rt.RefSet[parserState](p, tmp191)
-//line parser/parser.gom:386
+//line parser.gom:386
 						return struct{}{}
-//line parser/parser.gom:385
+//line parser.gom:385
 					} else {
-//line parser/parser.gom:388
+//line parser.gom:388
 						tmp182 := int64(s.Pos)
-//line parser/parser.gom:388
+//line parser.gom:388
 						tmp183 := int64(tmp180)
-//line parser/parser.gom:388
+//line parser.gom:388
 						tmp184 := tmp182 > tmp183
-//line parser/parser.gom:388
+//line parser.gom:388
 						if tmp184 {
-//line parser/parser.gom:389
+//line parser.gom:389
 							tmp185 := syncState(syncState_SyncAt{V0: s.Pos, V1: 0})
-//line parser/parser.gom:389
+//line parser.gom:389
 							var tmp186 parserState
-//line parser/parser.gom:389
+//line parser.gom:389
 							u21 := s
-//line parser/parser.gom:389
+//line parser.gom:389
 							u21.SyncState = tmp185
-//line parser/parser.gom:389
+//line parser.gom:389
 							tmp186 = u21
-//line parser/parser.gom:389
+//line parser.gom:389
 							rt.RefSet[parserState](p, tmp186)
-//line parser/parser.gom:389
+//line parser.gom:389
 							return struct{}{}
-//line parser/parser.gom:388
+//line parser.gom:388
 						} else {
-//line parser/parser.gom:390
+//line parser.gom:390
 							next(p)
-//line parser/parser.gom:390
+//line parser.gom:390
 							continue
-//line parser/parser.gom:388
+//line parser.gom:388
 						}
-//line parser/parser.gom:385
+//line parser.gom:385
 					}
-//line parser/parser.gom:385
+//line parser.gom:385
 				default:
-//line parser/parser.gom:384
+//line parser.gom:384
 					panic(rt.InvalidVariant("SyncState", s.SyncState))
-//line parser/parser.gom:385
+//line parser.gom:385
 				}
-//line parser/parser.gom:383
+//line parser.gom:383
 			} else {
-//line parser/parser.gom:394
+//line parser.gom:394
 				next(p)
-//line parser/parser.gom:394
+//line parser.gom:394
 				continue
-//line parser/parser.gom:383
+//line parser.gom:383
 			}
-//line parser/parser.gom:382
+//line parser.gom:382
 		}
-//line parser/parser.gom:380
+//line parser.gom:380
 	}
-//line parser/parser.gom:380
+//line parser.gom:380
 }
 
-//line parser/parser.gom:398
+//line parser.gom:398
 func advance(p *parserState, pred func(token.Token) bool) struct{} {
-//line parser/parser.gom:398
+//line parser.gom:398
 	return advanceLoop(p, pred)
-//line parser/parser.gom:398
+//line parser.gom:398
 }
 
-//line parser/parser.gom:400
+//line parser.gom:400
 func atComma(p *parserState, context string, follow token.Token) bool {
-//line parser/parser.gom:401
+//line parser.gom:401
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:402
+//line parser.gom:402
 	tmp199 := s.Tok == token.COMMA
-//line parser/parser.gom:402
+//line parser.gom:402
 	if tmp199 {
-//line parser/parser.gom:402
+//line parser.gom:402
 		return true
-//line parser/parser.gom:402
+//line parser.gom:402
 	} else {
-//line parser/parser.gom:403
+//line parser.gom:403
 		tmp193 := s.Tok != follow
-//line parser/parser.gom:403
+//line parser.gom:403
 		if tmp193 {
-//line parser/parser.gom:404
+//line parser.gom:404
 			tmp194 := s.Tok == token.SEMICOLON
-//line parser/parser.gom:404
+//line parser.gom:404
 			var tmp195 bool
-//line parser/parser.gom:404
+//line parser.gom:404
 			if tmp194 {
-//line parser/parser.gom:404
+//line parser.gom:404
 				tmp195 = s.Lit == "\n"
-//line parser/parser.gom:404
+//line parser.gom:404
 			} else {
-//line parser/parser.gom:404
+//line parser.gom:404
 				tmp195 = false
-//line parser/parser.gom:404
+//line parser.gom:404
 			}
-//line parser/parser.gom:404
+//line parser.gom:404
 			var base string
-//line parser/parser.gom:404
+//line parser.gom:404
 			if tmp195 {
-//line parser/parser.gom:404
+//line parser.gom:404
 				base = "missing ',' before newline"
-//line parser/parser.gom:404
+//line parser.gom:404
 			} else {
-//line parser/parser.gom:405
+//line parser.gom:405
 				base = "missing ','"
-//line parser/parser.gom:404
+//line parser.gom:404
 			}
-//line parser/parser.gom:407
+//line parser.gom:407
 			tmp196 := base
-//line parser/parser.gom:407
+//line parser.gom:407
 			tmp197 := context
-//line parser/parser.gom:407
+//line parser.gom:407
 			tmp198 := tmp196 + " in " + tmp197
-//line parser/parser.gom:407
+//line parser.gom:407
 			addError(p, s.Pos, tmp198)
-//line parser/parser.gom:408
+//line parser.gom:408
 			return true
-//line parser/parser.gom:403
+//line parser.gom:403
 		} else {
-//line parser/parser.gom:409
+//line parser.gom:409
 			return false
-//line parser/parser.gom:403
+//line parser.gom:403
 		}
-//line parser/parser.gom:402
+//line parser.gom:402
 	}
-//line parser/parser.gom:400
+//line parser.gom:400
 }
 
-//line parser/parser.gom:413
+//line parser.gom:413
 func expectClosing(p *parserState, tok token.Token, context string) token.Pos {
-//line parser/parser.gom:414
+//line parser.gom:414
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:415
+//line parser.gom:415
 	tmp200 := s.Tok != tok
-//line parser/parser.gom:415
+//line parser.gom:415
 	var tmp201 bool
-//line parser/parser.gom:415
+//line parser.gom:415
 	if tmp200 {
-//line parser/parser.gom:415
+//line parser.gom:415
 		tmp201 = s.Tok == token.SEMICOLON
-//line parser/parser.gom:415
+//line parser.gom:415
 	} else {
-//line parser/parser.gom:415
+//line parser.gom:415
 		tmp201 = false
-//line parser/parser.gom:415
+//line parser.gom:415
 	}
-//line parser/parser.gom:415
+//line parser.gom:415
 	var tmp202 bool
-//line parser/parser.gom:415
+//line parser.gom:415
 	if tmp201 {
-//line parser/parser.gom:415
+//line parser.gom:415
 		tmp202 = s.Lit == "\n"
-//line parser/parser.gom:415
+//line parser.gom:415
 	} else {
-//line parser/parser.gom:415
+//line parser.gom:415
 		tmp202 = false
-//line parser/parser.gom:415
+//line parser.gom:415
 	}
-//line parser/parser.gom:415
+//line parser.gom:415
 	if tmp202 {
-//line parser/parser.gom:416
+//line parser.gom:416
 		tmp203 := context
-//line parser/parser.gom:416
+//line parser.gom:416
 		tmp204 := "missing ',' before newline in " + tmp203
-//line parser/parser.gom:416
+//line parser.gom:416
 		addError(p, s.Pos, tmp204)
-//line parser/parser.gom:417
+//line parser.gom:417
 		next(p)
-//line parser/parser.gom:415
+//line parser.gom:415
 	} else {
-//line parser/parser.gom:418
+//line parser.gom:418
 		_ = struct{}{}
-//line parser/parser.gom:415
+//line parser.gom:415
 	}
-//line parser/parser.gom:419
+//line parser.gom:419
 	return expect(p, tok)
-//line parser/parser.gom:413
+//line parser.gom:413
 }
 
-//line parser/parser.gom:422
+//line parser.gom:422
 func mayStartExpr(tok token.Token) bool {
-//line parser/parser.gom:423
+//line parser.gom:423
 	tmp205 := tok == token.IDENT
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp206 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp205 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp206 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:424
+//line parser.gom:424
 		tmp206 = tok == token.INT
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp207 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp206 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp207 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:425
+//line parser.gom:425
 		tmp207 = tok == token.FLOAT
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp208 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp207 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp208 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:426
+//line parser.gom:426
 		tmp208 = tok == token.IMAG
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp209 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp208 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp209 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:427
+//line parser.gom:427
 		tmp209 = tok == token.CHAR
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp210 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp209 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp210 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:428
+//line parser.gom:428
 		tmp210 = tok == token.STRING
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp211 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp210 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp211 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:429
+//line parser.gom:429
 		tmp211 = tok == token.FUNC
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp212 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp211 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp212 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:430
+//line parser.gom:430
 		tmp212 = tok == token.LPAREN
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp213 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp212 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp213 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:431
+//line parser.gom:431
 		tmp213 = tok == token.LBRACK
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp214 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp213 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp214 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:432
+//line parser.gom:432
 		tmp214 = tok == token.STRUCT
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp215 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp214 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp215 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:433
+//line parser.gom:433
 		tmp215 = tok == token.MAP
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp216 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp215 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp216 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:434
+//line parser.gom:434
 		tmp216 = tok == token.CHAN
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp217 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp216 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp217 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:435
+//line parser.gom:435
 		tmp217 = tok == token.INTERFACE
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp218 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp217 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp218 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:436
+//line parser.gom:436
 		tmp218 = tok == token.ADD
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp219 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp218 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp219 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:437
+//line parser.gom:437
 		tmp219 = tok == token.SUB
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp220 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp219 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp220 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:438
+//line parser.gom:438
 		tmp220 = tok == token.MUL
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp221 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp220 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp221 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:439
+//line parser.gom:439
 		tmp221 = tok == token.AND
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp222 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp221 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp222 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:440
+//line parser.gom:440
 		tmp222 = tok == token.XOR
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	var tmp223 bool
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp222 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		tmp223 = true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:441
+//line parser.gom:441
 		tmp223 = tok == token.ARROW
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:423
+//line parser.gom:423
 	if tmp223 {
-//line parser/parser.gom:423
+//line parser.gom:423
 		return true
-//line parser/parser.gom:423
+//line parser.gom:423
 	} else {
-//line parser/parser.gom:442
+//line parser.gom:442
 		return tok == token.NOT
-//line parser/parser.gom:423
+//line parser.gom:423
 	}
-//line parser/parser.gom:422
+//line parser.gom:422
 }
 
-//line parser/parser.gom:444
+//line parser.gom:444
 func expect2(p *parserState, tok token.Token) token.Pos {
-//line parser/parser.gom:445
+//line parser.gom:445
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:446
+//line parser.gom:446
 	tmp225 := s.Tok == tok
-//line parser/parser.gom:446
+//line parser.gom:446
 	var pos token.Pos
-//line parser/parser.gom:446
+//line parser.gom:446
 	if tmp225 {
-//line parser/parser.gom:446
+//line parser.gom:446
 		pos = s.Pos
-//line parser/parser.gom:446
+//line parser.gom:446
 	} else {
-//line parser/parser.gom:447
+//line parser.gom:447
 		tmp224 := quotedTokenString(tok)
-//line parser/parser.gom:447
+//line parser.gom:447
 		errorExpected(p, s.Pos, tmp224)
-//line parser/parser.gom:448
+//line parser.gom:448
 		pos = token.NoPos
-//line parser/parser.gom:446
+//line parser.gom:446
 	}
-//line parser/parser.gom:450
+//line parser.gom:450
 	next(p)
-//line parser/parser.gom:451
+//line parser.gom:451
 	return pos
-//line parser/parser.gom:444
+//line parser.gom:444
 }
 
-//line parser/parser.gom:454
+//line parser.gom:454
 func parseIdent(p *parserState) *ast.Ident {
-//line parser/parser.gom:455
+//line parser.gom:455
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:456
+//line parser.gom:456
 	pos := s.Pos
-//line parser/parser.gom:457
+//line parser.gom:457
 	tmp228 := s.Tok == token.IDENT
-//line parser/parser.gom:457
+//line parser.gom:457
 	if tmp228 {
-//line parser/parser.gom:458
+//line parser.gom:458
 		name := s.Lit
-//line parser/parser.gom:459
+//line parser.gom:459
 		next(p)
-//line parser/parser.gom:460
+//line parser.gom:460
 		tmp229 := rt.Nil[*ast.Object]()
-//line parser/parser.gom:460
+//line parser.gom:460
 		tmp230 := ast.Ident{NamePos: pos, Name: name, Obj: tmp229}
-//line parser/parser.gom:460
+//line parser.gom:460
 		return rt.PtrMake[ast.Ident](tmp230)
-//line parser/parser.gom:457
+//line parser.gom:457
 	} else {
-//line parser/parser.gom:462
+//line parser.gom:462
 		expect(p, token.IDENT)
-//line parser/parser.gom:463
+//line parser.gom:463
 		tmp226 := rt.Nil[*ast.Object]()
-//line parser/parser.gom:463
+//line parser.gom:463
 		tmp227 := ast.Ident{NamePos: pos, Name: "_", Obj: tmp226}
-//line parser/parser.gom:463
+//line parser.gom:463
 		return rt.PtrMake[ast.Ident](tmp227)
-//line parser/parser.gom:457
+//line parser.gom:457
 	}
-//line parser/parser.gom:454
+//line parser.gom:454
 }
 
-//line parser/parser.gom:484
+//line parser.gom:484
 func parseImportName(p *parserState) parsedImportName {
-//line parser/parser.gom:485
+//line parser.gom:485
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:486
+//line parser.gom:486
 	tmp232 := s.Tok == token.IDENT
-//line parser/parser.gom:486
+//line parser.gom:486
 	if tmp232 {
-//line parser/parser.gom:487
+//line parser.gom:487
 		pos := s.Pos
-//line parser/parser.gom:488
+//line parser.gom:488
 		name := s.Lit
-//line parser/parser.gom:489
+//line parser.gom:489
 		next(p)
-//line parser/parser.gom:490
+//line parser.gom:490
 		tmp233 := importLocalName{NamePos: pos, Name: name}
-//line parser/parser.gom:490
+//line parser.gom:490
 		return parsedImportName_ImportNameNamed{V0: tmp233}
-//line parser/parser.gom:486
+//line parser.gom:486
 	} else {
-//line parser/parser.gom:492
+//line parser.gom:492
 		tmp231 := s.Tok == token.PERIOD
-//line parser/parser.gom:492
+//line parser.gom:492
 		if tmp231 {
-//line parser/parser.gom:492
+//line parser.gom:492
 			pos1 := s.Pos
-//line parser/parser.gom:492
+//line parser.gom:492
 			next(p)
-//line parser/parser.gom:492
+//line parser.gom:492
 			return parsedImportName_ImportNameDot{V0: pos1}
-//line parser/parser.gom:492
+//line parser.gom:492
 		} else {
-//line parser/parser.gom:493
+//line parser.gom:493
 			return parsedImportName_ImportNameAbsent{}
-//line parser/parser.gom:492
+//line parser.gom:492
 		}
-//line parser/parser.gom:486
+//line parser.gom:486
 	}
-//line parser/parser.gom:484
+//line parser.gom:484
 }
 
-//line parser/parser.gom:498
+//line parser.gom:498
 func importNameBoundary(name parsedImportName) *ast.Ident {
-//line parser/parser.gom:499
+//line parser.gom:499
 	switch v4 := name.(type) {
-//line parser/parser.gom:499
+//line parser.gom:499
 	case parsedImportName_ImportNameAbsent:
-//line parser/parser.gom:499
+//line parser.gom:499
 		return rt.Nil[*ast.Ident]()
-//line parser/parser.gom:499
+//line parser.gom:499
 	case parsedImportName_ImportNameNamed:
-//line parser/parser.gom:500
+//line parser.gom:500
 		tmp235 := v4.V0
-//line parser/parser.gom:501
+//line parser.gom:501
 		tmp236 := rt.Nil[*ast.Object]()
-//line parser/parser.gom:501
+//line parser.gom:501
 		tmp237 := ast.Ident{NamePos: tmp235.NamePos, Name: tmp235.Name, Obj: tmp236}
-//line parser/parser.gom:501
+//line parser.gom:501
 		return rt.PtrMake[ast.Ident](tmp237)
-//line parser/parser.gom:499
+//line parser.gom:499
 	case parsedImportName_ImportNameDot:
-//line parser/parser.gom:502
+//line parser.gom:502
 		tmp240 := rt.Nil[*ast.Object]()
-//line parser/parser.gom:502
+//line parser.gom:502
 		tmp241 := ast.Ident{NamePos: v4.V0, Name: ".", Obj: tmp240}
-//line parser/parser.gom:502
+//line parser.gom:502
 		return rt.PtrMake[ast.Ident](tmp241)
-//line parser/parser.gom:502
+//line parser.gom:502
 	default:
-//line parser/parser.gom:498
+//line parser.gom:498
 		panic(rt.InvalidVariant("ParsedImportName", name))
-//line parser/parser.gom:499
+//line parser.gom:499
 	}
-//line parser/parser.gom:498
+//line parser.gom:498
 }
 
-//line parser/parser.gom:505
+//line parser.gom:505
 func parseImportPath(p *parserState) parsedImportPath {
-//line parser/parser.gom:506
+//line parser.gom:506
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:507
+//line parser.gom:507
 	pos := s0.Pos
-//line parser/parser.gom:508
+//line parser.gom:508
 	tmp243 := s0.Tok == token.STRING
-//line parser/parser.gom:508
+//line parser.gom:508
 	if tmp243 {
-//line parser/parser.gom:509
+//line parser.gom:509
 		end := endPos(p)
-//line parser/parser.gom:510
+//line parser.gom:510
 		value := s0.Lit
-//line parser/parser.gom:511
+//line parser.gom:511
 		next(p)
-//line parser/parser.gom:512
+//line parser.gom:512
 		tmp244 := importStringPath{ValuePos: pos, ValueEnd: end, Value: value}
-//line parser/parser.gom:512
+//line parser.gom:512
 		return parsedImportPath_ImportPathString{V0: tmp244}
-//line parser/parser.gom:508
+//line parser.gom:508
 	} else {
-//line parser/parser.gom:514
+//line parser.gom:514
 		tmp242 := s0.Tok.IsLiteral()
-//line parser/parser.gom:514
+//line parser.gom:514
 		if tmp242 {
-//line parser/parser.gom:515
+//line parser.gom:515
 			addError(p, pos, "import path must be a string")
-//line parser/parser.gom:516
+//line parser.gom:516
 			next(p)
-//line parser/parser.gom:517
+//line parser.gom:517
 			return parsedImportPath_ImportPathNonString{V0: pos}
-//line parser/parser.gom:514
+//line parser.gom:514
 		} else {
-//line parser/parser.gom:518
+//line parser.gom:518
 			addError(p, pos, "missing import path")
-//line parser/parser.gom:518
+//line parser.gom:518
 			advance(p, isExprEnd)
-//line parser/parser.gom:518
+//line parser.gom:518
 			return parsedImportPath_ImportPathMissing{V0: pos}
-//line parser/parser.gom:514
+//line parser.gom:514
 		}
-//line parser/parser.gom:508
+//line parser.gom:508
 	}
-//line parser/parser.gom:505
+//line parser.gom:505
 }
 
-//line parser/parser.gom:522
+//line parser.gom:522
 func importPathBoundary(path parsedImportPath) *ast.BasicLit {
-//line parser/parser.gom:523
+//line parser.gom:523
 	switch v5 := path.(type) {
-//line parser/parser.gom:523
+//line parser.gom:523
 	case parsedImportPath_ImportPathString:
-//line parser/parser.gom:523
+//line parser.gom:523
 		tmp246 := v5.V0
-//line parser/parser.gom:524
+//line parser.gom:524
 		tmp247 := ast.BasicLit{ValuePos: tmp246.ValuePos, ValueEnd: tmp246.ValueEnd, Kind: token.STRING, Value: tmp246.Value}
-//line parser/parser.gom:524
+//line parser.gom:524
 		return rt.PtrMake[ast.BasicLit](tmp247)
-//line parser/parser.gom:523
+//line parser.gom:523
 	case parsedImportPath_ImportPathNonString:
-//line parser/parser.gom:530
+//line parser.gom:530
 		tmp249 := v5.V0
-//line parser/parser.gom:531
+//line parser.gom:531
 		tmp250 := ast.BasicLit{ValuePos: tmp249, ValueEnd: tmp249, Kind: token.STRING, Value: ""}
-//line parser/parser.gom:531
+//line parser.gom:531
 		return rt.PtrMake[ast.BasicLit](tmp250)
-//line parser/parser.gom:523
+//line parser.gom:523
 	case parsedImportPath_ImportPathMissing:
-//line parser/parser.gom:532
+//line parser.gom:532
 		tmp252 := v5.V0
-//line parser/parser.gom:533
+//line parser.gom:533
 		tmp253 := ast.BasicLit{ValuePos: tmp252, ValueEnd: tmp252, Kind: token.STRING, Value: ""}
-//line parser/parser.gom:533
+//line parser.gom:533
 		return rt.PtrMake[ast.BasicLit](tmp253)
-//line parser/parser.gom:533
+//line parser.gom:533
 	default:
-//line parser/parser.gom:522
+//line parser.gom:522
 		panic(rt.InvalidVariant("ParsedImportPath", path))
-//line parser/parser.gom:523
+//line parser.gom:523
 	}
-//line parser/parser.gom:522
+//line parser.gom:522
 }
 
-//line parser/parser.gom:536
+//line parser.gom:536
 func parseImportSpec(p *parserState, doc *ast.CommentGroup) ast.Spec {
-//line parser/parser.gom:537
+//line parser.gom:537
 	name := parseImportName(p)
-//line parser/parser.gom:538
+//line parser.gom:538
 	path := parseImportPath(p)
-//line parser/parser.gom:539
+//line parser.gom:539
 	comment := expectSemi(p)
-//line parser/parser.gom:540
+//line parser.gom:540
 	pathLit := importPathBoundary(path)
-//line parser/parser.gom:544
+//line parser.gom:544
 	tmp254 := importNameBoundary(name)
-//line parser/parser.gom:542
+//line parser.gom:542
 	tmp255 := ast.ImportSpec{Doc: doc, Name: tmp254, Path: pathLit, Comment: comment, EndPos: token.NoPos}
-//line parser/parser.gom:542
+//line parser.gom:542
 	spec := rt.PtrMake[ast.ImportSpec](tmp255)
-//line parser/parser.gom:549
+//line parser.gom:549
 	s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:550
+//line parser.gom:550
 	tmp256 := append(list_.List[*ast.ImportSpec]{spec}, s1.ImportsRev...)
-//line parser/parser.gom:550
+//line parser.gom:550
 	var tmp257 parserState
-//line parser/parser.gom:550
+//line parser.gom:550
 	u22 := s1
-//line parser/parser.gom:550
+//line parser.gom:550
 	u22.ImportsRev = tmp256
-//line parser/parser.gom:550
+//line parser.gom:550
 	tmp257 = u22
-//line parser/parser.gom:550
+//line parser.gom:550
 	rt.RefSet[parserState](p, tmp257)
-//line parser/parser.gom:551
+//line parser.gom:551
 	return ast.Spec_SpecImport{V0: spec}
-//line parser/parser.gom:536
+//line parser.gom:536
 }
 
-//line parser/parser.gom:620
+//line parser.gom:620
 func compositeHeadWitnessKind(witness compositeHeadWitness) compositeLitHead {
-//line parser/parser.gom:621
+//line parser.gom:621
 	switch v6 := witness.(type) {
-//line parser/parser.gom:621
+//line parser.gom:621
 	case compositeHeadWitness_CompositeHeadUnparenthesized:
-//line parser/parser.gom:621
+//line parser.gom:621
 		return v6.V0
-//line parser/parser.gom:621
+//line parser.gom:621
 	case compositeHeadWitness_CompositeHeadParenOther:
-//line parser/parser.gom:622
+//line parser.gom:622
 		return compositeLitHead_CompositeHeadOther{}
-//line parser/parser.gom:621
+//line parser.gom:621
 	case compositeHeadWitness_CompositeHeadParenConditional:
-//line parser/parser.gom:623
+//line parser.gom:623
 		return compositeLitHead_CompositeHeadConditional{}
-//line parser/parser.gom:621
+//line parser.gom:621
 	case compositeHeadWitness_CompositeHeadParenType:
-//line parser/parser.gom:624
+//line parser.gom:624
 		return compositeLitHead_CompositeHeadType{}
-//line parser/parser.gom:624
+//line parser.gom:624
 	default:
-//line parser/parser.gom:620
+//line parser.gom:620
 		panic(rt.InvalidVariant("CompositeHeadWitness", witness))
-//line parser/parser.gom:621
+//line parser.gom:621
 	}
-//line parser/parser.gom:620
+//line parser.gom:620
 }
 
-//line parser/parser.gom:627
+//line parser.gom:627
 func compositeHeadWitnessParenthesized(witness compositeHeadWitness) bool {
-//line parser/parser.gom:628
+//line parser.gom:628
 	switch witness.(type) {
-//line parser/parser.gom:628
+//line parser.gom:628
 	case compositeHeadWitness_CompositeHeadUnparenthesized:
-//line parser/parser.gom:628
+//line parser.gom:628
 		return false
-//line parser/parser.gom:628
+//line parser.gom:628
 	case compositeHeadWitness_CompositeHeadParenOther:
-//line parser/parser.gom:629
+//line parser.gom:629
 		return true
-//line parser/parser.gom:628
+//line parser.gom:628
 	case compositeHeadWitness_CompositeHeadParenConditional:
-//line parser/parser.gom:630
+//line parser.gom:630
 		return true
-//line parser/parser.gom:628
+//line parser.gom:628
 	case compositeHeadWitness_CompositeHeadParenType:
-//line parser/parser.gom:631
+//line parser.gom:631
 		return true
-//line parser/parser.gom:631
+//line parser.gom:631
 	default:
-//line parser/parser.gom:627
+//line parser.gom:627
 		panic(rt.InvalidVariant("CompositeHeadWitness", witness))
-//line parser/parser.gom:628
+//line parser.gom:628
 	}
-//line parser/parser.gom:627
+//line parser.gom:627
 }
 
-//line parser/parser.gom:634
+//line parser.gom:634
 func parenthesizedCompositeHead(witness compositeHeadWitness, pos token.Pos) compositeHeadWitness {
-//line parser/parser.gom:635
+//line parser.gom:635
 	switch v7 := witness.(type) {
-//line parser/parser.gom:635
+//line parser.gom:635
 	case compositeHeadWitness_CompositeHeadUnparenthesized:
-//line parser/parser.gom:635
+//line parser.gom:635
 		tmp266 := v7.V0
-//line parser/parser.gom:636
+//line parser.gom:636
 		switch tmp266.(type) {
-//line parser/parser.gom:636
+//line parser.gom:636
 		case compositeLitHead_CompositeHeadConditional:
-//line parser/parser.gom:636
+//line parser.gom:636
 			return compositeHeadWitness_CompositeHeadParenConditional{V0: pos}
-//line parser/parser.gom:636
+//line parser.gom:636
 		case compositeLitHead_CompositeHeadType:
-//line parser/parser.gom:637
+//line parser.gom:637
 			return compositeHeadWitness_CompositeHeadParenType{V0: pos}
-//line parser/parser.gom:636
+//line parser.gom:636
 		case compositeLitHead_CompositeHeadOther:
-//line parser/parser.gom:638
+//line parser.gom:638
 			return compositeHeadWitness_CompositeHeadParenOther{}
-//line parser/parser.gom:638
+//line parser.gom:638
 		default:
-//line parser/parser.gom:635
+//line parser.gom:635
 			panic(rt.InvalidVariant("CompositeLitHead", tmp266))
-//line parser/parser.gom:636
+//line parser.gom:636
 		}
-//line parser/parser.gom:635
+//line parser.gom:635
 	case compositeHeadWitness_CompositeHeadParenOther:
-//line parser/parser.gom:640
+//line parser.gom:640
 		return compositeHeadWitness_CompositeHeadParenOther{}
-//line parser/parser.gom:635
+//line parser.gom:635
 	case compositeHeadWitness_CompositeHeadParenConditional:
-//line parser/parser.gom:641
+//line parser.gom:641
 		return compositeHeadWitness_CompositeHeadParenConditional{V0: v7.V0}
-//line parser/parser.gom:635
+//line parser.gom:635
 	case compositeHeadWitness_CompositeHeadParenType:
-//line parser/parser.gom:642
+//line parser.gom:642
 		return compositeHeadWitness_CompositeHeadParenType{V0: v7.V0}
-//line parser/parser.gom:642
+//line parser.gom:642
 	default:
-//line parser/parser.gom:634
+//line parser.gom:634
 		panic(rt.InvalidVariant("CompositeHeadWitness", witness))
-//line parser/parser.gom:635
+//line parser.gom:635
 	}
-//line parser/parser.gom:634
+//line parser.gom:634
 }
 
-//line parser/parser.gom:678
+//line parser.gom:678
 func typeElemWitnessOr(x, y typeElemWitness) typeElemWitness {
-//line parser/parser.gom:679
+//line parser.gom:679
 	switch x.(type) {
-//line parser/parser.gom:679
+//line parser.gom:679
 	case typeElemWitness_TypeElemDefinitely:
-//line parser/parser.gom:679
+//line parser.gom:679
 		return typeElemWitness_TypeElemDefinitely{}
-//line parser/parser.gom:679
+//line parser.gom:679
 	case typeElemWitness_TypeElemAmbiguous:
-//line parser/parser.gom:680
+//line parser.gom:680
 		return y
-//line parser/parser.gom:680
+//line parser.gom:680
 	default:
-//line parser/parser.gom:678
+//line parser.gom:678
 		panic(rt.InvalidVariant("TypeElemWitness", x))
-//line parser/parser.gom:679
+//line parser.gom:679
 	}
-//line parser/parser.gom:678
+//line parser.gom:678
 }
 
-//line parser/parser.gom:683
+//line parser.gom:683
 func typeElemIsDefinitely(witness typeElemWitness) bool {
-//line parser/parser.gom:684
+//line parser.gom:684
 	switch witness.(type) {
-//line parser/parser.gom:684
+//line parser.gom:684
 	case typeElemWitness_TypeElemDefinitely:
-//line parser/parser.gom:684
+//line parser.gom:684
 		return true
-//line parser/parser.gom:684
+//line parser.gom:684
 	case typeElemWitness_TypeElemAmbiguous:
-//line parser/parser.gom:685
+//line parser.gom:685
 		return false
-//line parser/parser.gom:685
+//line parser.gom:685
 	default:
-//line parser/parser.gom:683
+//line parser.gom:683
 		panic(rt.InvalidVariant("TypeElemWitness", witness))
-//line parser/parser.gom:684
+//line parser.gom:684
 	}
-//line parser/parser.gom:683
+//line parser.gom:683
 }
 
-//line parser/parser.gom:688
+//line parser.gom:688
 func typeParamShapeTypeElem(shape typeParamShape) typeElemWitness {
-//line parser/parser.gom:689
+//line parser.gom:689
 	switch v8 := shape.(type) {
-//line parser/parser.gom:689
+//line parser.gom:689
 	case typeParamShape_TypeShapeIdent:
-//line parser/parser.gom:689
+//line parser.gom:689
 		return typeElemWitness_TypeElemAmbiguous{}
-//line parser/parser.gom:689
+//line parser.gom:689
 	case typeParamShape_TypeShapeBinary:
-//line parser/parser.gom:690
+//line parser.gom:690
 		tmp273 := v8.V0
-//line parser/parser.gom:691
+//line parser.gom:691
 		tmp274 := rt.PtrGet[typeParamShape](tmp273.XShape)
-//line parser/parser.gom:691
+//line parser.gom:691
 		tmp275 := typeParamShapeTypeElem(tmp274)
-//line parser/parser.gom:691
+//line parser.gom:691
 		return typeElemWitnessOr(tmp275, tmp273.YTypeElem)
-//line parser/parser.gom:689
+//line parser.gom:689
 	case typeParamShape_TypeShapeCall:
-//line parser/parser.gom:692
+//line parser.gom:692
 		return typeElemWitness_TypeElemAmbiguous{}
-//line parser/parser.gom:689
+//line parser.gom:689
 	case typeParamShape_TypeShapeTypeElement:
-//line parser/parser.gom:693
+//line parser.gom:693
 		return typeElemWitness_TypeElemDefinitely{}
-//line parser/parser.gom:689
+//line parser.gom:689
 	case typeParamShape_TypeShapeOther:
-//line parser/parser.gom:694
+//line parser.gom:694
 		return typeElemWitness_TypeElemAmbiguous{}
-//line parser/parser.gom:694
+//line parser.gom:694
 	default:
-//line parser/parser.gom:688
+//line parser.gom:688
 		panic(rt.InvalidVariant("TypeParamShape", shape))
-//line parser/parser.gom:689
+//line parser.gom:689
 	}
-//line parser/parser.gom:688
+//line parser.gom:688
 }
 
-//line parser/parser.gom:717
+//line parser.gom:717
 func parsedExprShape(x ast.Expr, head compositeLitHead, shape typeParamShape) parsedExpr {
-//line parser/parser.gom:719
+//line parser.gom:719
 	tmp277 := exprRootWitness(exprRootWitness_ExprRootNone{})
-//line parser/parser.gom:720
+//line parser.gom:720
 	tmp278 := compositeHeadWitness(compositeHeadWitness_CompositeHeadUnparenthesized{V0: head})
-//line parser/parser.gom:717
+//line parser.gom:717
 	return parsedExpr{Expr: x, RootWitness: tmp277, CompositeHead: tmp278, TypeParamShape: shape}
-//line parser/parser.gom:717
+//line parser.gom:717
 }
 
-//line parser/parser.gom:724
+//line parser.gom:724
 func parsedExprWithHead(x ast.Expr, head compositeLitHead) parsedExpr {
-//line parser/parser.gom:725
+//line parser.gom:725
 	tmp279 := typeParamShape(typeParamShape_TypeShapeOther{})
-//line parser/parser.gom:725
+//line parser.gom:725
 	return parsedExprShape(x, head, tmp279)
-//line parser/parser.gom:724
+//line parser.gom:724
 }
 
-//line parser/parser.gom:727
+//line parser.gom:727
 func typeElemParsedExpr(x ast.Expr, head compositeLitHead) parsedExpr {
-//line parser/parser.gom:728
+//line parser.gom:728
 	tmp280 := typeParamShape(typeParamShape_TypeShapeTypeElement{})
-//line parser/parser.gom:728
+//line parser.gom:728
 	return parsedExprShape(x, head, tmp280)
-//line parser/parser.gom:727
+//line parser.gom:727
 }
 
-//line parser/parser.gom:730
+//line parser.gom:730
 func parenthesizedRootWitness(witness exprRootWitness) exprRootWitness {
-//line parser/parser.gom:731
+//line parser.gom:731
 	switch v9 := witness.(type) {
-//line parser/parser.gom:731
+//line parser.gom:731
 	case exprRootWitness_ExprRootNone:
-//line parser/parser.gom:737
+//line parser.gom:737
 		return exprRootWitness_ExprRootNone{}
-//line parser/parser.gom:731
+//line parser.gom:731
 	case exprRootWitness_ExprRootTypeAssertion:
-//line parser/parser.gom:738
+//line parser.gom:738
 		return exprRootWitness_ExprRootNone{}
-//line parser/parser.gom:731
+//line parser.gom:731
 	case exprRootWitness_ExprRootChanType:
-//line parser/parser.gom:739
+//line parser.gom:739
 		return exprRootWitness_ExprRootNone{}
-//line parser/parser.gom:731
+//line parser.gom:731
 	case exprRootWitness_ExprRootCall:
-//line parser/parser.gom:731
+//line parser.gom:731
 		tmp284 := v9.V0
-//line parser/parser.gom:732
+//line parser.gom:732
 		var tmp289 callWitness
-//line parser/parser.gom:733
+//line parser.gom:733
 		switch v10 := tmp284.(type) {
-//line parser/parser.gom:733
+//line parser.gom:733
 		case callWitness_CallRoot:
-//line parser/parser.gom:733
+//line parser.gom:733
 			tmp289 = callWitness_CallParenthesized{V0: v10.V0}
-//line parser/parser.gom:733
+//line parser.gom:733
 		case callWitness_CallParenthesized:
-//line parser/parser.gom:734
+//line parser.gom:734
 			tmp289 = callWitness_CallParenthesized{V0: v10.V0}
-//line parser/parser.gom:734
+//line parser.gom:734
 		default:
-//line parser/parser.gom:732
+//line parser.gom:732
 			panic(rt.InvalidVariant("CallWitness", tmp284))
-//line parser/parser.gom:733
+//line parser.gom:733
 		}
-//line parser/parser.gom:732
+//line parser.gom:732
 		return exprRootWitness_ExprRootCall{V0: tmp289}
-//line parser/parser.gom:731
+//line parser.gom:731
 	case exprRootWitness_ExprRootIdent:
-//line parser/parser.gom:740
+//line parser.gom:740
 		return exprRootWitness_ExprRootNone{}
-//line parser/parser.gom:731
+//line parser.gom:731
 	case exprRootWitness_ExprRootBadUnparen:
-//line parser/parser.gom:736
+//line parser.gom:736
 		return exprRootWitness_ExprRootBadUnparen{}
-//line parser/parser.gom:736
+//line parser.gom:736
 	default:
-//line parser/parser.gom:730
+//line parser.gom:730
 		panic(rt.InvalidVariant("ExprRootWitness", witness))
-//line parser/parser.gom:731
+//line parser.gom:731
 	}
-//line parser/parser.gom:730
+//line parser.gom:730
 }
 
-//line parser/parser.gom:743
+//line parser.gom:743
 func parenthesizedParsedExpr(x ast.Expr, inner parsedExpr) parsedExpr {
-//line parser/parser.gom:744
+//line parser.gom:744
 	tmp291 := ast.ExprPos(inner.Expr)
-//line parser/parser.gom:744
+//line parser.gom:744
 	head := parenthesizedCompositeHead(inner.CompositeHead, tmp291)
-//line parser/parser.gom:747
+//line parser.gom:747
 	tmp292 := parenthesizedRootWitness(inner.RootWitness)
-//line parser/parser.gom:749
+//line parser.gom:749
 	tmp293 := typeParamShapeTypeElem(inner.TypeParamShape)
-//line parser/parser.gom:749
+//line parser.gom:749
 	var tmp294 typeParamShape
-//line parser/parser.gom:750
+//line parser.gom:750
 	switch tmp293.(type) {
-//line parser/parser.gom:750
+//line parser.gom:750
 	case typeElemWitness_TypeElemDefinitely:
-//line parser/parser.gom:750
+//line parser.gom:750
 		tmp294 = typeParamShape_TypeShapeTypeElement{}
-//line parser/parser.gom:750
+//line parser.gom:750
 	case typeElemWitness_TypeElemAmbiguous:
-//line parser/parser.gom:751
+//line parser.gom:751
 		tmp294 = typeParamShape_TypeShapeOther{}
-//line parser/parser.gom:751
+//line parser.gom:751
 	default:
-//line parser/parser.gom:749
+//line parser.gom:749
 		panic(rt.InvalidVariant("TypeElemWitness", tmp293))
-//line parser/parser.gom:750
+//line parser.gom:750
 	}
-//line parser/parser.gom:745
+//line parser.gom:745
 	return parsedExpr{Expr: x, RootWitness: tmp292, CompositeHead: head, TypeParamShape: tmp294}
-//line parser/parser.gom:743
+//line parser.gom:743
 }
 
-//line parser/parser.gom:756
+//line parser.gom:756
 func plainParsedExpr(x ast.Expr) parsedExpr {
-//line parser/parser.gom:756
+//line parser.gom:756
 	tmp295 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:756
+//line parser.gom:756
 	return parsedExprWithHead(x, tmp295)
-//line parser/parser.gom:756
+//line parser.gom:756
 }
 
-//line parser/parser.gom:758
+//line parser.gom:758
 func badParsedExpr(x ast.Expr) parsedExpr {
-//line parser/parser.gom:760
+//line parser.gom:760
 	tmp296 := exprRootWitness(exprRootWitness_ExprRootBadUnparen{})
-//line parser/parser.gom:761
+//line parser.gom:761
 	tmp297 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:761
+//line parser.gom:761
 	tmp298 := compositeHeadWitness(compositeHeadWitness_CompositeHeadUnparenthesized{V0: tmp297})
-//line parser/parser.gom:762
+//line parser.gom:762
 	tmp299 := typeParamShape(typeParamShape_TypeShapeOther{})
-//line parser/parser.gom:758
+//line parser.gom:758
 	return parsedExpr{Expr: x, RootWitness: tmp296, CompositeHead: tmp298, TypeParamShape: tmp299}
-//line parser/parser.gom:758
+//line parser.gom:758
 }
 
-//line parser/parser.gom:765
+//line parser.gom:765
 func identParsedExpr(ident *ast.Ident) parsedExpr {
-//line parser/parser.gom:766
+//line parser.gom:766
 	tmp300 := ast.Expr(ast.Expr_ExprIdent{V0: ident})
-//line parser/parser.gom:767
+//line parser.gom:767
 	tmp301 := exprRootWitness(exprRootWitness_ExprRootIdent{V0: ident})
-//line parser/parser.gom:768
+//line parser.gom:768
 	tmp302 := compositeLitHead(compositeLitHead_CompositeHeadConditional{})
-//line parser/parser.gom:768
+//line parser.gom:768
 	tmp303 := compositeHeadWitness(compositeHeadWitness_CompositeHeadUnparenthesized{V0: tmp302})
-//line parser/parser.gom:769
+//line parser.gom:769
 	tmp304 := typeParamShape(typeParamShape_TypeShapeIdent{V0: ident})
-//line parser/parser.gom:765
+//line parser.gom:765
 	return parsedExpr{Expr: tmp300, RootWitness: tmp301, CompositeHead: tmp303, TypeParamShape: tmp304}
-//line parser/parser.gom:765
+//line parser.gom:765
 }
 
-//line parser/parser.gom:772
+//line parser.gom:772
 func conditionalParsedExpr(x ast.Expr) parsedExpr {
-//line parser/parser.gom:773
+//line parser.gom:773
 	tmp305 := compositeLitHead(compositeLitHead_CompositeHeadConditional{})
-//line parser/parser.gom:773
+//line parser.gom:773
 	return parsedExprWithHead(x, tmp305)
-//line parser/parser.gom:772
+//line parser.gom:772
 }
 
-//line parser/parser.gom:775
+//line parser.gom:775
 func typeHeadParsedExpr(x ast.Expr) parsedExpr {
-//line parser/parser.gom:775
+//line parser.gom:775
 	tmp306 := compositeLitHead(compositeLitHead_CompositeHeadType{})
-//line parser/parser.gom:775
+//line parser.gom:775
 	return typeElemParsedExpr(x, tmp306)
-//line parser/parser.gom:775
+//line parser.gom:775
 }
 
-//line parser/parser.gom:777
+//line parser.gom:777
 func chanParsedExpr(x ast.Expr, chanType parsedChanType) parsedExpr {
-//line parser/parser.gom:779
+//line parser.gom:779
 	tmp307 := rt.PtrMake[parsedChanType](chanType)
-//line parser/parser.gom:779
+//line parser.gom:779
 	tmp308 := exprRootWitness(exprRootWitness_ExprRootChanType{V0: tmp307})
-//line parser/parser.gom:780
+//line parser.gom:780
 	tmp309 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:780
+//line parser.gom:780
 	tmp310 := compositeHeadWitness(compositeHeadWitness_CompositeHeadUnparenthesized{V0: tmp309})
-//line parser/parser.gom:781
+//line parser.gom:781
 	tmp311 := typeParamShape(typeParamShape_TypeShapeTypeElement{})
-//line parser/parser.gom:777
+//line parser.gom:777
 	return parsedExpr{Expr: x, RootWitness: tmp308, CompositeHead: tmp310, TypeParamShape: tmp311}
-//line parser/parser.gom:777
+//line parser.gom:777
 }
 
-//line parser/parser.gom:784
+//line parser.gom:784
 func callParsedExpr(x ast.Expr, call parsedCall, shape typeParamShape) parsedExpr {
-//line parser/parser.gom:786
+//line parser.gom:786
 	tmp312 := callWitness(callWitness_CallRoot{V0: call})
-//line parser/parser.gom:786
+//line parser.gom:786
 	tmp313 := exprRootWitness(exprRootWitness_ExprRootCall{V0: tmp312})
-//line parser/parser.gom:787
+//line parser.gom:787
 	tmp314 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:787
+//line parser.gom:787
 	tmp315 := compositeHeadWitness(compositeHeadWitness_CompositeHeadUnparenthesized{V0: tmp314})
-//line parser/parser.gom:784
+//line parser.gom:784
 	return parsedExpr{Expr: x, RootWitness: tmp313, CompositeHead: tmp315, TypeParamShape: shape}
-//line parser/parser.gom:784
+//line parser.gom:784
 }
 
-//line parser/parser.gom:791
+//line parser.gom:791
 func parsedExprTypeAssertionOpt(x parsedExpr) option.Option[typeAssertion] {
-//line parser/parser.gom:792
+//line parser.gom:792
 	switch v11 := x.RootWitness.(type) {
-//line parser/parser.gom:792
+//line parser.gom:792
 	case exprRootWitness_ExprRootNone:
-//line parser/parser.gom:793
+//line parser.gom:793
 		return option.Option_None[typeAssertion]{}
-//line parser/parser.gom:792
+//line parser.gom:792
 	case exprRootWitness_ExprRootTypeAssertion:
-//line parser/parser.gom:792
+//line parser.gom:792
 		return option.Option_Some[typeAssertion]{V0: v11.V0}
-//line parser/parser.gom:792
+//line parser.gom:792
 	case exprRootWitness_ExprRootChanType:
-//line parser/parser.gom:793
+//line parser.gom:793
 		return option.Option_None[typeAssertion]{}
-//line parser/parser.gom:792
+//line parser.gom:792
 	case exprRootWitness_ExprRootCall:
-//line parser/parser.gom:793
+//line parser.gom:793
 		return option.Option_None[typeAssertion]{}
-//line parser/parser.gom:792
+//line parser.gom:792
 	case exprRootWitness_ExprRootIdent:
-//line parser/parser.gom:793
+//line parser.gom:793
 		return option.Option_None[typeAssertion]{}
-//line parser/parser.gom:792
+//line parser.gom:792
 	case exprRootWitness_ExprRootBadUnparen:
-//line parser/parser.gom:793
+//line parser.gom:793
 		return option.Option_None[typeAssertion]{}
-//line parser/parser.gom:793
+//line parser.gom:793
 	default:
-//line parser/parser.gom:791
+//line parser.gom:791
 		panic(rt.InvalidVariant("ExprRootWitness", x.RootWitness))
-//line parser/parser.gom:792
+//line parser.gom:792
 	}
-//line parser/parser.gom:791
+//line parser.gom:791
 }
 
-//line parser/parser.gom:796
+//line parser.gom:796
 func parsedExprChanTypeOpt(x parsedExpr) option.Option[*parsedChanType] {
-//line parser/parser.gom:797
+//line parser.gom:797
 	switch v12 := x.RootWitness.(type) {
-//line parser/parser.gom:797
+//line parser.gom:797
 	case exprRootWitness_ExprRootNone:
-//line parser/parser.gom:798
+//line parser.gom:798
 		return option.Option_None[*parsedChanType]{}
-//line parser/parser.gom:797
+//line parser.gom:797
 	case exprRootWitness_ExprRootTypeAssertion:
-//line parser/parser.gom:798
+//line parser.gom:798
 		return option.Option_None[*parsedChanType]{}
-//line parser/parser.gom:797
+//line parser.gom:797
 	case exprRootWitness_ExprRootChanType:
-//line parser/parser.gom:797
+//line parser.gom:797
 		return option.Option_Some[*parsedChanType]{V0: v12.V0}
-//line parser/parser.gom:797
+//line parser.gom:797
 	case exprRootWitness_ExprRootCall:
-//line parser/parser.gom:798
+//line parser.gom:798
 		return option.Option_None[*parsedChanType]{}
-//line parser/parser.gom:797
+//line parser.gom:797
 	case exprRootWitness_ExprRootIdent:
-//line parser/parser.gom:798
+//line parser.gom:798
 		return option.Option_None[*parsedChanType]{}
-//line parser/parser.gom:797
+//line parser.gom:797
 	case exprRootWitness_ExprRootBadUnparen:
-//line parser/parser.gom:798
+//line parser.gom:798
 		return option.Option_None[*parsedChanType]{}
-//line parser/parser.gom:798
+//line parser.gom:798
 	default:
-//line parser/parser.gom:796
+//line parser.gom:796
 		panic(rt.InvalidVariant("ExprRootWitness", x.RootWitness))
-//line parser/parser.gom:797
+//line parser.gom:797
 	}
-//line parser/parser.gom:796
+//line parser.gom:796
 }
 
-//line parser/parser.gom:801
+//line parser.gom:801
 func parsedExprChanTypeValue(x parsedExpr) chanTypeValue {
-//line parser/parser.gom:801
+//line parser.gom:801
 	tmp320 := parsedExprChanTypeOpt(x)
-//line parser/parser.gom:802
+//line parser.gom:802
 	switch v13 := tmp320.(type) {
-//line parser/parser.gom:802
+//line parser.gom:802
 	case option.Option_Some[*parsedChanType]:
-//line parser/parser.gom:802
+//line parser.gom:802
 		return chanTypeValue_ChanValueNested{V0: v13.V0}
-//line parser/parser.gom:802
+//line parser.gom:802
 	case option.Option_None[*parsedChanType]:
-//line parser/parser.gom:803
+//line parser.gom:803
 		return chanTypeValue_ChanValueExpr{V0: x.Expr}
-//line parser/parser.gom:803
+//line parser.gom:803
 	default:
-//line parser/parser.gom:801
+//line parser.gom:801
 		panic(rt.InvalidVariant("Option", tmp320))
-//line parser/parser.gom:802
+//line parser.gom:802
 	}
-//line parser/parser.gom:801
+//line parser.gom:801
 }
 
-//line parser/parser.gom:806
+//line parser.gom:806
 func parsedExprCallOpt(x parsedExpr) option.Option[callWitness] {
-//line parser/parser.gom:807
+//line parser.gom:807
 	switch v14 := x.RootWitness.(type) {
-//line parser/parser.gom:807
+//line parser.gom:807
 	case exprRootWitness_ExprRootNone:
-//line parser/parser.gom:808
+//line parser.gom:808
 		return option.Option_None[callWitness]{}
-//line parser/parser.gom:807
+//line parser.gom:807
 	case exprRootWitness_ExprRootTypeAssertion:
-//line parser/parser.gom:808
+//line parser.gom:808
 		return option.Option_None[callWitness]{}
-//line parser/parser.gom:807
+//line parser.gom:807
 	case exprRootWitness_ExprRootChanType:
-//line parser/parser.gom:808
+//line parser.gom:808
 		return option.Option_None[callWitness]{}
-//line parser/parser.gom:807
+//line parser.gom:807
 	case exprRootWitness_ExprRootCall:
-//line parser/parser.gom:807
+//line parser.gom:807
 		return option.Option_Some[callWitness]{V0: v14.V0}
-//line parser/parser.gom:807
+//line parser.gom:807
 	case exprRootWitness_ExprRootIdent:
-//line parser/parser.gom:808
+//line parser.gom:808
 		return option.Option_None[callWitness]{}
-//line parser/parser.gom:807
+//line parser.gom:807
 	case exprRootWitness_ExprRootBadUnparen:
-//line parser/parser.gom:808
+//line parser.gom:808
 		return option.Option_None[callWitness]{}
-//line parser/parser.gom:808
+//line parser.gom:808
 	default:
-//line parser/parser.gom:806
+//line parser.gom:806
 		panic(rt.InvalidVariant("ExprRootWitness", x.RootWitness))
-//line parser/parser.gom:807
+//line parser.gom:807
 	}
-//line parser/parser.gom:806
+//line parser.gom:806
 }
 
-//line parser/parser.gom:811
+//line parser.gom:811
 func parsedExprIdentOpt(x parsedExpr) option.Option[*ast.Ident] {
-//line parser/parser.gom:812
+//line parser.gom:812
 	switch v15 := x.RootWitness.(type) {
-//line parser/parser.gom:812
+//line parser.gom:812
 	case exprRootWitness_ExprRootNone:
-//line parser/parser.gom:813
+//line parser.gom:813
 		return option.Option_None[*ast.Ident]{}
-//line parser/parser.gom:812
+//line parser.gom:812
 	case exprRootWitness_ExprRootTypeAssertion:
-//line parser/parser.gom:813
+//line parser.gom:813
 		return option.Option_None[*ast.Ident]{}
-//line parser/parser.gom:812
+//line parser.gom:812
 	case exprRootWitness_ExprRootChanType:
-//line parser/parser.gom:813
+//line parser.gom:813
 		return option.Option_None[*ast.Ident]{}
-//line parser/parser.gom:812
+//line parser.gom:812
 	case exprRootWitness_ExprRootCall:
-//line parser/parser.gom:813
+//line parser.gom:813
 		return option.Option_None[*ast.Ident]{}
-//line parser/parser.gom:812
+//line parser.gom:812
 	case exprRootWitness_ExprRootIdent:
-//line parser/parser.gom:812
+//line parser.gom:812
 		return option.Option_Some[*ast.Ident]{V0: v15.V0}
-//line parser/parser.gom:812
+//line parser.gom:812
 	case exprRootWitness_ExprRootBadUnparen:
-//line parser/parser.gom:813
+//line parser.gom:813
 		return option.Option_None[*ast.Ident]{}
-//line parser/parser.gom:813
+//line parser.gom:813
 	default:
-//line parser/parser.gom:811
+//line parser.gom:811
 		panic(rt.InvalidVariant("ExprRootWitness", x.RootWitness))
-//line parser/parser.gom:812
+//line parser.gom:812
 	}
-//line parser/parser.gom:811
+//line parser.gom:811
 }
 
-//line parser/parser.gom:816
+//line parser.gom:816
 func parsedExprBadUnparen(x parsedExpr) bool {
-//line parser/parser.gom:817
+//line parser.gom:817
 	switch x.RootWitness.(type) {
-//line parser/parser.gom:817
+//line parser.gom:817
 	case exprRootWitness_ExprRootNone:
-//line parser/parser.gom:818
+//line parser.gom:818
 		return false
-//line parser/parser.gom:817
+//line parser.gom:817
 	case exprRootWitness_ExprRootTypeAssertion:
-//line parser/parser.gom:818
+//line parser.gom:818
 		return false
-//line parser/parser.gom:817
+//line parser.gom:817
 	case exprRootWitness_ExprRootChanType:
-//line parser/parser.gom:818
+//line parser.gom:818
 		return false
-//line parser/parser.gom:817
+//line parser.gom:817
 	case exprRootWitness_ExprRootCall:
-//line parser/parser.gom:818
+//line parser.gom:818
 		return false
-//line parser/parser.gom:817
+//line parser.gom:817
 	case exprRootWitness_ExprRootIdent:
-//line parser/parser.gom:818
+//line parser.gom:818
 		return false
-//line parser/parser.gom:817
+//line parser.gom:817
 	case exprRootWitness_ExprRootBadUnparen:
-//line parser/parser.gom:817
+//line parser.gom:817
 		return true
-//line parser/parser.gom:817
+//line parser.gom:817
 	default:
-//line parser/parser.gom:816
+//line parser.gom:816
 		panic(rt.InvalidVariant("ExprRootWitness", x.RootWitness))
-//line parser/parser.gom:817
+//line parser.gom:817
 	}
-//line parser/parser.gom:816
+//line parser.gom:816
 }
 
-//line parser/parser.gom:821
+//line parser.gom:821
 func parseExprNode(p *parserState) ast.Expr {
-//line parser/parser.gom:821
+//line parser.gom:821
 	tmp327 := parseExprNodeAnnotated(p)
-//line parser/parser.gom:821
+//line parser.gom:821
 	return tmp327.Expr
-//line parser/parser.gom:821
+//line parser.gom:821
 }
 
-//line parser/parser.gom:823
+//line parser.gom:823
 func parseExprNodeAnnotated(p *parserState) parsedExpr {
-//line parser/parser.gom:823
+//line parser.gom:823
 	return parseBinaryExpr(p, 1)
-//line parser/parser.gom:823
+//line parser.gom:823
 }
 
-//line parser/parser.gom:825
+//line parser.gom:825
 func rhsContextSet(p *parserState, context rhsContext) struct{} {
-//line parser/parser.gom:826
+//line parser.gom:826
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:827
+//line parser.gom:827
 	var tmp328 parserState
-//line parser/parser.gom:827
+//line parser.gom:827
 	u23 := s
-//line parser/parser.gom:827
+//line parser.gom:827
 	u23.RhsContext = context
-//line parser/parser.gom:827
+//line parser.gom:827
 	tmp328 = u23
-//line parser/parser.gom:827
+//line parser.gom:827
 	rt.RefSet[parserState](p, tmp328)
-//line parser/parser.gom:827
+//line parser.gom:827
 	return struct{}{}
-//line parser/parser.gom:825
+//line parser.gom:825
 }
 
-//line parser/parser.gom:830
+//line parser.gom:830
 func parseRhsAnnotated(p *parserState) parsedExpr {
-//line parser/parser.gom:831
+//line parser.gom:831
 	tmp329 := rt.RefGet[parserState](p)
-//line parser/parser.gom:831
+//line parser.gom:831
 	old := tmp329.RhsContext
-//line parser/parser.gom:832
+//line parser.gom:832
 	tmp330 := rhsContext(rhsContext_RhsContextInside{})
-//line parser/parser.gom:832
+//line parser.gom:832
 	rhsContextSet(p, tmp330)
-//line parser/parser.gom:833
+//line parser.gom:833
 	x := parseExprNodeAnnotated(p)
-//line parser/parser.gom:834
+//line parser.gom:834
 	rhsContextSet(p, old)
-//line parser/parser.gom:835
+//line parser.gom:835
 	return x
-//line parser/parser.gom:830
+//line parser.gom:830
 }
 
-//line parser/parser.gom:838
+//line parser.gom:838
 func parseRhs(p *parserState) ast.Expr {
-//line parser/parser.gom:838
+//line parser.gom:838
 	tmp331 := parseRhsAnnotated(p)
-//line parser/parser.gom:838
+//line parser.gom:838
 	return tmp331.Expr
-//line parser/parser.gom:838
+//line parser.gom:838
 }
 
-//line parser/parser.gom:840
+//line parser.gom:840
 func effectiveTokPrec(s parserState) rt.Tuple2[token.Token, int64] {
-//line parser/parser.gom:841
+//line parser.gom:841
 	var tok token.Token
-//line parser/parser.gom:842
+//line parser.gom:842
 	switch s.RhsContext.(type) {
-//line parser/parser.gom:842
+//line parser.gom:842
 	case rhsContext_RhsContextOutside:
-//line parser/parser.gom:843
+//line parser.gom:843
 		tok = s.Tok
-//line parser/parser.gom:842
+//line parser.gom:842
 	case rhsContext_RhsContextInside:
-//line parser/parser.gom:842
+//line parser.gom:842
 		tmp332 := s.Tok == token.ASSIGN
-//line parser/parser.gom:842
+//line parser.gom:842
 		if tmp332 {
-//line parser/parser.gom:842
+//line parser.gom:842
 			tok = token.EQL
-//line parser/parser.gom:842
+//line parser.gom:842
 		} else {
-//line parser/parser.gom:842
+//line parser.gom:842
 			tok = s.Tok
-//line parser/parser.gom:842
+//line parser.gom:842
 		}
-//line parser/parser.gom:842
+//line parser.gom:842
 	default:
-//line parser/parser.gom:841
+//line parser.gom:841
 		panic(rt.InvalidVariant("RhsContext", s.RhsContext))
-//line parser/parser.gom:842
+//line parser.gom:842
 	}
-//line parser/parser.gom:845
+//line parser.gom:845
 	tmp333 := tok.Precedence()
-//line parser/parser.gom:845
+//line parser.gom:845
 	tmp334 := int64(tmp333)
-//line parser/parser.gom:845
+//line parser.gom:845
 	return rt.Tuple2[token.Token, int64]{V0: tok, V1: tmp334}
-//line parser/parser.gom:840
+//line parser.gom:840
 }
 
-//line parser/parser.gom:848
+//line parser.gom:848
 func parseBinaryExpr(p *parserState, prec1 int64) parsedExpr {
-//line parser/parser.gom:849
+//line parser.gom:849
 	x0 := parseUnaryExpr(p)
-//line parser/parser.gom:850
+//line parser.gom:850
 	return parseBinaryTail(p, prec1, x0)
-//line parser/parser.gom:848
+//line parser.gom:848
 }
 
-//line parser/parser.gom:853
+//line parser.gom:853
 func parseBinaryTailCount(p *parserState, prec1 int64, x0 parsedExpr, n int64) parsedExpr {
-//line parser/parser.gom:853
+//line parser.gom:853
 	for {
-//line parser/parser.gom:854
+//line parser.gom:854
 		ok := nestEnter(p)
-//line parser/parser.gom:855
+//line parser.gom:855
 		tmp347 := !ok
-//line parser/parser.gom:855
+//line parser.gom:855
 		if tmp347 {
-//line parser/parser.gom:855
+//line parser.gom:855
 			tmp348 := bailoutExpr(p)
-//line parser/parser.gom:855
+//line parser.gom:855
 			return badParsedExpr(tmp348)
-//line parser/parser.gom:855
+//line parser.gom:855
 		} else {
-//line parser/parser.gom:856
+//line parser.gom:856
 			s := rt.RefGet[parserState](p)
-//line parser/parser.gom:857
+//line parser.gom:857
 			tmp335 := effectiveTokPrec(s)
-//line parser/parser.gom:857
+//line parser.gom:857
 			op := tmp335.V0
-//line parser/parser.gom:857
+//line parser.gom:857
 			oprec := tmp335.V1
-//line parser/parser.gom:858
+//line parser.gom:858
 			tmp345 := oprec < prec1
-//line parser/parser.gom:858
+//line parser.gom:858
 			if tmp345 {
-//line parser/parser.gom:858
+//line parser.gom:858
 				tmp346 := n + 1
-//line parser/parser.gom:858
+//line parser.gom:858
 				nestDecMany(p, tmp346)
-//line parser/parser.gom:858
+//line parser.gom:858
 				return x0
-//line parser/parser.gom:858
+//line parser.gom:858
 			} else {
-//line parser/parser.gom:859
+//line parser.gom:859
 				opPos := expect(p, op)
-//line parser/parser.gom:860
+//line parser.gom:860
 				tmp336 := oprec + 1
-//line parser/parser.gom:860
+//line parser.gom:860
 				y := parseBinaryExpr(p, tmp336)
-//line parser/parser.gom:862
+//line parser.gom:862
 				tmp337 := ast.BinaryExpr{X: x0.Expr, OpPos: opPos, Op: op, Y: y.Expr}
-//line parser/parser.gom:862
+//line parser.gom:862
 				tmp338 := rt.PtrMake[ast.BinaryExpr](tmp337)
-//line parser/parser.gom:862
+//line parser.gom:862
 				x1 := ast.Expr(ast.Expr_ExprBinary{V0: tmp338})
-//line parser/parser.gom:870
+//line parser.gom:870
 				tmp339 := rt.PtrMake[typeParamShape](x0.TypeParamShape)
-//line parser/parser.gom:874
+//line parser.gom:874
 				tmp340 := typeParamShapeTypeElem(y.TypeParamShape)
-//line parser/parser.gom:869
+//line parser.gom:869
 				tmp341 := typeParamBinaryShape{XShape: tmp339, OpPos: opPos, Op: op, Y: y.Expr, YTypeElem: tmp340}
-//line parser/parser.gom:869
+//line parser.gom:869
 				shape := typeParamShape(typeParamShape_TypeShapeBinary{V0: tmp341})
-//line parser/parser.gom:876
+//line parser.gom:876
 				tmp342 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:876
+//line parser.gom:876
 				tmp343 := parsedExprShape(x1, tmp342, shape)
-//line parser/parser.gom:876
+//line parser.gom:876
 				tmp344 := n + 1
-//line parser/parser.gom:876
+//line parser.gom:876
 				x0, n = tmp343, tmp344
-//line parser/parser.gom:876
+//line parser.gom:876
 				continue
-//line parser/parser.gom:858
+//line parser.gom:858
 			}
-//line parser/parser.gom:855
+//line parser.gom:855
 		}
-//line parser/parser.gom:853
+//line parser.gom:853
 	}
-//line parser/parser.gom:853
+//line parser.gom:853
 }
 
-//line parser/parser.gom:881
+//line parser.gom:881
 func parseBinaryTail(p *parserState, prec1 int64, x0 parsedExpr) parsedExpr {
-//line parser/parser.gom:882
+//line parser.gom:882
 	return parseBinaryTailCount(p, prec1, x0, 0)
-//line parser/parser.gom:881
+//line parser.gom:881
 }
 
-//line parser/parser.gom:890
+//line parser.gom:890
 func parsedChanTypeBoundary(tree parsedChanType) ast.Expr {
-//line parser/parser.gom:891
+//line parser.gom:891
 	switch v16 := tree.(type) {
-//line parser/parser.gom:891
+//line parser.gom:891
 	case parsedChanType_ParsedChanSend:
-//line parser/parser.gom:891
+//line parser.gom:891
 		tmp350 := v16.V0
-//line parser/parser.gom:895
+//line parser.gom:895
 		tmp351 := chanDir(1)
-//line parser/parser.gom:896
+//line parser.gom:896
 		var tmp357 ast.Expr
-//line parser/parser.gom:897
+//line parser.gom:897
 		switch v17 := tmp350.Value.(type) {
-//line parser/parser.gom:897
+//line parser.gom:897
 		case chanTypeValue_ChanValueExpr:
-//line parser/parser.gom:897
+//line parser.gom:897
 			tmp357 = v17.V0
-//line parser/parser.gom:897
+//line parser.gom:897
 		case chanTypeValue_ChanValueNested:
-//line parser/parser.gom:898
+//line parser.gom:898
 			tmp356 := rt.PtrGet[parsedChanType](v17.V0)
-//line parser/parser.gom:898
+//line parser.gom:898
 			tmp357 = parsedChanTypeBoundary(tmp356)
-//line parser/parser.gom:898
+//line parser.gom:898
 		default:
-//line parser/parser.gom:896
+//line parser.gom:896
 			panic(rt.InvalidVariant("ChanTypeValue", tmp350.Value))
-//line parser/parser.gom:897
+//line parser.gom:897
 		}
-//line parser/parser.gom:892
+//line parser.gom:892
 		tmp358 := ast.ChanType{Begin: tmp350.Begin, Arrow: tmp350.Arrow, Dir: tmp351, Value: tmp357}
-//line parser/parser.gom:892
+//line parser.gom:892
 		tmp359 := rt.PtrMake[ast.ChanType](tmp358)
-//line parser/parser.gom:892
+//line parser.gom:892
 		return ast.Expr_ExprChanType{V0: tmp359}
-//line parser/parser.gom:891
+//line parser.gom:891
 	case parsedChanType_ParsedChanRecv:
-//line parser/parser.gom:901
+//line parser.gom:901
 		tmp361 := v16.V0
-//line parser/parser.gom:905
+//line parser.gom:905
 		tmp362 := chanDir(2)
-//line parser/parser.gom:906
+//line parser.gom:906
 		var tmp368 ast.Expr
-//line parser/parser.gom:907
+//line parser.gom:907
 		switch v18 := tmp361.Value.(type) {
-//line parser/parser.gom:907
+//line parser.gom:907
 		case chanTypeValue_ChanValueExpr:
-//line parser/parser.gom:907
+//line parser.gom:907
 			tmp368 = v18.V0
-//line parser/parser.gom:907
+//line parser.gom:907
 		case chanTypeValue_ChanValueNested:
-//line parser/parser.gom:908
+//line parser.gom:908
 			tmp367 := rt.PtrGet[parsedChanType](v18.V0)
-//line parser/parser.gom:908
+//line parser.gom:908
 			tmp368 = parsedChanTypeBoundary(tmp367)
-//line parser/parser.gom:908
+//line parser.gom:908
 		default:
-//line parser/parser.gom:906
+//line parser.gom:906
 			panic(rt.InvalidVariant("ChanTypeValue", tmp361.Value))
-//line parser/parser.gom:907
+//line parser.gom:907
 		}
-//line parser/parser.gom:902
+//line parser.gom:902
 		tmp369 := ast.ChanType{Begin: tmp361.Begin, Arrow: tmp361.Arrow, Dir: tmp362, Value: tmp368}
-//line parser/parser.gom:902
+//line parser.gom:902
 		tmp370 := rt.PtrMake[ast.ChanType](tmp369)
-//line parser/parser.gom:902
+//line parser.gom:902
 		return ast.Expr_ExprChanType{V0: tmp370}
-//line parser/parser.gom:891
+//line parser.gom:891
 	case parsedChanType_ParsedChanBoth:
-//line parser/parser.gom:911
+//line parser.gom:911
 		tmp372 := v16.V0
-//line parser/parser.gom:915
+//line parser.gom:915
 		tmp373 := chanDir(3)
-//line parser/parser.gom:916
+//line parser.gom:916
 		var tmp379 ast.Expr
-//line parser/parser.gom:917
+//line parser.gom:917
 		switch v19 := tmp372.Value.(type) {
-//line parser/parser.gom:917
+//line parser.gom:917
 		case chanTypeValue_ChanValueExpr:
-//line parser/parser.gom:917
+//line parser.gom:917
 			tmp379 = v19.V0
-//line parser/parser.gom:917
+//line parser.gom:917
 		case chanTypeValue_ChanValueNested:
-//line parser/parser.gom:918
+//line parser.gom:918
 			tmp378 := rt.PtrGet[parsedChanType](v19.V0)
-//line parser/parser.gom:918
+//line parser.gom:918
 			tmp379 = parsedChanTypeBoundary(tmp378)
-//line parser/parser.gom:918
+//line parser.gom:918
 		default:
-//line parser/parser.gom:916
+//line parser.gom:916
 			panic(rt.InvalidVariant("ChanTypeValue", tmp372.Value))
-//line parser/parser.gom:917
+//line parser.gom:917
 		}
-//line parser/parser.gom:912
+//line parser.gom:912
 		tmp380 := ast.ChanType{Begin: tmp372.Begin, Arrow: token.NoPos, Dir: tmp373, Value: tmp379}
-//line parser/parser.gom:912
+//line parser.gom:912
 		tmp381 := rt.PtrMake[ast.ChanType](tmp380)
-//line parser/parser.gom:912
+//line parser.gom:912
 		return ast.Expr_ExprChanType{V0: tmp381}
-//line parser/parser.gom:912
+//line parser.gom:912
 	default:
-//line parser/parser.gom:890
+//line parser.gom:890
 		panic(rt.InvalidVariant("ParsedChanType", tree))
-//line parser/parser.gom:891
+//line parser.gom:891
 	}
-//line parser/parser.gom:890
+//line parser.gom:890
 }
 
-//line parser/parser.gom:923
+//line parser.gom:923
 func reassocRecvResult(arrow token.Pos, value chanTypeValue, end chanReassocEnd) chanReassocResult {
-//line parser/parser.gom:924
+//line parser.gom:924
 	tmp382 := directedChanTypeData{Begin: arrow, Arrow: arrow, Value: value}
-//line parser/parser.gom:924
+//line parser.gom:924
 	tmp383 := parsedChanType(parsedChanType_ParsedChanRecv{V0: tmp382})
-//line parser/parser.gom:923
+//line parser.gom:923
 	return chanReassocResult{Tree: tmp383, End: end}
-//line parser/parser.gom:923
+//line parser.gom:923
 }
 
-//line parser/parser.gom:928
+//line parser.gom:928
 func reassocChanTree(p *parserState, tree parsedChanType, arrow token.Pos) chanReassocResult {
-//line parser/parser.gom:929
+//line parser.gom:929
 	switch v20 := tree.(type) {
-//line parser/parser.gom:929
+//line parser.gom:929
 	case parsedChanType_ParsedChanSend:
-//line parser/parser.gom:934
+//line parser.gom:934
 		tmp385 := v20.V0
-//line parser/parser.gom:935
+//line parser.gom:935
 		switch v21 := tmp385.Value.(type) {
-//line parser/parser.gom:935
+//line parser.gom:935
 		case chanTypeValue_ChanValueExpr:
-//line parser/parser.gom:939
+//line parser.gom:939
 			tmp387 := chanReassocEnd(chanReassocEnd_ChanReassocEndSend{V0: tmp385.Arrow})
-//line parser/parser.gom:939
+//line parser.gom:939
 			return reassocRecvResult(arrow, tmp385.Value, tmp387)
-//line parser/parser.gom:935
+//line parser.gom:935
 		case chanTypeValue_ChanValueNested:
-//line parser/parser.gom:936
+//line parser.gom:936
 			tmp390 := rt.PtrGet[parsedChanType](v21.V0)
-//line parser/parser.gom:936
+//line parser.gom:936
 			child := reassocChanTree(p, tmp390, tmp385.Arrow)
-//line parser/parser.gom:937
+//line parser.gom:937
 			tmp391 := rt.PtrMake[parsedChanType](child.Tree)
-//line parser/parser.gom:937
+//line parser.gom:937
 			tmp392 := chanTypeValue(chanTypeValue_ChanValueNested{V0: tmp391})
-//line parser/parser.gom:937
+//line parser.gom:937
 			return reassocRecvResult(arrow, tmp392, child.End)
-//line parser/parser.gom:937
+//line parser.gom:937
 		default:
-//line parser/parser.gom:934
+//line parser.gom:934
 			panic(rt.InvalidVariant("ChanTypeValue", tmp385.Value))
-//line parser/parser.gom:935
+//line parser.gom:935
 		}
-//line parser/parser.gom:929
+//line parser.gom:929
 	case parsedChanType_ParsedChanRecv:
-//line parser/parser.gom:930
+//line parser.gom:930
 		tmp394 := v20.V0
-//line parser/parser.gom:931
+//line parser.gom:931
 		tmp395 := quotedTokenString(token.CHAN)
-//line parser/parser.gom:931
+//line parser.gom:931
 		errorExpected(p, tmp394.Arrow, tmp395)
-//line parser/parser.gom:932
+//line parser.gom:932
 		tmp396 := chanReassocEnd(chanReassocEnd_ChanReassocEndOther{})
-//line parser/parser.gom:932
+//line parser.gom:932
 		return reassocRecvResult(arrow, tmp394.Value, tmp396)
-//line parser/parser.gom:929
+//line parser.gom:929
 	case parsedChanType_ParsedChanBoth:
-//line parser/parser.gom:929
+//line parser.gom:929
 		tmp399 := chanReassocEnd(chanReassocEnd_ChanReassocEndOther{})
-//line parser/parser.gom:929
+//line parser.gom:929
 		return reassocRecvResult(arrow, v20.V0.Value, tmp399)
-//line parser/parser.gom:929
+//line parser.gom:929
 	default:
-//line parser/parser.gom:928
+//line parser.gom:928
 		panic(rt.InvalidVariant("ParsedChanType", tree))
-//line parser/parser.gom:929
+//line parser.gom:929
 	}
-//line parser/parser.gom:928
+//line parser.gom:928
 }
 
-//line parser/parser.gom:943
+//line parser.gom:943
 func parseUnaryExpr(p *parserState) parsedExpr {
-//line parser/parser.gom:944
+//line parser.gom:944
 	ok := nestEnter(p)
-//line parser/parser.gom:945
+//line parser.gom:945
 	tmp400 := !ok
-//line parser/parser.gom:945
+//line parser.gom:945
 	if tmp400 {
-//line parser/parser.gom:945
+//line parser.gom:945
 		tmp401 := bailoutExpr(p)
-//line parser/parser.gom:945
+//line parser.gom:945
 		return badParsedExpr(tmp401)
-//line parser/parser.gom:945
+//line parser.gom:945
 	} else {
-//line parser/parser.gom:946
+//line parser.gom:946
 		x := parseUnaryExprBody(p)
-//line parser/parser.gom:947
+//line parser.gom:947
 		nestDec(p)
-//line parser/parser.gom:948
+//line parser.gom:948
 		return x
-//line parser/parser.gom:945
+//line parser.gom:945
 	}
-//line parser/parser.gom:943
+//line parser.gom:943
 }
 
-//line parser/parser.gom:952
+//line parser.gom:952
 func parseUnaryExprBody(p *parserState) parsedExpr {
-//line parser/parser.gom:953
+//line parser.gom:953
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:954
+//line parser.gom:954
 	tmp418 := s.Tok == token.ARROW
-//line parser/parser.gom:954
+//line parser.gom:954
 	if tmp418 {
-//line parser/parser.gom:955
+//line parser.gom:955
 		arrow := s.Pos
-//line parser/parser.gom:956
+//line parser.gom:956
 		next(p)
-//line parser/parser.gom:957
+//line parser.gom:957
 		x := parseUnaryExpr(p)
-//line parser/parser.gom:958
+//line parser.gom:958
 		tmp419 := parsedExprChanTypeOpt(x)
-//line parser/parser.gom:959
+//line parser.gom:959
 		switch v22 := tmp419.(type) {
-//line parser/parser.gom:959
+//line parser.gom:959
 		case option.Option_Some[*parsedChanType]:
-//line parser/parser.gom:960
+//line parser.gom:960
 			tmp422 := rt.PtrGet[parsedChanType](v22.V0)
-//line parser/parser.gom:960
+//line parser.gom:960
 			result := reassocChanTree(p, tmp422, arrow)
-//line parser/parser.gom:962
+//line parser.gom:962
 			switch v23 := result.End.(type) {
-//line parser/parser.gom:962
+//line parser.gom:962
 			case chanReassocEnd_ChanReassocEndSend:
-//line parser/parser.gom:962
+//line parser.gom:962
 				errorExpected(p, v23.V0, "channel type")
-//line parser/parser.gom:962
+//line parser.gom:962
 			case chanReassocEnd_ChanReassocEndOther:
-//line parser/parser.gom:963
+//line parser.gom:963
 				_ = struct{}{}
-//line parser/parser.gom:963
+//line parser.gom:963
 			default:
-//line parser/parser.gom:961
+//line parser.gom:961
 				panic(rt.InvalidVariant("ChanReassocEnd", result.End))
-//line parser/parser.gom:962
+//line parser.gom:962
 			}
-//line parser/parser.gom:965
+//line parser.gom:965
 			tmp425 := parsedChanTypeBoundary(result.Tree)
-//line parser/parser.gom:965
+//line parser.gom:965
 			return chanParsedExpr(tmp425, result.Tree)
-//line parser/parser.gom:959
+//line parser.gom:959
 		case option.Option_None[*parsedChanType]:
-//line parser/parser.gom:968
+//line parser.gom:968
 			tmp426 := ast.UnaryExpr{OpPos: arrow, Op: token.ARROW, X: x.Expr}
-//line parser/parser.gom:968
+//line parser.gom:968
 			tmp427 := rt.PtrMake[ast.UnaryExpr](tmp426)
-//line parser/parser.gom:968
+//line parser.gom:968
 			tmp428 := ast.Expr(ast.Expr_ExprUnary{V0: tmp427})
-//line parser/parser.gom:968
+//line parser.gom:968
 			return plainParsedExpr(tmp428)
-//line parser/parser.gom:968
+//line parser.gom:968
 		default:
-//line parser/parser.gom:958
+//line parser.gom:958
 			panic(rt.InvalidVariant("Option", tmp419))
-//line parser/parser.gom:959
+//line parser.gom:959
 		}
-//line parser/parser.gom:954
+//line parser.gom:954
 	} else {
-//line parser/parser.gom:975
+//line parser.gom:975
 		tmp407 := s.Tok == token.ADD
-//line parser/parser.gom:975
+//line parser.gom:975
 		var tmp408 bool
-//line parser/parser.gom:975
+//line parser.gom:975
 		if tmp407 {
-//line parser/parser.gom:975
+//line parser.gom:975
 			tmp408 = true
-//line parser/parser.gom:975
+//line parser.gom:975
 		} else {
-//line parser/parser.gom:976
+//line parser.gom:976
 			tmp408 = s.Tok == token.SUB
-//line parser/parser.gom:975
+//line parser.gom:975
 		}
-//line parser/parser.gom:975
+//line parser.gom:975
 		var tmp409 bool
-//line parser/parser.gom:975
+//line parser.gom:975
 		if tmp408 {
-//line parser/parser.gom:975
+//line parser.gom:975
 			tmp409 = true
-//line parser/parser.gom:975
+//line parser.gom:975
 		} else {
-//line parser/parser.gom:977
+//line parser.gom:977
 			tmp409 = s.Tok == token.NOT
-//line parser/parser.gom:975
+//line parser.gom:975
 		}
-//line parser/parser.gom:975
+//line parser.gom:975
 		var tmp410 bool
-//line parser/parser.gom:975
+//line parser.gom:975
 		if tmp409 {
-//line parser/parser.gom:975
+//line parser.gom:975
 			tmp410 = true
-//line parser/parser.gom:975
+//line parser.gom:975
 		} else {
-//line parser/parser.gom:978
+//line parser.gom:978
 			tmp410 = s.Tok == token.XOR
-//line parser/parser.gom:975
+//line parser.gom:975
 		}
-//line parser/parser.gom:975
+//line parser.gom:975
 		var tmp411 bool
-//line parser/parser.gom:975
+//line parser.gom:975
 		if tmp410 {
-//line parser/parser.gom:975
+//line parser.gom:975
 			tmp411 = true
-//line parser/parser.gom:975
+//line parser.gom:975
 		} else {
-//line parser/parser.gom:979
+//line parser.gom:979
 			tmp411 = s.Tok == token.AND
-//line parser/parser.gom:975
+//line parser.gom:975
 		}
-//line parser/parser.gom:975
+//line parser.gom:975
 		var tmp412 bool
-//line parser/parser.gom:975
+//line parser.gom:975
 		if tmp411 {
-//line parser/parser.gom:975
+//line parser.gom:975
 			tmp412 = true
-//line parser/parser.gom:975
+//line parser.gom:975
 		} else {
-//line parser/parser.gom:980
+//line parser.gom:980
 			tmp412 = s.Tok == token.TILDE
-//line parser/parser.gom:975
+//line parser.gom:975
 		}
-//line parser/parser.gom:975
+//line parser.gom:975
 		if tmp412 {
-//line parser/parser.gom:981
+//line parser.gom:981
 			opPos := s.Pos
-//line parser/parser.gom:982
+//line parser.gom:982
 			op := s.Tok
-//line parser/parser.gom:983
+//line parser.gom:983
 			next(p)
-//line parser/parser.gom:988
+//line parser.gom:988
 			tmp413 := parseUnaryExpr(p)
-//line parser/parser.gom:985
+//line parser.gom:985
 			tmp414 := ast.UnaryExpr{OpPos: opPos, Op: op, X: tmp413.Expr}
-//line parser/parser.gom:985
+//line parser.gom:985
 			tmp415 := rt.PtrMake[ast.UnaryExpr](tmp414)
-//line parser/parser.gom:985
+//line parser.gom:985
 			unary := ast.Expr(ast.Expr_ExprUnary{V0: tmp415})
-//line parser/parser.gom:990
+//line parser.gom:990
 			tmp416 := op == token.TILDE
-//line parser/parser.gom:990
+//line parser.gom:990
 			var unaryShape typeParamShape
-//line parser/parser.gom:990
+//line parser.gom:990
 			if tmp416 {
-//line parser/parser.gom:990
+//line parser.gom:990
 				unaryShape = typeParamShape_TypeShapeTypeElement{}
-//line parser/parser.gom:990
+//line parser.gom:990
 			} else {
-//line parser/parser.gom:990
+//line parser.gom:990
 				unaryShape = typeParamShape_TypeShapeOther{}
-//line parser/parser.gom:990
+//line parser.gom:990
 			}
-//line parser/parser.gom:991
+//line parser.gom:991
 			tmp417 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:991
+//line parser.gom:991
 			return parsedExprShape(unary, tmp417, unaryShape)
-//line parser/parser.gom:975
+//line parser.gom:975
 		} else {
-//line parser/parser.gom:993
+//line parser.gom:993
 			tmp402 := s.Tok == token.MUL
-//line parser/parser.gom:993
+//line parser.gom:993
 			if tmp402 {
-//line parser/parser.gom:994
+//line parser.gom:994
 				star := s.Pos
-//line parser/parser.gom:995
+//line parser.gom:995
 				next(p)
-//line parser/parser.gom:998
+//line parser.gom:998
 				tmp403 := parseUnaryExpr(p)
-//line parser/parser.gom:996
+//line parser.gom:996
 				tmp404 := ast.StarExpr{Star: star, X: tmp403.Expr}
-//line parser/parser.gom:996
+//line parser.gom:996
 				tmp405 := rt.PtrMake[ast.StarExpr](tmp404)
-//line parser/parser.gom:996
+//line parser.gom:996
 				tmp406 := ast.Expr(ast.Expr_ExprStar{V0: tmp405})
-//line parser/parser.gom:996
+//line parser.gom:996
 				return plainParsedExpr(tmp406)
-//line parser/parser.gom:993
+//line parser.gom:993
 			} else {
-//line parser/parser.gom:1000
+//line parser.gom:1000
 				return parsePrimaryExpr(p)
-//line parser/parser.gom:993
+//line parser.gom:993
 			}
-//line parser/parser.gom:975
+//line parser.gom:975
 		}
-//line parser/parser.gom:954
+//line parser.gom:954
 	}
-//line parser/parser.gom:952
+//line parser.gom:952
 }
 
-//line parser/parser.gom:1005
+//line parser.gom:1005
 func parsePrimaryExpr(p *parserState) parsedExpr {
-//line parser/parser.gom:1006
+//line parser.gom:1006
 	x0 := parseOperand(p)
-//line parser/parser.gom:1007
+//line parser.gom:1007
 	return parsePrimaryTail(p, x0)
-//line parser/parser.gom:1005
+//line parser.gom:1005
 }
 
-//line parser/parser.gom:1010
+//line parser.gom:1010
 func parseLiteralValue(p *parserState, typ option.Option[ast.Expr]) parsedExpr {
-//line parser/parser.gom:1011
+//line parser.gom:1011
 	ok := nestEnter(p)
-//line parser/parser.gom:1012
+//line parser.gom:1012
 	tmp429 := !ok
-//line parser/parser.gom:1012
+//line parser.gom:1012
 	if tmp429 {
-//line parser/parser.gom:1012
+//line parser.gom:1012
 		tmp430 := bailoutExpr(p)
-//line parser/parser.gom:1012
+//line parser.gom:1012
 		return badParsedExpr(tmp430)
-//line parser/parser.gom:1012
+//line parser.gom:1012
 	} else {
-//line parser/parser.gom:1013
+//line parser.gom:1013
 		x := parseLiteralValueBody(p, typ)
-//line parser/parser.gom:1014
+//line parser.gom:1014
 		nestDec(p)
-//line parser/parser.gom:1015
+//line parser.gom:1015
 		return plainParsedExpr(x)
-//line parser/parser.gom:1012
+//line parser.gom:1012
 	}
-//line parser/parser.gom:1010
+//line parser.gom:1010
 }
 
-//line parser/parser.gom:1019
+//line parser.gom:1019
 func parseLiteralValueBody(p *parserState, typ option.Option[ast.Expr]) ast.Expr {
-//line parser/parser.gom:1020
+//line parser.gom:1020
 	lbrace := expect(p, token.LBRACE)
-//line parser/parser.gom:1021
+//line parser.gom:1021
 	exprLevelInc(p)
-//line parser/parser.gom:1022
+//line parser.gom:1022
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1023
+//line parser.gom:1023
 	tmp432 := s0.Tok == token.RBRACE
-//line parser/parser.gom:1023
+//line parser.gom:1023
 	var elts list_.List[ast.Expr]
-//line parser/parser.gom:1023
+//line parser.gom:1023
 	if tmp432 {
-//line parser/parser.gom:1023
+//line parser.gom:1023
 		elts = list_.List[ast.Expr]{}
-//line parser/parser.gom:1023
+//line parser.gom:1023
 	} else {
-//line parser/parser.gom:1023
+//line parser.gom:1023
 		tmp431 := list_.List[ast.Expr]{}
-//line parser/parser.gom:1023
+//line parser.gom:1023
 		elts = parseElementListLoop(p, tmp431)
-//line parser/parser.gom:1023
+//line parser.gom:1023
 	}
-//line parser/parser.gom:1024
+//line parser.gom:1024
 	exprLevelDec(p)
-//line parser/parser.gom:1025
+//line parser.gom:1025
 	rbrace := expect(p, token.RBRACE)
-//line parser/parser.gom:1029
+//line parser.gom:1029
 	tmp433 := sliceOfList[ast.Expr](elts)
-//line parser/parser.gom:1026
+//line parser.gom:1026
 	tmp434 := ast.CompositeLit{Type: typ, Lbrace: lbrace, Elts: tmp433, Rbrace: rbrace, Incomplete: false}
-//line parser/parser.gom:1026
+//line parser.gom:1026
 	tmp435 := rt.PtrMake[ast.CompositeLit](tmp434)
-//line parser/parser.gom:1026
+//line parser.gom:1026
 	return ast.Expr_ExprCompositeLit{V0: tmp435}
-//line parser/parser.gom:1019
+//line parser.gom:1019
 }
 
-//line parser/parser.gom:1035
+//line parser.gom:1035
 func parseValue(p *parserState) ast.Expr {
-//line parser/parser.gom:1036
+//line parser.gom:1036
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1037
+//line parser.gom:1037
 	tmp436 := s.Tok == token.LBRACE
-//line parser/parser.gom:1037
+//line parser.gom:1037
 	if tmp436 {
-//line parser/parser.gom:1037
+//line parser.gom:1037
 		tmp437 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:1037
+//line parser.gom:1037
 		tmp438 := parseLiteralValue(p, tmp437)
-//line parser/parser.gom:1037
+//line parser.gom:1037
 		return tmp438.Expr
-//line parser/parser.gom:1037
+//line parser.gom:1037
 	} else {
-//line parser/parser.gom:1037
+//line parser.gom:1037
 		return parseExprNode(p)
-//line parser/parser.gom:1037
+//line parser.gom:1037
 	}
-//line parser/parser.gom:1035
+//line parser.gom:1035
 }
 
-//line parser/parser.gom:1040
+//line parser.gom:1040
 func parseElement(p *parserState) ast.Expr {
-//line parser/parser.gom:1041
+//line parser.gom:1041
 	x := parseValue(p)
-//line parser/parser.gom:1042
+//line parser.gom:1042
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1043
+//line parser.gom:1043
 	tmp439 := s.Tok == token.COLON
-//line parser/parser.gom:1043
+//line parser.gom:1043
 	if tmp439 {
-//line parser/parser.gom:1044
+//line parser.gom:1044
 		colon := s.Pos
-//line parser/parser.gom:1045
+//line parser.gom:1045
 		next(p)
-//line parser/parser.gom:1046
+//line parser.gom:1046
 		tmp440 := parseValue(p)
-//line parser/parser.gom:1046
+//line parser.gom:1046
 		tmp441 := ast.KeyValueExpr{Key: x, Colon: colon, Value: tmp440}
-//line parser/parser.gom:1046
+//line parser.gom:1046
 		tmp442 := rt.PtrMake[ast.KeyValueExpr](tmp441)
-//line parser/parser.gom:1046
+//line parser.gom:1046
 		return ast.Expr_ExprKeyValue{V0: tmp442}
-//line parser/parser.gom:1043
+//line parser.gom:1043
 	} else {
-//line parser/parser.gom:1047
+//line parser.gom:1047
 		return x
-//line parser/parser.gom:1043
+//line parser.gom:1043
 	}
-//line parser/parser.gom:1040
+//line parser.gom:1040
 }
 
-//line parser/parser.gom:1050
+//line parser.gom:1050
 func parseElementListLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[ast.Expr] {
-//line parser/parser.gom:1050
+//line parser.gom:1050
 	for {
-//line parser/parser.gom:1051
+//line parser.gom:1051
 		s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1052
+//line parser.gom:1052
 		tmp444 := s0.Tok == token.RBRACE
-//line parser/parser.gom:1052
+//line parser.gom:1052
 		var tmp445 bool
-//line parser/parser.gom:1052
+//line parser.gom:1052
 		if tmp444 {
-//line parser/parser.gom:1052
+//line parser.gom:1052
 			tmp445 = true
-//line parser/parser.gom:1052
+//line parser.gom:1052
 		} else {
-//line parser/parser.gom:1052
+//line parser.gom:1052
 			tmp445 = s0.Tok == token.EOF
-//line parser/parser.gom:1052
+//line parser.gom:1052
 		}
-//line parser/parser.gom:1052
+//line parser.gom:1052
 		if tmp445 {
-//line parser/parser.gom:1052
+//line parser.gom:1052
 			return list_.Rev[ast.Expr](acc)
-//line parser/parser.gom:1052
+//line parser.gom:1052
 		} else {
-//line parser/parser.gom:1053
+//line parser.gom:1053
 			x := parseElement(p)
-//line parser/parser.gom:1054
+//line parser.gom:1054
 			acc2 := append(list_.List[ast.Expr]{x}, acc...)
-//line parser/parser.gom:1055
+//line parser.gom:1055
 			tmp443 := atComma(p, "composite literal", token.RBRACE)
-//line parser/parser.gom:1055
+//line parser.gom:1055
 			if tmp443 {
-//line parser/parser.gom:1055
+//line parser.gom:1055
 				next(p)
-//line parser/parser.gom:1055
+//line parser.gom:1055
 				acc = acc2
-//line parser/parser.gom:1055
+//line parser.gom:1055
 				continue
-//line parser/parser.gom:1055
+//line parser.gom:1055
 			} else {
-//line parser/parser.gom:1056
+//line parser.gom:1056
 				return list_.Rev[ast.Expr](acc2)
-//line parser/parser.gom:1055
+//line parser.gom:1055
 			}
-//line parser/parser.gom:1052
+//line parser.gom:1052
 		}
-//line parser/parser.gom:1050
+//line parser.gom:1050
 	}
-//line parser/parser.gom:1050
+//line parser.gom:1050
 }
 
-//line parser/parser.gom:1061
+//line parser.gom:1061
 func compositeLitSuffixOk(head compositeLitHead, exprLev int64) bool {
-//line parser/parser.gom:1062
+//line parser.gom:1062
 	switch head.(type) {
-//line parser/parser.gom:1062
+//line parser.gom:1062
 	case compositeLitHead_CompositeHeadConditional:
-//line parser/parser.gom:1062
+//line parser.gom:1062
 		return exprLev >= 0
-//line parser/parser.gom:1062
+//line parser.gom:1062
 	case compositeLitHead_CompositeHeadType:
-//line parser/parser.gom:1063
+//line parser.gom:1063
 		return true
-//line parser/parser.gom:1062
+//line parser.gom:1062
 	case compositeLitHead_CompositeHeadOther:
-//line parser/parser.gom:1064
+//line parser.gom:1064
 		return false
-//line parser/parser.gom:1064
+//line parser.gom:1064
 	default:
-//line parser/parser.gom:1061
+//line parser.gom:1061
 		panic(rt.InvalidVariant("CompositeLitHead", head))
-//line parser/parser.gom:1062
+//line parser.gom:1062
 	}
-//line parser/parser.gom:1061
+//line parser.gom:1061
 }
 
-//line parser/parser.gom:1067
+//line parser.gom:1067
 func parsePrimaryTailCount(p *parserState, x0 parsedExpr, n int64) parsedExpr {
-//line parser/parser.gom:1067
+//line parser.gom:1067
 	for {
-//line parser/parser.gom:1068
+//line parser.gom:1068
 		ok := nestEnter(p)
-//line parser/parser.gom:1069
+//line parser.gom:1069
 		tmp476 := !ok
-//line parser/parser.gom:1069
+//line parser.gom:1069
 		if tmp476 {
-//line parser/parser.gom:1069
+//line parser.gom:1069
 			tmp477 := bailoutExpr(p)
-//line parser/parser.gom:1069
+//line parser.gom:1069
 			return badParsedExpr(tmp477)
-//line parser/parser.gom:1069
+//line parser.gom:1069
 		} else {
-//line parser/parser.gom:1070
+//line parser.gom:1070
 			s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1071
+//line parser.gom:1071
 			tmp463 := s.Tok == token.PERIOD
-//line parser/parser.gom:1071
+//line parser.gom:1071
 			if tmp463 {
-//line parser/parser.gom:1072
+//line parser.gom:1072
 				next(p)
-//line parser/parser.gom:1073
+//line parser.gom:1073
 				s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1074
+//line parser.gom:1074
 				tmp471 := s1.Tok == token.IDENT
-//line parser/parser.gom:1074
+//line parser.gom:1074
 				var x1 parsedExpr
-//line parser/parser.gom:1074
+//line parser.gom:1074
 				if tmp471 {
-//line parser/parser.gom:1075
+//line parser.gom:1075
 					sel := parseIdent(p)
-//line parser/parser.gom:1076
+//line parser.gom:1076
 					tmp472 := ast.SelectorExpr{X: x0.Expr, Sel: sel}
-//line parser/parser.gom:1076
+//line parser.gom:1076
 					tmp473 := rt.PtrMake[ast.SelectorExpr](tmp472)
-//line parser/parser.gom:1076
+//line parser.gom:1076
 					tmp474 := ast.Expr(ast.Expr_ExprSelector{V0: tmp473})
-//line parser/parser.gom:1076
+//line parser.gom:1076
 					x1 = conditionalParsedExpr(tmp474)
-//line parser/parser.gom:1074
+//line parser.gom:1074
 				} else {
-//line parser/parser.gom:1081
+//line parser.gom:1081
 					tmp470 := s1.Tok == token.LPAREN
-//line parser/parser.gom:1081
+//line parser.gom:1081
 					if tmp470 {
-//line parser/parser.gom:1081
+//line parser.gom:1081
 						x1 = parseTypeAssertion(p, x0.Expr)
-//line parser/parser.gom:1081
+//line parser.gom:1081
 					} else {
-//line parser/parser.gom:1082
+//line parser.gom:1082
 						errorExpected(p, s1.Pos, "selector or type assertion")
-//line parser/parser.gom:1083
+//line parser.gom:1083
 						tmp464 := s1.Tok != token.RBRACE
-//line parser/parser.gom:1083
+//line parser.gom:1083
 						if tmp464 {
-//line parser/parser.gom:1083
+//line parser.gom:1083
 							next(p)
-//line parser/parser.gom:1083
+//line parser.gom:1083
 						} else {
-//line parser/parser.gom:1083
+//line parser.gom:1083
 							_ = struct{}{}
-//line parser/parser.gom:1083
+//line parser.gom:1083
 						}
-//line parser/parser.gom:1084
+//line parser.gom:1084
 						tmp465 := rt.Nil[*ast.Object]()
-//line parser/parser.gom:1084
+//line parser.gom:1084
 						tmp466 := ast.Ident{NamePos: s1.Pos, Name: "_", Obj: tmp465}
-//line parser/parser.gom:1084
+//line parser.gom:1084
 						sel1 := rt.PtrMake[ast.Ident](tmp466)
-//line parser/parser.gom:1085
+//line parser.gom:1085
 						tmp467 := ast.SelectorExpr{X: x0.Expr, Sel: sel1}
-//line parser/parser.gom:1085
+//line parser.gom:1085
 						tmp468 := rt.PtrMake[ast.SelectorExpr](tmp467)
-//line parser/parser.gom:1085
+//line parser.gom:1085
 						tmp469 := ast.Expr(ast.Expr_ExprSelector{V0: tmp468})
-//line parser/parser.gom:1085
+//line parser.gom:1085
 						x1 = conditionalParsedExpr(tmp469)
-//line parser/parser.gom:1081
+//line parser.gom:1081
 					}
-//line parser/parser.gom:1074
+//line parser.gom:1074
 				}
-//line parser/parser.gom:1091
+//line parser.gom:1091
 				tmp475 := n + 1
-//line parser/parser.gom:1091
+//line parser.gom:1091
 				x0, n = x1, tmp475
-//line parser/parser.gom:1091
+//line parser.gom:1091
 				continue
-//line parser/parser.gom:1071
+//line parser.gom:1071
 			} else {
-//line parser/parser.gom:1093
+//line parser.gom:1093
 				tmp460 := s.Tok == token.LBRACK
-//line parser/parser.gom:1093
+//line parser.gom:1093
 				if tmp460 {
-//line parser/parser.gom:1094
+//line parser.gom:1094
 					tmp461 := parseIndexOrSlice(p, x0.Expr)
-//line parser/parser.gom:1094
+//line parser.gom:1094
 					tmp462 := n + 1
-//line parser/parser.gom:1094
+//line parser.gom:1094
 					x0, n = tmp461, tmp462
-//line parser/parser.gom:1094
+//line parser.gom:1094
 					continue
-//line parser/parser.gom:1093
+//line parser.gom:1093
 				} else {
-//line parser/parser.gom:1096
+//line parser.gom:1096
 					tmp457 := s.Tok == token.LPAREN
-//line parser/parser.gom:1096
+//line parser.gom:1096
 					if tmp457 {
-//line parser/parser.gom:1097
+//line parser.gom:1097
 						tmp458 := parseCallOrConversionAnnotated(p, x0)
-//line parser/parser.gom:1097
+//line parser.gom:1097
 						tmp459 := n + 1
-//line parser/parser.gom:1097
+//line parser.gom:1097
 						x0, n = tmp458, tmp459
-//line parser/parser.gom:1097
+//line parser.gom:1097
 						continue
-//line parser/parser.gom:1096
+//line parser.gom:1096
 					} else {
-//line parser/parser.gom:1099
+//line parser.gom:1099
 						tmp447 := s.Tok == token.LBRACE
-//line parser/parser.gom:1099
+//line parser.gom:1099
 						var tmp449 bool
-//line parser/parser.gom:1099
+//line parser.gom:1099
 						if tmp447 {
-//line parser/parser.gom:1100
+//line parser.gom:1100
 							tmp448 := compositeHeadWitnessKind(x0.CompositeHead)
-//line parser/parser.gom:1100
+//line parser.gom:1100
 							tmp449 = compositeLitSuffixOk(tmp448, s.ExprLev)
-//line parser/parser.gom:1099
+//line parser.gom:1099
 						} else {
-//line parser/parser.gom:1099
+//line parser.gom:1099
 							tmp449 = false
-//line parser/parser.gom:1099
+//line parser.gom:1099
 						}
-//line parser/parser.gom:1099
+//line parser.gom:1099
 						if tmp449 {
-//line parser/parser.gom:1102
+//line parser.gom:1102
 							switch v24 := x0.CompositeHead.(type) {
-//line parser/parser.gom:1102
+//line parser.gom:1102
 							case compositeHeadWitness_CompositeHeadUnparenthesized:
-//line parser/parser.gom:1106
+//line parser.gom:1106
 								_ = struct{}{}
-//line parser/parser.gom:1102
+//line parser.gom:1102
 							case compositeHeadWitness_CompositeHeadParenOther:
-//line parser/parser.gom:1106
+//line parser.gom:1106
 								_ = struct{}{}
-//line parser/parser.gom:1102
+//line parser.gom:1102
 							case compositeHeadWitness_CompositeHeadParenConditional:
-//line parser/parser.gom:1103
+//line parser.gom:1103
 								addError(p, v24.V0, "cannot parenthesize type in composite literal")
-//line parser/parser.gom:1102
+//line parser.gom:1102
 							case compositeHeadWitness_CompositeHeadParenType:
-//line parser/parser.gom:1105
+//line parser.gom:1105
 								addError(p, v24.V0, "cannot parenthesize type in composite literal")
-//line parser/parser.gom:1105
+//line parser.gom:1105
 							default:
-//line parser/parser.gom:1101
+//line parser.gom:1101
 								panic(rt.InvalidVariant("CompositeHeadWitness", x0.CompositeHead))
-//line parser/parser.gom:1102
+//line parser.gom:1102
 							}
-//line parser/parser.gom:1108
+//line parser.gom:1108
 							tmp454 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: x0.Expr})
-//line parser/parser.gom:1108
+//line parser.gom:1108
 							tmp455 := parseLiteralValue(p, tmp454)
-//line parser/parser.gom:1108
+//line parser.gom:1108
 							tmp456 := n + 1
-//line parser/parser.gom:1108
+//line parser.gom:1108
 							x0, n = tmp455, tmp456
-//line parser/parser.gom:1108
+//line parser.gom:1108
 							continue
-//line parser/parser.gom:1099
+//line parser.gom:1099
 						} else {
-//line parser/parser.gom:1109
+//line parser.gom:1109
 							tmp446 := n + 1
-//line parser/parser.gom:1109
+//line parser.gom:1109
 							nestDecMany(p, tmp446)
-//line parser/parser.gom:1109
+//line parser.gom:1109
 							return x0
-//line parser/parser.gom:1099
+//line parser.gom:1099
 						}
-//line parser/parser.gom:1096
+//line parser.gom:1096
 					}
-//line parser/parser.gom:1093
+//line parser.gom:1093
 				}
-//line parser/parser.gom:1071
+//line parser.gom:1071
 			}
-//line parser/parser.gom:1069
+//line parser.gom:1069
 		}
-//line parser/parser.gom:1067
+//line parser.gom:1067
 	}
-//line parser/parser.gom:1067
+//line parser.gom:1067
 }
 
-//line parser/parser.gom:1116
+//line parser.gom:1116
 func parsePrimaryTail(p *parserState, x0 parsedExpr) parsedExpr {
-//line parser/parser.gom:1117
+//line parser.gom:1117
 	return parsePrimaryTailCount(p, x0, 0)
-//line parser/parser.gom:1116
+//line parser.gom:1116
 }
 
-//line parser/parser.gom:1119
+//line parser.gom:1119
 func typeAssertionTypeBoundary(typeArg typeAssertTypeArg) option.Option[ast.Expr] {
-//line parser/parser.gom:1120
+//line parser.gom:1120
 	switch v25 := typeArg.(type) {
-//line parser/parser.gom:1120
+//line parser.gom:1120
 	case typeAssertTypeArg_TypeAssertConcreteType:
-//line parser/parser.gom:1120
+//line parser.gom:1120
 		return option.Option_Some[ast.Expr]{V0: v25.V0}
-//line parser/parser.gom:1120
+//line parser.gom:1120
 	case typeAssertTypeArg_TypeAssertTypeKeyword:
-//line parser/parser.gom:1121
+//line parser.gom:1121
 		return option.Option_None[ast.Expr]{}
-//line parser/parser.gom:1121
+//line parser.gom:1121
 	default:
-//line parser/parser.gom:1119
+//line parser.gom:1119
 		panic(rt.InvalidVariant("TypeAssertTypeArg", typeArg))
-//line parser/parser.gom:1120
+//line parser.gom:1120
 	}
-//line parser/parser.gom:1119
+//line parser.gom:1119
 }
 
-//line parser/parser.gom:1124
+//line parser.gom:1124
 func typeAssertionBoundary(assertion typeAssertion) ast.Expr {
-//line parser/parser.gom:1128
+//line parser.gom:1128
 	tmp481 := typeAssertionTypeBoundary(assertion.TypeArg)
-//line parser/parser.gom:1125
+//line parser.gom:1125
 	tmp482 := ast.TypeAssertExpr{X: assertion.X, Lparen: assertion.Lparen, Type: tmp481, Rparen: assertion.Rparen}
-//line parser/parser.gom:1125
+//line parser.gom:1125
 	tmp483 := rt.PtrMake[ast.TypeAssertExpr](tmp482)
-//line parser/parser.gom:1125
+//line parser.gom:1125
 	return ast.Expr_ExprTypeAssert{V0: tmp483}
-//line parser/parser.gom:1124
+//line parser.gom:1124
 }
 
-//line parser/parser.gom:1132
+//line parser.gom:1132
 func parseTypeAssertion(p *parserState, x ast.Expr) parsedExpr {
-//line parser/parser.gom:1133
+//line parser.gom:1133
 	lparen := expect(p, token.LPAREN)
-//line parser/parser.gom:1134
+//line parser.gom:1134
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1135
+//line parser.gom:1135
 	tmp485 := s.Tok == token.TYPE
-//line parser/parser.gom:1135
+//line parser.gom:1135
 	var typeArg typeAssertTypeArg
-//line parser/parser.gom:1135
+//line parser.gom:1135
 	if tmp485 {
-//line parser/parser.gom:1136
+//line parser.gom:1136
 		typePos := s.Pos
-//line parser/parser.gom:1137
+//line parser.gom:1137
 		next(p)
-//line parser/parser.gom:1138
+//line parser.gom:1138
 		typeArg = typeAssertTypeArg_TypeAssertTypeKeyword{V0: typePos}
-//line parser/parser.gom:1135
+//line parser.gom:1135
 	} else {
-//line parser/parser.gom:1139
+//line parser.gom:1139
 		tmp484 := parseType(p)
-//line parser/parser.gom:1139
+//line parser.gom:1139
 		typeArg = typeAssertTypeArg_TypeAssertConcreteType{V0: tmp484}
-//line parser/parser.gom:1135
+//line parser.gom:1135
 	}
-//line parser/parser.gom:1140
+//line parser.gom:1140
 	rparen := expect(p, token.RPAREN)
-//line parser/parser.gom:1141
+//line parser.gom:1141
 	assertion := typeAssertion{X: x, Lparen: lparen, TypeArg: typeArg, Rparen: rparen}
-//line parser/parser.gom:1143
+//line parser.gom:1143
 	tmp486 := typeAssertionBoundary(assertion)
-//line parser/parser.gom:1144
+//line parser.gom:1144
 	tmp487 := exprRootWitness(exprRootWitness_ExprRootTypeAssertion{V0: assertion})
-//line parser/parser.gom:1145
+//line parser.gom:1145
 	tmp488 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:1145
+//line parser.gom:1145
 	tmp489 := compositeHeadWitness(compositeHeadWitness_CompositeHeadUnparenthesized{V0: tmp488})
-//line parser/parser.gom:1146
+//line parser.gom:1146
 	tmp490 := typeParamShape(typeParamShape_TypeShapeOther{})
-//line parser/parser.gom:1142
+//line parser.gom:1142
 	return parsedExpr{Expr: tmp486, RootWitness: tmp487, CompositeHead: tmp489, TypeParamShape: tmp490}
-//line parser/parser.gom:1132
+//line parser.gom:1132
 }
 
-//line parser/parser.gom:1150
+//line parser.gom:1150
 func parseSliceTail(p *parserState, x ast.Expr, lbrack token.Pos, low option.Option[ast.Expr]) ast.Expr {
-//line parser/parser.gom:1151
+//line parser.gom:1151
 	tmp491 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1151
+//line parser.gom:1151
 	firstColon := tmp491.Pos
-//line parser/parser.gom:1152
+//line parser.gom:1152
 	next(p)
-//line parser/parser.gom:1153
+//line parser.gom:1153
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	tmp492 := s0.Tok != token.COLON
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	var tmp493 bool
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	if tmp492 {
-//line parser/parser.gom:1154
+//line parser.gom:1154
 		tmp493 = s0.Tok != token.RBRACK
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	} else {
-//line parser/parser.gom:1154
+//line parser.gom:1154
 		tmp493 = false
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	}
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	var tmp494 bool
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	if tmp493 {
-//line parser/parser.gom:1154
+//line parser.gom:1154
 		tmp494 = s0.Tok != token.EOF
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	} else {
-//line parser/parser.gom:1154
+//line parser.gom:1154
 		tmp494 = false
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	}
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	var high0 option.Option[ast.Expr]
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	if tmp494 {
-//line parser/parser.gom:1155
+//line parser.gom:1155
 		tmp495 := parseRhs(p)
-//line parser/parser.gom:1155
+//line parser.gom:1155
 		high0 = option.Option_Some[ast.Expr]{V0: tmp495}
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	} else {
-//line parser/parser.gom:1156
+//line parser.gom:1156
 		high0 = option.Option_None[ast.Expr]{}
-//line parser/parser.gom:1154
+//line parser.gom:1154
 	}
-//line parser/parser.gom:1157
+//line parser.gom:1157
 	s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1158
+//line parser.gom:1158
 	tmp498 := s1.Tok == token.COLON
-//line parser/parser.gom:1158
+//line parser.gom:1158
 	var tmp504 rt.Tuple3[option.Option[ast.Expr], bool, option.Option[token.Pos]]
-//line parser/parser.gom:1158
+//line parser.gom:1158
 	if tmp498 {
-//line parser/parser.gom:1159
+//line parser.gom:1159
 		colon1 := s1.Pos
-//line parser/parser.gom:1160
+//line parser.gom:1160
 		next(p)
-//line parser/parser.gom:1161
+//line parser.gom:1161
 		s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		tmp499 := s2.Tok != token.COLON
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		var tmp500 bool
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		if tmp499 {
-//line parser/parser.gom:1162
+//line parser.gom:1162
 			tmp500 = s2.Tok != token.RBRACK
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		} else {
-//line parser/parser.gom:1162
+//line parser.gom:1162
 			tmp500 = false
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		}
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		var tmp501 bool
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		if tmp500 {
-//line parser/parser.gom:1162
+//line parser.gom:1162
 			tmp501 = s2.Tok != token.EOF
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		} else {
-//line parser/parser.gom:1162
+//line parser.gom:1162
 			tmp501 = false
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		}
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		var maxExpr option.Option[ast.Expr]
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		if tmp501 {
-//line parser/parser.gom:1163
+//line parser.gom:1163
 			tmp502 := parseRhs(p)
-//line parser/parser.gom:1163
+//line parser.gom:1163
 			maxExpr = option.Option_Some[ast.Expr]{V0: tmp502}
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		} else {
-//line parser/parser.gom:1164
+//line parser.gom:1164
 			maxExpr = option.Option_None[ast.Expr]{}
-//line parser/parser.gom:1162
+//line parser.gom:1162
 		}
-//line parser/parser.gom:1165
+//line parser.gom:1165
 		tmp503 := option.Option[token.Pos](option.Option_Some[token.Pos]{V0: colon1})
-//line parser/parser.gom:1165
+//line parser.gom:1165
 		tmp504 = rt.Tuple3[option.Option[ast.Expr], bool, option.Option[token.Pos]]{V0: maxExpr, V1: true, V2: tmp503}
-//line parser/parser.gom:1158
+//line parser.gom:1158
 	} else {
-//line parser/parser.gom:1166
+//line parser.gom:1166
 		tmp496 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:1166
+//line parser.gom:1166
 		tmp497 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:1166
+//line parser.gom:1166
 		tmp504 = rt.Tuple3[option.Option[ast.Expr], bool, option.Option[token.Pos]]{V0: tmp496, V1: false, V2: tmp497}
-//line parser/parser.gom:1158
+//line parser.gom:1158
 	}
-//line parser/parser.gom:1158
+//line parser.gom:1158
 	max0 := tmp504.V0
-//line parser/parser.gom:1158
+//line parser.gom:1158
 	slice3 := tmp504.V1
-//line parser/parser.gom:1158
+//line parser.gom:1158
 	secondColon := tmp504.V2
-//line parser/parser.gom:1167
+//line parser.gom:1167
 	rbrack := expect(p, token.RBRACK)
-//line parser/parser.gom:1168
+//line parser.gom:1168
 	var high option.Option[ast.Expr]
-//line parser/parser.gom:1169
+//line parser.gom:1169
 	switch v26 := secondColon.(type) {
-//line parser/parser.gom:1169
+//line parser.gom:1169
 	case option.Option_Some[token.Pos]:
-//line parser/parser.gom:1170
+//line parser.gom:1170
 		switch high0.(type) {
-//line parser/parser.gom:1170
+//line parser.gom:1170
 		case option.Option_Some[ast.Expr]:
-//line parser/parser.gom:1170
+//line parser.gom:1170
 			high = high0
-//line parser/parser.gom:1170
+//line parser.gom:1170
 		case option.Option_None[ast.Expr]:
-//line parser/parser.gom:1172
+//line parser.gom:1172
 			addError(p, firstColon, "middle index required in 3-index slice")
-//line parser/parser.gom:1173
+//line parser.gom:1173
 			tmp508 := firstColon + token.Pos(1)
-//line parser/parser.gom:1173
+//line parser.gom:1173
 			tmp509 := ast.BadExpr{From: tmp508, To: v26.V0}
-//line parser/parser.gom:1173
+//line parser.gom:1173
 			tmp510 := rt.PtrMake[ast.BadExpr](tmp509)
-//line parser/parser.gom:1173
+//line parser.gom:1173
 			tmp511 := ast.Expr(ast.Expr_ExprBad{V0: tmp510})
-//line parser/parser.gom:1173
+//line parser.gom:1173
 			high = option.Option_Some[ast.Expr]{V0: tmp511}
-//line parser/parser.gom:1173
+//line parser.gom:1173
 		default:
-//line parser/parser.gom:1169
+//line parser.gom:1169
 			panic(rt.InvalidVariant("Option", high0))
-//line parser/parser.gom:1170
+//line parser.gom:1170
 		}
-//line parser/parser.gom:1169
+//line parser.gom:1169
 	case option.Option_None[token.Pos]:
-//line parser/parser.gom:1176
+//line parser.gom:1176
 		high = high0
-//line parser/parser.gom:1176
+//line parser.gom:1176
 	default:
-//line parser/parser.gom:1168
+//line parser.gom:1168
 		panic(rt.InvalidVariant("Option", secondColon))
-//line parser/parser.gom:1169
+//line parser.gom:1169
 	}
-//line parser/parser.gom:1178
+//line parser.gom:1178
 	var max_ option.Option[ast.Expr]
-//line parser/parser.gom:1179
+//line parser.gom:1179
 	switch v27 := secondColon.(type) {
-//line parser/parser.gom:1179
+//line parser.gom:1179
 	case option.Option_Some[token.Pos]:
-//line parser/parser.gom:1179
+//line parser.gom:1179
 		tmp513 := v27.V0
-//line parser/parser.gom:1180
+//line parser.gom:1180
 		switch max0.(type) {
-//line parser/parser.gom:1180
+//line parser.gom:1180
 		case option.Option_Some[ast.Expr]:
-//line parser/parser.gom:1180
+//line parser.gom:1180
 			max_ = max0
-//line parser/parser.gom:1180
+//line parser.gom:1180
 		case option.Option_None[ast.Expr]:
-//line parser/parser.gom:1182
+//line parser.gom:1182
 			addError(p, tmp513, "final index required in 3-index slice")
-//line parser/parser.gom:1183
+//line parser.gom:1183
 			tmp515 := tmp513 + token.Pos(1)
-//line parser/parser.gom:1183
+//line parser.gom:1183
 			tmp516 := ast.BadExpr{From: tmp515, To: rbrack}
-//line parser/parser.gom:1183
+//line parser.gom:1183
 			tmp517 := rt.PtrMake[ast.BadExpr](tmp516)
-//line parser/parser.gom:1183
+//line parser.gom:1183
 			tmp518 := ast.Expr(ast.Expr_ExprBad{V0: tmp517})
-//line parser/parser.gom:1183
+//line parser.gom:1183
 			max_ = option.Option_Some[ast.Expr]{V0: tmp518}
-//line parser/parser.gom:1183
+//line parser.gom:1183
 		default:
-//line parser/parser.gom:1179
+//line parser.gom:1179
 			panic(rt.InvalidVariant("Option", max0))
-//line parser/parser.gom:1180
+//line parser.gom:1180
 		}
-//line parser/parser.gom:1179
+//line parser.gom:1179
 	case option.Option_None[token.Pos]:
-//line parser/parser.gom:1186
+//line parser.gom:1186
 		max_ = max0
-//line parser/parser.gom:1186
+//line parser.gom:1186
 	default:
-//line parser/parser.gom:1178
+//line parser.gom:1178
 		panic(rt.InvalidVariant("Option", secondColon))
-//line parser/parser.gom:1179
+//line parser.gom:1179
 	}
-//line parser/parser.gom:1188
+//line parser.gom:1188
 	tmp519 := ast.SliceExpr{X: x, Lbrack: lbrack, Low: low, High: high, Max: max_, Slice3: slice3, Rbrack: rbrack}
-//line parser/parser.gom:1188
+//line parser.gom:1188
 	tmp520 := rt.PtrMake[ast.SliceExpr](tmp519)
-//line parser/parser.gom:1188
+//line parser.gom:1188
 	return ast.Expr_ExprSlice{V0: tmp520}
-//line parser/parser.gom:1150
+//line parser.gom:1150
 }
 
-//line parser/parser.gom:1199
+//line parser.gom:1199
 func parseIndexListLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[ast.Expr] {
-//line parser/parser.gom:1199
+//line parser.gom:1199
 	for {
-//line parser/parser.gom:1200
+//line parser.gom:1200
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1201
+//line parser.gom:1201
 		tmp521 := s.Tok == token.COMMA
-//line parser/parser.gom:1201
+//line parser.gom:1201
 		if tmp521 {
-//line parser/parser.gom:1202
+//line parser.gom:1202
 			next(p)
-//line parser/parser.gom:1203
+//line parser.gom:1203
 			s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1204
+//line parser.gom:1204
 			tmp522 := s1.Tok != token.RBRACK
-//line parser/parser.gom:1204
+//line parser.gom:1204
 			var tmp523 bool
-//line parser/parser.gom:1204
+//line parser.gom:1204
 			if tmp522 {
-//line parser/parser.gom:1204
+//line parser.gom:1204
 				tmp523 = s1.Tok != token.EOF
-//line parser/parser.gom:1204
+//line parser.gom:1204
 			} else {
-//line parser/parser.gom:1204
+//line parser.gom:1204
 				tmp523 = false
-//line parser/parser.gom:1204
+//line parser.gom:1204
 			}
-//line parser/parser.gom:1204
+//line parser.gom:1204
 			if tmp523 {
-//line parser/parser.gom:1205
+//line parser.gom:1205
 				tmp524 := parseType(p)
-//line parser/parser.gom:1205
+//line parser.gom:1205
 				tmp525 := append(list_.List[ast.Expr]{tmp524}, acc...)
-//line parser/parser.gom:1205
+//line parser.gom:1205
 				acc = tmp525
-//line parser/parser.gom:1205
+//line parser.gom:1205
 				continue
-//line parser/parser.gom:1204
+//line parser.gom:1204
 			} else {
-//line parser/parser.gom:1206
+//line parser.gom:1206
 				continue
-//line parser/parser.gom:1204
+//line parser.gom:1204
 			}
-//line parser/parser.gom:1201
+//line parser.gom:1201
 		} else {
-//line parser/parser.gom:1207
+//line parser.gom:1207
 			return list_.Rev[ast.Expr](acc)
-//line parser/parser.gom:1201
+//line parser.gom:1201
 		}
-//line parser/parser.gom:1199
+//line parser.gom:1199
 	}
-//line parser/parser.gom:1199
+//line parser.gom:1199
 }
 
-//line parser/parser.gom:1210
+//line parser.gom:1210
 func parseIndexOrSlice(p *parserState, x ast.Expr) parsedExpr {
-//line parser/parser.gom:1211
+//line parser.gom:1211
 	lbrack := expect(p, token.LBRACK)
-//line parser/parser.gom:1212
+//line parser.gom:1212
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1213
+//line parser.gom:1213
 	tmp541 := s0.Tok == token.RBRACK
-//line parser/parser.gom:1213
+//line parser.gom:1213
 	if tmp541 {
-//line parser/parser.gom:1214
+//line parser.gom:1214
 		errorExpected(p, s0.Pos, "operand")
-//line parser/parser.gom:1215
+//line parser.gom:1215
 		rbrack := s0.Pos
-//line parser/parser.gom:1216
+//line parser.gom:1216
 		next(p)
-//line parser/parser.gom:1220
+//line parser.gom:1220
 		tmp542 := ast.BadExpr{From: rbrack, To: rbrack}
-//line parser/parser.gom:1220
+//line parser.gom:1220
 		tmp543 := rt.PtrMake[ast.BadExpr](tmp542)
-//line parser/parser.gom:1220
+//line parser.gom:1220
 		tmp544 := ast.Expr(ast.Expr_ExprBad{V0: tmp543})
-//line parser/parser.gom:1217
+//line parser.gom:1217
 		tmp545 := ast.IndexExpr{X: x, Lbrack: lbrack, Index: tmp544, Rbrack: rbrack}
-//line parser/parser.gom:1217
+//line parser.gom:1217
 		tmp546 := rt.PtrMake[ast.IndexExpr](tmp545)
-//line parser/parser.gom:1217
+//line parser.gom:1217
 		tmp547 := ast.Expr(ast.Expr_ExprIndex{V0: tmp546})
-//line parser/parser.gom:1217
+//line parser.gom:1217
 		return conditionalParsedExpr(tmp547)
-//line parser/parser.gom:1213
+//line parser.gom:1213
 	} else {
-//line parser/parser.gom:1224
+//line parser.gom:1224
 		exprLevelInc(p)
-//line parser/parser.gom:1225
+//line parser.gom:1225
 		tmp538 := s0.Tok == token.COLON
-//line parser/parser.gom:1225
+//line parser.gom:1225
 		var result parsedExpr
-//line parser/parser.gom:1225
+//line parser.gom:1225
 		if tmp538 {
-//line parser/parser.gom:1225
+//line parser.gom:1225
 			tmp539 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:1225
+//line parser.gom:1225
 			tmp540 := parseSliceTail(p, x, lbrack, tmp539)
-//line parser/parser.gom:1225
+//line parser.gom:1225
 			result = plainParsedExpr(tmp540)
-//line parser/parser.gom:1225
+//line parser.gom:1225
 		} else {
-//line parser/parser.gom:1226
+//line parser.gom:1226
 			first := parseRhs(p)
-//line parser/parser.gom:1227
+//line parser.gom:1227
 			s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1228
+//line parser.gom:1228
 			tmp535 := s1.Tok == token.COLON
-//line parser/parser.gom:1228
+//line parser.gom:1228
 			if tmp535 {
-//line parser/parser.gom:1228
+//line parser.gom:1228
 				tmp536 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: first})
-//line parser/parser.gom:1228
+//line parser.gom:1228
 				tmp537 := parseSliceTail(p, x, lbrack, tmp536)
-//line parser/parser.gom:1228
+//line parser.gom:1228
 				result = plainParsedExpr(tmp537)
-//line parser/parser.gom:1228
+//line parser.gom:1228
 			} else {
-//line parser/parser.gom:1229
+//line parser.gom:1229
 				tmp529 := s1.Tok == token.COMMA
-//line parser/parser.gom:1229
+//line parser.gom:1229
 				if tmp529 {
-//line parser/parser.gom:1230
+//line parser.gom:1230
 					tmp530 := list_.List[ast.Expr]{first}
-//line parser/parser.gom:1230
+//line parser.gom:1230
 					indices := parseIndexListLoop(p, tmp530)
-//line parser/parser.gom:1231
+//line parser.gom:1231
 					rbrack1 := expect(p, token.RBRACK)
-//line parser/parser.gom:1235
+//line parser.gom:1235
 					tmp531 := sliceOfList[ast.Expr](indices)
-//line parser/parser.gom:1232
+//line parser.gom:1232
 					tmp532 := ast.IndexListExpr{X: x, Lbrack: lbrack, Indices: tmp531, Rbrack: rbrack1}
-//line parser/parser.gom:1232
+//line parser.gom:1232
 					tmp533 := rt.PtrMake[ast.IndexListExpr](tmp532)
-//line parser/parser.gom:1232
+//line parser.gom:1232
 					tmp534 := ast.Expr(ast.Expr_ExprIndexList{V0: tmp533})
-//line parser/parser.gom:1232
+//line parser.gom:1232
 					result = conditionalParsedExpr(tmp534)
-//line parser/parser.gom:1229
+//line parser.gom:1229
 				} else {
-//line parser/parser.gom:1239
+//line parser.gom:1239
 					rbrack2 := expect(p, token.RBRACK)
-//line parser/parser.gom:1240
+//line parser.gom:1240
 					tmp526 := ast.IndexExpr{X: x, Lbrack: lbrack, Index: first, Rbrack: rbrack2}
-//line parser/parser.gom:1240
+//line parser.gom:1240
 					tmp527 := rt.PtrMake[ast.IndexExpr](tmp526)
-//line parser/parser.gom:1240
+//line parser.gom:1240
 					tmp528 := ast.Expr(ast.Expr_ExprIndex{V0: tmp527})
-//line parser/parser.gom:1240
+//line parser.gom:1240
 					result = conditionalParsedExpr(tmp528)
-//line parser/parser.gom:1229
+//line parser.gom:1229
 				}
-//line parser/parser.gom:1228
+//line parser.gom:1228
 			}
-//line parser/parser.gom:1225
+//line parser.gom:1225
 		}
-//line parser/parser.gom:1249
+//line parser.gom:1249
 		exprLevelDec(p)
-//line parser/parser.gom:1250
+//line parser.gom:1250
 		return result
-//line parser/parser.gom:1213
+//line parser.gom:1213
 	}
-//line parser/parser.gom:1210
+//line parser.gom:1210
 }
 
-//line parser/parser.gom:1254
+//line parser.gom:1254
 func parseCallArgsLoop(p *parserState, acc list_.List[parsedExpr], ellipsis option.Option[token.Pos]) rt.Tuple2[list_.List[parsedExpr], option.Option[token.Pos]] {
-//line parser/parser.gom:1254
+//line parser.gom:1254
 	for {
-//line parser/parser.gom:1258
+//line parser.gom:1258
 		s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1259
+//line parser.gom:1259
 		tmp553 := s0.Tok == token.RPAREN
-//line parser/parser.gom:1259
+//line parser.gom:1259
 		var tmp554 bool
-//line parser/parser.gom:1259
+//line parser.gom:1259
 		if tmp553 {
-//line parser/parser.gom:1259
+//line parser.gom:1259
 			tmp554 = true
-//line parser/parser.gom:1259
+//line parser.gom:1259
 		} else {
-//line parser/parser.gom:1259
+//line parser.gom:1259
 			tmp554 = s0.Tok == token.EOF
-//line parser/parser.gom:1259
+//line parser.gom:1259
 		}
-//line parser/parser.gom:1259
+//line parser.gom:1259
 		if tmp554 {
-//line parser/parser.gom:1259
+//line parser.gom:1259
 			tmp555 := list_.Rev[parsedExpr](acc)
-//line parser/parser.gom:1259
+//line parser.gom:1259
 			return rt.Tuple2[list_.List[parsedExpr], option.Option[token.Pos]]{V0: tmp555, V1: ellipsis}
-//line parser/parser.gom:1259
+//line parser.gom:1259
 		} else {
-//line parser/parser.gom:1260
+//line parser.gom:1260
 			arg := parseRhsAnnotated(p)
-//line parser/parser.gom:1261
+//line parser.gom:1261
 			s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1262
+//line parser.gom:1262
 			tmp548 := s1.Tok == token.ELLIPSIS
-//line parser/parser.gom:1262
+//line parser.gom:1262
 			var ellipsis1 option.Option[token.Pos]
-//line parser/parser.gom:1262
+//line parser.gom:1262
 			if tmp548 {
-//line parser/parser.gom:1262
+//line parser.gom:1262
 				pos := s1.Pos
-//line parser/parser.gom:1262
+//line parser.gom:1262
 				next(p)
-//line parser/parser.gom:1262
+//line parser.gom:1262
 				ellipsis1 = option.Option_Some[token.Pos]{V0: pos}
-//line parser/parser.gom:1262
+//line parser.gom:1262
 			} else {
-//line parser/parser.gom:1263
+//line parser.gom:1263
 				ellipsis1 = ellipsis
-//line parser/parser.gom:1262
+//line parser.gom:1262
 			}
-//line parser/parser.gom:1265
+//line parser.gom:1265
 			tmp551 := atComma(p, "argument list", token.RPAREN)
-//line parser/parser.gom:1265
+//line parser.gom:1265
 			if tmp551 {
-//line parser/parser.gom:1266
+//line parser.gom:1266
 				next(p)
-//line parser/parser.gom:1267
+//line parser.gom:1267
 				tmp552 := append(list_.List[parsedExpr]{arg}, acc...)
-//line parser/parser.gom:1267
+//line parser.gom:1267
 				acc, ellipsis = tmp552, ellipsis1
-//line parser/parser.gom:1267
+//line parser.gom:1267
 				continue
-//line parser/parser.gom:1265
+//line parser.gom:1265
 			} else {
-//line parser/parser.gom:1268
+//line parser.gom:1268
 				tmp549 := append(list_.List[parsedExpr]{arg}, acc...)
-//line parser/parser.gom:1268
+//line parser.gom:1268
 				tmp550 := list_.Rev[parsedExpr](tmp549)
-//line parser/parser.gom:1268
+//line parser.gom:1268
 				return rt.Tuple2[list_.List[parsedExpr], option.Option[token.Pos]]{V0: tmp550, V1: ellipsis1}
-//line parser/parser.gom:1265
+//line parser.gom:1265
 			}
-//line parser/parser.gom:1259
+//line parser.gom:1259
 		}
-//line parser/parser.gom:1254
+//line parser.gom:1254
 	}
-//line parser/parser.gom:1254
+//line parser.gom:1254
 }
 
-//line parser/parser.gom:1272
+//line parser.gom:1272
 func callPtrBoundary(call parsedCall) *ast.CallExpr {
-//line parser/parser.gom:1273
+//line parser.gom:1273
 	var ellipsis token.Pos
-//line parser/parser.gom:1274
+//line parser.gom:1274
 	switch v28 := call.Ellipsis.(type) {
-//line parser/parser.gom:1274
+//line parser.gom:1274
 	case option.Option_Some[token.Pos]:
-//line parser/parser.gom:1274
+//line parser.gom:1274
 		ellipsis = v28.V0
-//line parser/parser.gom:1274
+//line parser.gom:1274
 	case option.Option_None[token.Pos]:
-//line parser/parser.gom:1275
+//line parser.gom:1275
 		ellipsis = token.NoPos
-//line parser/parser.gom:1275
+//line parser.gom:1275
 	default:
-//line parser/parser.gom:1273
+//line parser.gom:1273
 		panic(rt.InvalidVariant("Option", call.Ellipsis))
-//line parser/parser.gom:1274
+//line parser.gom:1274
 	}
-//line parser/parser.gom:1280
+//line parser.gom:1280
 	tmp558 := sliceOfList[ast.Expr](call.Args)
-//line parser/parser.gom:1277
+//line parser.gom:1277
 	tmp559 := ast.CallExpr{Fun: call.Fun, Lparen: call.Lparen, Args: tmp558, Ellipsis: ellipsis, Rparen: call.Rparen}
-//line parser/parser.gom:1277
+//line parser.gom:1277
 	return rt.PtrMake[ast.CallExpr](tmp559)
-//line parser/parser.gom:1272
+//line parser.gom:1272
 }
 
-//line parser/parser.gom:1286
+//line parser.gom:1286
 func makeTypeParamCallArg(x parsedExpr) typeParamCallArg {
-//line parser/parser.gom:1288
+//line parser.gom:1288
 	tmp560 := typeParamShapeTypeElem(x.TypeParamShape)
-//line parser/parser.gom:1286
+//line parser.gom:1286
 	return typeParamCallArg{Expr: x.Expr, TypeElem: tmp560}
-//line parser/parser.gom:1286
+//line parser.gom:1286
 }
 
-//line parser/parser.gom:1291
+//line parser.gom:1291
 func parseCallOrConversionAnnotated(p *parserState, fun parsedExpr) parsedExpr {
-//line parser/parser.gom:1292
+//line parser.gom:1292
 	lparen := expect(p, token.LPAREN)
-//line parser/parser.gom:1293
+//line parser.gom:1293
 	exprLevelInc(p)
-//line parser/parser.gom:1294
+//line parser.gom:1294
 	tmp561 := list_.List[parsedExpr]{}
-//line parser/parser.gom:1294
+//line parser.gom:1294
 	tmp562 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:1294
+//line parser.gom:1294
 	tmp563 := parseCallArgsLoop(p, tmp561, tmp562)
-//line parser/parser.gom:1294
+//line parser.gom:1294
 	argNodes := tmp563.V0
-//line parser/parser.gom:1294
+//line parser.gom:1294
 	ellipsis := tmp563.V1
-//line parser/parser.gom:1295
+//line parser.gom:1295
 	exprLevelDec(p)
-//line parser/parser.gom:1296
+//line parser.gom:1296
 	rparen := expect(p, token.RPAREN)
-//line parser/parser.gom:1297
+//line parser.gom:1297
 	args := parsedExprValues(argNodes)
-//line parser/parser.gom:1299
+//line parser.gom:1299
 	call := parsedCall{Fun: fun.Expr, Lparen: lparen, Args: args, Ellipsis: ellipsis, Rparen: rparen}
-//line parser/parser.gom:1308
+//line parser.gom:1308
 	tmp564 := parsedExprIdentOpt(fun)
-//line parser/parser.gom:1310
+//line parser.gom:1310
 	tmp565 := list_.Map[parsedExpr, typeParamCallArg](makeTypeParamCallArg, argNodes)
-//line parser/parser.gom:1307
+//line parser.gom:1307
 	tmp566 := typeParamCallShape{FunIdent: tmp564, Lparen: lparen, Args: tmp565, Ellipsis: ellipsis, Rparen: rparen}
-//line parser/parser.gom:1307
+//line parser.gom:1307
 	shape := typeParamShape(typeParamShape_TypeShapeCall{V0: tmp566})
-//line parser/parser.gom:1314
+//line parser.gom:1314
 	tmp567 := callPtrBoundary(call)
-//line parser/parser.gom:1314
+//line parser.gom:1314
 	tmp568 := ast.Expr(ast.Expr_ExprCall{V0: tmp567})
-//line parser/parser.gom:1314
+//line parser.gom:1314
 	return callParsedExpr(tmp568, call, shape)
-//line parser/parser.gom:1291
+//line parser.gom:1291
 }
 
-//line parser/parser.gom:1317
+//line parser.gom:1317
 func isOperandTypeStart(tok token.Token) bool {
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	tmp569 := tok == token.LBRACK
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	var tmp570 bool
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	if tmp569 {
-//line parser/parser.gom:1318
+//line parser.gom:1318
 		tmp570 = true
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	} else {
-//line parser/parser.gom:1319
+//line parser.gom:1319
 		tmp570 = tok == token.STRUCT
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	}
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	var tmp571 bool
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	if tmp570 {
-//line parser/parser.gom:1318
+//line parser.gom:1318
 		tmp571 = true
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	} else {
-//line parser/parser.gom:1320
+//line parser.gom:1320
 		tmp571 = tok == token.FUNC
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	}
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	var tmp572 bool
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	if tmp571 {
-//line parser/parser.gom:1318
+//line parser.gom:1318
 		tmp572 = true
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	} else {
-//line parser/parser.gom:1321
+//line parser.gom:1321
 		tmp572 = tok == token.INTERFACE
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	}
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	var tmp573 bool
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	if tmp572 {
-//line parser/parser.gom:1318
+//line parser.gom:1318
 		tmp573 = true
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	} else {
-//line parser/parser.gom:1322
+//line parser.gom:1322
 		tmp573 = tok == token.MAP
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	}
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	var tmp574 bool
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	if tmp573 {
-//line parser/parser.gom:1318
+//line parser.gom:1318
 		tmp574 = true
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	} else {
-//line parser/parser.gom:1323
+//line parser.gom:1323
 		tmp574 = tok == token.CHAN
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	}
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	if tmp574 {
-//line parser/parser.gom:1318
+//line parser.gom:1318
 		return true
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	} else {
-//line parser/parser.gom:1324
+//line parser.gom:1324
 		return tok == token.ARROW
-//line parser/parser.gom:1318
+//line parser.gom:1318
 	}
-//line parser/parser.gom:1317
+//line parser.gom:1317
 }
 
-//line parser/parser.gom:1326
+//line parser.gom:1326
 func parseOperand(p *parserState) parsedExpr {
-//line parser/parser.gom:1327
+//line parser.gom:1327
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1328
+//line parser.gom:1328
 	tmp592 := s.Tok == token.IDENT
-//line parser/parser.gom:1328
+//line parser.gom:1328
 	if tmp592 {
-//line parser/parser.gom:1328
+//line parser.gom:1328
 		ident := parseIdent(p)
-//line parser/parser.gom:1328
+//line parser.gom:1328
 		return identParsedExpr(ident)
-//line parser/parser.gom:1328
+//line parser.gom:1328
 	} else {
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		tmp584 := s.Tok == token.INT
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		var tmp585 bool
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		if tmp584 {
-//line parser/parser.gom:1329
+//line parser.gom:1329
 			tmp585 = true
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		} else {
-//line parser/parser.gom:1330
+//line parser.gom:1330
 			tmp585 = s.Tok == token.FLOAT
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		}
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		var tmp586 bool
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		if tmp585 {
-//line parser/parser.gom:1329
+//line parser.gom:1329
 			tmp586 = true
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		} else {
-//line parser/parser.gom:1331
+//line parser.gom:1331
 			tmp586 = s.Tok == token.IMAG
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		}
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		var tmp587 bool
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		if tmp586 {
-//line parser/parser.gom:1329
+//line parser.gom:1329
 			tmp587 = true
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		} else {
-//line parser/parser.gom:1332
+//line parser.gom:1332
 			tmp587 = s.Tok == token.CHAR
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		}
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		var tmp588 bool
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		if tmp587 {
-//line parser/parser.gom:1329
+//line parser.gom:1329
 			tmp588 = true
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		} else {
-//line parser/parser.gom:1333
+//line parser.gom:1333
 			tmp588 = s.Tok == token.STRING
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		}
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		if tmp588 {
-//line parser/parser.gom:1334
+//line parser.gom:1334
 			pos := s.Pos
-//line parser/parser.gom:1335
+//line parser.gom:1335
 			kind := s.Tok
-//line parser/parser.gom:1336
+//line parser.gom:1336
 			value := s.Lit
-//line parser/parser.gom:1337
+//line parser.gom:1337
 			end := endPos(p)
-//line parser/parser.gom:1338
+//line parser.gom:1338
 			next(p)
-//line parser/parser.gom:1339
+//line parser.gom:1339
 			tmp589 := ast.BasicLit{ValuePos: pos, ValueEnd: end, Kind: kind, Value: value}
-//line parser/parser.gom:1339
+//line parser.gom:1339
 			tmp590 := rt.PtrMake[ast.BasicLit](tmp589)
-//line parser/parser.gom:1339
+//line parser.gom:1339
 			tmp591 := ast.Expr(ast.Expr_ExprBasicLit{V0: tmp590})
-//line parser/parser.gom:1339
+//line parser.gom:1339
 			return plainParsedExpr(tmp591)
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		} else {
-//line parser/parser.gom:1346
+//line parser.gom:1346
 			tmp582 := s.Tok == token.FUNC
-//line parser/parser.gom:1346
+//line parser.gom:1346
 			if tmp582 {
-//line parser/parser.gom:1346
+//line parser.gom:1346
 				tmp583 := parseFuncTypeOrLit(p)
-//line parser/parser.gom:1346
+//line parser.gom:1346
 				return plainParsedExpr(tmp583)
-//line parser/parser.gom:1346
+//line parser.gom:1346
 			} else {
-//line parser/parser.gom:1347
+//line parser.gom:1347
 				tmp579 := s.Tok == token.LPAREN
-//line parser/parser.gom:1347
+//line parser.gom:1347
 				if tmp579 {
-//line parser/parser.gom:1348
+//line parser.gom:1348
 					lparen := s.Pos
-//line parser/parser.gom:1349
+//line parser.gom:1349
 					next(p)
-//line parser/parser.gom:1350
+//line parser.gom:1350
 					exprLevelInc(p)
-//line parser/parser.gom:1351
+//line parser.gom:1351
 					inner := parseRhsAnnotated(p)
-//line parser/parser.gom:1352
+//line parser.gom:1352
 					exprLevelDec(p)
-//line parser/parser.gom:1353
+//line parser.gom:1353
 					rparen := expect(p, token.RPAREN)
-//line parser/parser.gom:1355
+//line parser.gom:1355
 					tmp580 := ast.ParenExpr{Lparen: lparen, X: inner.Expr, Rparen: rparen}
-//line parser/parser.gom:1355
+//line parser.gom:1355
 					tmp581 := rt.PtrMake[ast.ParenExpr](tmp580)
-//line parser/parser.gom:1355
+//line parser.gom:1355
 					paren := ast.Expr(ast.Expr_ExprParen{V0: tmp581})
-//line parser/parser.gom:1360
+//line parser.gom:1360
 					return parenthesizedParsedExpr(paren, inner)
-//line parser/parser.gom:1347
+//line parser.gom:1347
 				} else {
-//line parser/parser.gom:1362
+//line parser.gom:1362
 					tmp578 := isOperandTypeStart(s.Tok)
-//line parser/parser.gom:1362
+//line parser.gom:1362
 					if tmp578 {
-//line parser/parser.gom:1362
+//line parser.gom:1362
 						return parseTypeAnnotated(p)
-//line parser/parser.gom:1362
+//line parser.gom:1362
 					} else {
-//line parser/parser.gom:1363
+//line parser.gom:1363
 						errorExpected(p, s.Pos, "operand")
-//line parser/parser.gom:1364
+//line parser.gom:1364
 						advance(p, isStmtStart)
-//line parser/parser.gom:1365
+//line parser.gom:1365
 						s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1366
+//line parser.gom:1366
 						tmp575 := ast.BadExpr{From: s.Pos, To: s2.Pos}
-//line parser/parser.gom:1366
+//line parser.gom:1366
 						tmp576 := rt.PtrMake[ast.BadExpr](tmp575)
-//line parser/parser.gom:1366
+//line parser.gom:1366
 						tmp577 := ast.Expr(ast.Expr_ExprBad{V0: tmp576})
-//line parser/parser.gom:1366
+//line parser.gom:1366
 						return badParsedExpr(tmp577)
-//line parser/parser.gom:1362
+//line parser.gom:1362
 					}
-//line parser/parser.gom:1347
+//line parser.gom:1347
 				}
-//line parser/parser.gom:1346
+//line parser.gom:1346
 			}
-//line parser/parser.gom:1329
+//line parser.gom:1329
 		}
-//line parser/parser.gom:1328
+//line parser.gom:1328
 	}
-//line parser/parser.gom:1326
+//line parser.gom:1326
 }
 
-//line parser/parser.gom:1376
+//line parser.gom:1376
 func parseExprListTailLoop(p *parserState, acc list_.List[parsedExpr]) list_.List[parsedExpr] {
-//line parser/parser.gom:1376
+//line parser.gom:1376
 	for {
-//line parser/parser.gom:1377
+//line parser.gom:1377
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1378
+//line parser.gom:1378
 		tmp593 := s.Tok == token.COMMA
-//line parser/parser.gom:1378
+//line parser.gom:1378
 		if tmp593 {
-//line parser/parser.gom:1379
+//line parser.gom:1379
 			next(p)
-//line parser/parser.gom:1380
+//line parser.gom:1380
 			x := parseExprNodeAnnotated(p)
-//line parser/parser.gom:1381
+//line parser.gom:1381
 			tmp594 := append(list_.List[parsedExpr]{x}, acc...)
-//line parser/parser.gom:1381
+//line parser.gom:1381
 			acc = tmp594
-//line parser/parser.gom:1381
+//line parser.gom:1381
 			continue
-//line parser/parser.gom:1378
+//line parser.gom:1378
 		} else {
-//line parser/parser.gom:1382
+//line parser.gom:1382
 			return list_.Rev[parsedExpr](acc)
-//line parser/parser.gom:1378
+//line parser.gom:1378
 		}
-//line parser/parser.gom:1376
+//line parser.gom:1376
 	}
-//line parser/parser.gom:1376
+//line parser.gom:1376
 }
 
-//line parser/parser.gom:1385
+//line parser.gom:1385
 func parseExprList1(p *parserState) exprList1 {
-//line parser/parser.gom:1386
+//line parser.gom:1386
 	first := parseExprNodeAnnotated(p)
-//line parser/parser.gom:1387
+//line parser.gom:1387
 	tmp595 := list_.List[parsedExpr]{}
-//line parser/parser.gom:1387
+//line parser.gom:1387
 	rest := parseExprListTailLoop(p, tmp595)
-//line parser/parser.gom:1388
+//line parser.gom:1388
 	return exprList1{First: first, Rest: rest}
-//line parser/parser.gom:1385
+//line parser.gom:1385
 }
 
-//line parser/parser.gom:1391
+//line parser.gom:1391
 func parsedExprValues(xs list_.List[parsedExpr]) list_.List[ast.Expr] {
-//line parser/parser.gom:1391
+//line parser.gom:1391
 	tmp596 := func(x parsedExpr) ast.Expr {
-//line parser/parser.gom:1391
+//line parser.gom:1391
 		return x.Expr
-//line parser/parser.gom:1391
+//line parser.gom:1391
 	}
-//line parser/parser.gom:1391
+//line parser.gom:1391
 	return list_.Map[parsedExpr, ast.Expr](tmp596, xs)
-//line parser/parser.gom:1391
+//line parser.gom:1391
 }
 
-//line parser/parser.gom:1393
+//line parser.gom:1393
 func exprList1ToList(xs exprList1) list_.List[ast.Expr] {
-//line parser/parser.gom:1395
+//line parser.gom:1395
 	tmp597 := parsedExprValues(xs.Rest)
-//line parser/parser.gom:1393
+//line parser.gom:1393
 	return append(list_.List[ast.Expr]{xs.First.Expr}, tmp597...)
-//line parser/parser.gom:1393
+//line parser.gom:1393
 }
 
-//line parser/parser.gom:1398
+//line parser.gom:1398
 func parseExprList1Context(p *parserState, context rhsContext) exprList1 {
-//line parser/parser.gom:1399
+//line parser.gom:1399
 	tmp598 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1399
+//line parser.gom:1399
 	old := tmp598.RhsContext
-//line parser/parser.gom:1400
+//line parser.gom:1400
 	rhsContextSet(p, context)
-//line parser/parser.gom:1401
+//line parser.gom:1401
 	xs := parseExprList1(p)
-//line parser/parser.gom:1402
+//line parser.gom:1402
 	rhsContextSet(p, old)
-//line parser/parser.gom:1403
+//line parser.gom:1403
 	return xs
-//line parser/parser.gom:1398
+//line parser.gom:1398
 }
 
-//line parser/parser.gom:1406
+//line parser.gom:1406
 func parseExprListContext(p *parserState, context rhsContext) list_.List[ast.Expr] {
-//line parser/parser.gom:1407
+//line parser.gom:1407
 	tmp599 := parseExprList1Context(p, context)
-//line parser/parser.gom:1407
+//line parser.gom:1407
 	return exprList1ToList(tmp599)
-//line parser/parser.gom:1406
+//line parser.gom:1406
 }
 
-//line parser/parser.gom:1409
+//line parser.gom:1409
 func parseIdentListLoop(p *parserState, acc list_.List[*ast.Ident]) list_.List[*ast.Ident] {
-//line parser/parser.gom:1409
+//line parser.gom:1409
 	for {
-//line parser/parser.gom:1410
+//line parser.gom:1410
 		x := parseIdent(p)
-//line parser/parser.gom:1411
+//line parser.gom:1411
 		acc2 := append(list_.List[*ast.Ident]{x}, acc...)
-//line parser/parser.gom:1412
+//line parser.gom:1412
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1413
+//line parser.gom:1413
 		tmp600 := s.Tok == token.COMMA
-//line parser/parser.gom:1413
+//line parser.gom:1413
 		if tmp600 {
-//line parser/parser.gom:1413
+//line parser.gom:1413
 			next(p)
-//line parser/parser.gom:1413
+//line parser.gom:1413
 			acc = acc2
-//line parser/parser.gom:1413
+//line parser.gom:1413
 			continue
-//line parser/parser.gom:1413
+//line parser.gom:1413
 		} else {
-//line parser/parser.gom:1413
+//line parser.gom:1413
 			return list_.Rev[*ast.Ident](acc2)
-//line parser/parser.gom:1413
+//line parser.gom:1413
 		}
-//line parser/parser.gom:1409
+//line parser.gom:1409
 	}
-//line parser/parser.gom:1409
+//line parser.gom:1409
 }
 
-//line parser/parser.gom:1416
+//line parser.gom:1416
 func parseIdentList(p *parserState) list_.List[*ast.Ident] {
-//line parser/parser.gom:1416
+//line parser.gom:1416
 	tmp601 := list_.List[*ast.Ident]{}
-//line parser/parser.gom:1416
+//line parser.gom:1416
 	return parseIdentListLoop(p, tmp601)
-//line parser/parser.gom:1416
+//line parser.gom:1416
 }
 
-//line parser/parser.gom:1418
+//line parser.gom:1418
 func parseTypeArgsLoop(p *parserState, acc list_.List[ast.Expr]) list_.List[ast.Expr] {
-//line parser/parser.gom:1418
+//line parser.gom:1418
 	for {
-//line parser/parser.gom:1419
+//line parser.gom:1419
 		s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1420
+//line parser.gom:1420
 		tmp603 := s0.Tok == token.RBRACK
-//line parser/parser.gom:1420
+//line parser.gom:1420
 		var tmp604 bool
-//line parser/parser.gom:1420
+//line parser.gom:1420
 		if tmp603 {
-//line parser/parser.gom:1420
+//line parser.gom:1420
 			tmp604 = true
-//line parser/parser.gom:1420
+//line parser.gom:1420
 		} else {
-//line parser/parser.gom:1420
+//line parser.gom:1420
 			tmp604 = s0.Tok == token.EOF
-//line parser/parser.gom:1420
+//line parser.gom:1420
 		}
-//line parser/parser.gom:1420
+//line parser.gom:1420
 		if tmp604 {
-//line parser/parser.gom:1420
+//line parser.gom:1420
 			return list_.Rev[ast.Expr](acc)
-//line parser/parser.gom:1420
+//line parser.gom:1420
 		} else {
-//line parser/parser.gom:1421
+//line parser.gom:1421
 			arg := parseType(p)
-//line parser/parser.gom:1422
+//line parser.gom:1422
 			acc2 := append(list_.List[ast.Expr]{arg}, acc...)
-//line parser/parser.gom:1423
+//line parser.gom:1423
 			tmp602 := atComma(p, "type argument list", token.RBRACK)
-//line parser/parser.gom:1423
+//line parser.gom:1423
 			if tmp602 {
-//line parser/parser.gom:1423
+//line parser.gom:1423
 				next(p)
-//line parser/parser.gom:1423
+//line parser.gom:1423
 				acc = acc2
-//line parser/parser.gom:1423
+//line parser.gom:1423
 				continue
-//line parser/parser.gom:1423
+//line parser.gom:1423
 			} else {
-//line parser/parser.gom:1424
+//line parser.gom:1424
 				return list_.Rev[ast.Expr](acc2)
-//line parser/parser.gom:1423
+//line parser.gom:1423
 			}
-//line parser/parser.gom:1420
+//line parser.gom:1420
 		}
-//line parser/parser.gom:1418
+//line parser.gom:1418
 	}
-//line parser/parser.gom:1418
+//line parser.gom:1418
 }
 
-//line parser/parser.gom:1429
+//line parser.gom:1429
 func packIndexExpr(x ast.Expr, lbrack token.Pos, args list_.List[ast.Expr], rbrack token.Pos) ast.Expr {
-//line parser/parser.gom:1430
+//line parser.gom:1430
 	switch {
-//line parser/parser.gom:1430
+//line parser.gom:1430
 	case len(args) == 0:
-//line parser/parser.gom:1436
+//line parser.gom:1436
 		tmp605 := sliceOfList[ast.Expr](args)
-//line parser/parser.gom:1433
+//line parser.gom:1433
 		tmp606 := ast.IndexListExpr{X: x, Lbrack: lbrack, Indices: tmp605, Rbrack: rbrack}
-//line parser/parser.gom:1433
+//line parser.gom:1433
 		tmp607 := rt.PtrMake[ast.IndexListExpr](tmp606)
-//line parser/parser.gom:1433
+//line parser.gom:1433
 		return ast.Expr_ExprIndexList{V0: tmp607}
-//line parser/parser.gom:1430
+//line parser.gom:1430
 	case len(args) != 0:
-//line parser/parser.gom:1430
+//line parser.gom:1430
 		tmp608 := args[0]
-//line parser/parser.gom:1430
+//line parser.gom:1430
 		tmp609 := args[1:]
-//line parser/parser.gom:1430
+//line parser.gom:1430
 		switch {
-//line parser/parser.gom:1430
+//line parser.gom:1430
 		case len(tmp609) == 0:
-//line parser/parser.gom:1430
+//line parser.gom:1430
 			tmp610 := tmp608
-//line parser/parser.gom:1431
+//line parser.gom:1431
 			tmp611 := ast.IndexExpr{X: x, Lbrack: lbrack, Index: tmp610, Rbrack: rbrack}
-//line parser/parser.gom:1431
+//line parser.gom:1431
 			tmp612 := rt.PtrMake[ast.IndexExpr](tmp611)
-//line parser/parser.gom:1431
+//line parser.gom:1431
 			return ast.Expr_ExprIndex{V0: tmp612}
-//line parser/parser.gom:1430
+//line parser.gom:1430
 		case len(tmp609) != 0:
-//line parser/parser.gom:1436
+//line parser.gom:1436
 			tmp615 := sliceOfList[ast.Expr](args)
-//line parser/parser.gom:1433
+//line parser.gom:1433
 			tmp616 := ast.IndexListExpr{X: x, Lbrack: lbrack, Indices: tmp615, Rbrack: rbrack}
-//line parser/parser.gom:1433
+//line parser.gom:1433
 			tmp617 := rt.PtrMake[ast.IndexListExpr](tmp616)
-//line parser/parser.gom:1433
+//line parser.gom:1433
 			return ast.Expr_ExprIndexList{V0: tmp617}
-//line parser/parser.gom:1433
+//line parser.gom:1433
 		default:
-//line parser/parser.gom:1430
+//line parser.gom:1430
 			panic(rt.InvalidVariant("List", tmp609))
-//line parser/parser.gom:1430
+//line parser.gom:1430
 		}
-//line parser/parser.gom:1430
+//line parser.gom:1430
 	default:
-//line parser/parser.gom:1429
+//line parser.gom:1429
 		panic(rt.InvalidVariant("List", args))
-//line parser/parser.gom:1430
+//line parser.gom:1430
 	}
-//line parser/parser.gom:1429
+//line parser.gom:1429
 }
 
-//line parser/parser.gom:1460
+//line parser.gom:1460
 func typeNameTreeBoundary(x typeNameTree) ast.Expr {
-//line parser/parser.gom:1461
+//line parser.gom:1461
 	switch v29 := x.(type) {
-//line parser/parser.gom:1461
+//line parser.gom:1461
 	case typeNameTree_TypeNameIdent:
-//line parser/parser.gom:1461
+//line parser.gom:1461
 		return ast.Expr_ExprIdent{V0: v29.V0}
-//line parser/parser.gom:1461
+//line parser.gom:1461
 	case typeNameTree_TypeNameQualified:
-//line parser/parser.gom:1463
+//line parser.gom:1463
 		tmp623 := ast.Expr(ast.Expr_ExprIdent{V0: v29.V0})
-//line parser/parser.gom:1463
+//line parser.gom:1463
 		tmp624 := ast.SelectorExpr{X: tmp623, Sel: v29.V1}
-//line parser/parser.gom:1463
+//line parser.gom:1463
 		tmp625 := rt.PtrMake[ast.SelectorExpr](tmp624)
-//line parser/parser.gom:1463
+//line parser.gom:1463
 		return ast.Expr_ExprSelector{V0: tmp625}
-//line parser/parser.gom:1463
+//line parser.gom:1463
 	default:
-//line parser/parser.gom:1460
+//line parser.gom:1460
 		panic(rt.InvalidVariant("TypeNameTree", x))
-//line parser/parser.gom:1461
+//line parser.gom:1461
 	}
-//line parser/parser.gom:1460
+//line parser.gom:1460
 }
 
-//line parser/parser.gom:1466
+//line parser.gom:1466
 func typeInstanceTreeBoundary(data typeInstanceTree) ast.Expr {
-//line parser/parser.gom:1467
+//line parser.gom:1467
 	x := typeNameTreeBoundary(data.X)
-//line parser/parser.gom:1469
+//line parser.gom:1469
 	switch {
-//line parser/parser.gom:1469
+//line parser.gom:1469
 	case len(data.Args) == 0:
-//line parser/parser.gom:1473
+//line parser.gom:1473
 		tmp626 := data.Lbrack + token.Pos(1)
-//line parser/parser.gom:1473
+//line parser.gom:1473
 		tmp627 := ast.BadExpr{From: tmp626, To: data.Rbrack}
-//line parser/parser.gom:1473
+//line parser.gom:1473
 		tmp628 := rt.PtrMake[ast.BadExpr](tmp627)
-//line parser/parser.gom:1473
+//line parser.gom:1473
 		tmp629 := ast.Expr(ast.Expr_ExprBad{V0: tmp628})
-//line parser/parser.gom:1470
+//line parser.gom:1470
 		tmp630 := ast.IndexExpr{X: x, Lbrack: data.Lbrack, Index: tmp629, Rbrack: data.Rbrack}
-//line parser/parser.gom:1470
+//line parser.gom:1470
 		tmp631 := rt.PtrMake[ast.IndexExpr](tmp630)
-//line parser/parser.gom:1470
+//line parser.gom:1470
 		return ast.Expr_ExprIndex{V0: tmp631}
-//line parser/parser.gom:1469
+//line parser.gom:1469
 	case len(data.Args) != 0:
-//line parser/parser.gom:1476
+//line parser.gom:1476
 		return packIndexExpr(x, data.Lbrack, data.Args, data.Rbrack)
-//line parser/parser.gom:1476
+//line parser.gom:1476
 	default:
-//line parser/parser.gom:1468
+//line parser.gom:1468
 		panic(rt.InvalidVariant("List", data.Args))
-//line parser/parser.gom:1469
+//line parser.gom:1469
 	}
-//line parser/parser.gom:1466
+//line parser.gom:1466
 }
 
-//line parser/parser.gom:1480
+//line parser.gom:1480
 func typeNameShapeBoundary(shape typeNameShape) ast.Expr {
-//line parser/parser.gom:1481
+//line parser.gom:1481
 	switch v30 := shape.(type) {
-//line parser/parser.gom:1481
+//line parser.gom:1481
 	case typeNameShape_TypeNameOnly:
-//line parser/parser.gom:1481
+//line parser.gom:1481
 		return typeNameTreeBoundary(v30.V0)
-//line parser/parser.gom:1481
+//line parser.gom:1481
 	case typeNameShape_TypeNameInstance:
-//line parser/parser.gom:1482
+//line parser.gom:1482
 		return typeInstanceTreeBoundary(v30.V0)
-//line parser/parser.gom:1482
+//line parser.gom:1482
 	default:
-//line parser/parser.gom:1480
+//line parser.gom:1480
 		panic(rt.InvalidVariant("TypeNameShape", shape))
-//line parser/parser.gom:1481
+//line parser.gom:1481
 	}
-//line parser/parser.gom:1480
+//line parser.gom:1480
 }
 
-//line parser/parser.gom:1500
+//line parser.gom:1500
 func embeddedTypeRootBoundary(x embeddedTypeRoot) ast.Expr {
-//line parser/parser.gom:1501
+//line parser.gom:1501
 	switch v31 := x.(type) {
-//line parser/parser.gom:1501
+//line parser.gom:1501
 	case embeddedTypeRoot_EmbeddedTypeRootName:
-//line parser/parser.gom:1501
+//line parser.gom:1501
 		return typeNameShapeBoundary(v31.V0)
-//line parser/parser.gom:1501
+//line parser.gom:1501
 	case embeddedTypeRoot_EmbeddedTypeRootOther:
-//line parser/parser.gom:1502
+//line parser.gom:1502
 		return v31.V0
-//line parser/parser.gom:1502
+//line parser.gom:1502
 	default:
-//line parser/parser.gom:1500
+//line parser.gom:1500
 		panic(rt.InvalidVariant("EmbeddedTypeRoot", x))
-//line parser/parser.gom:1501
+//line parser.gom:1501
 	}
-//line parser/parser.gom:1500
+//line parser.gom:1500
 }
 
-//line parser/parser.gom:1505
+//line parser.gom:1505
 func embeddedElemBoundary(x embeddedTypeElem) ast.Expr {
-//line parser/parser.gom:1506
+//line parser.gom:1506
 	switch v32 := x.(type) {
-//line parser/parser.gom:1506
+//line parser.gom:1506
 	case embeddedTypeElem_EmbeddedTermType:
-//line parser/parser.gom:1506
+//line parser.gom:1506
 		return embeddedTypeRootBoundary(v32.V0)
-//line parser/parser.gom:1506
+//line parser.gom:1506
 	case embeddedTypeElem_EmbeddedTermTilde:
-//line parser/parser.gom:1511
+//line parser.gom:1511
 		tmp647 := embeddedTypeRootBoundary(v32.V1)
-//line parser/parser.gom:1508
+//line parser.gom:1508
 		tmp648 := ast.UnaryExpr{OpPos: v32.V0, Op: token.TILDE, X: tmp647}
-//line parser/parser.gom:1508
+//line parser.gom:1508
 		tmp649 := rt.PtrMake[ast.UnaryExpr](tmp648)
-//line parser/parser.gom:1508
+//line parser.gom:1508
 		return ast.Expr_ExprUnary{V0: tmp649}
-//line parser/parser.gom:1506
+//line parser.gom:1506
 	case embeddedTypeElem_EmbeddedTypeUnion:
-//line parser/parser.gom:1514
+//line parser.gom:1514
 		union := rt.PtrGet[embeddedUnionData](v32.V0)
-//line parser/parser.gom:1516
+//line parser.gom:1516
 		tmp652 := embeddedElemBoundary(union.X)
-//line parser/parser.gom:1519
+//line parser.gom:1519
 		tmp653 := embeddedElemBoundary(union.Y)
-//line parser/parser.gom:1515
+//line parser.gom:1515
 		tmp654 := ast.BinaryExpr{X: tmp652, OpPos: union.OpPos, Op: token.OR, Y: tmp653}
-//line parser/parser.gom:1515
+//line parser.gom:1515
 		tmp655 := rt.PtrMake[ast.BinaryExpr](tmp654)
-//line parser/parser.gom:1515
+//line parser.gom:1515
 		return ast.Expr_ExprBinary{V0: tmp655}
-//line parser/parser.gom:1515
+//line parser.gom:1515
 	default:
-//line parser/parser.gom:1505
+//line parser.gom:1505
 		panic(rt.InvalidVariant("EmbeddedTypeElem", x))
-//line parser/parser.gom:1506
+//line parser.gom:1506
 	}
-//line parser/parser.gom:1505
+//line parser.gom:1505
 }
 
-//line parser/parser.gom:1524
+//line parser.gom:1524
 func parseTypeInstanceTree(p *parserState, x typeNameTree) typeInstanceTree {
-//line parser/parser.gom:1525
+//line parser.gom:1525
 	lbrack := expect(p, token.LBRACK)
-//line parser/parser.gom:1526
+//line parser.gom:1526
 	exprLevelInc(p)
-//line parser/parser.gom:1527
+//line parser.gom:1527
 	tmp656 := list_.List[ast.Expr]{}
-//line parser/parser.gom:1527
+//line parser.gom:1527
 	args := parseTypeArgsLoop(p, tmp656)
-//line parser/parser.gom:1528
+//line parser.gom:1528
 	exprLevelDec(p)
-//line parser/parser.gom:1529
+//line parser.gom:1529
 	rbrack := expectClosing(p, token.RBRACK, "type argument list")
-//line parser/parser.gom:1530
+//line parser.gom:1530
 	tmp657 := list_.Length[ast.Expr](args)
-//line parser/parser.gom:1530
+//line parser.gom:1530
 	tmp658 := tmp657 == 0
-//line parser/parser.gom:1530
+//line parser.gom:1530
 	if tmp658 {
-//line parser/parser.gom:1530
+//line parser.gom:1530
 		errorExpected(p, rbrack, "type argument list")
-//line parser/parser.gom:1530
+//line parser.gom:1530
 	} else {
-//line parser/parser.gom:1530
+//line parser.gom:1530
 		_ = struct{}{}
-//line parser/parser.gom:1530
+//line parser.gom:1530
 	}
-//line parser/parser.gom:1531
+//line parser.gom:1531
 	return typeInstanceTree{X: x, Lbrack: lbrack, Args: args, Rbrack: rbrack}
-//line parser/parser.gom:1524
+//line parser.gom:1524
 }
 
-//line parser/parser.gom:1534
+//line parser.gom:1534
 func parseTypeNameTree(p *parserState, ident0 option.Option[*ast.Ident]) typeNameTree {
-//line parser/parser.gom:1535
+//line parser.gom:1535
 	var ident *ast.Ident
-//line parser/parser.gom:1536
+//line parser.gom:1536
 	switch v33 := ident0.(type) {
-//line parser/parser.gom:1536
+//line parser.gom:1536
 	case option.Option_Some[*ast.Ident]:
-//line parser/parser.gom:1536
+//line parser.gom:1536
 		ident = v33.V0
-//line parser/parser.gom:1536
+//line parser.gom:1536
 	case option.Option_None[*ast.Ident]:
-//line parser/parser.gom:1537
+//line parser.gom:1537
 		ident = parseIdent(p)
-//line parser/parser.gom:1537
+//line parser.gom:1537
 	default:
-//line parser/parser.gom:1535
+//line parser.gom:1535
 		panic(rt.InvalidVariant("Option", ident0))
-//line parser/parser.gom:1536
+//line parser.gom:1536
 	}
-//line parser/parser.gom:1539
+//line parser.gom:1539
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1540
+//line parser.gom:1540
 	tmp661 := s.Tok == token.PERIOD
-//line parser/parser.gom:1540
+//line parser.gom:1540
 	if tmp661 {
-//line parser/parser.gom:1540
+//line parser.gom:1540
 		next(p)
-//line parser/parser.gom:1540
+//line parser.gom:1540
 		sel := parseIdent(p)
-//line parser/parser.gom:1540
+//line parser.gom:1540
 		return typeNameTree_TypeNameQualified{V0: ident, V1: sel}
-//line parser/parser.gom:1540
+//line parser.gom:1540
 	} else {
-//line parser/parser.gom:1541
+//line parser.gom:1541
 		return typeNameTree_TypeNameIdent{V0: ident}
-//line parser/parser.gom:1540
+//line parser.gom:1540
 	}
-//line parser/parser.gom:1534
+//line parser.gom:1534
 }
 
-//line parser/parser.gom:1545
+//line parser.gom:1545
 func parseQualifiedIdentShape(p *parserState, ident0 option.Option[*ast.Ident]) typeNameShape {
-//line parser/parser.gom:1546
+//line parser.gom:1546
 	x := parseTypeNameTree(p, ident0)
-//line parser/parser.gom:1547
+//line parser.gom:1547
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1548
+//line parser.gom:1548
 	tmp662 := s.Tok == token.LBRACK
-//line parser/parser.gom:1548
+//line parser.gom:1548
 	if tmp662 {
-//line parser/parser.gom:1548
+//line parser.gom:1548
 		tmp663 := parseTypeInstanceTree(p, x)
-//line parser/parser.gom:1548
+//line parser.gom:1548
 		return typeNameShape_TypeNameInstance{V0: tmp663}
-//line parser/parser.gom:1548
+//line parser.gom:1548
 	} else {
-//line parser/parser.gom:1549
+//line parser.gom:1549
 		return typeNameShape_TypeNameOnly{V0: x}
-//line parser/parser.gom:1548
+//line parser.gom:1548
 	}
-//line parser/parser.gom:1545
+//line parser.gom:1545
 }
 
-//line parser/parser.gom:1553
+//line parser.gom:1553
 func finishArrayType(p *parserState, lbrack token.Pos, len_ option.Option[ast.Expr]) ast.Expr {
-//line parser/parser.gom:1554
+//line parser.gom:1554
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1555
+//line parser.gom:1555
 	tmp664 := s.Tok == token.COMMA
-//line parser/parser.gom:1555
+//line parser.gom:1555
 	if tmp664 {
-//line parser/parser.gom:1555
+//line parser.gom:1555
 		addError(p, s.Pos, "unexpected comma; expecting ]")
-//line parser/parser.gom:1555
+//line parser.gom:1555
 		next(p)
-//line parser/parser.gom:1555
+//line parser.gom:1555
 	} else {
-//line parser/parser.gom:1555
+//line parser.gom:1555
 		_ = struct{}{}
-//line parser/parser.gom:1555
+//line parser.gom:1555
 	}
-//line parser/parser.gom:1556
+//line parser.gom:1556
 	expect(p, token.RBRACK)
-//line parser/parser.gom:1557
+//line parser.gom:1557
 	elt := parseType(p)
-//line parser/parser.gom:1558
+//line parser.gom:1558
 	tmp665 := ast.ArrayType{Lbrack: lbrack, Len: len_, Elt: elt}
-//line parser/parser.gom:1558
+//line parser.gom:1558
 	tmp666 := rt.PtrMake[ast.ArrayType](tmp665)
-//line parser/parser.gom:1558
+//line parser.gom:1558
 	return ast.Expr_ExprArrayType{V0: tmp666}
-//line parser/parser.gom:1553
+//line parser.gom:1553
 }
 
-//line parser/parser.gom:1561
+//line parser.gom:1561
 func parseArrayTypeAfterOpen(p *parserState, lbrack token.Pos) ast.Expr {
-//line parser/parser.gom:1562
+//line parser.gom:1562
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1563
+//line parser.gom:1563
 	exprLevelInc(p)
-//line parser/parser.gom:1564
+//line parser.gom:1564
 	tmp669 := s0.Tok == token.ELLIPSIS
-//line parser/parser.gom:1564
+//line parser.gom:1564
 	var len_ option.Option[ast.Expr]
-//line parser/parser.gom:1564
+//line parser.gom:1564
 	if tmp669 {
-//line parser/parser.gom:1565
+//line parser.gom:1565
 		pos := s0.Pos
-//line parser/parser.gom:1566
+//line parser.gom:1566
 		next(p)
-//line parser/parser.gom:1567
+//line parser.gom:1567
 		tmp670 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:1567
+//line parser.gom:1567
 		tmp671 := ast.Ellipsis{Ellipsis: pos, Elt: tmp670}
-//line parser/parser.gom:1567
+//line parser.gom:1567
 		tmp672 := rt.PtrMake[ast.Ellipsis](tmp671)
-//line parser/parser.gom:1567
+//line parser.gom:1567
 		tmp673 := ast.Expr(ast.Expr_ExprEllipsis{V0: tmp672})
-//line parser/parser.gom:1567
+//line parser.gom:1567
 		len_ = option.Option_Some[ast.Expr]{V0: tmp673}
-//line parser/parser.gom:1564
+//line parser.gom:1564
 	} else {
-//line parser/parser.gom:1568
+//line parser.gom:1568
 		tmp667 := s0.Tok != token.RBRACK
-//line parser/parser.gom:1568
+//line parser.gom:1568
 		if tmp667 {
-//line parser/parser.gom:1568
+//line parser.gom:1568
 			tmp668 := parseRhs(p)
-//line parser/parser.gom:1568
+//line parser.gom:1568
 			len_ = option.Option_Some[ast.Expr]{V0: tmp668}
-//line parser/parser.gom:1568
+//line parser.gom:1568
 		} else {
-//line parser/parser.gom:1568
+//line parser.gom:1568
 			len_ = option.Option_None[ast.Expr]{}
-//line parser/parser.gom:1568
+//line parser.gom:1568
 		}
-//line parser/parser.gom:1564
+//line parser.gom:1564
 	}
-//line parser/parser.gom:1569
+//line parser.gom:1569
 	exprLevelDec(p)
-//line parser/parser.gom:1570
+//line parser.gom:1570
 	return finishArrayType(p, lbrack, len_)
-//line parser/parser.gom:1561
+//line parser.gom:1561
 }
 
-//line parser/parser.gom:1573
+//line parser.gom:1573
 func parseArrayType(p *parserState) ast.Expr {
-//line parser/parser.gom:1574
+//line parser.gom:1574
 	lbrack := expect(p, token.LBRACK)
-//line parser/parser.gom:1575
+//line parser.gom:1575
 	return parseArrayTypeAfterOpen(p, lbrack)
-//line parser/parser.gom:1573
+//line parser.gom:1573
 }
 
-//line parser/parser.gom:1578
+//line parser.gom:1578
 func parsePointerType(p *parserState) ast.Expr {
-//line parser/parser.gom:1579
+//line parser.gom:1579
 	star := expect(p, token.MUL)
-//line parser/parser.gom:1580
+//line parser.gom:1580
 	tmp674 := parseType(p)
-//line parser/parser.gom:1580
+//line parser.gom:1580
 	tmp675 := ast.StarExpr{Star: star, X: tmp674}
-//line parser/parser.gom:1580
+//line parser.gom:1580
 	tmp676 := rt.PtrMake[ast.StarExpr](tmp675)
-//line parser/parser.gom:1580
+//line parser.gom:1580
 	return ast.Expr_ExprStar{V0: tmp676}
-//line parser/parser.gom:1578
+//line parser.gom:1578
 }
 
-//line parser/parser.gom:1583
+//line parser.gom:1583
 func parseMapType(p *parserState) ast.Expr {
-//line parser/parser.gom:1584
+//line parser.gom:1584
 	pos := expect(p, token.MAP)
-//line parser/parser.gom:1585
+//line parser.gom:1585
 	expect(p, token.LBRACK)
-//line parser/parser.gom:1586
+//line parser.gom:1586
 	key := parseType(p)
-//line parser/parser.gom:1587
+//line parser.gom:1587
 	expect(p, token.RBRACK)
-//line parser/parser.gom:1588
+//line parser.gom:1588
 	value := parseType(p)
-//line parser/parser.gom:1589
+//line parser.gom:1589
 	tmp677 := ast.MapType{Map: pos, Key: key, Value: value}
-//line parser/parser.gom:1589
+//line parser.gom:1589
 	tmp678 := rt.PtrMake[ast.MapType](tmp677)
-//line parser/parser.gom:1589
+//line parser.gom:1589
 	return ast.Expr_ExprMapType{V0: tmp678}
-//line parser/parser.gom:1583
+//line parser.gom:1583
 }
 
-//line parser/parser.gom:1592
+//line parser.gom:1592
 func chanDir(value int64) ast.ChanDir {
-//line parser/parser.gom:1592
+//line parser.gom:1592
 	return ast.ChanDir(value)
-//line parser/parser.gom:1592
+//line parser.gom:1592
 }
 
-//line parser/parser.gom:1594
+//line parser.gom:1594
 func chanTypeAstWithValue(tree parsedChanType, value ast.Expr) ast.Expr {
-//line parser/parser.gom:1595
+//line parser.gom:1595
 	switch v34 := tree.(type) {
-//line parser/parser.gom:1595
+//line parser.gom:1595
 	case parsedChanType_ParsedChanSend:
-//line parser/parser.gom:1595
+//line parser.gom:1595
 		tmp680 := v34.V0
-//line parser/parser.gom:1599
+//line parser.gom:1599
 		tmp681 := chanDir(1)
-//line parser/parser.gom:1596
+//line parser.gom:1596
 		tmp682 := ast.ChanType{Begin: tmp680.Begin, Arrow: tmp680.Arrow, Dir: tmp681, Value: value}
-//line parser/parser.gom:1596
+//line parser.gom:1596
 		tmp683 := rt.PtrMake[ast.ChanType](tmp682)
-//line parser/parser.gom:1596
+//line parser.gom:1596
 		return ast.Expr_ExprChanType{V0: tmp683}
-//line parser/parser.gom:1595
+//line parser.gom:1595
 	case parsedChanType_ParsedChanRecv:
-//line parser/parser.gom:1602
+//line parser.gom:1602
 		tmp685 := v34.V0
-//line parser/parser.gom:1606
+//line parser.gom:1606
 		tmp686 := chanDir(2)
-//line parser/parser.gom:1603
+//line parser.gom:1603
 		tmp687 := ast.ChanType{Begin: tmp685.Begin, Arrow: tmp685.Arrow, Dir: tmp686, Value: value}
-//line parser/parser.gom:1603
+//line parser.gom:1603
 		tmp688 := rt.PtrMake[ast.ChanType](tmp687)
-//line parser/parser.gom:1603
+//line parser.gom:1603
 		return ast.Expr_ExprChanType{V0: tmp688}
-//line parser/parser.gom:1595
+//line parser.gom:1595
 	case parsedChanType_ParsedChanBoth:
-//line parser/parser.gom:1613
+//line parser.gom:1613
 		tmp691 := chanDir(3)
-//line parser/parser.gom:1610
+//line parser.gom:1610
 		tmp692 := ast.ChanType{Begin: v34.V0.Begin, Arrow: token.NoPos, Dir: tmp691, Value: value}
-//line parser/parser.gom:1610
+//line parser.gom:1610
 		tmp693 := rt.PtrMake[ast.ChanType](tmp692)
-//line parser/parser.gom:1610
+//line parser.gom:1610
 		return ast.Expr_ExprChanType{V0: tmp693}
-//line parser/parser.gom:1610
+//line parser.gom:1610
 	default:
-//line parser/parser.gom:1594
+//line parser.gom:1594
 		panic(rt.InvalidVariant("ParsedChanType", tree))
-//line parser/parser.gom:1595
+//line parser.gom:1595
 	}
-//line parser/parser.gom:1594
+//line parser.gom:1594
 }
 
-//line parser/parser.gom:1618
+//line parser.gom:1618
 func parseChanTypeAnnotated(p *parserState) parsedExpr {
-//line parser/parser.gom:1619
+//line parser.gom:1619
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1620
+//line parser.gom:1620
 	pos := s0.Pos
-//line parser/parser.gom:1621
+//line parser.gom:1621
 	tmp697 := s0.Tok == token.CHAN
-//line parser/parser.gom:1621
+//line parser.gom:1621
 	if tmp697 {
-//line parser/parser.gom:1622
+//line parser.gom:1622
 		next(p)
-//line parser/parser.gom:1623
+//line parser.gom:1623
 		s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1624
+//line parser.gom:1624
 		tmp701 := s1.Tok == token.ARROW
-//line parser/parser.gom:1624
+//line parser.gom:1624
 		if tmp701 {
-//line parser/parser.gom:1625
+//line parser.gom:1625
 			arrow := s1.Pos
-//line parser/parser.gom:1626
+//line parser.gom:1626
 			next(p)
-//line parser/parser.gom:1627
+//line parser.gom:1627
 			value := parseTypeAnnotated(p)
-//line parser/parser.gom:1629
+//line parser.gom:1629
 			tmp702 := parsedExprChanTypeValue(value)
-//line parser/parser.gom:1629
+//line parser.gom:1629
 			tmp703 := directedChanTypeData{Begin: pos, Arrow: arrow, Value: tmp702}
-//line parser/parser.gom:1629
+//line parser.gom:1629
 			tree := parsedChanType(parsedChanType_ParsedChanSend{V0: tmp703})
-//line parser/parser.gom:1630
+//line parser.gom:1630
 			tmp704 := chanTypeAstWithValue(tree, value.Expr)
-//line parser/parser.gom:1630
+//line parser.gom:1630
 			return chanParsedExpr(tmp704, tree)
-//line parser/parser.gom:1624
+//line parser.gom:1624
 		} else {
-//line parser/parser.gom:1632
+//line parser.gom:1632
 			value1 := parseTypeAnnotated(p)
-//line parser/parser.gom:1633
+//line parser.gom:1633
 			tmp698 := parsedExprChanTypeValue(value1)
-//line parser/parser.gom:1633
+//line parser.gom:1633
 			tmp699 := bothChanTypeData{Begin: pos, Value: tmp698}
-//line parser/parser.gom:1633
+//line parser.gom:1633
 			tree1 := parsedChanType(parsedChanType_ParsedChanBoth{V0: tmp699})
-//line parser/parser.gom:1634
+//line parser.gom:1634
 			tmp700 := chanTypeAstWithValue(tree1, value1.Expr)
-//line parser/parser.gom:1634
+//line parser.gom:1634
 			return chanParsedExpr(tmp700, tree1)
-//line parser/parser.gom:1624
+//line parser.gom:1624
 		}
-//line parser/parser.gom:1621
+//line parser.gom:1621
 	} else {
-//line parser/parser.gom:1637
+//line parser.gom:1637
 		arrow1 := expect(p, token.ARROW)
-//line parser/parser.gom:1638
+//line parser.gom:1638
 		expect(p, token.CHAN)
-//line parser/parser.gom:1639
+//line parser.gom:1639
 		value2 := parseTypeAnnotated(p)
-//line parser/parser.gom:1641
+//line parser.gom:1641
 		tmp694 := parsedExprChanTypeValue(value2)
-//line parser/parser.gom:1641
+//line parser.gom:1641
 		tmp695 := directedChanTypeData{Begin: pos, Arrow: arrow1, Value: tmp694}
-//line parser/parser.gom:1641
+//line parser.gom:1641
 		tree2 := parsedChanType(parsedChanType_ParsedChanRecv{V0: tmp695})
-//line parser/parser.gom:1642
+//line parser.gom:1642
 		tmp696 := chanTypeAstWithValue(tree2, value2.Expr)
-//line parser/parser.gom:1642
+//line parser.gom:1642
 		return chanParsedExpr(tmp696, tree2)
-//line parser/parser.gom:1621
+//line parser.gom:1621
 	}
-//line parser/parser.gom:1618
+//line parser.gom:1618
 }
 
-//line parser/parser.gom:1652
+//line parser.gom:1652
 func paramTypeAst(typ paramType) ast.Expr {
-//line parser/parser.gom:1653
+//line parser.gom:1653
 	switch v35 := typ.(type) {
-//line parser/parser.gom:1653
+//line parser.gom:1653
 	case paramType_ParamRegularType:
-//line parser/parser.gom:1653
+//line parser.gom:1653
 		return v35.V0
-//line parser/parser.gom:1653
+//line parser.gom:1653
 	case paramType_ParamEllipsisType:
-//line parser/parser.gom:1654
+//line parser.gom:1654
 		tmp708 := v35.V0
-//line parser/parser.gom:1655
+//line parser.gom:1655
 		tmp709 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: tmp708.Elt})
-//line parser/parser.gom:1655
+//line parser.gom:1655
 		tmp710 := ast.Ellipsis{Ellipsis: tmp708.Ellipsis, Elt: tmp709}
-//line parser/parser.gom:1655
+//line parser.gom:1655
 		tmp711 := rt.PtrMake[ast.Ellipsis](tmp710)
-//line parser/parser.gom:1655
+//line parser.gom:1655
 		return ast.Expr_ExprEllipsis{V0: tmp711}
-//line parser/parser.gom:1655
+//line parser.gom:1655
 	default:
-//line parser/parser.gom:1652
+//line parser.gom:1652
 		panic(rt.InvalidVariant("ParamType", typ))
-//line parser/parser.gom:1653
+//line parser.gom:1653
 	}
-//line parser/parser.gom:1652
+//line parser.gom:1652
 }
 
-//line parser/parser.gom:1658
+//line parser.gom:1658
 func parseEllipsisType(p *parserState) paramType {
-//line parser/parser.gom:1659
+//line parser.gom:1659
 	pos := expect(p, token.ELLIPSIS)
-//line parser/parser.gom:1660
+//line parser.gom:1660
 	elt := parseType(p)
-//line parser/parser.gom:1661
+//line parser.gom:1661
 	tmp712 := ellipsisTypeData{Ellipsis: pos, Elt: elt}
-//line parser/parser.gom:1661
+//line parser.gom:1661
 	return paramType_ParamEllipsisType{V0: tmp712}
-//line parser/parser.gom:1658
+//line parser.gom:1658
 }
 
-//line parser/parser.gom:1676
+//line parser.gom:1676
 func isTypeStart(tok token.Token) bool {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	tmp713 := tok == token.IDENT
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	var tmp714 bool
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp713 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		tmp714 = true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1678
+//line parser.gom:1678
 		tmp714 = tok == token.MUL
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	var tmp715 bool
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp714 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		tmp715 = true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1679
+//line parser.gom:1679
 		tmp715 = tok == token.ARROW
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	var tmp716 bool
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp715 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		tmp716 = true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1680
+//line parser.gom:1680
 		tmp716 = tok == token.FUNC
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	var tmp717 bool
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp716 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		tmp717 = true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1681
+//line parser.gom:1681
 		tmp717 = tok == token.LBRACK
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	var tmp718 bool
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp717 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		tmp718 = true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1682
+//line parser.gom:1682
 		tmp718 = tok == token.CHAN
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	var tmp719 bool
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp718 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		tmp719 = true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1683
+//line parser.gom:1683
 		tmp719 = tok == token.MAP
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	var tmp720 bool
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp719 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		tmp720 = true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1684
+//line parser.gom:1684
 		tmp720 = tok == token.STRUCT
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	var tmp721 bool
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp720 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		tmp721 = true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1685
+//line parser.gom:1685
 		tmp721 = tok == token.INTERFACE
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	if tmp721 {
-//line parser/parser.gom:1677
+//line parser.gom:1677
 		return true
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	} else {
-//line parser/parser.gom:1686
+//line parser.gom:1686
 		return tok == token.LPAREN
-//line parser/parser.gom:1677
+//line parser.gom:1677
 	}
-//line parser/parser.gom:1676
+//line parser.gom:1676
 }
 
-//line parser/parser.gom:1690
+//line parser.gom:1690
 func parseArrayFieldArgsLoop(p *parserState, acc list_.List[ast.Expr]) arrayFieldArgs {
-//line parser/parser.gom:1690
+//line parser.gom:1690
 	for {
-//line parser/parser.gom:1691
+//line parser.gom:1691
 		s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1692
+//line parser.gom:1692
 		tmp728 := s0.Tok == token.RBRACK
-//line parser/parser.gom:1692
+//line parser.gom:1692
 		var tmp729 bool
-//line parser/parser.gom:1692
+//line parser.gom:1692
 		if tmp728 {
-//line parser/parser.gom:1692
+//line parser.gom:1692
 			tmp729 = true
-//line parser/parser.gom:1692
+//line parser.gom:1692
 		} else {
-//line parser/parser.gom:1692
+//line parser.gom:1692
 			tmp729 = s0.Tok == token.EOF
-//line parser/parser.gom:1692
+//line parser.gom:1692
 		}
-//line parser/parser.gom:1692
+//line parser.gom:1692
 		if tmp729 {
-//line parser/parser.gom:1693
+//line parser.gom:1693
 			tmp730 := list_.Rev[ast.Expr](acc)
-//line parser/parser.gom:1693
+//line parser.gom:1693
 			tmp731 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:1693
+//line parser.gom:1693
 			return arrayFieldArgs{Args: tmp730, TrailingComma: tmp731}
-//line parser/parser.gom:1692
+//line parser.gom:1692
 		} else {
-//line parser/parser.gom:1695
+//line parser.gom:1695
 			arg := parseRhs(p)
-//line parser/parser.gom:1696
+//line parser.gom:1696
 			acc2 := append(list_.List[ast.Expr]{arg}, acc...)
-//line parser/parser.gom:1697
+//line parser.gom:1697
 			s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1698
+//line parser.gom:1698
 			tmp724 := s1.Tok == token.COMMA
-//line parser/parser.gom:1698
+//line parser.gom:1698
 			if tmp724 {
-//line parser/parser.gom:1699
+//line parser.gom:1699
 				comma := s1.Pos
-//line parser/parser.gom:1700
+//line parser.gom:1700
 				next(p)
-//line parser/parser.gom:1701
+//line parser.gom:1701
 				s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1702
+//line parser.gom:1702
 				tmp725 := s2.Tok == token.RBRACK
-//line parser/parser.gom:1702
+//line parser.gom:1702
 				if tmp725 {
-//line parser/parser.gom:1702
+//line parser.gom:1702
 					tmp726 := list_.Rev[ast.Expr](acc2)
-//line parser/parser.gom:1702
+//line parser.gom:1702
 					tmp727 := option.Option[token.Pos](option.Option_Some[token.Pos]{V0: comma})
-//line parser/parser.gom:1702
+//line parser.gom:1702
 					return arrayFieldArgs{Args: tmp726, TrailingComma: tmp727}
-//line parser/parser.gom:1702
+//line parser.gom:1702
 				} else {
-//line parser/parser.gom:1703
+//line parser.gom:1703
 					acc = acc2
-//line parser/parser.gom:1703
+//line parser.gom:1703
 					continue
-//line parser/parser.gom:1702
+//line parser.gom:1702
 				}
-//line parser/parser.gom:1698
+//line parser.gom:1698
 			} else {
-//line parser/parser.gom:1705
+//line parser.gom:1705
 				tmp722 := list_.Rev[ast.Expr](acc2)
-//line parser/parser.gom:1705
+//line parser.gom:1705
 				tmp723 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:1705
+//line parser.gom:1705
 				return arrayFieldArgs{Args: tmp722, TrailingComma: tmp723}
-//line parser/parser.gom:1698
+//line parser.gom:1698
 			}
-//line parser/parser.gom:1692
+//line parser.gom:1692
 		}
-//line parser/parser.gom:1690
+//line parser.gom:1690
 	}
-//line parser/parser.gom:1690
+//line parser.gom:1690
 }
 
-//line parser/parser.gom:1740
+//line parser.gom:1740
 func parseArrayFieldOrTypeInstance(p *parserState, name *ast.Ident) arrayTypeInstanceShape {
-//line parser/parser.gom:1741
+//line parser.gom:1741
 	lbrack := expect(p, token.LBRACK)
-//line parser/parser.gom:1742
+//line parser.gom:1742
 	tmp732 := list_.List[ast.Expr]{}
-//line parser/parser.gom:1742
+//line parser.gom:1742
 	parsedArgs := parseArrayFieldArgsLoop(p, tmp732)
-//line parser/parser.gom:1743
+//line parser.gom:1743
 	rbrack := expect(p, token.RBRACK)
-//line parser/parser.gom:1744
+//line parser.gom:1744
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1746
+//line parser.gom:1746
 	switch {
-//line parser/parser.gom:1746
+//line parser.gom:1746
 	case len(parsedArgs.Args) == 0:
-//line parser/parser.gom:1747
+//line parser.gom:1747
 		elt := parseType(p)
-//line parser/parser.gom:1750
+//line parser.gom:1750
 		tmp733 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:1750
+//line parser.gom:1750
 		tmp734 := ast.ArrayType{Lbrack: lbrack, Len: tmp733, Elt: elt}
-//line parser/parser.gom:1750
+//line parser.gom:1750
 		tmp735 := rt.PtrMake[ast.ArrayType](tmp734)
-//line parser/parser.gom:1750
+//line parser.gom:1750
 		tmp736 := ast.Expr(ast.Expr_ExprArrayType{V0: tmp735})
-//line parser/parser.gom:1748
+//line parser.gom:1748
 		return arrayTypeInstanceShape_ArrayTypeNamed{V0: name, V1: tmp736}
-//line parser/parser.gom:1746
+//line parser.gom:1746
 	case len(parsedArgs.Args) != 0:
-//line parser/parser.gom:1746
+//line parser.gom:1746
 		tmp737 := parsedArgs.Args[0]
-//line parser/parser.gom:1746
+//line parser.gom:1746
 		tmp738 := parsedArgs.Args[1:]
-//line parser/parser.gom:1752
+//line parser.gom:1752
 		switch {
-//line parser/parser.gom:1752
+//line parser.gom:1752
 		case len(tmp738) == 0:
-//line parser/parser.gom:1746
+//line parser.gom:1746
 			tmp739 := tmp737
-//line parser/parser.gom:1752
+//line parser.gom:1752
 			tmp743 := isTypeStart(s.Tok)
-//line parser/parser.gom:1752
+//line parser.gom:1752
 			if tmp743 {
-//line parser/parser.gom:1754
+//line parser.gom:1754
 				switch v36 := parsedArgs.TrailingComma.(type) {
-//line parser/parser.gom:1754
+//line parser.gom:1754
 				case option.Option_Some[token.Pos]:
-//line parser/parser.gom:1754
+//line parser.gom:1754
 					addError(p, v36.V0, "unexpected comma; expecting ]")
-//line parser/parser.gom:1754
+//line parser.gom:1754
 				case option.Option_None[token.Pos]:
-//line parser/parser.gom:1755
+//line parser.gom:1755
 					_ = struct{}{}
-//line parser/parser.gom:1755
+//line parser.gom:1755
 				default:
-//line parser/parser.gom:1753
+//line parser.gom:1753
 					panic(rt.InvalidVariant("Option", parsedArgs.TrailingComma))
-//line parser/parser.gom:1754
+//line parser.gom:1754
 				}
-//line parser/parser.gom:1757
+//line parser.gom:1757
 				elt1 := parseType(p)
-//line parser/parser.gom:1760
+//line parser.gom:1760
 				tmp746 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: tmp739})
-//line parser/parser.gom:1760
+//line parser.gom:1760
 				tmp747 := ast.ArrayType{Lbrack: lbrack, Len: tmp746, Elt: elt1}
-//line parser/parser.gom:1760
+//line parser.gom:1760
 				tmp748 := rt.PtrMake[ast.ArrayType](tmp747)
-//line parser/parser.gom:1760
+//line parser.gom:1760
 				tmp749 := ast.Expr(ast.Expr_ExprArrayType{V0: tmp748})
-//line parser/parser.gom:1758
+//line parser.gom:1758
 				return arrayTypeInstanceShape_ArrayTypeNamed{V0: name, V1: tmp749}
-//line parser/parser.gom:1752
+//line parser.gom:1752
 			} else {
-//line parser/parser.gom:1762
+//line parser.gom:1762
 				tmp740 := typeNameTree(typeNameTree_TypeNameIdent{V0: name})
-//line parser/parser.gom:1762
+//line parser.gom:1762
 				tmp741 := list_.List[ast.Expr]{tmp739}
-//line parser/parser.gom:1762
+//line parser.gom:1762
 				tmp742 := typeInstanceTree{X: tmp740, Lbrack: lbrack, Args: tmp741, Rbrack: rbrack}
-//line parser/parser.gom:1762
+//line parser.gom:1762
 				return arrayTypeInstanceShape_TypeInstanceOnly{V0: tmp742}
-//line parser/parser.gom:1752
+//line parser.gom:1752
 			}
-//line parser/parser.gom:1752
+//line parser.gom:1752
 		case len(tmp738) != 0:
-//line parser/parser.gom:1766
+//line parser.gom:1766
 			tmp752 := typeNameTree(typeNameTree_TypeNameIdent{V0: name})
-//line parser/parser.gom:1765
+//line parser.gom:1765
 			tmp753 := typeInstanceTree{X: tmp752, Lbrack: lbrack, Args: parsedArgs.Args, Rbrack: rbrack}
-//line parser/parser.gom:1765
+//line parser.gom:1765
 			return arrayTypeInstanceShape_TypeInstanceOnly{V0: tmp753}
-//line parser/parser.gom:1765
+//line parser.gom:1765
 		default:
-//line parser/parser.gom:1746
+//line parser.gom:1746
 			panic(rt.InvalidVariant("List", tmp738))
-//line parser/parser.gom:1752
+//line parser.gom:1752
 		}
-//line parser/parser.gom:1752
+//line parser.gom:1752
 	default:
-//line parser/parser.gom:1745
+//line parser.gom:1745
 		panic(rt.InvalidVariant("List", parsedArgs.Args))
-//line parser/parser.gom:1746
+//line parser.gom:1746
 	}
-//line parser/parser.gom:1740
+//line parser.gom:1740
 }
 
-//line parser/parser.gom:1774
+//line parser.gom:1774
 func parseTypeRoot(p *parserState) embeddedTypeRoot {
-//line parser/parser.gom:1775
+//line parser.gom:1775
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1776
+//line parser.gom:1776
 	tmp755 := s.Tok == token.IDENT
-//line parser/parser.gom:1776
+//line parser.gom:1776
 	if tmp755 {
-//line parser/parser.gom:1777
+//line parser.gom:1777
 		ok := nestEnter(p)
-//line parser/parser.gom:1778
+//line parser.gom:1778
 		tmp757 := !ok
-//line parser/parser.gom:1778
+//line parser.gom:1778
 		if tmp757 {
-//line parser/parser.gom:1778
+//line parser.gom:1778
 			tmp758 := parseType(p)
-//line parser/parser.gom:1778
+//line parser.gom:1778
 			return embeddedTypeRoot_EmbeddedTypeRootOther{V0: tmp758}
-//line parser/parser.gom:1778
+//line parser.gom:1778
 		} else {
-//line parser/parser.gom:1779
+//line parser.gom:1779
 			tmp756 := option.Option[*ast.Ident](option.Option_None[*ast.Ident]{})
-//line parser/parser.gom:1779
+//line parser.gom:1779
 			shape := parseQualifiedIdentShape(p, tmp756)
-//line parser/parser.gom:1780
+//line parser.gom:1780
 			nestDec(p)
-//line parser/parser.gom:1781
+//line parser.gom:1781
 			return embeddedTypeRoot_EmbeddedTypeRootName{V0: shape}
-//line parser/parser.gom:1778
+//line parser.gom:1778
 		}
-//line parser/parser.gom:1776
+//line parser.gom:1776
 	} else {
-//line parser/parser.gom:1783
+//line parser.gom:1783
 		tmp754 := parseType(p)
-//line parser/parser.gom:1783
+//line parser.gom:1783
 		return embeddedTypeRoot_EmbeddedTypeRootOther{V0: tmp754}
-//line parser/parser.gom:1776
+//line parser.gom:1776
 	}
-//line parser/parser.gom:1774
+//line parser.gom:1774
 }
 
-//line parser/parser.gom:1786
+//line parser.gom:1786
 func parseTypeOrTypeSet(p *parserState) ast.Expr {
-//line parser/parser.gom:1787
+//line parser.gom:1787
 	root := parseTypeRoot(p)
-//line parser/parser.gom:1788
+//line parser.gom:1788
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1789
+//line parser.gom:1789
 	tmp759 := s.Tok == token.OR
-//line parser/parser.gom:1789
+//line parser.gom:1789
 	if tmp759 {
-//line parser/parser.gom:1790
+//line parser.gom:1790
 		tmp760 := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: root})
-//line parser/parser.gom:1790
+//line parser.gom:1790
 		tmp761 := parseEmbeddedElemTail(p, tmp760)
-//line parser/parser.gom:1790
+//line parser.gom:1790
 		return embeddedElemBoundary(tmp761)
-//line parser/parser.gom:1789
+//line parser.gom:1789
 	} else {
-//line parser/parser.gom:1791
+//line parser.gom:1791
 		return embeddedTypeRootBoundary(root)
-//line parser/parser.gom:1789
+//line parser.gom:1789
 	}
-//line parser/parser.gom:1786
+//line parser.gom:1786
 }
 
-//line parser/parser.gom:1794
+//line parser.gom:1794
 func typeSetTailType(p *parserState, typeSetsOk bool, typ ast.Expr) ast.Expr {
-//line parser/parser.gom:1795
+//line parser.gom:1795
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1796
+//line parser.gom:1796
 	var tmp762 bool
-//line parser/parser.gom:1796
+//line parser.gom:1796
 	if typeSetsOk {
-//line parser/parser.gom:1796
+//line parser.gom:1796
 		tmp762 = s.Tok == token.OR
-//line parser/parser.gom:1796
+//line parser.gom:1796
 	} else {
-//line parser/parser.gom:1796
+//line parser.gom:1796
 		tmp762 = false
-//line parser/parser.gom:1796
+//line parser.gom:1796
 	}
-//line parser/parser.gom:1796
+//line parser.gom:1796
 	if tmp762 {
-//line parser/parser.gom:1799
+//line parser.gom:1799
 		tmp763 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootOther{V0: typ})
-//line parser/parser.gom:1799
+//line parser.gom:1799
 		tmp764 := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: tmp763})
-//line parser/parser.gom:1797
+//line parser.gom:1797
 		tmp765 := parseEmbeddedElemTail(p, tmp764)
-//line parser/parser.gom:1797
+//line parser.gom:1797
 		return embeddedElemBoundary(tmp765)
-//line parser/parser.gom:1796
+//line parser.gom:1796
 	} else {
-//line parser/parser.gom:1800
+//line parser.gom:1800
 		return typ
-//line parser/parser.gom:1796
+//line parser.gom:1796
 	}
-//line parser/parser.gom:1794
+//line parser.gom:1794
 }
 
-//line parser/parser.gom:1803
+//line parser.gom:1803
 func paramRegularTypeWithTail(p *parserState, typeSetsOk bool, typ ast.Expr) paramType {
-//line parser/parser.gom:1804
+//line parser.gom:1804
 	tmp766 := typeSetTailType(p, typeSetsOk, typ)
-//line parser/parser.gom:1804
+//line parser.gom:1804
 	return paramType_ParamRegularType{V0: tmp766}
-//line parser/parser.gom:1803
+//line parser.gom:1803
 }
 
-//line parser/parser.gom:1806
+//line parser.gom:1806
 func parseTypeParamAfterName(p *parserState, name *ast.Ident) paramPart {
-//line parser/parser.gom:1807
+//line parser.gom:1807
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:1808
+//line parser.gom:1808
 	tmp782 := s.Tok == token.TILDE
-//line parser/parser.gom:1808
+//line parser.gom:1808
 	if tmp782 {
-//line parser/parser.gom:1809
+//line parser.gom:1809
 		tmp783 := parseEmbeddedElem(p)
-//line parser/parser.gom:1809
+//line parser.gom:1809
 		tmp784 := embeddedElemBoundary(tmp783)
-//line parser/parser.gom:1809
+//line parser.gom:1809
 		tmp785 := paramType(paramType_ParamRegularType{V0: tmp784})
-//line parser/parser.gom:1809
+//line parser.gom:1809
 		return paramPart_ParamNamed{V0: name, V1: tmp785}
-//line parser/parser.gom:1808
+//line parser.gom:1808
 	} else {
-//line parser/parser.gom:1811
+//line parser.gom:1811
 		tmp772 := s.Tok == token.LBRACK
-//line parser/parser.gom:1811
+//line parser.gom:1811
 		if tmp772 {
-//line parser/parser.gom:1812
+//line parser.gom:1812
 			tmp773 := parseArrayFieldOrTypeInstance(p, name)
-//line parser/parser.gom:1813
+//line parser.gom:1813
 			switch v37 := tmp773.(type) {
-//line parser/parser.gom:1813
+//line parser.gom:1813
 			case arrayTypeInstanceShape_ArrayTypeNamed:
-//line parser/parser.gom:1814
+//line parser.gom:1814
 				tmp777 := paramRegularTypeWithTail(p, true, v37.V1)
-//line parser/parser.gom:1814
+//line parser.gom:1814
 				return paramPart_ParamNamed{V0: v37.V0, V1: tmp777}
-//line parser/parser.gom:1813
+//line parser.gom:1813
 			case arrayTypeInstanceShape_TypeInstanceOnly:
-//line parser/parser.gom:1816
+//line parser.gom:1816
 				tmp780 := typeInstanceTreeBoundary(v37.V0)
-//line parser/parser.gom:1816
+//line parser.gom:1816
 				tmp781 := paramRegularTypeWithTail(p, true, tmp780)
-//line parser/parser.gom:1816
+//line parser.gom:1816
 				return paramPart_ParamTypeOnly{V0: tmp781}
-//line parser/parser.gom:1816
+//line parser.gom:1816
 			default:
-//line parser/parser.gom:1812
+//line parser.gom:1812
 				panic(rt.InvalidVariant("ArrayTypeInstanceShape", tmp773))
-//line parser/parser.gom:1813
+//line parser.gom:1813
 			}
-//line parser/parser.gom:1811
+//line parser.gom:1811
 		} else {
-//line parser/parser.gom:1819
+//line parser.gom:1819
 			tmp769 := isTypeStart(s.Tok)
-//line parser/parser.gom:1819
+//line parser.gom:1819
 			if tmp769 {
-//line parser/parser.gom:1819
+//line parser.gom:1819
 				tmp770 := parseTypeOrTypeSet(p)
-//line parser/parser.gom:1819
+//line parser.gom:1819
 				tmp771 := paramType(paramType_ParamRegularType{V0: tmp770})
-//line parser/parser.gom:1819
+//line parser.gom:1819
 				return paramPart_ParamNamed{V0: name, V1: tmp771}
-//line parser/parser.gom:1819
+//line parser.gom:1819
 			} else {
-//line parser/parser.gom:1820
+//line parser.gom:1820
 				tmp767 := s.Tok == token.ELLIPSIS
-//line parser/parser.gom:1820
+//line parser.gom:1820
 				if tmp767 {
-//line parser/parser.gom:1820
+//line parser.gom:1820
 					tmp768 := parseEllipsisType(p)
-//line parser/parser.gom:1820
+//line parser.gom:1820
 					return paramPart_ParamNamed{V0: name, V1: tmp768}
-//line parser/parser.gom:1820
+//line parser.gom:1820
 				} else {
-//line parser/parser.gom:1821
+//line parser.gom:1821
 					return paramPart_ParamNameOnly{V0: name}
-//line parser/parser.gom:1820
+//line parser.gom:1820
 				}
-//line parser/parser.gom:1819
+//line parser.gom:1819
 			}
-//line parser/parser.gom:1811
+//line parser.gom:1811
 		}
-//line parser/parser.gom:1808
+//line parser.gom:1808
 	}
-//line parser/parser.gom:1806
+//line parser.gom:1806
 }
 
-//line parser/parser.gom:1828
+//line parser.gom:1828
 func parseParamDecl(p *parserState, typeSetsOk bool) option.Option[paramPart] {
-//line parser/parser.gom:1829
+//line parser.gom:1829
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1830
+//line parser.gom:1830
 	var tmp832 bool
-//line parser/parser.gom:1830
+//line parser.gom:1830
 	if typeSetsOk {
-//line parser/parser.gom:1830
+//line parser.gom:1830
 		tmp832 = s0.Tok == token.TILDE
-//line parser/parser.gom:1830
+//line parser.gom:1830
 	} else {
-//line parser/parser.gom:1830
+//line parser.gom:1830
 		tmp832 = false
-//line parser/parser.gom:1830
+//line parser.gom:1830
 	}
-//line parser/parser.gom:1830
+//line parser.gom:1830
 	if tmp832 {
-//line parser/parser.gom:1831
+//line parser.gom:1831
 		tmp833 := parseEmbeddedElem(p)
-//line parser/parser.gom:1831
+//line parser.gom:1831
 		tmp834 := embeddedElemBoundary(tmp833)
-//line parser/parser.gom:1831
+//line parser.gom:1831
 		tmp835 := paramType(paramType_ParamRegularType{V0: tmp834})
-//line parser/parser.gom:1831
+//line parser.gom:1831
 		tmp836 := paramPart(paramPart_ParamTypeOnly{V0: tmp835})
-//line parser/parser.gom:1831
+//line parser.gom:1831
 		return option.Option_Some[paramPart]{V0: tmp836}
-//line parser/parser.gom:1830
+//line parser.gom:1830
 	} else {
-//line parser/parser.gom:1833
+//line parser.gom:1833
 		tmp794 := s0.Tok == token.IDENT
-//line parser/parser.gom:1833
+//line parser.gom:1833
 		if tmp794 {
-//line parser/parser.gom:1834
+//line parser.gom:1834
 			name := parseIdent(p)
-//line parser/parser.gom:1835
+//line parser.gom:1835
 			s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1836
+//line parser.gom:1836
 			tmp827 := s1.Tok == token.PERIOD
-//line parser/parser.gom:1836
+//line parser.gom:1836
 			if tmp827 {
-//line parser/parser.gom:1837
+//line parser.gom:1837
 				tmp828 := option.Option[*ast.Ident](option.Option_Some[*ast.Ident]{V0: name})
-//line parser/parser.gom:1837
+//line parser.gom:1837
 				shape := parseQualifiedIdentShape(p, tmp828)
-//line parser/parser.gom:1841
+//line parser.gom:1841
 				tmp829 := typeNameShapeBoundary(shape)
-//line parser/parser.gom:1838
+//line parser.gom:1838
 				tmp830 := paramRegularTypeWithTail(p, typeSetsOk, tmp829)
-//line parser/parser.gom:1838
+//line parser.gom:1838
 				tmp831 := paramPart(paramPart_ParamTypeOnly{V0: tmp830})
-//line parser/parser.gom:1838
+//line parser.gom:1838
 				return option.Option_Some[paramPart]{V0: tmp831}
-//line parser/parser.gom:1836
+//line parser.gom:1836
 			} else {
-//line parser/parser.gom:1843
+//line parser.gom:1843
 				tmp815 := s1.Tok == token.LBRACK
-//line parser/parser.gom:1843
+//line parser.gom:1843
 				if tmp815 {
-//line parser/parser.gom:1844
+//line parser.gom:1844
 					tmp816 := parseArrayFieldOrTypeInstance(p, name)
-//line parser/parser.gom:1845
+//line parser.gom:1845
 					switch v38 := tmp816.(type) {
-//line parser/parser.gom:1845
+//line parser.gom:1845
 					case arrayTypeInstanceShape_ArrayTypeNamed:
-//line parser/parser.gom:1846
+//line parser.gom:1846
 						tmp820 := paramRegularTypeWithTail(p, typeSetsOk, v38.V1)
-//line parser/parser.gom:1846
+//line parser.gom:1846
 						tmp821 := paramPart(paramPart_ParamNamed{V0: v38.V0, V1: tmp820})
-//line parser/parser.gom:1846
+//line parser.gom:1846
 						return option.Option_Some[paramPart]{V0: tmp821}
-//line parser/parser.gom:1845
+//line parser.gom:1845
 					case arrayTypeInstanceShape_TypeInstanceOnly:
-//line parser/parser.gom:1851
+//line parser.gom:1851
 						tmp824 := typeInstanceTreeBoundary(v38.V0)
-//line parser/parser.gom:1848
+//line parser.gom:1848
 						tmp825 := paramRegularTypeWithTail(p, typeSetsOk, tmp824)
-//line parser/parser.gom:1848
+//line parser.gom:1848
 						tmp826 := paramPart(paramPart_ParamTypeOnly{V0: tmp825})
-//line parser/parser.gom:1848
+//line parser.gom:1848
 						return option.Option_Some[paramPart]{V0: tmp826}
-//line parser/parser.gom:1848
+//line parser.gom:1848
 					default:
-//line parser/parser.gom:1844
+//line parser.gom:1844
 						panic(rt.InvalidVariant("ArrayTypeInstanceShape", tmp816))
-//line parser/parser.gom:1845
+//line parser.gom:1845
 					}
-//line parser/parser.gom:1843
+//line parser.gom:1843
 				} else {
-//line parser/parser.gom:1854
+//line parser.gom:1854
 					tmp810 := s1.Tok == token.TILDE
-//line parser/parser.gom:1854
+//line parser.gom:1854
 					if tmp810 {
-//line parser/parser.gom:1857
+//line parser.gom:1857
 						tmp811 := parseEmbeddedElem(p)
-//line parser/parser.gom:1857
+//line parser.gom:1857
 						tmp812 := embeddedElemBoundary(tmp811)
-//line parser/parser.gom:1857
+//line parser.gom:1857
 						tmp813 := paramType(paramType_ParamRegularType{V0: tmp812})
-//line parser/parser.gom:1855
+//line parser.gom:1855
 						tmp814 := paramPart(paramPart_ParamNamed{V0: name, V1: tmp813})
-//line parser/parser.gom:1855
+//line parser.gom:1855
 						return option.Option_Some[paramPart]{V0: tmp814}
-//line parser/parser.gom:1854
+//line parser.gom:1854
 					} else {
-//line parser/parser.gom:1859
+//line parser.gom:1859
 						var tmp803 bool
-//line parser/parser.gom:1859
+//line parser.gom:1859
 						if typeSetsOk {
-//line parser/parser.gom:1859
+//line parser.gom:1859
 							tmp803 = s1.Tok == token.OR
-//line parser/parser.gom:1859
+//line parser.gom:1859
 						} else {
-//line parser/parser.gom:1859
+//line parser.gom:1859
 							tmp803 = false
-//line parser/parser.gom:1859
+//line parser.gom:1859
 						}
-//line parser/parser.gom:1859
+//line parser.gom:1859
 						if tmp803 {
-//line parser/parser.gom:1860
+//line parser.gom:1860
 							tmp804 := typeNameTree(typeNameTree_TypeNameIdent{V0: name})
-//line parser/parser.gom:1860
+//line parser.gom:1860
 							tmp805 := typeNameShape(typeNameShape_TypeNameOnly{V0: tmp804})
-//line parser/parser.gom:1860
+//line parser.gom:1860
 							tmp806 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootName{V0: tmp805})
-//line parser/parser.gom:1860
+//line parser.gom:1860
 							root := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: tmp806})
-//line parser/parser.gom:1861
+//line parser.gom:1861
 							union := parseEmbeddedElemTail(p, root)
-//line parser/parser.gom:1862
+//line parser.gom:1862
 							tmp807 := embeddedElemBoundary(union)
-//line parser/parser.gom:1862
+//line parser.gom:1862
 							tmp808 := paramType(paramType_ParamRegularType{V0: tmp807})
-//line parser/parser.gom:1862
+//line parser.gom:1862
 							tmp809 := paramPart(paramPart_ParamTypeOnly{V0: tmp808})
-//line parser/parser.gom:1862
+//line parser.gom:1862
 							return option.Option_Some[paramPart]{V0: tmp809}
-//line parser/parser.gom:1859
+//line parser.gom:1859
 						} else {
-//line parser/parser.gom:1864
+//line parser.gom:1864
 							tmp799 := isTypeStart(s1.Tok)
-//line parser/parser.gom:1864
+//line parser.gom:1864
 							if tmp799 {
-//line parser/parser.gom:1865
+//line parser.gom:1865
 								tmp800 := parseTypeOrTypeSet(p)
-//line parser/parser.gom:1865
+//line parser.gom:1865
 								tmp801 := paramType(paramType_ParamRegularType{V0: tmp800})
-//line parser/parser.gom:1865
+//line parser.gom:1865
 								tmp802 := paramPart(paramPart_ParamNamed{V0: name, V1: tmp801})
-//line parser/parser.gom:1865
+//line parser.gom:1865
 								return option.Option_Some[paramPart]{V0: tmp802}
-//line parser/parser.gom:1864
+//line parser.gom:1864
 							} else {
-//line parser/parser.gom:1867
+//line parser.gom:1867
 								tmp796 := s1.Tok == token.ELLIPSIS
-//line parser/parser.gom:1867
+//line parser.gom:1867
 								if tmp796 {
-//line parser/parser.gom:1867
+//line parser.gom:1867
 									tmp797 := parseEllipsisType(p)
-//line parser/parser.gom:1867
+//line parser.gom:1867
 									tmp798 := paramPart(paramPart_ParamNamed{V0: name, V1: tmp797})
-//line parser/parser.gom:1867
+//line parser.gom:1867
 									return option.Option_Some[paramPart]{V0: tmp798}
-//line parser/parser.gom:1867
+//line parser.gom:1867
 								} else {
-//line parser/parser.gom:1868
+//line parser.gom:1868
 									tmp795 := paramPart(paramPart_ParamNameOnly{V0: name})
-//line parser/parser.gom:1868
+//line parser.gom:1868
 									return option.Option_Some[paramPart]{V0: tmp795}
-//line parser/parser.gom:1867
+//line parser.gom:1867
 								}
-//line parser/parser.gom:1864
+//line parser.gom:1864
 							}
-//line parser/parser.gom:1859
+//line parser.gom:1859
 						}
-//line parser/parser.gom:1854
+//line parser.gom:1854
 					}
-//line parser/parser.gom:1843
+//line parser.gom:1843
 				}
-//line parser/parser.gom:1836
+//line parser.gom:1836
 			}
-//line parser/parser.gom:1833
+//line parser.gom:1833
 		} else {
-//line parser/parser.gom:1876
+//line parser.gom:1876
 			tmp791 := s0.Tok == token.ELLIPSIS
-//line parser/parser.gom:1876
+//line parser.gom:1876
 			if tmp791 {
-//line parser/parser.gom:1876
+//line parser.gom:1876
 				tmp792 := parseEllipsisType(p)
-//line parser/parser.gom:1876
+//line parser.gom:1876
 				tmp793 := paramPart(paramPart_ParamTypeOnly{V0: tmp792})
-//line parser/parser.gom:1876
+//line parser.gom:1876
 				return option.Option_Some[paramPart]{V0: tmp793}
-//line parser/parser.gom:1876
+//line parser.gom:1876
 			} else {
-//line parser/parser.gom:1877
+//line parser.gom:1877
 				tmp787 := isTypeStart(s0.Tok)
-//line parser/parser.gom:1877
+//line parser.gom:1877
 				if tmp787 {
-//line parser/parser.gom:1878
+//line parser.gom:1878
 					tmp788 := parseType(p)
-//line parser/parser.gom:1878
+//line parser.gom:1878
 					tmp789 := paramRegularTypeWithTail(p, typeSetsOk, tmp788)
-//line parser/parser.gom:1878
+//line parser.gom:1878
 					tmp790 := paramPart(paramPart_ParamTypeOnly{V0: tmp789})
-//line parser/parser.gom:1878
+//line parser.gom:1878
 					return option.Option_Some[paramPart]{V0: tmp790}
-//line parser/parser.gom:1877
+//line parser.gom:1877
 				} else {
-//line parser/parser.gom:1880
+//line parser.gom:1880
 					tmp786 := quotedTokenString(token.RPAREN)
-//line parser/parser.gom:1880
+//line parser.gom:1880
 					errorExpected(p, s0.Pos, tmp786)
-//line parser/parser.gom:1881
+//line parser.gom:1881
 					advance(p, isExprEnd)
-//line parser/parser.gom:1882
+//line parser.gom:1882
 					return option.Option_None[paramPart]{}
-//line parser/parser.gom:1877
+//line parser.gom:1877
 				}
-//line parser/parser.gom:1876
+//line parser.gom:1876
 			}
-//line parser/parser.gom:1833
+//line parser.gom:1833
 		}
-//line parser/parser.gom:1830
+//line parser.gom:1830
 	}
-//line parser/parser.gom:1828
+//line parser.gom:1828
 }
 
-//line parser/parser.gom:1889
+//line parser.gom:1889
 func parseParamPartsLoop(p *parserState, closing token.Token, acc list_.List[paramPart]) list_.List[paramPart] {
-//line parser/parser.gom:1889
+//line parser.gom:1889
 	for {
-//line parser/parser.gom:1890
+//line parser.gom:1890
 		s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1891
+//line parser.gom:1891
 		tmp842 := s0.Tok == closing
-//line parser/parser.gom:1891
+//line parser.gom:1891
 		var tmp843 bool
-//line parser/parser.gom:1891
+//line parser.gom:1891
 		if tmp842 {
-//line parser/parser.gom:1891
+//line parser.gom:1891
 			tmp843 = true
-//line parser/parser.gom:1891
+//line parser.gom:1891
 		} else {
-//line parser/parser.gom:1891
+//line parser.gom:1891
 			tmp843 = s0.Tok == token.EOF
-//line parser/parser.gom:1891
+//line parser.gom:1891
 		}
-//line parser/parser.gom:1891
+//line parser.gom:1891
 		if tmp843 {
-//line parser/parser.gom:1891
+//line parser.gom:1891
 			return list_.Rev[paramPart](acc)
-//line parser/parser.gom:1891
+//line parser.gom:1891
 		} else {
-//line parser/parser.gom:1892
+//line parser.gom:1892
 			tmp837 := closing == token.RBRACK
-//line parser/parser.gom:1892
+//line parser.gom:1892
 			tmp838 := parseParamDecl(p, tmp837)
-//line parser/parser.gom:1892
+//line parser.gom:1892
 			var acc2 list_.List[paramPart]
-//line parser/parser.gom:1893
+//line parser.gom:1893
 			switch v39 := tmp838.(type) {
-//line parser/parser.gom:1893
+//line parser.gom:1893
 			case option.Option_Some[paramPart]:
-//line parser/parser.gom:1893
+//line parser.gom:1893
 				acc2 = append(list_.List[paramPart]{v39.V0}, acc...)
-//line parser/parser.gom:1893
+//line parser.gom:1893
 			case option.Option_None[paramPart]:
-//line parser/parser.gom:1894
+//line parser.gom:1894
 				acc2 = acc
-//line parser/parser.gom:1894
+//line parser.gom:1894
 			default:
-//line parser/parser.gom:1892
+//line parser.gom:1892
 				panic(rt.InvalidVariant("Option", tmp838))
-//line parser/parser.gom:1893
+//line parser.gom:1893
 			}
-//line parser/parser.gom:1896
+//line parser.gom:1896
 			tmp841 := atComma(p, "parameter list", closing)
-//line parser/parser.gom:1896
+//line parser.gom:1896
 			if tmp841 {
-//line parser/parser.gom:1896
+//line parser.gom:1896
 				next(p)
-//line parser/parser.gom:1896
+//line parser.gom:1896
 				acc = acc2
-//line parser/parser.gom:1896
+//line parser.gom:1896
 				continue
-//line parser/parser.gom:1896
+//line parser.gom:1896
 			} else {
-//line parser/parser.gom:1897
+//line parser.gom:1897
 				return list_.Rev[paramPart](acc2)
-//line parser/parser.gom:1896
+//line parser.gom:1896
 			}
-//line parser/parser.gom:1891
+//line parser.gom:1891
 		}
-//line parser/parser.gom:1889
+//line parser.gom:1889
 	}
-//line parser/parser.gom:1889
+//line parser.gom:1889
 }
 
-//line parser/parser.gom:1902
+//line parser.gom:1902
 func countParamPartsLoop(parts list_.List[paramPart], named, typed int64) rt.Tuple2[int64, int64] {
-//line parser/parser.gom:1902
+//line parser.gom:1902
 	for {
-//line parser/parser.gom:1903
+//line parser.gom:1903
 		switch {
-//line parser/parser.gom:1903
+//line parser.gom:1903
 		case len(parts) == 0:
-//line parser/parser.gom:1903
+//line parser.gom:1903
 			return rt.Tuple2[int64, int64]{V0: named, V1: typed}
-//line parser/parser.gom:1903
+//line parser.gom:1903
 		case len(parts) != 0:
-//line parser/parser.gom:1903
+//line parser.gom:1903
 			tmp844 := parts[0]
-//line parser/parser.gom:1903
+//line parser.gom:1903
 			tmp845 := parts[1:]
-//line parser/parser.gom:1903
+//line parser.gom:1903
 			tmp846 := tmp844
-//line parser/parser.gom:1903
+//line parser.gom:1903
 			tmp847 := tmp845
-//line parser/parser.gom:1905
+//line parser.gom:1905
 			var tmp851 rt.Tuple2[int64, int64]
-//line parser/parser.gom:1906
+//line parser.gom:1906
 			switch tmp846.(type) {
-//line parser/parser.gom:1906
+//line parser.gom:1906
 			case paramPart_ParamNamed:
-//line parser/parser.gom:1906
+//line parser.gom:1906
 				tmp851 = rt.Tuple2[int64, int64]{V0: 1, V1: 1}
-//line parser/parser.gom:1906
+//line parser.gom:1906
 			case paramPart_ParamNameOnly:
-//line parser/parser.gom:1907
+//line parser.gom:1907
 				tmp851 = rt.Tuple2[int64, int64]{V0: 0, V1: 0}
-//line parser/parser.gom:1906
+//line parser.gom:1906
 			case paramPart_ParamTypeOnly:
-//line parser/parser.gom:1908
+//line parser.gom:1908
 				tmp851 = rt.Tuple2[int64, int64]{V0: 0, V1: 1}
-//line parser/parser.gom:1908
+//line parser.gom:1908
 			default:
-//line parser/parser.gom:1905
+//line parser.gom:1905
 				panic(rt.InvalidVariant("ParamPart", tmp846))
-//line parser/parser.gom:1906
+//line parser.gom:1906
 			}
-//line parser/parser.gom:1905
+//line parser.gom:1905
 			addNamed := tmp851.V0
-//line parser/parser.gom:1905
+//line parser.gom:1905
 			addTyped := tmp851.V1
-//line parser/parser.gom:1910
+//line parser.gom:1910
 			tmp852 := named + addNamed
-//line parser/parser.gom:1910
+//line parser.gom:1910
 			tmp853 := typed + addTyped
-//line parser/parser.gom:1910
+//line parser.gom:1910
 			parts, named, typed = tmp847, tmp852, tmp853
-//line parser/parser.gom:1910
+//line parser.gom:1910
 			continue
-//line parser/parser.gom:1910
+//line parser.gom:1910
 		default:
-//line parser/parser.gom:1902
+//line parser.gom:1902
 			panic(rt.InvalidVariant("List", parts))
-//line parser/parser.gom:1903
+//line parser.gom:1903
 		}
-//line parser/parser.gom:1902
+//line parser.gom:1902
 	}
-//line parser/parser.gom:1902
+//line parser.gom:1902
 }
 
-//line parser/parser.gom:1914
+//line parser.gom:1914
 func distributeParamTypesLoop(p *parserState, revParts list_.List[paramPart], current option.Option[paramType], errPos option.Option[token.Pos], acc list_.List[namedParam]) rt.Tuple2[list_.List[namedParam], option.Option[token.Pos]] {
-//line parser/parser.gom:1914
+//line parser.gom:1914
 	for {
-//line parser/parser.gom:1918
+//line parser.gom:1918
 		switch {
-//line parser/parser.gom:1918
+//line parser.gom:1918
 		case len(revParts) == 0:
-//line parser/parser.gom:1918
+//line parser.gom:1918
 			return rt.Tuple2[list_.List[namedParam], option.Option[token.Pos]]{V0: acc, V1: errPos}
-//line parser/parser.gom:1918
+//line parser.gom:1918
 		case len(revParts) != 0:
-//line parser/parser.gom:1918
+//line parser.gom:1918
 			tmp854 := revParts[0]
-//line parser/parser.gom:1918
+//line parser.gom:1918
 			tmp855 := revParts[1:]
-//line parser/parser.gom:1918
+//line parser.gom:1918
 			tmp856 := tmp854
-//line parser/parser.gom:1918
+//line parser.gom:1918
 			tmp857 := tmp855
-//line parser/parser.gom:1920
+//line parser.gom:1920
 			var tmp885 rt.Tuple3[namedParam, option.Option[paramType], option.Option[token.Pos]]
-//line parser/parser.gom:1921
+//line parser.gom:1921
 			switch v40 := tmp856.(type) {
-//line parser/parser.gom:1921
+//line parser.gom:1921
 			case paramPart_ParamNamed:
-//line parser/parser.gom:1921
+//line parser.gom:1921
 				tmp860 := v40.V1
-//line parser/parser.gom:1921
+//line parser.gom:1921
 				tmp861 := namedParam{Name: v40.V0, Typ: tmp860}
-//line parser/parser.gom:1921
+//line parser.gom:1921
 				tmp862 := option.Option[paramType](option.Option_Some[paramType]{V0: tmp860})
-//line parser/parser.gom:1921
+//line parser.gom:1921
 				tmp885 = rt.Tuple3[namedParam, option.Option[paramType], option.Option[token.Pos]]{V0: tmp861, V1: tmp862, V2: errPos}
-//line parser/parser.gom:1921
+//line parser.gom:1921
 			case paramPart_ParamNameOnly:
-//line parser/parser.gom:1933
+//line parser.gom:1933
 				tmp864 := v40.V0
-//line parser/parser.gom:1934
+//line parser.gom:1934
 				switch v41 := current.(type) {
-//line parser/parser.gom:1934
+//line parser.gom:1934
 				case option.Option_Some[paramType]:
-//line parser/parser.gom:1934
+//line parser.gom:1934
 					tmp867 := namedParam{Name: tmp864, Typ: v41.V0}
-//line parser/parser.gom:1934
+//line parser.gom:1934
 					tmp885 = rt.Tuple3[namedParam, option.Option[paramType], option.Option[token.Pos]]{V0: tmp867, V1: current, V2: errPos}
-//line parser/parser.gom:1934
+//line parser.gom:1934
 				case option.Option_None[paramType]:
-//line parser/parser.gom:1936
+//line parser.gom:1936
 					tmp868 := rt.PtrGet[ast.Ident](tmp864)
-//line parser/parser.gom:1936
+//line parser.gom:1936
 					pos := tmp868.NamePos
-//line parser/parser.gom:1937
+//line parser.gom:1937
 					tmp869 := rt.RefGet[parserState](p)
-//line parser/parser.gom:1937
+//line parser.gom:1937
 					now := tmp869.Pos
-//line parser/parser.gom:1941
+//line parser.gom:1941
 					tmp870 := ast.BadExpr{From: pos, To: now}
-//line parser/parser.gom:1941
+//line parser.gom:1941
 					tmp871 := rt.PtrMake[ast.BadExpr](tmp870)
-//line parser/parser.gom:1941
+//line parser.gom:1941
 					tmp872 := ast.Expr(ast.Expr_ExprBad{V0: tmp871})
-//line parser/parser.gom:1941
+//line parser.gom:1941
 					tmp873 := paramType(paramType_ParamRegularType{V0: tmp872})
-//line parser/parser.gom:1939
+//line parser.gom:1939
 					tmp874 := namedParam{Name: tmp864, Typ: tmp873}
-//line parser/parser.gom:1944
+//line parser.gom:1944
 					tmp875 := option.Option[token.Pos](option.Option_Some[token.Pos]{V0: pos})
-//line parser/parser.gom:1938
+//line parser.gom:1938
 					tmp885 = rt.Tuple3[namedParam, option.Option[paramType], option.Option[token.Pos]]{V0: tmp874, V1: current, V2: tmp875}
-//line parser/parser.gom:1938
+//line parser.gom:1938
 				default:
-//line parser/parser.gom:1933
+//line parser.gom:1933
 					panic(rt.InvalidVariant("Option", current))
-//line parser/parser.gom:1934
+//line parser.gom:1934
 				}
-//line parser/parser.gom:1921
+//line parser.gom:1921
 			case paramPart_ParamTypeOnly:
-//line parser/parser.gom:1922
+//line parser.gom:1922
 				tmp877 := v40.V0
-//line parser/parser.gom:1923
+//line parser.gom:1923
 				tmp878 := paramTypeAst(tmp877)
-//line parser/parser.gom:1923
+//line parser.gom:1923
 				pos1 := ast.ExprPos(tmp878)
-//line parser/parser.gom:1926
+//line parser.gom:1926
 				tmp879 := rt.Nil[*ast.Object]()
-//line parser/parser.gom:1926
+//line parser.gom:1926
 				tmp880 := ast.Ident{NamePos: pos1, Name: "_", Obj: tmp879}
-//line parser/parser.gom:1926
+//line parser.gom:1926
 				tmp881 := rt.PtrMake[ast.Ident](tmp880)
-//line parser/parser.gom:1925
+//line parser.gom:1925
 				tmp882 := namedParam{Name: tmp881, Typ: tmp877}
-//line parser/parser.gom:1929
+//line parser.gom:1929
 				tmp883 := option.Option[paramType](option.Option_Some[paramType]{V0: tmp877})
-//line parser/parser.gom:1930
+//line parser.gom:1930
 				tmp884 := option.Option[token.Pos](option.Option_Some[token.Pos]{V0: pos1})
-//line parser/parser.gom:1924
+//line parser.gom:1924
 				tmp885 = rt.Tuple3[namedParam, option.Option[paramType], option.Option[token.Pos]]{V0: tmp882, V1: tmp883, V2: tmp884}
-//line parser/parser.gom:1924
+//line parser.gom:1924
 			default:
-//line parser/parser.gom:1920
+//line parser.gom:1920
 				panic(rt.InvalidVariant("ParamPart", tmp856))
-//line parser/parser.gom:1921
+//line parser.gom:1921
 			}
-//line parser/parser.gom:1920
+//line parser.gom:1920
 			part2 := tmp885.V0
-//line parser/parser.gom:1920
+//line parser.gom:1920
 			current2 := tmp885.V1
-//line parser/parser.gom:1920
+//line parser.gom:1920
 			errPos2 := tmp885.V2
-//line parser/parser.gom:1949
+//line parser.gom:1949
 			tmp886 := append(list_.List[namedParam]{part2}, acc...)
-//line parser/parser.gom:1949
+//line parser.gom:1949
 			revParts, current, errPos, acc = tmp857, current2, errPos2, tmp886
-//line parser/parser.gom:1949
+//line parser.gom:1949
 			continue
-//line parser/parser.gom:1949
+//line parser.gom:1949
 		default:
-//line parser/parser.gom:1917
+//line parser.gom:1917
 			panic(rt.InvalidVariant("List", revParts))
-//line parser/parser.gom:1918
+//line parser.gom:1918
 		}
-//line parser/parser.gom:1914
+//line parser.gom:1914
 	}
-//line parser/parser.gom:1914
+//line parser.gom:1914
 }
 
-//line parser/parser.gom:1961
+//line parser.gom:1961
 func ellipsisPermitted(policy ellipsisPolicy) bool {
-//line parser/parser.gom:1962
+//line parser.gom:1962
 	switch policy.(type) {
-//line parser/parser.gom:1962
+//line parser.gom:1962
 	case ellipsisPolicy_EllipsisPermitted:
-//line parser/parser.gom:1962
+//line parser.gom:1962
 		return true
-//line parser/parser.gom:1962
+//line parser.gom:1962
 	case ellipsisPolicy_EllipsisRejected:
-//line parser/parser.gom:1963
+//line parser.gom:1963
 		return false
-//line parser/parser.gom:1963
+//line parser.gom:1963
 	default:
-//line parser/parser.gom:1961
+//line parser.gom:1961
 		panic(rt.InvalidVariant("EllipsisPolicy", policy))
-//line parser/parser.gom:1962
+//line parser.gom:1962
 	}
-//line parser/parser.gom:1961
+//line parser.gom:1961
 }
 
-//line parser/parser.gom:1966
+//line parser.gom:1966
 func sanitizeEllipsisType(p *parserState, typ paramType, index, count int64, policy ellipsisPolicy, reported ellipsisDiagnosticState) rt.Tuple2[paramType, ellipsisDiagnosticState] {
-//line parser/parser.gom:1970
+//line parser.gom:1970
 	switch v42 := typ.(type) {
-//line parser/parser.gom:1970
+//line parser.gom:1970
 	case paramType_ParamRegularType:
-//line parser/parser.gom:1990
+//line parser.gom:1990
 		return rt.Tuple2[paramType, ellipsisDiagnosticState]{V0: typ, V1: reported}
-//line parser/parser.gom:1970
+//line parser.gom:1970
 	case paramType_ParamEllipsisType:
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		tmp890 := ellipsisPermitted(policy)
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		tmp891 := !tmp890
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		var tmp893 bool
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		if tmp891 {
-//line parser/parser.gom:1970
+//line parser.gom:1970
 			tmp893 = true
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		} else {
-//line parser/parser.gom:1970
+//line parser.gom:1970
 			tmp892 := index + 1
-//line parser/parser.gom:1970
+//line parser.gom:1970
 			tmp893 = tmp892 < count
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		}
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		if tmp893 {
-//line parser/parser.gom:1972
+//line parser.gom:1972
 			switch reported.(type) {
-//line parser/parser.gom:1972
+//line parser.gom:1972
 			case ellipsisDiagnosticState_EllipsisUnreported:
-//line parser/parser.gom:1973
+//line parser.gom:1973
 				var msg string
-//line parser/parser.gom:1974
+//line parser.gom:1974
 				switch policy.(type) {
-//line parser/parser.gom:1974
+//line parser.gom:1974
 				case ellipsisPolicy_EllipsisPermitted:
-//line parser/parser.gom:1974
+//line parser.gom:1974
 					msg = "can only use ... with final parameter"
-//line parser/parser.gom:1974
+//line parser.gom:1974
 				case ellipsisPolicy_EllipsisRejected:
-//line parser/parser.gom:1975
+//line parser.gom:1975
 					msg = "invalid use of ..."
-//line parser/parser.gom:1975
+//line parser.gom:1975
 				default:
-//line parser/parser.gom:1973
+//line parser.gom:1973
 					panic(rt.InvalidVariant("EllipsisPolicy", policy))
-//line parser/parser.gom:1974
+//line parser.gom:1974
 				}
-//line parser/parser.gom:1977
+//line parser.gom:1977
 				addError(p, v42.V0.Ellipsis, msg)
-//line parser/parser.gom:1972
+//line parser.gom:1972
 			case ellipsisDiagnosticState_EllipsisReported:
-//line parser/parser.gom:1979
+//line parser.gom:1979
 				_ = struct{}{}
-//line parser/parser.gom:1979
+//line parser.gom:1979
 			default:
-//line parser/parser.gom:1971
+//line parser.gom:1971
 				panic(rt.InvalidVariant("EllipsisDiagnosticState", reported))
-//line parser/parser.gom:1972
+//line parser.gom:1972
 			}
-//line parser/parser.gom:1981
+//line parser.gom:1981
 			x := paramTypeAst(typ)
-//line parser/parser.gom:1984
+//line parser.gom:1984
 			tmp894 := ast.ExprPos(x)
-//line parser/parser.gom:1985
+//line parser.gom:1985
 			tmp895 := ast.ExprEnd(x)
-//line parser/parser.gom:1983
+//line parser.gom:1983
 			tmp896 := ast.BadExpr{From: tmp894, To: tmp895}
-//line parser/parser.gom:1983
+//line parser.gom:1983
 			tmp897 := rt.PtrMake[ast.BadExpr](tmp896)
-//line parser/parser.gom:1983
+//line parser.gom:1983
 			tmp898 := ast.Expr(ast.Expr_ExprBad{V0: tmp897})
-//line parser/parser.gom:1983
+//line parser.gom:1983
 			tmp899 := paramType(paramType_ParamRegularType{V0: tmp898})
-//line parser/parser.gom:1987
+//line parser.gom:1987
 			tmp900 := ellipsisDiagnosticState(ellipsisDiagnosticState_EllipsisReported{})
-//line parser/parser.gom:1982
+//line parser.gom:1982
 			return rt.Tuple2[paramType, ellipsisDiagnosticState]{V0: tmp899, V1: tmp900}
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		} else {
-//line parser/parser.gom:1989
+//line parser.gom:1989
 			return rt.Tuple2[paramType, ellipsisDiagnosticState]{V0: typ, V1: reported}
-//line parser/parser.gom:1970
+//line parser.gom:1970
 		}
-//line parser/parser.gom:1970
+//line parser.gom:1970
 	default:
-//line parser/parser.gom:1969
+//line parser.gom:1969
 		panic(rt.InvalidVariant("ParamType", typ))
-//line parser/parser.gom:1970
+//line parser.gom:1970
 	}
-//line parser/parser.gom:1966
+//line parser.gom:1966
 }
 
-//line parser/parser.gom:1993
+//line parser.gom:1993
 func sanitizeEllipsisLoop(p *parserState, parts list_.List[paramPart], index, count int64, policy ellipsisPolicy, reported ellipsisDiagnosticState, acc list_.List[paramPart]) list_.List[paramPart] {
-//line parser/parser.gom:1993
+//line parser.gom:1993
 	for {
-//line parser/parser.gom:1994
+//line parser.gom:1994
 		switch {
-//line parser/parser.gom:1994
+//line parser.gom:1994
 		case len(parts) == 0:
-//line parser/parser.gom:1994
+//line parser.gom:1994
 			return list_.Rev[paramPart](acc)
-//line parser/parser.gom:1994
+//line parser.gom:1994
 		case len(parts) != 0:
-//line parser/parser.gom:1994
+//line parser.gom:1994
 			tmp901 := parts[0]
-//line parser/parser.gom:1994
+//line parser.gom:1994
 			tmp902 := parts[1:]
-//line parser/parser.gom:1994
+//line parser.gom:1994
 			tmp903 := tmp901
-//line parser/parser.gom:1994
+//line parser.gom:1994
 			tmp904 := tmp902
-//line parser/parser.gom:1996
+//line parser.gom:1996
 			var tmp915 rt.Tuple2[paramPart, ellipsisDiagnosticState]
-//line parser/parser.gom:1997
+//line parser.gom:1997
 			switch v43 := tmp903.(type) {
-//line parser/parser.gom:1997
+//line parser.gom:1997
 			case paramPart_ParamNamed:
-//line parser/parser.gom:1998
+//line parser.gom:1998
 				tmp908 := sanitizeEllipsisType(p, v43.V1, index, count, policy, reported)
-//line parser/parser.gom:1998
+//line parser.gom:1998
 				typ2 := tmp908.V0
-//line parser/parser.gom:1998
+//line parser.gom:1998
 				reported1 := tmp908.V1
-//line parser/parser.gom:1999
+//line parser.gom:1999
 				tmp909 := paramPart(paramPart_ParamNamed{V0: v43.V0, V1: typ2})
-//line parser/parser.gom:1999
+//line parser.gom:1999
 				tmp915 = rt.Tuple2[paramPart, ellipsisDiagnosticState]{V0: tmp909, V1: reported1}
-//line parser/parser.gom:1997
+//line parser.gom:1997
 			case paramPart_ParamNameOnly:
-//line parser/parser.gom:2005
+//line parser.gom:2005
 				tmp915 = rt.Tuple2[paramPart, ellipsisDiagnosticState]{V0: tmp903, V1: reported}
-//line parser/parser.gom:1997
+//line parser.gom:1997
 			case paramPart_ParamTypeOnly:
-//line parser/parser.gom:2002
+//line parser.gom:2002
 				tmp913 := sanitizeEllipsisType(p, v43.V0, index, count, policy, reported)
-//line parser/parser.gom:2002
+//line parser.gom:2002
 				typ21 := tmp913.V0
-//line parser/parser.gom:2002
+//line parser.gom:2002
 				reported11 := tmp913.V1
-//line parser/parser.gom:2003
+//line parser.gom:2003
 				tmp914 := paramPart(paramPart_ParamTypeOnly{V0: typ21})
-//line parser/parser.gom:2003
+//line parser.gom:2003
 				tmp915 = rt.Tuple2[paramPart, ellipsisDiagnosticState]{V0: tmp914, V1: reported11}
-//line parser/parser.gom:2003
+//line parser.gom:2003
 			default:
-//line parser/parser.gom:1996
+//line parser.gom:1996
 				panic(rt.InvalidVariant("ParamPart", tmp903))
-//line parser/parser.gom:1997
+//line parser.gom:1997
 			}
-//line parser/parser.gom:1996
+//line parser.gom:1996
 			part2 := tmp915.V0
-//line parser/parser.gom:1996
+//line parser.gom:1996
 			reported2 := tmp915.V1
-//line parser/parser.gom:2007
+//line parser.gom:2007
 			tmp916 := index + 1
-//line parser/parser.gom:2007
+//line parser.gom:2007
 			tmp917 := append(list_.List[paramPart]{part2}, acc...)
-//line parser/parser.gom:2007
+//line parser.gom:2007
 			parts, index, reported, acc = tmp904, tmp916, reported2, tmp917
-//line parser/parser.gom:2007
+//line parser.gom:2007
 			continue
-//line parser/parser.gom:2007
+//line parser.gom:2007
 		default:
-//line parser/parser.gom:1993
+//line parser.gom:1993
 			panic(rt.InvalidVariant("List", parts))
-//line parser/parser.gom:1994
+//line parser.gom:1994
 		}
-//line parser/parser.gom:1993
+//line parser.gom:1993
 	}
-//line parser/parser.gom:1993
+//line parser.gom:1993
 }
 
-//line parser/parser.gom:2011
+//line parser.gom:2011
 func sanitizeNamedEllipsisLoop(p *parserState, parts list_.List[namedParam], index, count int64, policy ellipsisPolicy, reported ellipsisDiagnosticState, acc list_.List[namedParam]) list_.List[namedParam] {
-//line parser/parser.gom:2011
+//line parser.gom:2011
 	for {
-//line parser/parser.gom:2012
+//line parser.gom:2012
 		switch {
-//line parser/parser.gom:2012
+//line parser.gom:2012
 		case len(parts) == 0:
-//line parser/parser.gom:2012
+//line parser.gom:2012
 			return list_.Rev[namedParam](acc)
-//line parser/parser.gom:2012
+//line parser.gom:2012
 		case len(parts) != 0:
-//line parser/parser.gom:2012
+//line parser.gom:2012
 			tmp918 := parts[0]
-//line parser/parser.gom:2012
+//line parser.gom:2012
 			tmp919 := parts[1:]
-//line parser/parser.gom:2012
+//line parser.gom:2012
 			tmp920 := tmp918
-//line parser/parser.gom:2012
+//line parser.gom:2012
 			tmp921 := tmp919
-//line parser/parser.gom:2014
+//line parser.gom:2014
 			tmp922 := sanitizeEllipsisType(p, tmp920.Typ, index, count, policy, reported)
-//line parser/parser.gom:2014
+//line parser.gom:2014
 			typ2 := tmp922.V0
-//line parser/parser.gom:2014
+//line parser.gom:2014
 			reported2 := tmp922.V1
-//line parser/parser.gom:2018
+//line parser.gom:2018
 			tmp923 := index + 1
-//line parser/parser.gom:2022
+//line parser.gom:2022
 			var tmp924 namedParam
-//line parser/parser.gom:2022
+//line parser.gom:2022
 			u24 := tmp920
-//line parser/parser.gom:2022
+//line parser.gom:2022
 			u24.Typ = typ2
-//line parser/parser.gom:2022
+//line parser.gom:2022
 			tmp924 = u24
-//line parser/parser.gom:2022
+//line parser.gom:2022
 			tmp925 := append(list_.List[namedParam]{tmp924}, acc...)
-//line parser/parser.gom:2015
+//line parser.gom:2015
 			parts, index, reported, acc = tmp921, tmp923, reported2, tmp925
-//line parser/parser.gom:2015
+//line parser.gom:2015
 			continue
-//line parser/parser.gom:2015
+//line parser.gom:2015
 		default:
-//line parser/parser.gom:2011
+//line parser.gom:2011
 			panic(rt.InvalidVariant("List", parts))
-//line parser/parser.gom:2012
+//line parser.gom:2012
 		}
-//line parser/parser.gom:2011
+//line parser.gom:2011
 	}
-//line parser/parser.gom:2011
+//line parser.gom:2011
 }
 
-//line parser/parser.gom:2026
+//line parser.gom:2026
 func paramPartType(part paramPart) ast.Expr {
-//line parser/parser.gom:2027
+//line parser.gom:2027
 	switch v44 := part.(type) {
-//line parser/parser.gom:2027
+//line parser.gom:2027
 	case paramPart_ParamNamed:
-//line parser/parser.gom:2027
+//line parser.gom:2027
 		return paramTypeAst(v44.V1)
-//line parser/parser.gom:2027
+//line parser.gom:2027
 	case paramPart_ParamNameOnly:
-//line parser/parser.gom:2028
+//line parser.gom:2028
 		return ast.Expr_ExprIdent{V0: v44.V0}
-//line parser/parser.gom:2027
+//line parser.gom:2027
 	case paramPart_ParamTypeOnly:
-//line parser/parser.gom:2029
+//line parser.gom:2029
 		return paramTypeAst(v44.V0)
-//line parser/parser.gom:2029
+//line parser.gom:2029
 	default:
-//line parser/parser.gom:2026
+//line parser.gom:2026
 		panic(rt.InvalidVariant("ParamPart", part))
-//line parser/parser.gom:2027
+//line parser.gom:2027
 	}
-//line parser/parser.gom:2026
+//line parser.gom:2026
 }
 
-//line parser/parser.gom:2032
+//line parser.gom:2032
 func makeField(names list_.List[*ast.Ident], typ ast.Expr) *ast.Field {
-//line parser/parser.gom:2034
+//line parser.gom:2034
 	tmp932 := rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:2035
+//line parser.gom:2035
 	tmp933 := sliceOfList[*ast.Ident](names)
-//line parser/parser.gom:2037
+//line parser.gom:2037
 	tmp934 := rt.Nil[*ast.BasicLit]()
-//line parser/parser.gom:2038
+//line parser.gom:2038
 	tmp935 := rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:2033
+//line parser.gom:2033
 	tmp936 := ast.Field{Doc: tmp932, Names: tmp933, Type: typ, Tag: tmp934, Comment: tmp935}
-//line parser/parser.gom:2033
+//line parser.gom:2033
 	return rt.PtrMake[ast.Field](tmp936)
-//line parser/parser.gom:2032
+//line parser.gom:2032
 }
 
-//line parser/parser.gom:2041
+//line parser.gom:2041
 func unnamedParamFieldsLoop(parts list_.List[paramPart], acc list_.List[*ast.Field]) list_.List[*ast.Field] {
-//line parser/parser.gom:2041
+//line parser.gom:2041
 	for {
-//line parser/parser.gom:2042
+//line parser.gom:2042
 		switch {
-//line parser/parser.gom:2042
+//line parser.gom:2042
 		case len(parts) == 0:
-//line parser/parser.gom:2042
+//line parser.gom:2042
 			return list_.Rev[*ast.Field](acc)
-//line parser/parser.gom:2042
+//line parser.gom:2042
 		case len(parts) != 0:
-//line parser/parser.gom:2042
+//line parser.gom:2042
 			tmp937 := parts[0]
-//line parser/parser.gom:2042
+//line parser.gom:2042
 			tmp938 := parts[1:]
-//line parser/parser.gom:2042
+//line parser.gom:2042
 			tmp939 := tmp937
-//line parser/parser.gom:2042
+//line parser.gom:2042
 			tmp940 := tmp938
-//line parser/parser.gom:2043
+//line parser.gom:2043
 			tmp941 := list_.List[*ast.Ident]{}
-//line parser/parser.gom:2043
+//line parser.gom:2043
 			tmp942 := paramPartType(tmp939)
-//line parser/parser.gom:2043
+//line parser.gom:2043
 			tmp943 := makeField(tmp941, tmp942)
-//line parser/parser.gom:2043
+//line parser.gom:2043
 			tmp944 := append(list_.List[*ast.Field]{tmp943}, acc...)
-//line parser/parser.gom:2043
+//line parser.gom:2043
 			parts, acc = tmp940, tmp944
-//line parser/parser.gom:2043
+//line parser.gom:2043
 			continue
-//line parser/parser.gom:2043
+//line parser.gom:2043
 		default:
-//line parser/parser.gom:2041
+//line parser.gom:2041
 			panic(rt.InvalidVariant("List", parts))
-//line parser/parser.gom:2042
+//line parser.gom:2042
 		}
-//line parser/parser.gom:2041
+//line parser.gom:2041
 	}
-//line parser/parser.gom:2041
+//line parser.gom:2041
 }
 
-//line parser/parser.gom:2046
+//line parser.gom:2046
 func sameType(x, y paramType) bool {
-//line parser/parser.gom:2046
+//line parser.gom:2046
 	tmp945 := paramTypeAst(x)
-//line parser/parser.gom:2046
+//line parser.gom:2046
 	tmp946 := paramTypeAst(y)
-//line parser/parser.gom:2046
+//line parser.gom:2046
 	return tmp945 == tmp946
-//line parser/parser.gom:2046
+//line parser.gom:2046
 }
 
-//line parser/parser.gom:2048
+//line parser.gom:2048
 func takeSameTypeParams(parts list_.List[namedParam], typ paramType, namesRev list_.List[*ast.Ident]) rt.Tuple2[list_.List[*ast.Ident], list_.List[namedParam]] {
-//line parser/parser.gom:2048
+//line parser.gom:2048
 	for {
-//line parser/parser.gom:2052
+//line parser.gom:2052
 		switch {
-//line parser/parser.gom:2052
+//line parser.gom:2052
 		case len(parts) == 0:
-//line parser/parser.gom:2052
+//line parser.gom:2052
 			tmp947 := list_.Rev[*ast.Ident](namesRev)
-//line parser/parser.gom:2052
+//line parser.gom:2052
 			tmp948 := list_.List[namedParam]{}
-//line parser/parser.gom:2052
+//line parser.gom:2052
 			return rt.Tuple2[list_.List[*ast.Ident], list_.List[namedParam]]{V0: tmp947, V1: tmp948}
-//line parser/parser.gom:2052
+//line parser.gom:2052
 		case len(parts) != 0:
-//line parser/parser.gom:2052
+//line parser.gom:2052
 			tmp949 := parts[0]
-//line parser/parser.gom:2052
+//line parser.gom:2052
 			tmp950 := parts[1:]
-//line parser/parser.gom:2052
+//line parser.gom:2052
 			tmp951 := tmp949
-//line parser/parser.gom:2052
+//line parser.gom:2052
 			tmp952 := tmp950
-//line parser/parser.gom:2053
+//line parser.gom:2053
 			tmp954 := sameType(tmp951.Typ, typ)
-//line parser/parser.gom:2053
+//line parser.gom:2053
 			if tmp954 {
-//line parser/parser.gom:2054
+//line parser.gom:2054
 				tmp955 := append(list_.List[*ast.Ident]{tmp951.Name}, namesRev...)
-//line parser/parser.gom:2054
+//line parser.gom:2054
 				parts, namesRev = tmp952, tmp955
-//line parser/parser.gom:2054
+//line parser.gom:2054
 				continue
-//line parser/parser.gom:2053
+//line parser.gom:2053
 			} else {
-//line parser/parser.gom:2055
+//line parser.gom:2055
 				tmp953 := list_.Rev[*ast.Ident](namesRev)
-//line parser/parser.gom:2055
+//line parser.gom:2055
 				return rt.Tuple2[list_.List[*ast.Ident], list_.List[namedParam]]{V0: tmp953, V1: parts}
-//line parser/parser.gom:2053
+//line parser.gom:2053
 			}
-//line parser/parser.gom:2053
+//line parser.gom:2053
 		default:
-//line parser/parser.gom:2051
+//line parser.gom:2051
 			panic(rt.InvalidVariant("List", parts))
-//line parser/parser.gom:2052
+//line parser.gom:2052
 		}
-//line parser/parser.gom:2048
+//line parser.gom:2048
 	}
-//line parser/parser.gom:2048
+//line parser.gom:2048
 }
 
-//line parser/parser.gom:2058
+//line parser.gom:2058
 func groupNamedParamsLoop(parts list_.List[namedParam], acc list_.List[*ast.Field]) list_.List[*ast.Field] {
-//line parser/parser.gom:2058
+//line parser.gom:2058
 	for {
-//line parser/parser.gom:2059
+//line parser.gom:2059
 		switch {
-//line parser/parser.gom:2059
+//line parser.gom:2059
 		case len(parts) == 0:
-//line parser/parser.gom:2059
+//line parser.gom:2059
 			return list_.Rev[*ast.Field](acc)
-//line parser/parser.gom:2059
+//line parser.gom:2059
 		case len(parts) != 0:
-//line parser/parser.gom:2059
+//line parser.gom:2059
 			tmp956 := parts[0]
-//line parser/parser.gom:2059
+//line parser.gom:2059
 			tmp957 := parts[1:]
-//line parser/parser.gom:2059
+//line parser.gom:2059
 			tmp958 := tmp956
-//line parser/parser.gom:2059
+//line parser.gom:2059
 			tmp959 := tmp957
-//line parser/parser.gom:2061
+//line parser.gom:2061
 			typ := tmp958.Typ
-//line parser/parser.gom:2062
+//line parser.gom:2062
 			tmp960 := list_.List[*ast.Ident]{tmp958.Name}
-//line parser/parser.gom:2062
+//line parser.gom:2062
 			tmp961 := takeSameTypeParams(tmp959, typ, tmp960)
-//line parser/parser.gom:2062
+//line parser.gom:2062
 			names := tmp961.V0
-//line parser/parser.gom:2062
+//line parser.gom:2062
 			rest2 := tmp961.V1
-//line parser/parser.gom:2063
+//line parser.gom:2063
 			tmp962 := paramTypeAst(typ)
-//line parser/parser.gom:2063
+//line parser.gom:2063
 			tmp963 := makeField(names, tmp962)
-//line parser/parser.gom:2063
+//line parser.gom:2063
 			tmp964 := append(list_.List[*ast.Field]{tmp963}, acc...)
-//line parser/parser.gom:2063
+//line parser.gom:2063
 			parts, acc = rest2, tmp964
-//line parser/parser.gom:2063
+//line parser.gom:2063
 			continue
-//line parser/parser.gom:2063
+//line parser.gom:2063
 		default:
-//line parser/parser.gom:2058
+//line parser.gom:2058
 			panic(rt.InvalidVariant("List", parts))
-//line parser/parser.gom:2059
+//line parser.gom:2059
 		}
-//line parser/parser.gom:2058
+//line parser.gom:2058
 	}
-//line parser/parser.gom:2058
+//line parser.gom:2058
 }
 
-//line parser/parser.gom:2067
+//line parser.gom:2067
 func paramsToFields(p *parserState, closing token.Token, policy ellipsisPolicy, pos0 token.Pos, parts list_.List[paramPart]) list_.List[*ast.Field] {
-//line parser/parser.gom:2068
+//line parser.gom:2068
 	count := list_.Length[paramPart](parts)
-//line parser/parser.gom:2069
+//line parser.gom:2069
 	tparams := closing == token.RBRACK
-//line parser/parser.gom:2070
+//line parser.gom:2070
 	tmp965 := countParamPartsLoop(parts, 0, 0)
-//line parser/parser.gom:2070
+//line parser.gom:2070
 	named := tmp965.V0
-//line parser/parser.gom:2070
+//line parser.gom:2070
 	typed := tmp965.V1
-//line parser/parser.gom:2071
+//line parser.gom:2071
 	tmp968 := named != 0
-//line parser/parser.gom:2071
+//line parser.gom:2071
 	var tmp973 rt.Tuple2[list_.List[namedParam], option.Option[token.Pos]]
-//line parser/parser.gom:2071
+//line parser.gom:2071
 	if tmp968 {
-//line parser/parser.gom:2072
+//line parser.gom:2072
 		tmp969 := list_.Rev[paramPart](parts)
-//line parser/parser.gom:2072
+//line parser.gom:2072
 		tmp970 := option.Option[paramType](option.Option_None[paramType]{})
-//line parser/parser.gom:2072
+//line parser.gom:2072
 		tmp971 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:2072
+//line parser.gom:2072
 		tmp972 := list_.List[namedParam]{}
-//line parser/parser.gom:2072
+//line parser.gom:2072
 		tmp973 = distributeParamTypesLoop(p, tmp969, tmp970, tmp971, tmp972)
-//line parser/parser.gom:2071
+//line parser.gom:2071
 	} else {
-//line parser/parser.gom:2073
+//line parser.gom:2073
 		tmp966 := list_.List[namedParam]{}
-//line parser/parser.gom:2073
+//line parser.gom:2073
 		tmp967 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:2073
+//line parser.gom:2073
 		tmp973 = rt.Tuple2[list_.List[namedParam], option.Option[token.Pos]]{V0: tmp966, V1: tmp967}
-//line parser/parser.gom:2071
+//line parser.gom:2071
 	}
-//line parser/parser.gom:2071
+//line parser.gom:2071
 	namedParts := tmp973.V0
-//line parser/parser.gom:2071
+//line parser.gom:2071
 	errPos := tmp973.V1
-//line parser/parser.gom:2074
+//line parser.gom:2074
 	tmp983 := named == 0
-//line parser/parser.gom:2074
+//line parser.gom:2074
 	tmp984 := tmp983 && tparams
-//line parser/parser.gom:2074
+//line parser.gom:2074
 	if tmp984 {
-//line parser/parser.gom:2075
+//line parser.gom:2075
 		tmp986 := named == typed
-//line parser/parser.gom:2075
+//line parser.gom:2075
 		if tmp986 {
-//line parser/parser.gom:2075
+//line parser.gom:2075
 			tmp987 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2075
+//line parser.gom:2075
 			addError(p, tmp987.Pos, "missing type constraint")
-//line parser/parser.gom:2075
+//line parser.gom:2075
 		} else {
-//line parser/parser.gom:2076
+//line parser.gom:2076
 			tmp985 := count == 1
-//line parser/parser.gom:2076
+//line parser.gom:2076
 			var msg string
-//line parser/parser.gom:2076
+//line parser.gom:2076
 			if tmp985 {
-//line parser/parser.gom:2076
+//line parser.gom:2076
 				msg = "missing type parameter name or invalid array length"
-//line parser/parser.gom:2076
+//line parser.gom:2076
 			} else {
-//line parser/parser.gom:2077
+//line parser.gom:2077
 				msg = "missing type parameter name"
-//line parser/parser.gom:2076
+//line parser.gom:2076
 			}
-//line parser/parser.gom:2079
+//line parser.gom:2079
 			addError(p, pos0, msg)
-//line parser/parser.gom:2075
+//line parser.gom:2075
 		}
-//line parser/parser.gom:2074
+//line parser.gom:2074
 	} else {
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		tmp974 := named != 0
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		var tmp975 bool
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		if tmp974 {
-//line parser/parser.gom:2082
+//line parser.gom:2082
 			tmp975 = named != count
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		} else {
-//line parser/parser.gom:2082
+//line parser.gom:2082
 			tmp975 = false
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		}
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		var tmp977 bool
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		if tmp975 {
-//line parser/parser.gom:2082
+//line parser.gom:2082
 			tmp976 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:2082
+//line parser.gom:2082
 			tmp977 = errPos != tmp976
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		} else {
-//line parser/parser.gom:2082
+//line parser.gom:2082
 			tmp977 = false
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		}
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		if tmp977 {
-//line parser/parser.gom:2083
+//line parser.gom:2083
 			tmp981 := named == typed
-//line parser/parser.gom:2083
+//line parser.gom:2083
 			if tmp981 {
-//line parser/parser.gom:2084
+//line parser.gom:2084
 				var msg1 string
-//line parser/parser.gom:2084
+//line parser.gom:2084
 				if tparams {
-//line parser/parser.gom:2084
+//line parser.gom:2084
 					msg1 = "missing type constraint"
-//line parser/parser.gom:2084
+//line parser.gom:2084
 				} else {
-//line parser/parser.gom:2084
+//line parser.gom:2084
 					msg1 = "missing parameter type"
-//line parser/parser.gom:2084
+//line parser.gom:2084
 				}
-//line parser/parser.gom:2085
+//line parser.gom:2085
 				tmp982 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2085
+//line parser.gom:2085
 				addError(p, tmp982.Pos, msg1)
-//line parser/parser.gom:2083
+//line parser.gom:2083
 			} else {
-//line parser/parser.gom:2087
+//line parser.gom:2087
 				var msg2 string
-//line parser/parser.gom:2087
+//line parser.gom:2087
 				if tparams {
-//line parser/parser.gom:2088
+//line parser.gom:2088
 					tmp978 := count == 1
-//line parser/parser.gom:2088
+//line parser.gom:2088
 					if tmp978 {
-//line parser/parser.gom:2088
+//line parser.gom:2088
 						msg2 = "missing type parameter name or invalid array length"
-//line parser/parser.gom:2088
+//line parser.gom:2088
 					} else {
-//line parser/parser.gom:2089
+//line parser.gom:2089
 						msg2 = "missing type parameter name"
-//line parser/parser.gom:2088
+//line parser.gom:2088
 					}
-//line parser/parser.gom:2087
+//line parser.gom:2087
 				} else {
-//line parser/parser.gom:2091
+//line parser.gom:2091
 					msg2 = "missing parameter name"
-//line parser/parser.gom:2087
+//line parser.gom:2087
 				}
-//line parser/parser.gom:2093
+//line parser.gom:2093
 				switch v45 := errPos.(type) {
-//line parser/parser.gom:2093
+//line parser.gom:2093
 				case option.Option_Some[token.Pos]:
-//line parser/parser.gom:2093
+//line parser.gom:2093
 					addError(p, v45.V0, msg2)
-//line parser/parser.gom:2093
+//line parser.gom:2093
 				case option.Option_None[token.Pos]:
-//line parser/parser.gom:2094
+//line parser.gom:2094
 					_ = struct{}{}
-//line parser/parser.gom:2094
+//line parser.gom:2094
 				default:
-//line parser/parser.gom:2092
+//line parser.gom:2092
 					panic(rt.InvalidVariant("Option", errPos))
-//line parser/parser.gom:2093
+//line parser.gom:2093
 				}
-//line parser/parser.gom:2083
+//line parser.gom:2083
 			}
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		} else {
-//line parser/parser.gom:2097
+//line parser.gom:2097
 			_ = struct{}{}
-//line parser/parser.gom:2082
+//line parser.gom:2082
 		}
-//line parser/parser.gom:2074
+//line parser.gom:2074
 	}
-//line parser/parser.gom:2099
+//line parser.gom:2099
 	tmp991 := named == 0
-//line parser/parser.gom:2099
+//line parser.gom:2099
 	if tmp991 {
-//line parser/parser.gom:2100
+//line parser.gom:2100
 		tmp992 := ellipsisDiagnosticState(ellipsisDiagnosticState_EllipsisUnreported{})
-//line parser/parser.gom:2100
+//line parser.gom:2100
 		tmp993 := list_.List[paramPart]{}
-//line parser/parser.gom:2100
+//line parser.gom:2100
 		parts2 := sanitizeEllipsisLoop(p, parts, 0, count, policy, tmp992, tmp993)
-//line parser/parser.gom:2101
+//line parser.gom:2101
 		tmp994 := list_.List[*ast.Field]{}
-//line parser/parser.gom:2101
+//line parser.gom:2101
 		return unnamedParamFieldsLoop(parts2, tmp994)
-//line parser/parser.gom:2099
+//line parser.gom:2099
 	} else {
-//line parser/parser.gom:2103
+//line parser.gom:2103
 		tmp988 := ellipsisDiagnosticState(ellipsisDiagnosticState_EllipsisUnreported{})
-//line parser/parser.gom:2103
+//line parser.gom:2103
 		tmp989 := list_.List[namedParam]{}
-//line parser/parser.gom:2103
+//line parser.gom:2103
 		parts21 := sanitizeNamedEllipsisLoop(p, namedParts, 0, count, policy, tmp988, tmp989)
-//line parser/parser.gom:2104
+//line parser.gom:2104
 		tmp990 := list_.List[*ast.Field]{}
-//line parser/parser.gom:2104
+//line parser.gom:2104
 		return groupNamedParamsLoop(parts21, tmp990)
-//line parser/parser.gom:2099
+//line parser.gom:2099
 	}
-//line parser/parser.gom:2067
+//line parser.gom:2067
 }
 
-//line parser/parser.gom:2108
+//line parser.gom:2108
 func parseParameterList(p *parserState, closing token.Token, policy ellipsisPolicy) list_.List[*ast.Field] {
-//line parser/parser.gom:2109
+//line parser.gom:2109
 	tmp995 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2109
+//line parser.gom:2109
 	pos0 := tmp995.Pos
-//line parser/parser.gom:2110
+//line parser.gom:2110
 	tmp996 := list_.List[paramPart]{}
-//line parser/parser.gom:2110
+//line parser.gom:2110
 	tmp997 := parseParamPartsLoop(p, closing, tmp996)
-//line parser/parser.gom:2110
+//line parser.gom:2110
 	return paramsToFields(p, closing, policy, pos0, tmp997)
-//line parser/parser.gom:2108
+//line parser.gom:2108
 }
 
-//line parser/parser.gom:2113
+//line parser.gom:2113
 func parseParamPartsAfterFirstLoop(p *parserState, closing token.Token, acc list_.List[paramPart]) list_.List[paramPart] {
-//line parser/parser.gom:2113
+//line parser.gom:2113
 	for {
-//line parser/parser.gom:2114
+//line parser.gom:2114
 		tmp998 := atComma(p, "parameter list", closing)
-//line parser/parser.gom:2114
+//line parser.gom:2114
 		if tmp998 {
-//line parser/parser.gom:2115
+//line parser.gom:2115
 			next(p)
-//line parser/parser.gom:2116
+//line parser.gom:2116
 			s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2117
+//line parser.gom:2117
 			tmp1003 := s2.Tok == closing
-//line parser/parser.gom:2117
+//line parser.gom:2117
 			var tmp1004 bool
-//line parser/parser.gom:2117
+//line parser.gom:2117
 			if tmp1003 {
-//line parser/parser.gom:2117
+//line parser.gom:2117
 				tmp1004 = true
-//line parser/parser.gom:2117
+//line parser.gom:2117
 			} else {
-//line parser/parser.gom:2117
+//line parser.gom:2117
 				tmp1004 = s2.Tok == token.EOF
-//line parser/parser.gom:2117
+//line parser.gom:2117
 			}
-//line parser/parser.gom:2117
+//line parser.gom:2117
 			if tmp1004 {
-//line parser/parser.gom:2117
+//line parser.gom:2117
 				return list_.Rev[paramPart](acc)
-//line parser/parser.gom:2117
+//line parser.gom:2117
 			} else {
-//line parser/parser.gom:2118
+//line parser.gom:2118
 				tmp999 := closing == token.RBRACK
-//line parser/parser.gom:2118
+//line parser.gom:2118
 				tmp1000 := parseParamDecl(p, tmp999)
-//line parser/parser.gom:2118
+//line parser.gom:2118
 				var acc2 list_.List[paramPart]
-//line parser/parser.gom:2119
+//line parser.gom:2119
 				switch v46 := tmp1000.(type) {
-//line parser/parser.gom:2119
+//line parser.gom:2119
 				case option.Option_Some[paramPart]:
-//line parser/parser.gom:2119
+//line parser.gom:2119
 					acc2 = append(list_.List[paramPart]{v46.V0}, acc...)
-//line parser/parser.gom:2119
+//line parser.gom:2119
 				case option.Option_None[paramPart]:
-//line parser/parser.gom:2120
+//line parser.gom:2120
 					acc2 = acc
-//line parser/parser.gom:2120
+//line parser.gom:2120
 				default:
-//line parser/parser.gom:2118
+//line parser.gom:2118
 					panic(rt.InvalidVariant("Option", tmp1000))
-//line parser/parser.gom:2119
+//line parser.gom:2119
 				}
-//line parser/parser.gom:2122
+//line parser.gom:2122
 				acc = acc2
-//line parser/parser.gom:2122
+//line parser.gom:2122
 				continue
-//line parser/parser.gom:2117
+//line parser.gom:2117
 			}
-//line parser/parser.gom:2114
+//line parser.gom:2114
 		} else {
-//line parser/parser.gom:2124
+//line parser.gom:2124
 			return list_.Rev[paramPart](acc)
-//line parser/parser.gom:2114
+//line parser.gom:2114
 		}
-//line parser/parser.gom:2113
+//line parser.gom:2113
 	}
-//line parser/parser.gom:2113
+//line parser.gom:2113
 }
 
-//line parser/parser.gom:2127
+//line parser.gom:2127
 func parseTypeParameters(p *parserState) option.Option[*ast.FieldList] {
-//line parser/parser.gom:2128
+//line parser.gom:2128
 	lbrack := expect(p, token.LBRACK)
-//line parser/parser.gom:2129
+//line parser.gom:2129
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2130
+//line parser.gom:2130
 	tmp1006 := s.Tok == token.RBRACK
-//line parser/parser.gom:2130
+//line parser.gom:2130
 	var fields list_.List[*ast.Field]
-//line parser/parser.gom:2130
+//line parser.gom:2130
 	if tmp1006 {
-//line parser/parser.gom:2130
+//line parser.gom:2130
 		fields = list_.List[*ast.Field]{}
-//line parser/parser.gom:2130
+//line parser.gom:2130
 	} else {
-//line parser/parser.gom:2131
+//line parser.gom:2131
 		tmp1005 := ellipsisPolicy(ellipsisPolicy_EllipsisRejected{})
-//line parser/parser.gom:2131
+//line parser.gom:2131
 		fields = parseParameterList(p, token.RBRACK, tmp1005)
-//line parser/parser.gom:2130
+//line parser.gom:2130
 	}
-//line parser/parser.gom:2133
+//line parser.gom:2133
 	rbrack := expect(p, token.RBRACK)
-//line parser/parser.gom:2134
+//line parser.gom:2134
 	tmp1010 := list_.Length[*ast.Field](fields)
-//line parser/parser.gom:2134
+//line parser.gom:2134
 	tmp1011 := tmp1010 == 0
-//line parser/parser.gom:2134
+//line parser.gom:2134
 	if tmp1011 {
-//line parser/parser.gom:2134
+//line parser.gom:2134
 		addError(p, rbrack, "empty type parameter list")
-//line parser/parser.gom:2134
+//line parser.gom:2134
 		return option.Option_None[*ast.FieldList]{}
-//line parser/parser.gom:2134
+//line parser.gom:2134
 	} else {
-//line parser/parser.gom:2137
+//line parser.gom:2137
 		tmp1007 := sliceOfList[*ast.Field](fields)
-//line parser/parser.gom:2135
+//line parser.gom:2135
 		tmp1008 := ast.FieldList{Opening: lbrack, List: tmp1007, Closing: rbrack}
-//line parser/parser.gom:2135
+//line parser.gom:2135
 		tmp1009 := rt.PtrMake[ast.FieldList](tmp1008)
-//line parser/parser.gom:2135
+//line parser.gom:2135
 		return option.Option_Some[*ast.FieldList]{V0: tmp1009}
-//line parser/parser.gom:2134
+//line parser.gom:2134
 	}
-//line parser/parser.gom:2127
+//line parser.gom:2127
 }
 
-//line parser/parser.gom:2143
+//line parser.gom:2143
 func parseTypeParametersAfterFirst(p *parserState, lbrack token.Pos, first *ast.Ident) *ast.FieldList {
-//line parser/parser.gom:2144
+//line parser.gom:2144
 	firstPart := parseTypeParamAfterName(p, first)
-//line parser/parser.gom:2145
+//line parser.gom:2145
 	tmp1012 := list_.List[paramPart]{firstPart}
-//line parser/parser.gom:2145
+//line parser.gom:2145
 	parts := parseParamPartsAfterFirstLoop(p, token.RBRACK, tmp1012)
-//line parser/parser.gom:2146
+//line parser.gom:2146
 	tmp1013 := ellipsisPolicy(ellipsisPolicy_EllipsisRejected{})
-//line parser/parser.gom:2146
+//line parser.gom:2146
 	tmp1014 := rt.PtrGet[ast.Ident](first)
-//line parser/parser.gom:2146
+//line parser.gom:2146
 	fields := paramsToFields(p, token.RBRACK, tmp1013, tmp1014.NamePos, parts)
-//line parser/parser.gom:2147
+//line parser.gom:2147
 	rbrack := expect(p, token.RBRACK)
-//line parser/parser.gom:2148
+//line parser.gom:2148
 	tmp1015 := sliceOfList[*ast.Field](fields)
-//line parser/parser.gom:2148
+//line parser.gom:2148
 	tmp1016 := ast.FieldList{Opening: lbrack, List: tmp1015, Closing: rbrack}
-//line parser/parser.gom:2148
+//line parser.gom:2148
 	return rt.PtrMake[ast.FieldList](tmp1016)
-//line parser/parser.gom:2143
+//line parser.gom:2143
 }
 
-//line parser/parser.gom:2165
+//line parser.gom:2165
 func parameterListBoundary(params parsedParameterList) *ast.FieldList {
-//line parser/parser.gom:2166
+//line parser.gom:2166
 	switch v47 := params.(type) {
-//line parser/parser.gom:2166
+//line parser.gom:2166
 	case parsedParameterList_ParameterListAbsent:
-//line parser/parser.gom:2166
+//line parser.gom:2166
 		return rt.Nil[*ast.FieldList]()
-//line parser/parser.gom:2166
+//line parser.gom:2166
 	case parsedParameterList_ParameterListParenthesized:
-//line parser/parser.gom:2167
+//line parser.gom:2167
 		tmp1018 := v47.V0
-//line parser/parser.gom:2170
+//line parser.gom:2170
 		tmp1019 := sliceOfList[*ast.Field](tmp1018.List)
-//line parser/parser.gom:2168
+//line parser.gom:2168
 		tmp1020 := ast.FieldList{Opening: tmp1018.Opening, List: tmp1019, Closing: tmp1018.Closing}
-//line parser/parser.gom:2168
+//line parser.gom:2168
 		return rt.PtrMake[ast.FieldList](tmp1020)
-//line parser/parser.gom:2166
+//line parser.gom:2166
 	case parsedParameterList_ParameterListSingleType:
-//line parser/parser.gom:2176
+//line parser.gom:2176
 		tmp1023 := list_.List[*ast.Ident]{}
-//line parser/parser.gom:2176
+//line parser.gom:2176
 		tmp1024 := makeField(tmp1023, v47.V0)
-//line parser/parser.gom:2176
+//line parser.gom:2176
 		tmp1025 := list_.List[*ast.Field]{tmp1024}
-//line parser/parser.gom:2176
+//line parser.gom:2176
 		tmp1026 := sliceOfList[*ast.Field](tmp1025)
-//line parser/parser.gom:2174
+//line parser.gom:2174
 		tmp1027 := ast.FieldList{Opening: token.NoPos, List: tmp1026, Closing: token.NoPos}
-//line parser/parser.gom:2174
+//line parser.gom:2174
 		return rt.PtrMake[ast.FieldList](tmp1027)
-//line parser/parser.gom:2174
+//line parser.gom:2174
 	default:
-//line parser/parser.gom:2165
+//line parser.gom:2165
 		panic(rt.InvalidVariant("ParsedParameterList", params))
-//line parser/parser.gom:2166
+//line parser.gom:2166
 	}
-//line parser/parser.gom:2165
+//line parser.gom:2165
 }
 
-//line parser/parser.gom:2181
+//line parser.gom:2181
 func parseParameters(p *parserState, role parameterListRole) parsedParameterList {
-//line parser/parser.gom:2182
+//line parser.gom:2182
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	tmp1031 := parameterListRole(parameterListRole_ParameterListParams{})
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	tmp1032 := role == tmp1031
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	var tmp1033 bool
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	if tmp1032 {
-//line parser/parser.gom:2183
+//line parser.gom:2183
 		tmp1033 = true
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	} else {
-//line parser/parser.gom:2183
+//line parser.gom:2183
 		tmp1033 = s0.Tok == token.LPAREN
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	}
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	if tmp1033 {
-//line parser/parser.gom:2184
+//line parser.gom:2184
 		lparen := expect(p, token.LPAREN)
-//line parser/parser.gom:2185
+//line parser.gom:2185
 		s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2186
+//line parser.gom:2186
 		tmp1035 := s1.Tok == token.RPAREN
-//line parser/parser.gom:2186
+//line parser.gom:2186
 		var fields list_.List[*ast.Field]
-//line parser/parser.gom:2186
+//line parser.gom:2186
 		if tmp1035 {
-//line parser/parser.gom:2186
+//line parser.gom:2186
 			fields = list_.List[*ast.Field]{}
-//line parser/parser.gom:2186
+//line parser.gom:2186
 		} else {
-//line parser/parser.gom:2190
+//line parser.gom:2190
 			var tmp1034 ellipsisPolicy
-//line parser/parser.gom:2191
+//line parser.gom:2191
 			switch role.(type) {
-//line parser/parser.gom:2191
+//line parser.gom:2191
 			case parameterListRole_ParameterListParams:
-//line parser/parser.gom:2191
+//line parser.gom:2191
 				tmp1034 = ellipsisPolicy_EllipsisPermitted{}
-//line parser/parser.gom:2191
+//line parser.gom:2191
 			case parameterListRole_ParameterListResults:
-//line parser/parser.gom:2192
+//line parser.gom:2192
 				tmp1034 = ellipsisPolicy_EllipsisRejected{}
-//line parser/parser.gom:2192
+//line parser.gom:2192
 			default:
-//line parser/parser.gom:2190
+//line parser.gom:2190
 				panic(rt.InvalidVariant("ParameterListRole", role))
-//line parser/parser.gom:2191
+//line parser.gom:2191
 			}
-//line parser/parser.gom:2187
+//line parser.gom:2187
 			fields = parseParameterList(p, token.RPAREN, tmp1034)
-//line parser/parser.gom:2186
+//line parser.gom:2186
 		}
-//line parser/parser.gom:2195
+//line parser.gom:2195
 		rparen := expect(p, token.RPAREN)
-//line parser/parser.gom:2196
+//line parser.gom:2196
 		tmp1036 := parameterListData{Opening: lparen, List: fields, Closing: rparen}
-//line parser/parser.gom:2196
+//line parser.gom:2196
 		return parsedParameterList_ParameterListParenthesized{V0: tmp1036}
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	} else {
-//line parser/parser.gom:2198
+//line parser.gom:2198
 		tmp1028 := tryIdentOrType(p)
-//line parser/parser.gom:2199
+//line parser.gom:2199
 		switch v48 := tmp1028.(type) {
-//line parser/parser.gom:2199
+//line parser.gom:2199
 		case option.Option_Some[ast.Expr]:
-//line parser/parser.gom:2199
+//line parser.gom:2199
 			return parsedParameterList_ParameterListSingleType{V0: v48.V0}
-//line parser/parser.gom:2199
+//line parser.gom:2199
 		case option.Option_None[ast.Expr]:
-//line parser/parser.gom:2200
+//line parser.gom:2200
 			return parsedParameterList_ParameterListAbsent{}
-//line parser/parser.gom:2200
+//line parser.gom:2200
 		default:
-//line parser/parser.gom:2198
+//line parser.gom:2198
 			panic(rt.InvalidVariant("Option", tmp1028))
-//line parser/parser.gom:2199
+//line parser.gom:2199
 		}
-//line parser/parser.gom:2183
+//line parser.gom:2183
 	}
-//line parser/parser.gom:2181
+//line parser.gom:2181
 }
 
-//line parser/parser.gom:2205
+//line parser.gom:2205
 func parseFuncTypeAfterKeyword(p *parserState, pos token.Pos) *ast.FuncType {
-//line parser/parser.gom:2206
+//line parser.gom:2206
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2207
+//line parser.gom:2207
 	tmp1037 := s0.Tok == token.LBRACK
-//line parser/parser.gom:2207
+//line parser.gom:2207
 	if tmp1037 {
-//line parser/parser.gom:2208
+//line parser.gom:2208
 		tmp1038 := parseTypeParameters(p)
-//line parser/parser.gom:2209
+//line parser.gom:2209
 		switch v49 := tmp1038.(type) {
-//line parser/parser.gom:2209
+//line parser.gom:2209
 		case option.Option_Some[*ast.FieldList]:
-//line parser/parser.gom:2210
+//line parser.gom:2210
 			tmp1041 := rt.PtrGet[ast.FieldList](v49.V0)
-//line parser/parser.gom:2210
+//line parser.gom:2210
 			opening := tmp1041.Opening
-//line parser/parser.gom:2211
+//line parser.gom:2211
 			addError(p, opening, "function type must have no type parameters")
-//line parser/parser.gom:2209
+//line parser.gom:2209
 		case option.Option_None[*ast.FieldList]:
-//line parser/parser.gom:2213
+//line parser.gom:2213
 			_ = struct{}{}
-//line parser/parser.gom:2213
+//line parser.gom:2213
 		default:
-//line parser/parser.gom:2208
+//line parser.gom:2208
 			panic(rt.InvalidVariant("Option", tmp1038))
-//line parser/parser.gom:2209
+//line parser.gom:2209
 		}
-//line parser/parser.gom:2207
+//line parser.gom:2207
 	} else {
-//line parser/parser.gom:2215
+//line parser.gom:2215
 		_ = struct{}{}
-//line parser/parser.gom:2207
+//line parser.gom:2207
 	}
-//line parser/parser.gom:2216
+//line parser.gom:2216
 	tmp1042 := parameterListRole(parameterListRole_ParameterListParams{})
-//line parser/parser.gom:2216
+//line parser.gom:2216
 	tmp1043 := parseParameters(p, tmp1042)
-//line parser/parser.gom:2216
+//line parser.gom:2216
 	params := parameterListBoundary(tmp1043)
-//line parser/parser.gom:2217
+//line parser.gom:2217
 	tmp1044 := parameterListRole(parameterListRole_ParameterListResults{})
-//line parser/parser.gom:2217
+//line parser.gom:2217
 	tmp1045 := parseParameters(p, tmp1044)
-//line parser/parser.gom:2217
+//line parser.gom:2217
 	results := parameterListBoundary(tmp1045)
-//line parser/parser.gom:2218
+//line parser.gom:2218
 	tmp1046 := rt.Nil[*ast.FieldList]()
-//line parser/parser.gom:2218
+//line parser.gom:2218
 	tmp1047 := ast.FuncType{Func: pos, TypeParams: tmp1046, Params: params, Results: results}
-//line parser/parser.gom:2218
+//line parser.gom:2218
 	return rt.PtrMake[ast.FuncType](tmp1047)
-//line parser/parser.gom:2205
+//line parser.gom:2205
 }
 
-//line parser/parser.gom:2221
+//line parser.gom:2221
 func parseFuncTypeNode(p *parserState) *ast.FuncType {
-//line parser/parser.gom:2222
+//line parser.gom:2222
 	pos := expect(p, token.FUNC)
-//line parser/parser.gom:2223
+//line parser.gom:2223
 	return parseFuncTypeAfterKeyword(p, pos)
-//line parser/parser.gom:2221
+//line parser.gom:2221
 }
 
-//line parser/parser.gom:2226
+//line parser.gom:2226
 func parseFuncTypeOrLit(p *parserState) ast.Expr {
-//line parser/parser.gom:2227
+//line parser.gom:2227
 	typ := parseFuncTypeNode(p)
-//line parser/parser.gom:2228
+//line parser.gom:2228
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2229
+//line parser.gom:2229
 	tmp1048 := s.Tok == token.LBRACE
-//line parser/parser.gom:2229
+//line parser.gom:2229
 	if tmp1048 {
-//line parser/parser.gom:2230
+//line parser.gom:2230
 		exprLevelInc(p)
-//line parser/parser.gom:2231
+//line parser.gom:2231
 		body := parseBody(p)
-//line parser/parser.gom:2232
+//line parser.gom:2232
 		exprLevelDec(p)
-//line parser/parser.gom:2233
+//line parser.gom:2233
 		tmp1049 := ast.FuncLit{Type: typ, Body: body}
-//line parser/parser.gom:2233
+//line parser.gom:2233
 		tmp1050 := rt.PtrMake[ast.FuncLit](tmp1049)
-//line parser/parser.gom:2233
+//line parser.gom:2233
 		return ast.Expr_ExprFuncLit{V0: tmp1050}
-//line parser/parser.gom:2229
+//line parser.gom:2229
 	} else {
-//line parser/parser.gom:2234
+//line parser.gom:2234
 		return ast.Expr_ExprFuncType{V0: typ}
-//line parser/parser.gom:2229
+//line parser.gom:2229
 	}
-//line parser/parser.gom:2226
+//line parser.gom:2226
 }
 
-//line parser/parser.gom:2237
+//line parser.gom:2237
 func parseFieldNamesTail(p *parserState, acc list_.List[*ast.Ident]) list_.List[*ast.Ident] {
-//line parser/parser.gom:2237
+//line parser.gom:2237
 	for {
-//line parser/parser.gom:2238
+//line parser.gom:2238
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2239
+//line parser.gom:2239
 		tmp1051 := s.Tok == token.COMMA
-//line parser/parser.gom:2239
+//line parser.gom:2239
 		if tmp1051 {
-//line parser/parser.gom:2239
+//line parser.gom:2239
 			next(p)
-//line parser/parser.gom:2239
+//line parser.gom:2239
 			tmp1052 := parseIdent(p)
-//line parser/parser.gom:2239
+//line parser.gom:2239
 			tmp1053 := append(list_.List[*ast.Ident]{tmp1052}, acc...)
-//line parser/parser.gom:2239
+//line parser.gom:2239
 			acc = tmp1053
-//line parser/parser.gom:2239
+//line parser.gom:2239
 			continue
-//line parser/parser.gom:2239
+//line parser.gom:2239
 		} else {
-//line parser/parser.gom:2240
+//line parser.gom:2240
 			return list_.Rev[*ast.Ident](acc)
-//line parser/parser.gom:2239
+//line parser.gom:2239
 		}
-//line parser/parser.gom:2237
+//line parser.gom:2237
 	}
-//line parser/parser.gom:2237
+//line parser.gom:2237
 }
 
-//line parser/parser.gom:2244
+//line parser.gom:2244
 func parseFieldTag(p *parserState) option.Option[*ast.BasicLit] {
-//line parser/parser.gom:2245
+//line parser.gom:2245
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2246
+//line parser.gom:2246
 	tmp1054 := s.Tok == token.STRING
-//line parser/parser.gom:2246
+//line parser.gom:2246
 	if tmp1054 {
-//line parser/parser.gom:2247
+//line parser.gom:2247
 		pos := s.Pos
-//line parser/parser.gom:2248
+//line parser.gom:2248
 		value := s.Lit
-//line parser/parser.gom:2249
+//line parser.gom:2249
 		end := endPos(p)
-//line parser/parser.gom:2250
+//line parser.gom:2250
 		next(p)
-//line parser/parser.gom:2251
+//line parser.gom:2251
 		tmp1055 := ast.BasicLit{ValuePos: pos, ValueEnd: end, Kind: token.STRING, Value: value}
-//line parser/parser.gom:2251
+//line parser.gom:2251
 		tmp1056 := rt.PtrMake[ast.BasicLit](tmp1055)
-//line parser/parser.gom:2251
+//line parser.gom:2251
 		return option.Option_Some[*ast.BasicLit]{V0: tmp1056}
-//line parser/parser.gom:2246
+//line parser.gom:2246
 	} else {
-//line parser/parser.gom:2257
+//line parser.gom:2257
 		return option.Option_None[*ast.BasicLit]{}
-//line parser/parser.gom:2246
+//line parser.gom:2246
 	}
-//line parser/parser.gom:2244
+//line parser.gom:2244
 }
 
-//line parser/parser.gom:2260
+//line parser.gom:2260
 func namedStructShape(names list_.List[*ast.Ident], typ ast.Expr) structFieldShape {
-//line parser/parser.gom:2261
+//line parser.gom:2261
 	tmp1057 := structNamedFieldData{Names: names, Typ: typ}
-//line parser/parser.gom:2261
+//line parser.gom:2261
 	return structFieldShape_StructNamedField{V0: tmp1057}
-//line parser/parser.gom:2260
+//line parser.gom:2260
 }
 
-//line parser/parser.gom:2263
+//line parser.gom:2263
 func finishStructField(p *parserState, doc *ast.CommentGroup, shape structFieldShape) parsedStructField {
-//line parser/parser.gom:2264
+//line parser.gom:2264
 	tag := parseFieldTag(p)
-//line parser/parser.gom:2265
+//line parser.gom:2265
 	comment := expectSemi(p)
-//line parser/parser.gom:2266
+//line parser.gom:2266
 	return parsedStructField{Doc: doc, Shape: shape, Tag: tag, Comment: comment}
-//line parser/parser.gom:2263
+//line parser.gom:2263
 }
 
-//line parser/parser.gom:2269
+//line parser.gom:2269
 func structEmbeddedTypeBoundary(embedded structEmbeddedType) ast.Expr {
-//line parser/parser.gom:2270
+//line parser.gom:2270
 	switch v50 := embedded.(type) {
-//line parser/parser.gom:2270
+//line parser.gom:2270
 	case structEmbeddedType_StructEmbeddedTypeName:
-//line parser/parser.gom:2270
+//line parser.gom:2270
 		return typeNameShapeBoundary(v50.V0)
-//line parser/parser.gom:2270
+//line parser.gom:2270
 	case structEmbeddedType_StructEmbeddedStar:
-//line parser/parser.gom:2272
+//line parser.gom:2272
 		tmp1063 := typeNameShapeBoundary(v50.V1)
-//line parser/parser.gom:2272
+//line parser.gom:2272
 		tmp1064 := ast.StarExpr{Star: v50.V0, X: tmp1063}
-//line parser/parser.gom:2272
+//line parser.gom:2272
 		tmp1065 := rt.PtrMake[ast.StarExpr](tmp1064)
-//line parser/parser.gom:2272
+//line parser.gom:2272
 		return ast.Expr_ExprStar{V0: tmp1065}
-//line parser/parser.gom:2272
+//line parser.gom:2272
 	default:
-//line parser/parser.gom:2269
+//line parser.gom:2269
 		panic(rt.InvalidVariant("StructEmbeddedType", embedded))
-//line parser/parser.gom:2270
+//line parser.gom:2270
 	}
-//line parser/parser.gom:2269
+//line parser.gom:2269
 }
 
-//line parser/parser.gom:2275
+//line parser.gom:2275
 func structFieldBoundary(field parsedStructField) *ast.Field {
-//line parser/parser.gom:2276
+//line parser.gom:2276
 	var names list_.List[*ast.Ident]
-//line parser/parser.gom:2277
+//line parser.gom:2277
 	switch v51 := field.Shape.(type) {
-//line parser/parser.gom:2277
+//line parser.gom:2277
 	case structFieldShape_StructNamedField:
-//line parser/parser.gom:2277
+//line parser.gom:2277
 		names = v51.V0.Names
-//line parser/parser.gom:2277
+//line parser.gom:2277
 	case structFieldShape_StructEmbeddedField:
-//line parser/parser.gom:2278
+//line parser.gom:2278
 		names = list_.List[*ast.Ident]{}
-//line parser/parser.gom:2277
+//line parser.gom:2277
 	case structFieldShape_StructInvalidField:
-//line parser/parser.gom:2278
+//line parser.gom:2278
 		names = list_.List[*ast.Ident]{}
-//line parser/parser.gom:2278
+//line parser.gom:2278
 	default:
-//line parser/parser.gom:2276
+//line parser.gom:2276
 		panic(rt.InvalidVariant("StructFieldShape", field.Shape))
-//line parser/parser.gom:2277
+//line parser.gom:2277
 	}
-//line parser/parser.gom:2280
+//line parser.gom:2280
 	var typ ast.Expr
-//line parser/parser.gom:2281
+//line parser.gom:2281
 	switch v52 := field.Shape.(type) {
-//line parser/parser.gom:2281
+//line parser.gom:2281
 	case structFieldShape_StructNamedField:
-//line parser/parser.gom:2281
+//line parser.gom:2281
 		typ = v52.V0.Typ
-//line parser/parser.gom:2281
+//line parser.gom:2281
 	case structFieldShape_StructEmbeddedField:
-//line parser/parser.gom:2282
+//line parser.gom:2282
 		typ = structEmbeddedTypeBoundary(v52.V0)
-//line parser/parser.gom:2281
+//line parser.gom:2281
 	case structFieldShape_StructInvalidField:
-//line parser/parser.gom:2283
+//line parser.gom:2283
 		typ = v52.V0
-//line parser/parser.gom:2283
+//line parser.gom:2283
 	default:
-//line parser/parser.gom:2280
+//line parser.gom:2280
 		panic(rt.InvalidVariant("StructFieldShape", field.Shape))
-//line parser/parser.gom:2281
+//line parser.gom:2281
 	}
-//line parser/parser.gom:2285
+//line parser.gom:2285
 	var tag *ast.BasicLit
-//line parser/parser.gom:2286
+//line parser.gom:2286
 	switch v53 := field.Tag.(type) {
-//line parser/parser.gom:2286
+//line parser.gom:2286
 	case option.Option_Some[*ast.BasicLit]:
-//line parser/parser.gom:2286
+//line parser.gom:2286
 		tag = v53.V0
-//line parser/parser.gom:2286
+//line parser.gom:2286
 	case option.Option_None[*ast.BasicLit]:
-//line parser/parser.gom:2287
+//line parser.gom:2287
 		tag = rt.Nil[*ast.BasicLit]()
-//line parser/parser.gom:2287
+//line parser.gom:2287
 	default:
-//line parser/parser.gom:2285
+//line parser.gom:2285
 		panic(rt.InvalidVariant("Option", field.Tag))
-//line parser/parser.gom:2286
+//line parser.gom:2286
 	}
-//line parser/parser.gom:2291
+//line parser.gom:2291
 	tmp1076 := sliceOfList[*ast.Ident](names)
-//line parser/parser.gom:2289
+//line parser.gom:2289
 	tmp1077 := ast.Field{Doc: field.Doc, Names: tmp1076, Type: typ, Tag: tag, Comment: field.Comment}
-//line parser/parser.gom:2289
+//line parser.gom:2289
 	return rt.PtrMake[ast.Field](tmp1077)
-//line parser/parser.gom:2275
+//line parser.gom:2275
 }
 
-//line parser/parser.gom:2298
+//line parser.gom:2298
 func parseStructFieldDecl(p *parserState) parsedStructField {
-//line parser/parser.gom:2299
+//line parser.gom:2299
 	tmp1078 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2299
+//line parser.gom:2299
 	doc := commentGroupPtr(tmp1078.LeadComment)
-//line parser/parser.gom:2300
+//line parser.gom:2300
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2301
+//line parser.gom:2301
 	tmp1097 := s0.Tok == token.IDENT
-//line parser/parser.gom:2301
+//line parser.gom:2301
 	if tmp1097 {
-//line parser/parser.gom:2302
+//line parser.gom:2302
 		first := parseIdent(p)
-//line parser/parser.gom:2303
+//line parser.gom:2303
 		s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2304
+//line parser.gom:2304
 		tmp1119 := s1.Tok == token.COMMA
-//line parser/parser.gom:2304
+//line parser.gom:2304
 		if tmp1119 {
-//line parser/parser.gom:2305
+//line parser.gom:2305
 			tmp1120 := list_.List[*ast.Ident]{first}
-//line parser/parser.gom:2305
+//line parser.gom:2305
 			names := parseFieldNamesTail(p, tmp1120)
-//line parser/parser.gom:2306
+//line parser.gom:2306
 			tmp1121 := parseType(p)
-//line parser/parser.gom:2306
+//line parser.gom:2306
 			tmp1122 := namedStructShape(names, tmp1121)
-//line parser/parser.gom:2306
+//line parser.gom:2306
 			return finishStructField(p, doc, tmp1122)
-//line parser/parser.gom:2304
+//line parser.gom:2304
 		} else {
-//line parser/parser.gom:2308
+//line parser.gom:2308
 			tmp1115 := s1.Tok == token.PERIOD
-//line parser/parser.gom:2308
+//line parser.gom:2308
 			if tmp1115 {
-//line parser/parser.gom:2309
+//line parser.gom:2309
 				tmp1116 := option.Option[*ast.Ident](option.Option_Some[*ast.Ident]{V0: first})
-//line parser/parser.gom:2309
+//line parser.gom:2309
 				shape := parseQualifiedIdentShape(p, tmp1116)
-//line parser/parser.gom:2310
+//line parser.gom:2310
 				tmp1117 := structEmbeddedType(structEmbeddedType_StructEmbeddedTypeName{V0: shape})
-//line parser/parser.gom:2310
+//line parser.gom:2310
 				tmp1118 := structFieldShape(structFieldShape_StructEmbeddedField{V0: tmp1117})
-//line parser/parser.gom:2310
+//line parser.gom:2310
 				return finishStructField(p, doc, tmp1118)
-//line parser/parser.gom:2308
+//line parser.gom:2308
 			} else {
-//line parser/parser.gom:2312
+//line parser.gom:2312
 				tmp1106 := s1.Tok == token.LBRACK
-//line parser/parser.gom:2312
+//line parser.gom:2312
 				if tmp1106 {
-//line parser/parser.gom:2313
+//line parser.gom:2313
 					arrayShape := parseArrayFieldOrTypeInstance(p, first)
-//line parser/parser.gom:2314
+//line parser.gom:2314
 					var shape1 structFieldShape
-//line parser/parser.gom:2315
+//line parser.gom:2315
 					switch v54 := arrayShape.(type) {
-//line parser/parser.gom:2315
+//line parser.gom:2315
 					case arrayTypeInstanceShape_ArrayTypeNamed:
-//line parser/parser.gom:2315
+//line parser.gom:2315
 						tmp1110 := list_.List[*ast.Ident]{v54.V0}
-//line parser/parser.gom:2315
+//line parser.gom:2315
 						shape1 = namedStructShape(tmp1110, v54.V1)
-//line parser/parser.gom:2315
+//line parser.gom:2315
 					case arrayTypeInstanceShape_TypeInstanceOnly:
-//line parser/parser.gom:2317
+//line parser.gom:2317
 						tmp1113 := typeNameShape(typeNameShape_TypeNameInstance{V0: v54.V0})
-//line parser/parser.gom:2317
+//line parser.gom:2317
 						tmp1114 := structEmbeddedType(structEmbeddedType_StructEmbeddedTypeName{V0: tmp1113})
-//line parser/parser.gom:2317
+//line parser.gom:2317
 						shape1 = structFieldShape_StructEmbeddedField{V0: tmp1114}
-//line parser/parser.gom:2317
+//line parser.gom:2317
 					default:
-//line parser/parser.gom:2314
+//line parser.gom:2314
 						panic(rt.InvalidVariant("ArrayTypeInstanceShape", arrayShape))
-//line parser/parser.gom:2315
+//line parser.gom:2315
 					}
-//line parser/parser.gom:2319
+//line parser.gom:2319
 					return finishStructField(p, doc, shape1)
-//line parser/parser.gom:2312
+//line parser.gom:2312
 				} else {
-//line parser/parser.gom:2321
+//line parser.gom:2321
 					tmp1102 := isTypeStart(s1.Tok)
-//line parser/parser.gom:2321
+//line parser.gom:2321
 					if tmp1102 {
-//line parser/parser.gom:2322
+//line parser.gom:2322
 						tmp1103 := list_.List[*ast.Ident]{first}
-//line parser/parser.gom:2322
+//line parser.gom:2322
 						tmp1104 := parseType(p)
-//line parser/parser.gom:2322
+//line parser.gom:2322
 						tmp1105 := namedStructShape(tmp1103, tmp1104)
-//line parser/parser.gom:2322
+//line parser.gom:2322
 						return finishStructField(p, doc, tmp1105)
-//line parser/parser.gom:2321
+//line parser.gom:2321
 					} else {
-//line parser/parser.gom:2327
+//line parser.gom:2327
 						tmp1098 := typeNameTree(typeNameTree_TypeNameIdent{V0: first})
-//line parser/parser.gom:2327
+//line parser.gom:2327
 						tmp1099 := typeNameShape(typeNameShape_TypeNameOnly{V0: tmp1098})
-//line parser/parser.gom:2327
+//line parser.gom:2327
 						tmp1100 := structEmbeddedType(structEmbeddedType_StructEmbeddedTypeName{V0: tmp1099})
-//line parser/parser.gom:2327
+//line parser.gom:2327
 						tmp1101 := structFieldShape(structFieldShape_StructEmbeddedField{V0: tmp1100})
-//line parser/parser.gom:2324
+//line parser.gom:2324
 						return finishStructField(p, doc, tmp1101)
-//line parser/parser.gom:2321
+//line parser.gom:2321
 					}
-//line parser/parser.gom:2312
+//line parser.gom:2312
 				}
-//line parser/parser.gom:2308
+//line parser.gom:2308
 			}
-//line parser/parser.gom:2304
+//line parser.gom:2304
 		}
-//line parser/parser.gom:2301
+//line parser.gom:2301
 	} else {
-//line parser/parser.gom:2333
+//line parser.gom:2333
 		tmp1090 := s0.Tok == token.MUL
-//line parser/parser.gom:2333
+//line parser.gom:2333
 		if tmp1090 {
-//line parser/parser.gom:2334
+//line parser.gom:2334
 			star := s0.Pos
-//line parser/parser.gom:2335
+//line parser.gom:2335
 			next(p)
-//line parser/parser.gom:2336
+//line parser.gom:2336
 			s11 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2337
+//line parser.gom:2337
 			tmp1092 := s11.Tok == token.LPAREN
-//line parser/parser.gom:2337
+//line parser.gom:2337
 			var baseShape typeNameShape
-//line parser/parser.gom:2337
+//line parser.gom:2337
 			if tmp1092 {
-//line parser/parser.gom:2338
+//line parser.gom:2338
 				addError(p, s11.Pos, "cannot parenthesize embedded type")
-//line parser/parser.gom:2339
+//line parser.gom:2339
 				next(p)
-//line parser/parser.gom:2340
+//line parser.gom:2340
 				tmp1093 := option.Option[*ast.Ident](option.Option_None[*ast.Ident]{})
-//line parser/parser.gom:2340
+//line parser.gom:2340
 				shape2 := parseQualifiedIdentShape(p, tmp1093)
-//line parser/parser.gom:2341
+//line parser.gom:2341
 				s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2342
+//line parser.gom:2342
 				tmp1094 := s2.Tok == token.RPAREN
-//line parser/parser.gom:2342
+//line parser.gom:2342
 				if tmp1094 {
-//line parser/parser.gom:2342
+//line parser.gom:2342
 					next(p)
-//line parser/parser.gom:2342
+//line parser.gom:2342
 				} else {
-//line parser/parser.gom:2342
+//line parser.gom:2342
 					_ = struct{}{}
-//line parser/parser.gom:2342
+//line parser.gom:2342
 				}
-//line parser/parser.gom:2343
+//line parser.gom:2343
 				baseShape = shape2
-//line parser/parser.gom:2337
+//line parser.gom:2337
 			} else {
-//line parser/parser.gom:2344
+//line parser.gom:2344
 				tmp1091 := option.Option[*ast.Ident](option.Option_None[*ast.Ident]{})
-//line parser/parser.gom:2344
+//line parser.gom:2344
 				baseShape = parseQualifiedIdentShape(p, tmp1091)
-//line parser/parser.gom:2337
+//line parser.gom:2337
 			}
-//line parser/parser.gom:2345
+//line parser.gom:2345
 			tmp1095 := structEmbeddedType(structEmbeddedType_StructEmbeddedStar{V0: star, V1: baseShape})
-//line parser/parser.gom:2345
+//line parser.gom:2345
 			tmp1096 := structFieldShape(structFieldShape_StructEmbeddedField{V0: tmp1095})
-//line parser/parser.gom:2345
+//line parser.gom:2345
 			return finishStructField(p, doc, tmp1096)
-//line parser/parser.gom:2333
+//line parser.gom:2333
 		} else {
-//line parser/parser.gom:2347
+//line parser.gom:2347
 			tmp1082 := s0.Tok == token.LPAREN
-//line parser/parser.gom:2347
+//line parser.gom:2347
 			if tmp1082 {
-//line parser/parser.gom:2348
+//line parser.gom:2348
 				addError(p, s0.Pos, "cannot parenthesize embedded type")
-//line parser/parser.gom:2349
+//line parser.gom:2349
 				next(p)
-//line parser/parser.gom:2350
+//line parser.gom:2350
 				s12 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2351
+//line parser.gom:2351
 				tmp1085 := s12.Tok == token.MUL
-//line parser/parser.gom:2351
+//line parser.gom:2351
 				var embedded structEmbeddedType
-//line parser/parser.gom:2351
+//line parser.gom:2351
 				if tmp1085 {
-//line parser/parser.gom:2352
+//line parser.gom:2352
 					star1 := s12.Pos
-//line parser/parser.gom:2353
+//line parser.gom:2353
 					next(p)
-//line parser/parser.gom:2354
+//line parser.gom:2354
 					tmp1086 := option.Option[*ast.Ident](option.Option_None[*ast.Ident]{})
-//line parser/parser.gom:2354
+//line parser.gom:2354
 					tmp1087 := parseQualifiedIdentShape(p, tmp1086)
-//line parser/parser.gom:2354
+//line parser.gom:2354
 					embedded = structEmbeddedType_StructEmbeddedStar{V0: star1, V1: tmp1087}
-//line parser/parser.gom:2351
+//line parser.gom:2351
 				} else {
-//line parser/parser.gom:2355
+//line parser.gom:2355
 					tmp1083 := option.Option[*ast.Ident](option.Option_None[*ast.Ident]{})
-//line parser/parser.gom:2355
+//line parser.gom:2355
 					tmp1084 := parseQualifiedIdentShape(p, tmp1083)
-//line parser/parser.gom:2355
+//line parser.gom:2355
 					embedded = structEmbeddedType_StructEmbeddedTypeName{V0: tmp1084}
-//line parser/parser.gom:2351
+//line parser.gom:2351
 				}
-//line parser/parser.gom:2356
+//line parser.gom:2356
 				s21 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2357
+//line parser.gom:2357
 				tmp1088 := s21.Tok == token.RPAREN
-//line parser/parser.gom:2357
+//line parser.gom:2357
 				if tmp1088 {
-//line parser/parser.gom:2357
+//line parser.gom:2357
 					next(p)
-//line parser/parser.gom:2357
+//line parser.gom:2357
 				} else {
-//line parser/parser.gom:2357
+//line parser.gom:2357
 					_ = struct{}{}
-//line parser/parser.gom:2357
+//line parser.gom:2357
 				}
-//line parser/parser.gom:2358
+//line parser.gom:2358
 				tmp1089 := structFieldShape(structFieldShape_StructEmbeddedField{V0: embedded})
-//line parser/parser.gom:2358
+//line parser.gom:2358
 				return finishStructField(p, doc, tmp1089)
-//line parser/parser.gom:2347
+//line parser.gom:2347
 			} else {
-//line parser/parser.gom:2360
+//line parser.gom:2360
 				errorExpected(p, s0.Pos, "field name or embedded type")
-//line parser/parser.gom:2361
+//line parser.gom:2361
 				advance(p, isExprEnd)
-//line parser/parser.gom:2362
+//line parser.gom:2362
 				s22 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2363
+//line parser.gom:2363
 				tmp1079 := ast.BadExpr{From: s0.Pos, To: s22.Pos}
-//line parser/parser.gom:2363
+//line parser.gom:2363
 				tmp1080 := rt.PtrMake[ast.BadExpr](tmp1079)
-//line parser/parser.gom:2363
+//line parser.gom:2363
 				bad := ast.Expr(ast.Expr_ExprBad{V0: tmp1080})
-//line parser/parser.gom:2364
+//line parser.gom:2364
 				tmp1081 := structFieldShape(structFieldShape_StructInvalidField{V0: bad})
-//line parser/parser.gom:2364
+//line parser.gom:2364
 				return finishStructField(p, doc, tmp1081)
-//line parser/parser.gom:2347
+//line parser.gom:2347
 			}
-//line parser/parser.gom:2333
+//line parser.gom:2333
 		}
-//line parser/parser.gom:2301
+//line parser.gom:2301
 	}
-//line parser/parser.gom:2298
+//line parser.gom:2298
 }
 
-//line parser/parser.gom:2370
+//line parser.gom:2370
 func parseStructFieldsLoop(p *parserState, acc list_.List[parsedStructField]) list_.List[parsedStructField] {
-//line parser/parser.gom:2370
+//line parser.gom:2370
 	for {
-//line parser/parser.gom:2371
+//line parser.gom:2371
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		tmp1123 := s.Tok == token.IDENT
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		var tmp1124 bool
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		if tmp1123 {
-//line parser/parser.gom:2372
+//line parser.gom:2372
 			tmp1124 = true
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		} else {
-//line parser/parser.gom:2372
+//line parser.gom:2372
 			tmp1124 = s.Tok == token.MUL
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		}
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		var tmp1125 bool
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		if tmp1124 {
-//line parser/parser.gom:2372
+//line parser.gom:2372
 			tmp1125 = true
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		} else {
-//line parser/parser.gom:2372
+//line parser.gom:2372
 			tmp1125 = s.Tok == token.LPAREN
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		}
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		if tmp1125 {
-//line parser/parser.gom:2373
+//line parser.gom:2373
 			tmp1126 := parseStructFieldDecl(p)
-//line parser/parser.gom:2373
+//line parser.gom:2373
 			tmp1127 := append(list_.List[parsedStructField]{tmp1126}, acc...)
-//line parser/parser.gom:2373
+//line parser.gom:2373
 			acc = tmp1127
-//line parser/parser.gom:2373
+//line parser.gom:2373
 			continue
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		} else {
-//line parser/parser.gom:2374
+//line parser.gom:2374
 			return list_.Rev[parsedStructField](acc)
-//line parser/parser.gom:2372
+//line parser.gom:2372
 		}
-//line parser/parser.gom:2370
+//line parser.gom:2370
 	}
-//line parser/parser.gom:2370
+//line parser.gom:2370
 }
 
-//line parser/parser.gom:2377
+//line parser.gom:2377
 func parseStructType(p *parserState) ast.Expr {
-//line parser/parser.gom:2378
+//line parser.gom:2378
 	pos := expect(p, token.STRUCT)
-//line parser/parser.gom:2379
+//line parser.gom:2379
 	lbrace := expect(p, token.LBRACE)
-//line parser/parser.gom:2380
+//line parser.gom:2380
 	tmp1128 := list_.List[parsedStructField]{}
-//line parser/parser.gom:2380
+//line parser.gom:2380
 	parsedFields := parseStructFieldsLoop(p, tmp1128)
-//line parser/parser.gom:2381
+//line parser.gom:2381
 	fields := list_.Map[parsedStructField, *ast.Field](structFieldBoundary, parsedFields)
-//line parser/parser.gom:2382
+//line parser.gom:2382
 	rbrace := expect(p, token.RBRACE)
-//line parser/parser.gom:2387
+//line parser.gom:2387
 	tmp1129 := sliceOfList[*ast.Field](fields)
-//line parser/parser.gom:2385
+//line parser.gom:2385
 	tmp1130 := ast.FieldList{Opening: lbrace, List: tmp1129, Closing: rbrace}
-//line parser/parser.gom:2385
+//line parser.gom:2385
 	tmp1131 := rt.PtrMake[ast.FieldList](tmp1130)
-//line parser/parser.gom:2383
+//line parser.gom:2383
 	tmp1132 := ast.StructType{Struct: pos, Fields: tmp1131, Incomplete: false}
-//line parser/parser.gom:2383
+//line parser.gom:2383
 	tmp1133 := rt.PtrMake[ast.StructType](tmp1132)
-//line parser/parser.gom:2383
+//line parser.gom:2383
 	return ast.Expr_ExprStructType{V0: tmp1133}
-//line parser/parser.gom:2377
+//line parser.gom:2377
 }
 
-//line parser/parser.gom:2414
+//line parser.gom:2414
 func finishInterfaceTypeInstance(p *parserState, x typeNameTree, lbrack token.Pos, first ast.Expr) typeInstanceTree {
-//line parser/parser.gom:2415
+//line parser.gom:2415
 	tmp1134 := atComma(p, "type argument list", token.RBRACK)
-//line parser/parser.gom:2415
+//line parser.gom:2415
 	var args list_.List[ast.Expr]
-//line parser/parser.gom:2415
+//line parser.gom:2415
 	if tmp1134 {
-//line parser/parser.gom:2416
+//line parser.gom:2416
 		next(p)
-//line parser/parser.gom:2417
+//line parser.gom:2417
 		tmp1135 := list_.List[ast.Expr]{first}
-//line parser/parser.gom:2417
+//line parser.gom:2417
 		args = parseTypeArgsLoop(p, tmp1135)
-//line parser/parser.gom:2415
+//line parser.gom:2415
 	} else {
-//line parser/parser.gom:2418
+//line parser.gom:2418
 		args = list_.List[ast.Expr]{first}
-//line parser/parser.gom:2415
+//line parser.gom:2415
 	}
-//line parser/parser.gom:2419
+//line parser.gom:2419
 	rbrack := expectClosing(p, token.RBRACK, "type argument list")
-//line parser/parser.gom:2420
+//line parser.gom:2420
 	return typeInstanceTree{X: x, Lbrack: lbrack, Args: args, Rbrack: rbrack}
-//line parser/parser.gom:2414
+//line parser.gom:2414
 }
 
-//line parser/parser.gom:2423
+//line parser.gom:2423
 func parseInterfaceElementShape(p *parserState) interfaceElementShape {
-//line parser/parser.gom:2424
+//line parser.gom:2424
 	ident := parseIdent(p)
-//line parser/parser.gom:2425
+//line parser.gom:2425
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2426
+//line parser.gom:2426
 	tmp1163 := s0.Tok == token.LPAREN
-//line parser/parser.gom:2426
+//line parser.gom:2426
 	if tmp1163 {
-//line parser/parser.gom:2427
+//line parser.gom:2427
 		tmp1164 := parameterListRole(parameterListRole_ParameterListParams{})
-//line parser/parser.gom:2427
+//line parser.gom:2427
 		params := parseParameters(p, tmp1164)
-//line parser/parser.gom:2428
+//line parser.gom:2428
 		tmp1165 := parameterListRole(parameterListRole_ParameterListResults{})
-//line parser/parser.gom:2428
+//line parser.gom:2428
 		results := parseParameters(p, tmp1165)
-//line parser/parser.gom:2429
+//line parser.gom:2429
 		tmp1166 := interfaceMethodSpec{Name: ident, Params: params, Results: results}
-//line parser/parser.gom:2429
+//line parser.gom:2429
 		return interfaceElementShape_InterfaceMethod{V0: tmp1166}
-//line parser/parser.gom:2426
+//line parser.gom:2426
 	} else {
-//line parser/parser.gom:2431
+//line parser.gom:2431
 		tmp1159 := s0.Tok == token.PERIOD
-//line parser/parser.gom:2431
+//line parser.gom:2431
 		if tmp1159 {
-//line parser/parser.gom:2432
+//line parser.gom:2432
 			tmp1160 := option.Option[*ast.Ident](option.Option_Some[*ast.Ident]{V0: ident})
-//line parser/parser.gom:2432
+//line parser.gom:2432
 			shape := parseQualifiedIdentShape(p, tmp1160)
-//line parser/parser.gom:2433
+//line parser.gom:2433
 			tmp1161 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootName{V0: shape})
-//line parser/parser.gom:2433
+//line parser.gom:2433
 			tmp1162 := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: tmp1161})
-//line parser/parser.gom:2433
+//line parser.gom:2433
 			return interfaceElementShape_InterfaceEmbedded{V0: tmp1162}
-//line parser/parser.gom:2431
+//line parser.gom:2431
 		} else {
-//line parser/parser.gom:2435
+//line parser.gom:2435
 			tmp1140 := s0.Tok == token.LBRACK
-//line parser/parser.gom:2435
+//line parser.gom:2435
 			if tmp1140 {
-//line parser/parser.gom:2436
+//line parser.gom:2436
 				lbrack := expect(p, token.LBRACK)
-//line parser/parser.gom:2437
+//line parser.gom:2437
 				exprLevelInc(p)
-//line parser/parser.gom:2438
+//line parser.gom:2438
 				x := parseExprNodeAnnotated(p)
-//line parser/parser.gom:2439
+//line parser.gom:2439
 				exprLevelDec(p)
-//line parser/parser.gom:2440
+//line parser.gom:2440
 				s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2441
+//line parser.gom:2441
 				tmp1141 := parsedExprIdentOpt(x)
-//line parser/parser.gom:2442
+//line parser.gom:2442
 				switch v55 := tmp1141.(type) {
-//line parser/parser.gom:2442
+//line parser.gom:2442
 				case option.Option_Some[*ast.Ident]:
-//line parser/parser.gom:2442
+//line parser.gom:2442
 					tmp1149 := s1.Tok != token.COMMA
-//line parser/parser.gom:2442
+//line parser.gom:2442
 					var tmp1150 bool
-//line parser/parser.gom:2442
+//line parser.gom:2442
 					if tmp1149 {
-//line parser/parser.gom:2442
+//line parser.gom:2442
 						tmp1150 = s1.Tok != token.RBRACK
-//line parser/parser.gom:2442
+//line parser.gom:2442
 					} else {
-//line parser/parser.gom:2442
+//line parser.gom:2442
 						tmp1150 = false
-//line parser/parser.gom:2442
+//line parser.gom:2442
 					}
-//line parser/parser.gom:2442
+//line parser.gom:2442
 					if tmp1150 {
-//line parser/parser.gom:2443
+//line parser.gom:2443
 						parseTypeParametersAfterFirst(p, lbrack, v55.V0)
-//line parser/parser.gom:2444
+//line parser.gom:2444
 						addError(p, lbrack, "interface method must have no type parameters")
-//line parser/parser.gom:2445
+//line parser.gom:2445
 						tmp1151 := parameterListRole(parameterListRole_ParameterListParams{})
-//line parser/parser.gom:2445
+//line parser.gom:2445
 						params1 := parseParameters(p, tmp1151)
-//line parser/parser.gom:2446
+//line parser.gom:2446
 						tmp1152 := parameterListRole(parameterListRole_ParameterListResults{})
-//line parser/parser.gom:2446
+//line parser.gom:2446
 						results1 := parseParameters(p, tmp1152)
-//line parser/parser.gom:2447
+//line parser.gom:2447
 						tmp1153 := interfaceMethodSpec{Name: ident, Params: params1, Results: results1}
-//line parser/parser.gom:2447
+//line parser.gom:2447
 						return interfaceElementShape_InterfaceMethod{V0: tmp1153}
-//line parser/parser.gom:2442
+//line parser.gom:2442
 					} else {
-//line parser/parser.gom:2451
+//line parser.gom:2451
 						tmp1144 := typeNameTree(typeNameTree_TypeNameIdent{V0: ident})
-//line parser/parser.gom:2449
+//line parser.gom:2449
 						tmp1145 := finishInterfaceTypeInstance(p, tmp1144, lbrack, x.Expr)
-//line parser/parser.gom:2449
+//line parser.gom:2449
 						tmp1146 := typeNameShape(typeNameShape_TypeNameInstance{V0: tmp1145})
-//line parser/parser.gom:2449
+//line parser.gom:2449
 						tmp1147 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootName{V0: tmp1146})
-//line parser/parser.gom:2449
+//line parser.gom:2449
 						tmp1148 := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: tmp1147})
-//line parser/parser.gom:2449
+//line parser.gom:2449
 						return interfaceElementShape_InterfaceEmbedded{V0: tmp1148}
-//line parser/parser.gom:2442
+//line parser.gom:2442
 					}
-//line parser/parser.gom:2442
+//line parser.gom:2442
 				case option.Option_None[*ast.Ident]:
-//line parser/parser.gom:2458
+//line parser.gom:2458
 					tmp1154 := typeNameTree(typeNameTree_TypeNameIdent{V0: ident})
-//line parser/parser.gom:2456
+//line parser.gom:2456
 					tmp1155 := finishInterfaceTypeInstance(p, tmp1154, lbrack, x.Expr)
-//line parser/parser.gom:2456
+//line parser.gom:2456
 					tmp1156 := typeNameShape(typeNameShape_TypeNameInstance{V0: tmp1155})
-//line parser/parser.gom:2456
+//line parser.gom:2456
 					tmp1157 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootName{V0: tmp1156})
-//line parser/parser.gom:2456
+//line parser.gom:2456
 					tmp1158 := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: tmp1157})
-//line parser/parser.gom:2456
+//line parser.gom:2456
 					return interfaceElementShape_InterfaceEmbedded{V0: tmp1158}
-//line parser/parser.gom:2456
+//line parser.gom:2456
 				default:
-//line parser/parser.gom:2441
+//line parser.gom:2441
 					panic(rt.InvalidVariant("Option", tmp1141))
-//line parser/parser.gom:2442
+//line parser.gom:2442
 				}
-//line parser/parser.gom:2435
+//line parser.gom:2435
 			} else {
-//line parser/parser.gom:2463
+//line parser.gom:2463
 				tmp1136 := typeNameTree(typeNameTree_TypeNameIdent{V0: ident})
-//line parser/parser.gom:2463
+//line parser.gom:2463
 				tmp1137 := typeNameShape(typeNameShape_TypeNameOnly{V0: tmp1136})
-//line parser/parser.gom:2463
+//line parser.gom:2463
 				tmp1138 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootName{V0: tmp1137})
-//line parser/parser.gom:2463
+//line parser.gom:2463
 				tmp1139 := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: tmp1138})
-//line parser/parser.gom:2463
+//line parser.gom:2463
 				return interfaceElementShape_InterfaceEmbedded{V0: tmp1139}
-//line parser/parser.gom:2435
+//line parser.gom:2435
 			}
-//line parser/parser.gom:2431
+//line parser.gom:2431
 		}
-//line parser/parser.gom:2426
+//line parser.gom:2426
 	}
-//line parser/parser.gom:2423
+//line parser.gom:2423
 }
 
-//line parser/parser.gom:2469
+//line parser.gom:2469
 func finishInterfaceIdentShape(p *parserState, shape interfaceElementShape) interfaceElementShape {
-//line parser/parser.gom:2470
+//line parser.gom:2470
 	switch v56 := shape.(type) {
-//line parser/parser.gom:2470
+//line parser.gom:2470
 	case interfaceElementShape_InterfaceMethod:
-//line parser/parser.gom:2470
+//line parser.gom:2470
 		return interfaceElementShape_InterfaceMethod{V0: v56.V0}
-//line parser/parser.gom:2470
+//line parser.gom:2470
 	case interfaceElementShape_InterfaceEmbedded:
-//line parser/parser.gom:2471
+//line parser.gom:2471
 		tmp1171 := parseEmbeddedElemTail(p, v56.V0)
-//line parser/parser.gom:2471
+//line parser.gom:2471
 		return interfaceElementShape_InterfaceEmbedded{V0: tmp1171}
-//line parser/parser.gom:2471
+//line parser.gom:2471
 	default:
-//line parser/parser.gom:2469
+//line parser.gom:2469
 		panic(rt.InvalidVariant("InterfaceElementShape", shape))
-//line parser/parser.gom:2470
+//line parser.gom:2470
 	}
-//line parser/parser.gom:2469
+//line parser.gom:2469
 }
 
-//line parser/parser.gom:2474
+//line parser.gom:2474
 func interfaceFieldBoundary(field parsedInterfaceField) *ast.Field {
-//line parser/parser.gom:2475
+//line parser.gom:2475
 	switch v57 := field.Shape.(type) {
-//line parser/parser.gom:2475
+//line parser.gom:2475
 	case interfaceElementShape_InterfaceMethod:
-//line parser/parser.gom:2475
+//line parser.gom:2475
 		tmp1173 := v57.V0
-//line parser/parser.gom:2478
+//line parser.gom:2478
 		tmp1174 := list_.List[*ast.Ident]{tmp1173.Name}
-//line parser/parser.gom:2478
+//line parser.gom:2478
 		tmp1175 := sliceOfList[*ast.Ident](tmp1174)
-//line parser/parser.gom:2481
+//line parser.gom:2481
 		tmp1176 := rt.Nil[*ast.FieldList]()
-//line parser/parser.gom:2482
+//line parser.gom:2482
 		tmp1177 := parameterListBoundary(tmp1173.Params)
-//line parser/parser.gom:2483
+//line parser.gom:2483
 		tmp1178 := parameterListBoundary(tmp1173.Results)
-//line parser/parser.gom:2479
+//line parser.gom:2479
 		tmp1179 := ast.FuncType{Func: token.NoPos, TypeParams: tmp1176, Params: tmp1177, Results: tmp1178}
-//line parser/parser.gom:2479
+//line parser.gom:2479
 		tmp1180 := rt.PtrMake[ast.FuncType](tmp1179)
-//line parser/parser.gom:2479
+//line parser.gom:2479
 		tmp1181 := ast.Expr(ast.Expr_ExprFuncType{V0: tmp1180})
-//line parser/parser.gom:2485
+//line parser.gom:2485
 		tmp1182 := rt.Nil[*ast.BasicLit]()
-//line parser/parser.gom:2476
+//line parser.gom:2476
 		tmp1183 := ast.Field{Doc: field.Doc, Names: tmp1175, Type: tmp1181, Tag: tmp1182, Comment: field.Comment}
-//line parser/parser.gom:2476
+//line parser.gom:2476
 		return rt.PtrMake[ast.Field](tmp1183)
-//line parser/parser.gom:2475
+//line parser.gom:2475
 	case interfaceElementShape_InterfaceEmbedded:
-//line parser/parser.gom:2491
+//line parser.gom:2491
 		tmp1186 := list_.List[*ast.Ident]{}
-//line parser/parser.gom:2491
+//line parser.gom:2491
 		tmp1187 := sliceOfList[*ast.Ident](tmp1186)
-//line parser/parser.gom:2492
+//line parser.gom:2492
 		tmp1188 := embeddedElemBoundary(v57.V0)
-//line parser/parser.gom:2493
+//line parser.gom:2493
 		tmp1189 := rt.Nil[*ast.BasicLit]()
-//line parser/parser.gom:2489
+//line parser.gom:2489
 		tmp1190 := ast.Field{Doc: field.Doc, Names: tmp1187, Type: tmp1188, Tag: tmp1189, Comment: field.Comment}
-//line parser/parser.gom:2489
+//line parser.gom:2489
 		return rt.PtrMake[ast.Field](tmp1190)
-//line parser/parser.gom:2489
+//line parser.gom:2489
 	default:
-//line parser/parser.gom:2474
+//line parser.gom:2474
 		panic(rt.InvalidVariant("InterfaceElementShape", field.Shape))
-//line parser/parser.gom:2475
+//line parser.gom:2475
 	}
-//line parser/parser.gom:2474
+//line parser.gom:2474
 }
 
-//line parser/parser.gom:2498
+//line parser.gom:2498
 func parseEmbeddedElemTail(p *parserState, x0 embeddedTypeElem) embeddedTypeElem {
-//line parser/parser.gom:2498
+//line parser.gom:2498
 	for {
-//line parser/parser.gom:2499
+//line parser.gom:2499
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2500
+//line parser.gom:2500
 		tmp1191 := s.Tok == token.OR
-//line parser/parser.gom:2500
+//line parser.gom:2500
 		if tmp1191 {
-//line parser/parser.gom:2501
+//line parser.gom:2501
 			opPos := s.Pos
-//line parser/parser.gom:2502
+//line parser.gom:2502
 			next(p)
-//line parser/parser.gom:2503
+//line parser.gom:2503
 			y := parseEmbeddedTerm(p)
-//line parser/parser.gom:2504
+//line parser.gom:2504
 			tmp1192 := embeddedUnionData{X: x0, OpPos: opPos, Y: y}
-//line parser/parser.gom:2504
+//line parser.gom:2504
 			tmp1193 := rt.PtrMake[embeddedUnionData](tmp1192)
-//line parser/parser.gom:2504
+//line parser.gom:2504
 			x := embeddedTypeElem(embeddedTypeElem_EmbeddedTypeUnion{V0: tmp1193})
-//line parser/parser.gom:2505
+//line parser.gom:2505
 			x0 = x
-//line parser/parser.gom:2505
+//line parser.gom:2505
 			continue
-//line parser/parser.gom:2500
+//line parser.gom:2500
 		} else {
-//line parser/parser.gom:2506
+//line parser.gom:2506
 			return x0
-//line parser/parser.gom:2500
+//line parser.gom:2500
 		}
-//line parser/parser.gom:2498
+//line parser.gom:2498
 	}
-//line parser/parser.gom:2498
+//line parser.gom:2498
 }
 
-//line parser/parser.gom:2509
+//line parser.gom:2509
 func embeddedBadTerm(p *parserState, pos token.Pos) embeddedTypeElem {
-//line parser/parser.gom:2510
+//line parser.gom:2510
 	errorExpected(p, pos, "~ term or type")
-//line parser/parser.gom:2511
+//line parser.gom:2511
 	advance(p, isExprEnd)
-//line parser/parser.gom:2512
+//line parser.gom:2512
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2513
+//line parser.gom:2513
 	tmp1194 := ast.BadExpr{From: pos, To: s.Pos}
-//line parser/parser.gom:2513
+//line parser.gom:2513
 	tmp1195 := rt.PtrMake[ast.BadExpr](tmp1194)
-//line parser/parser.gom:2513
+//line parser.gom:2513
 	tmp1196 := ast.Expr(ast.Expr_ExprBad{V0: tmp1195})
-//line parser/parser.gom:2513
+//line parser.gom:2513
 	tmp1197 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootOther{V0: tmp1196})
-//line parser/parser.gom:2513
+//line parser.gom:2513
 	return embeddedTypeElem_EmbeddedTermType{V0: tmp1197}
-//line parser/parser.gom:2509
+//line parser.gom:2509
 }
 
-//line parser/parser.gom:2519
+//line parser.gom:2519
 func parseEmbeddedTerm(p *parserState) embeddedTypeElem {
-//line parser/parser.gom:2520
+//line parser.gom:2520
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2521
+//line parser.gom:2521
 	tmp1210 := s.Tok == token.TILDE
-//line parser/parser.gom:2521
+//line parser.gom:2521
 	if tmp1210 {
-//line parser/parser.gom:2522
+//line parser.gom:2522
 		opPos := s.Pos
-//line parser/parser.gom:2523
+//line parser.gom:2523
 		next(p)
-//line parser/parser.gom:2524
+//line parser.gom:2524
 		tmp1211 := parseTypeRoot(p)
-//line parser/parser.gom:2524
+//line parser.gom:2524
 		return embeddedTypeElem_EmbeddedTermTilde{V0: opPos, V1: tmp1211}
-//line parser/parser.gom:2521
+//line parser.gom:2521
 	} else {
-//line parser/parser.gom:2526
+//line parser.gom:2526
 		tmp1203 := s.Tok == token.IDENT
-//line parser/parser.gom:2526
+//line parser.gom:2526
 		var parsed option.Option[embeddedTypeElem]
-//line parser/parser.gom:2526
+//line parser.gom:2526
 		if tmp1203 {
-//line parser/parser.gom:2527
+//line parser.gom:2527
 			ok := nestEnter(p)
-//line parser/parser.gom:2528
+//line parser.gom:2528
 			tmp1207 := !ok
-//line parser/parser.gom:2528
+//line parser.gom:2528
 			if tmp1207 {
-//line parser/parser.gom:2528
+//line parser.gom:2528
 				parsed = option.Option_None[embeddedTypeElem]{}
-//line parser/parser.gom:2528
+//line parser.gom:2528
 			} else {
-//line parser/parser.gom:2529
+//line parser.gom:2529
 				tmp1204 := option.Option[*ast.Ident](option.Option_None[*ast.Ident]{})
-//line parser/parser.gom:2529
+//line parser.gom:2529
 				tmp1205 := parseQualifiedIdentShape(p, tmp1204)
-//line parser/parser.gom:2529
+//line parser.gom:2529
 				tmp1206 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootName{V0: tmp1205})
-//line parser/parser.gom:2529
+//line parser.gom:2529
 				x := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: tmp1206})
-//line parser/parser.gom:2530
+//line parser.gom:2530
 				nestDec(p)
-//line parser/parser.gom:2531
+//line parser.gom:2531
 				parsed = option.Option_Some[embeddedTypeElem]{V0: x}
-//line parser/parser.gom:2528
+//line parser.gom:2528
 			}
-//line parser/parser.gom:2526
+//line parser.gom:2526
 		} else {
-//line parser/parser.gom:2534
+//line parser.gom:2534
 			tmp1198 := tryIdentOrType(p)
-//line parser/parser.gom:2535
+//line parser.gom:2535
 			switch v58 := tmp1198.(type) {
-//line parser/parser.gom:2535
+//line parser.gom:2535
 			case option.Option_Some[ast.Expr]:
-//line parser/parser.gom:2535
+//line parser.gom:2535
 				tmp1201 := embeddedTypeRoot(embeddedTypeRoot_EmbeddedTypeRootOther{V0: v58.V0})
-//line parser/parser.gom:2535
+//line parser.gom:2535
 				tmp1202 := embeddedTypeElem(embeddedTypeElem_EmbeddedTermType{V0: tmp1201})
-//line parser/parser.gom:2535
+//line parser.gom:2535
 				parsed = option.Option_Some[embeddedTypeElem]{V0: tmp1202}
-//line parser/parser.gom:2535
+//line parser.gom:2535
 			case option.Option_None[ast.Expr]:
-//line parser/parser.gom:2536
+//line parser.gom:2536
 				parsed = option.Option_None[embeddedTypeElem]{}
-//line parser/parser.gom:2536
+//line parser.gom:2536
 			default:
-//line parser/parser.gom:2534
+//line parser.gom:2534
 				panic(rt.InvalidVariant("Option", tmp1198))
-//line parser/parser.gom:2535
+//line parser.gom:2535
 			}
-//line parser/parser.gom:2526
+//line parser.gom:2526
 		}
-//line parser/parser.gom:2540
+//line parser.gom:2540
 		switch v59 := parsed.(type) {
-//line parser/parser.gom:2540
+//line parser.gom:2540
 		case option.Option_Some[embeddedTypeElem]:
-//line parser/parser.gom:2540
+//line parser.gom:2540
 			return v59.V0
-//line parser/parser.gom:2540
+//line parser.gom:2540
 		case option.Option_None[embeddedTypeElem]:
-//line parser/parser.gom:2541
+//line parser.gom:2541
 			return embeddedBadTerm(p, s.Pos)
-//line parser/parser.gom:2541
+//line parser.gom:2541
 		default:
-//line parser/parser.gom:2539
+//line parser.gom:2539
 			panic(rt.InvalidVariant("Option", parsed))
-//line parser/parser.gom:2540
+//line parser.gom:2540
 		}
-//line parser/parser.gom:2521
+//line parser.gom:2521
 	}
-//line parser/parser.gom:2519
+//line parser.gom:2519
 }
 
-//line parser/parser.gom:2546
+//line parser.gom:2546
 func parseEmbeddedElem(p *parserState) embeddedTypeElem {
-//line parser/parser.gom:2547
+//line parser.gom:2547
 	x := parseEmbeddedTerm(p)
-//line parser/parser.gom:2548
+//line parser.gom:2548
 	return parseEmbeddedElemTail(p, x)
-//line parser/parser.gom:2546
+//line parser.gom:2546
 }
 
-//line parser/parser.gom:2551
+//line parser.gom:2551
 func parseInterfaceFieldsLoop(p *parserState, acc list_.List[parsedInterfaceField]) list_.List[parsedInterfaceField] {
-//line parser/parser.gom:2551
+//line parser.gom:2551
 	for {
-//line parser/parser.gom:2552
+//line parser.gom:2552
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2553
+//line parser.gom:2553
 		tmp1217 := s.Tok == token.IDENT
-//line parser/parser.gom:2553
+//line parser.gom:2553
 		if tmp1217 {
-//line parser/parser.gom:2554
+//line parser.gom:2554
 			doc := commentGroupPtr(s.LeadComment)
-//line parser/parser.gom:2555
+//line parser.gom:2555
 			tmp1218 := parseInterfaceElementShape(p)
-//line parser/parser.gom:2555
+//line parser.gom:2555
 			shape := finishInterfaceIdentShape(p, tmp1218)
-//line parser/parser.gom:2556
+//line parser.gom:2556
 			comment := expectSemi(p)
-//line parser/parser.gom:2557
+//line parser.gom:2557
 			tmp1219 := parsedInterfaceField{Doc: doc, Shape: shape, Comment: comment}
-//line parser/parser.gom:2557
+//line parser.gom:2557
 			tmp1220 := append(list_.List[parsedInterfaceField]{tmp1219}, acc...)
-//line parser/parser.gom:2557
+//line parser.gom:2557
 			acc = tmp1220
-//line parser/parser.gom:2557
+//line parser.gom:2557
 			continue
-//line parser/parser.gom:2553
+//line parser.gom:2553
 		} else {
-//line parser/parser.gom:2559
+//line parser.gom:2559
 			tmp1212 := s.Tok == token.TILDE
-//line parser/parser.gom:2559
+//line parser.gom:2559
 			var tmp1213 bool
-//line parser/parser.gom:2559
+//line parser.gom:2559
 			if tmp1212 {
-//line parser/parser.gom:2559
+//line parser.gom:2559
 				tmp1213 = true
-//line parser/parser.gom:2559
+//line parser.gom:2559
 			} else {
-//line parser/parser.gom:2559
+//line parser.gom:2559
 				tmp1213 = isTypeStart(s.Tok)
-//line parser/parser.gom:2559
+//line parser.gom:2559
 			}
-//line parser/parser.gom:2559
+//line parser.gom:2559
 			if tmp1213 {
-//line parser/parser.gom:2560
+//line parser.gom:2560
 				tmp1214 := parseEmbeddedElem(p)
-//line parser/parser.gom:2560
+//line parser.gom:2560
 				shape1 := interfaceElementShape(interfaceElementShape_InterfaceEmbedded{V0: tmp1214})
-//line parser/parser.gom:2561
+//line parser.gom:2561
 				comment1 := expectSemi(p)
-//line parser/parser.gom:2562
+//line parser.gom:2562
 				tmp1215 := rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:2562
+//line parser.gom:2562
 				field := parsedInterfaceField{Doc: tmp1215, Shape: shape1, Comment: comment1}
-//line parser/parser.gom:2563
+//line parser.gom:2563
 				tmp1216 := append(list_.List[parsedInterfaceField]{field}, acc...)
-//line parser/parser.gom:2563
+//line parser.gom:2563
 				acc = tmp1216
-//line parser/parser.gom:2563
+//line parser.gom:2563
 				continue
-//line parser/parser.gom:2559
+//line parser.gom:2559
 			} else {
-//line parser/parser.gom:2564
+//line parser.gom:2564
 				return list_.Rev[parsedInterfaceField](acc)
-//line parser/parser.gom:2559
+//line parser.gom:2559
 			}
-//line parser/parser.gom:2553
+//line parser.gom:2553
 		}
-//line parser/parser.gom:2551
+//line parser.gom:2551
 	}
-//line parser/parser.gom:2551
+//line parser.gom:2551
 }
 
-//line parser/parser.gom:2568
+//line parser.gom:2568
 func parseInterfaceType(p *parserState) ast.Expr {
-//line parser/parser.gom:2569
+//line parser.gom:2569
 	pos := expect(p, token.INTERFACE)
-//line parser/parser.gom:2570
+//line parser.gom:2570
 	lbrace := expect(p, token.LBRACE)
-//line parser/parser.gom:2571
+//line parser.gom:2571
 	tmp1221 := list_.List[parsedInterfaceField]{}
-//line parser/parser.gom:2571
+//line parser.gom:2571
 	parsedFields := parseInterfaceFieldsLoop(p, tmp1221)
-//line parser/parser.gom:2572
+//line parser.gom:2572
 	fields := list_.Map[parsedInterfaceField, *ast.Field](interfaceFieldBoundary, parsedFields)
-//line parser/parser.gom:2573
+//line parser.gom:2573
 	rbrace := expect(p, token.RBRACE)
-//line parser/parser.gom:2578
+//line parser.gom:2578
 	tmp1222 := sliceOfList[*ast.Field](fields)
-//line parser/parser.gom:2576
+//line parser.gom:2576
 	tmp1223 := ast.FieldList{Opening: lbrace, List: tmp1222, Closing: rbrace}
-//line parser/parser.gom:2576
+//line parser.gom:2576
 	tmp1224 := rt.PtrMake[ast.FieldList](tmp1223)
-//line parser/parser.gom:2574
+//line parser.gom:2574
 	tmp1225 := ast.InterfaceType{Interface: pos, Methods: tmp1224, Incomplete: false}
-//line parser/parser.gom:2574
+//line parser.gom:2574
 	tmp1226 := rt.PtrMake[ast.InterfaceType](tmp1225)
-//line parser/parser.gom:2574
+//line parser.gom:2574
 	return ast.Expr_ExprInterfaceType{V0: tmp1226}
-//line parser/parser.gom:2568
+//line parser.gom:2568
 }
 
-//line parser/parser.gom:2585
+//line parser.gom:2585
 func parseType(p *parserState) ast.Expr {
-//line parser/parser.gom:2585
+//line parser.gom:2585
 	tmp1227 := parseTypeAnnotated(p)
-//line parser/parser.gom:2585
+//line parser.gom:2585
 	return tmp1227.Expr
-//line parser/parser.gom:2585
+//line parser.gom:2585
 }
 
-//line parser/parser.gom:2587
+//line parser.gom:2587
 func parseTypeAnnotated(p *parserState) parsedExpr {
-//line parser/parser.gom:2587
+//line parser.gom:2587
 	tmp1228 := tryIdentOrTypeAnnotated(p)
-//line parser/parser.gom:2588
+//line parser.gom:2588
 	switch v60 := tmp1228.(type) {
-//line parser/parser.gom:2588
+//line parser.gom:2588
 	case option.Option_Some[parsedExpr]:
-//line parser/parser.gom:2588
+//line parser.gom:2588
 		return v60.V0
-//line parser/parser.gom:2588
+//line parser.gom:2588
 	case option.Option_None[parsedExpr]:
-//line parser/parser.gom:2590
+//line parser.gom:2590
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2591
+//line parser.gom:2591
 		errorExpected(p, s.Pos, "type")
-//line parser/parser.gom:2592
+//line parser.gom:2592
 		advance(p, isExprEnd)
-//line parser/parser.gom:2593
+//line parser.gom:2593
 		s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2594
+//line parser.gom:2594
 		tmp1231 := ast.BadExpr{From: s.Pos, To: s2.Pos}
-//line parser/parser.gom:2594
+//line parser.gom:2594
 		tmp1232 := rt.PtrMake[ast.BadExpr](tmp1231)
-//line parser/parser.gom:2594
+//line parser.gom:2594
 		tmp1233 := ast.Expr(ast.Expr_ExprBad{V0: tmp1232})
-//line parser/parser.gom:2594
+//line parser.gom:2594
 		return badParsedExpr(tmp1233)
-//line parser/parser.gom:2594
+//line parser.gom:2594
 	default:
-//line parser/parser.gom:2587
+//line parser.gom:2587
 		panic(rt.InvalidVariant("Option", tmp1228))
-//line parser/parser.gom:2588
+//line parser.gom:2588
 	}
-//line parser/parser.gom:2587
+//line parser.gom:2587
 }
 
-//line parser/parser.gom:2598
+//line parser.gom:2598
 func parseTypeDirectAnnotated(p *parserState) parsedExpr {
-//line parser/parser.gom:2599
+//line parser.gom:2599
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2600
+//line parser.gom:2600
 	tmp1234 := s.Tok
-//line parser/parser.gom:2601
+//line parser.gom:2601
 	tmp1235 := tmp1234 == token.IDENT
-//line parser/parser.gom:2601
+//line parser.gom:2601
 	if tmp1235 {
-//line parser/parser.gom:2602
+//line parser.gom:2602
 		tmp1236 := option.Option[*ast.Ident](option.Option_None[*ast.Ident]{})
-//line parser/parser.gom:2602
+//line parser.gom:2602
 		tmp1237 := parseQualifiedIdentShape(p, tmp1236)
-//line parser/parser.gom:2602
+//line parser.gom:2602
 		tmp1238 := typeNameShapeBoundary(tmp1237)
-//line parser/parser.gom:2602
+//line parser.gom:2602
 		return conditionalParsedExpr(tmp1238)
-//line parser/parser.gom:2601
+//line parser.gom:2601
 	} else {
-//line parser/parser.gom:2600
+//line parser.gom:2600
 		tmp1239 := s.Tok
-//line parser/parser.gom:2603
+//line parser.gom:2603
 		tmp1240 := tmp1239 == token.LBRACK
-//line parser/parser.gom:2603
+//line parser.gom:2603
 		if tmp1240 {
-//line parser/parser.gom:2603
+//line parser.gom:2603
 			tmp1241 := parseArrayType(p)
-//line parser/parser.gom:2603
+//line parser.gom:2603
 			return typeHeadParsedExpr(tmp1241)
-//line parser/parser.gom:2603
+//line parser.gom:2603
 		} else {
-//line parser/parser.gom:2600
+//line parser.gom:2600
 			tmp1242 := s.Tok
-//line parser/parser.gom:2604
+//line parser.gom:2604
 			tmp1243 := tmp1242 == token.MUL
-//line parser/parser.gom:2604
+//line parser.gom:2604
 			if tmp1243 {
-//line parser/parser.gom:2604
+//line parser.gom:2604
 				tmp1244 := parsePointerType(p)
-//line parser/parser.gom:2604
+//line parser.gom:2604
 				return plainParsedExpr(tmp1244)
-//line parser/parser.gom:2604
+//line parser.gom:2604
 			} else {
-//line parser/parser.gom:2600
+//line parser.gom:2600
 				tmp1245 := s.Tok
-//line parser/parser.gom:2605
+//line parser.gom:2605
 				tmp1246 := tmp1245 == token.MAP
-//line parser/parser.gom:2605
+//line parser.gom:2605
 				if tmp1246 {
-//line parser/parser.gom:2605
+//line parser.gom:2605
 					tmp1247 := parseMapType(p)
-//line parser/parser.gom:2605
+//line parser.gom:2605
 					return typeHeadParsedExpr(tmp1247)
-//line parser/parser.gom:2605
+//line parser.gom:2605
 				} else {
-//line parser/parser.gom:2600
+//line parser.gom:2600
 					tmp1248 := s.Tok
-//line parser/parser.gom:2606
+//line parser.gom:2606
 					tmp1249 := tmp1248 == token.FUNC
-//line parser/parser.gom:2606
+//line parser.gom:2606
 					if tmp1249 {
-//line parser/parser.gom:2607
+//line parser.gom:2607
 						tmp1250 := parseFuncTypeNode(p)
-//line parser/parser.gom:2607
+//line parser.gom:2607
 						tmp1251 := ast.Expr(ast.Expr_ExprFuncType{V0: tmp1250})
-//line parser/parser.gom:2607
+//line parser.gom:2607
 						tmp1252 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:2607
+//line parser.gom:2607
 						return typeElemParsedExpr(tmp1251, tmp1252)
-//line parser/parser.gom:2606
+//line parser.gom:2606
 					} else {
-//line parser/parser.gom:2600
+//line parser.gom:2600
 						tmp1253 := s.Tok
-//line parser/parser.gom:2608
+//line parser.gom:2608
 						tmp1254 := tmp1253 == token.STRUCT
-//line parser/parser.gom:2608
+//line parser.gom:2608
 						if tmp1254 {
-//line parser/parser.gom:2608
+//line parser.gom:2608
 							tmp1255 := parseStructType(p)
-//line parser/parser.gom:2608
+//line parser.gom:2608
 							return typeHeadParsedExpr(tmp1255)
-//line parser/parser.gom:2608
+//line parser.gom:2608
 						} else {
-//line parser/parser.gom:2600
+//line parser.gom:2600
 							tmp1256 := s.Tok
-//line parser/parser.gom:2609
+//line parser.gom:2609
 							tmp1257 := tmp1256 == token.INTERFACE
-//line parser/parser.gom:2609
+//line parser.gom:2609
 							if tmp1257 {
-//line parser/parser.gom:2609
+//line parser.gom:2609
 								tmp1258 := parseInterfaceType(p)
-//line parser/parser.gom:2609
+//line parser.gom:2609
 								tmp1259 := compositeLitHead(compositeLitHead_CompositeHeadOther{})
-//line parser/parser.gom:2609
+//line parser.gom:2609
 								return typeElemParsedExpr(tmp1258, tmp1259)
-//line parser/parser.gom:2609
+//line parser.gom:2609
 							} else {
-//line parser/parser.gom:2600
+//line parser.gom:2600
 								tmp1260 := s.Tok
-//line parser/parser.gom:2610
+//line parser.gom:2610
 								tmp1261 := tmp1260 == token.CHAN
-//line parser/parser.gom:2610
+//line parser.gom:2610
 								var tmp1262 bool
-//line parser/parser.gom:2610
+//line parser.gom:2610
 								if tmp1261 {
-//line parser/parser.gom:2610
+//line parser.gom:2610
 									tmp1262 = true
-//line parser/parser.gom:2610
+//line parser.gom:2610
 								} else {
-//line parser/parser.gom:2610
+//line parser.gom:2610
 									tmp1262 = tmp1260 == token.ARROW
-//line parser/parser.gom:2610
+//line parser.gom:2610
 								}
-//line parser/parser.gom:2610
+//line parser.gom:2610
 								if tmp1262 {
-//line parser/parser.gom:2610
+//line parser.gom:2610
 									return parseChanTypeAnnotated(p)
-//line parser/parser.gom:2610
+//line parser.gom:2610
 								} else {
-//line parser/parser.gom:2600
+//line parser.gom:2600
 									tmp1263 := s.Tok
-//line parser/parser.gom:2611
+//line parser.gom:2611
 									tmp1264 := tmp1263 == token.LPAREN
-//line parser/parser.gom:2611
+//line parser.gom:2611
 									if tmp1264 {
-//line parser/parser.gom:2612
+//line parser.gom:2612
 										lparen := s.Pos
-//line parser/parser.gom:2613
+//line parser.gom:2613
 										next(p)
-//line parser/parser.gom:2614
+//line parser.gom:2614
 										inner := parseTypeAnnotated(p)
-//line parser/parser.gom:2615
+//line parser.gom:2615
 										rparen := expect(p, token.RPAREN)
-//line parser/parser.gom:2617
+//line parser.gom:2617
 										tmp1265 := ast.ParenExpr{Lparen: lparen, X: inner.Expr, Rparen: rparen}
-//line parser/parser.gom:2617
+//line parser.gom:2617
 										tmp1266 := rt.PtrMake[ast.ParenExpr](tmp1265)
-//line parser/parser.gom:2617
+//line parser.gom:2617
 										paren := ast.Expr(ast.Expr_ExprParen{V0: tmp1266})
-//line parser/parser.gom:2618
+//line parser.gom:2618
 										return parenthesizedParsedExpr(paren, inner)
-//line parser/parser.gom:2611
+//line parser.gom:2611
 									} else {
-//line parser/parser.gom:2621
+//line parser.gom:2621
 										errorExpected(p, s.Pos, "type")
-//line parser/parser.gom:2622
+//line parser.gom:2622
 										next(p)
-//line parser/parser.gom:2623
+//line parser.gom:2623
 										tmp1267 := ast.BadExpr{From: s.Pos, To: s.Pos}
-//line parser/parser.gom:2623
+//line parser.gom:2623
 										tmp1268 := rt.PtrMake[ast.BadExpr](tmp1267)
-//line parser/parser.gom:2623
+//line parser.gom:2623
 										tmp1269 := ast.Expr(ast.Expr_ExprBad{V0: tmp1268})
-//line parser/parser.gom:2623
+//line parser.gom:2623
 										return badParsedExpr(tmp1269)
-//line parser/parser.gom:2611
+//line parser.gom:2611
 									}
-//line parser/parser.gom:2610
+//line parser.gom:2610
 								}
-//line parser/parser.gom:2609
+//line parser.gom:2609
 							}
-//line parser/parser.gom:2608
+//line parser.gom:2608
 						}
-//line parser/parser.gom:2606
+//line parser.gom:2606
 					}
-//line parser/parser.gom:2605
+//line parser.gom:2605
 				}
-//line parser/parser.gom:2604
+//line parser.gom:2604
 			}
-//line parser/parser.gom:2603
+//line parser.gom:2603
 		}
-//line parser/parser.gom:2601
+//line parser.gom:2601
 	}
-//line parser/parser.gom:2598
+//line parser.gom:2598
 }
 
-//line parser/parser.gom:2628
+//line parser.gom:2628
 func firstExpr(xs list_.List[ast.Expr]) ast.Expr {
-//line parser/parser.gom:2629
+//line parser.gom:2629
 	switch {
-//line parser/parser.gom:2629
+//line parser.gom:2629
 	case len(xs) == 0:
-//line parser/parser.gom:2630
+//line parser.gom:2630
 		tmp1270 := ast.BadExpr{From: token.NoPos, To: token.NoPos}
-//line parser/parser.gom:2630
+//line parser.gom:2630
 		tmp1271 := rt.PtrMake[ast.BadExpr](tmp1270)
-//line parser/parser.gom:2630
+//line parser.gom:2630
 		return ast.Expr_ExprBad{V0: tmp1271}
-//line parser/parser.gom:2629
+//line parser.gom:2629
 	case len(xs) != 0:
-//line parser/parser.gom:2629
+//line parser.gom:2629
 		tmp1272 := xs[0]
-//line parser/parser.gom:2629
+//line parser.gom:2629
 		tmp1273 := xs[1:]
-//line parser/parser.gom:2629
+//line parser.gom:2629
 		tmp1274 := tmp1272
-//line parser/parser.gom:2629
+//line parser.gom:2629
 		_ = tmp1273
-//line parser/parser.gom:2629
+//line parser.gom:2629
 		return tmp1274
-//line parser/parser.gom:2629
+//line parser.gom:2629
 	default:
-//line parser/parser.gom:2628
+//line parser.gom:2628
 		panic(rt.InvalidVariant("List", xs))
-//line parser/parser.gom:2629
+//line parser.gom:2629
 	}
-//line parser/parser.gom:2628
+//line parser.gom:2628
 }
 
-//line parser/parser.gom:2633
+//line parser.gom:2633
 func firstExprReport(p *parserState, xs list_.List[ast.Expr]) ast.Expr {
-//line parser/parser.gom:2634
+//line parser.gom:2634
 	x := firstExpr(xs)
-//line parser/parser.gom:2635
+//line parser.gom:2635
 	tmp1276 := list_.Length[ast.Expr](xs)
-//line parser/parser.gom:2635
+//line parser.gom:2635
 	tmp1277 := tmp1276 > 1
-//line parser/parser.gom:2635
+//line parser.gom:2635
 	if tmp1277 {
-//line parser/parser.gom:2635
+//line parser.gom:2635
 		tmp1278 := ast.ExprPos(x)
-//line parser/parser.gom:2635
+//line parser.gom:2635
 		errorExpected(p, tmp1278, "1 expression")
-//line parser/parser.gom:2635
+//line parser.gom:2635
 	} else {
-//line parser/parser.gom:2635
+//line parser.gom:2635
 		_ = struct{}{}
-//line parser/parser.gom:2635
+//line parser.gom:2635
 	}
-//line parser/parser.gom:2636
+//line parser.gom:2636
 	return x
-//line parser/parser.gom:2633
+//line parser.gom:2633
 }
 
-//line parser/parser.gom:2639
+//line parser.gom:2639
 func firstTwoExprsReport(p *parserState, xs list_.List[ast.Expr]) list_.List[ast.Expr] {
-//line parser/parser.gom:2640
+//line parser.gom:2640
 	switch {
-//line parser/parser.gom:2640
+//line parser.gom:2640
 	case len(xs) == 0:
-//line parser/parser.gom:2641
+//line parser.gom:2641
 		return xs
-//line parser/parser.gom:2640
+//line parser.gom:2640
 	case len(xs) != 0:
-//line parser/parser.gom:2640
+//line parser.gom:2640
 		tmp1279 := xs[0]
-//line parser/parser.gom:2640
+//line parser.gom:2640
 		tmp1280 := xs[1:]
-//line parser/parser.gom:2640
+//line parser.gom:2640
 		switch {
-//line parser/parser.gom:2640
+//line parser.gom:2640
 		case len(tmp1280) == 0:
-//line parser/parser.gom:2641
+//line parser.gom:2641
 			return xs
-//line parser/parser.gom:2640
+//line parser.gom:2640
 		case len(tmp1280) != 0:
-//line parser/parser.gom:2640
+//line parser.gom:2640
 			tmp1281 := tmp1280[0]
-//line parser/parser.gom:2640
+//line parser.gom:2640
 			tmp1282 := tmp1280[1:]
-//line parser/parser.gom:2640
+//line parser.gom:2640
 			switch {
-//line parser/parser.gom:2640
+//line parser.gom:2640
 			case len(tmp1282) == 0:
-//line parser/parser.gom:2641
+//line parser.gom:2641
 				return xs
-//line parser/parser.gom:2640
+//line parser.gom:2640
 			case len(tmp1282) != 0:
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				tmp1283 := tmp1282[0]
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				tmp1284 := tmp1282[1:]
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				tmp1285 := tmp1279
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				tmp1286 := tmp1281
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				_ = tmp1283
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				_ = tmp1284
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				tmp1289 := ast.ExprPos(tmp1285)
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				errorExpected(p, tmp1289, "1 or 2 expressions")
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				return list_.List[ast.Expr]{tmp1285, tmp1286}
-//line parser/parser.gom:2640
+//line parser.gom:2640
 			default:
-//line parser/parser.gom:2640
+//line parser.gom:2640
 				panic(rt.InvalidVariant("List", tmp1282))
-//line parser/parser.gom:2640
+//line parser.gom:2640
 			}
-//line parser/parser.gom:2640
+//line parser.gom:2640
 		default:
-//line parser/parser.gom:2640
+//line parser.gom:2640
 			panic(rt.InvalidVariant("List", tmp1280))
-//line parser/parser.gom:2640
+//line parser.gom:2640
 		}
-//line parser/parser.gom:2640
+//line parser.gom:2640
 	default:
-//line parser/parser.gom:2639
+//line parser.gom:2639
 		panic(rt.InvalidVariant("List", xs))
-//line parser/parser.gom:2640
+//line parser.gom:2640
 	}
-//line parser/parser.gom:2639
+//line parser.gom:2639
 }
 
-//line parser/parser.gom:2644
+//line parser.gom:2644
 func isAssignOp(tok token.Token) bool {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	tmp1290 := tok == token.DEFINE
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1291 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1290 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1291 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2646
+//line parser.gom:2646
 		tmp1291 = tok == token.ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1292 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1291 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1292 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2647
+//line parser.gom:2647
 		tmp1292 = tok == token.ADD_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1293 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1292 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1293 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2648
+//line parser.gom:2648
 		tmp1293 = tok == token.SUB_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1294 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1293 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1294 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2649
+//line parser.gom:2649
 		tmp1294 = tok == token.MUL_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1295 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1294 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1295 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2650
+//line parser.gom:2650
 		tmp1295 = tok == token.QUO_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1296 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1295 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1296 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2651
+//line parser.gom:2651
 		tmp1296 = tok == token.REM_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1297 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1296 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1297 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2652
+//line parser.gom:2652
 		tmp1297 = tok == token.AND_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1298 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1297 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1298 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2653
+//line parser.gom:2653
 		tmp1298 = tok == token.OR_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1299 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1298 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1299 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2654
+//line parser.gom:2654
 		tmp1299 = tok == token.XOR_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1300 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1299 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1300 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2655
+//line parser.gom:2655
 		tmp1300 = tok == token.SHL_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	var tmp1301 bool
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1300 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		tmp1301 = true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2656
+//line parser.gom:2656
 		tmp1301 = tok == token.SHR_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	if tmp1301 {
-//line parser/parser.gom:2645
+//line parser.gom:2645
 		return true
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	} else {
-//line parser/parser.gom:2657
+//line parser.gom:2657
 		return tok == token.AND_NOT_ASSIGN
-//line parser/parser.gom:2645
+//line parser.gom:2645
 	}
-//line parser/parser.gom:2644
+//line parser.gom:2644
 }
 
-//line parser/parser.gom:2663
+//line parser.gom:2663
 func simpleModeAllowsLabel(mode simpleStmtMode) bool {
-//line parser/parser.gom:2664
+//line parser.gom:2664
 	switch mode.(type) {
-//line parser/parser.gom:2664
+//line parser.gom:2664
 	case simpleStmtMode_SimpleBasic:
-//line parser/parser.gom:2665
+//line parser.gom:2665
 		return false
-//line parser/parser.gom:2664
+//line parser.gom:2664
 	case simpleStmtMode_SimpleLabelOk:
-//line parser/parser.gom:2664
+//line parser.gom:2664
 		return true
-//line parser/parser.gom:2664
+//line parser.gom:2664
 	default:
-//line parser/parser.gom:2663
+//line parser.gom:2663
 		panic(rt.InvalidVariant("SimpleStmtMode", mode))
-//line parser/parser.gom:2664
+//line parser.gom:2664
 	}
-//line parser/parser.gom:2663
+//line parser.gom:2663
 }
 
-//line parser/parser.gom:2720
+//line parser.gom:2720
 func assignStmt(xs list_.List[ast.Expr], tokPos token.Pos, tok token.Token, ys list_.List[ast.Expr]) ast.Stmt {
-//line parser/parser.gom:2722
+//line parser.gom:2722
 	tmp1302 := sliceOfList[ast.Expr](xs)
-//line parser/parser.gom:2725
+//line parser.gom:2725
 	tmp1303 := sliceOfList[ast.Expr](ys)
-//line parser/parser.gom:2721
+//line parser.gom:2721
 	tmp1304 := ast.AssignStmt{Lhs: tmp1302, TokPos: tokPos, Tok: tok, Rhs: tmp1303}
-//line parser/parser.gom:2721
+//line parser.gom:2721
 	tmp1305 := rt.PtrMake[ast.AssignStmt](tmp1304)
-//line parser/parser.gom:2721
+//line parser.gom:2721
 	return ast.Stmt_StmtAssign{V0: tmp1305}
-//line parser/parser.gom:2720
+//line parser.gom:2720
 }
 
-//line parser/parser.gom:2728
+//line parser.gom:2728
 func simpleStatementBoundary(stmt simpleStatement) ast.Stmt {
-//line parser/parser.gom:2729
+//line parser.gom:2729
 	switch v61 := stmt.(type) {
-//line parser/parser.gom:2729
+//line parser.gom:2729
 	case simpleStatement_SimpleExpression:
-//line parser/parser.gom:2729
+//line parser.gom:2729
 		tmp1308 := ast.ExprStmt{X: v61.V0, GomNode: false}
-//line parser/parser.gom:2729
+//line parser.gom:2729
 		tmp1309 := rt.PtrMake[ast.ExprStmt](tmp1308)
-//line parser/parser.gom:2729
+//line parser.gom:2729
 		return ast.Stmt_StmtExprStmt{V0: tmp1309}
-//line parser/parser.gom:2729
+//line parser.gom:2729
 	case simpleStatement_SimpleAssignment:
-//line parser/parser.gom:2730
+//line parser.gom:2730
 		tmp1311 := v61.V0
-//line parser/parser.gom:2731
+//line parser.gom:2731
 		tmp1312 := exprList1ToList(tmp1311.Lhs)
-//line parser/parser.gom:2734
+//line parser.gom:2734
 		tmp1313 := exprList1ToList(tmp1311.Rhs)
-//line parser/parser.gom:2730
+//line parser.gom:2730
 		return assignStmt(tmp1312, tmp1311.TokPos, tmp1311.Tok, tmp1313)
-//line parser/parser.gom:2729
+//line parser.gom:2729
 	case simpleStatement_SimpleSend:
-//line parser/parser.gom:2735
+//line parser.gom:2735
 		tmp1315 := v61.V0
-//line parser/parser.gom:2736
+//line parser.gom:2736
 		tmp1316 := ast.SendStmt{Chan: tmp1315.Chan, Arrow: tmp1315.Arrow, Value: tmp1315.Value}
-//line parser/parser.gom:2736
+//line parser.gom:2736
 		tmp1317 := rt.PtrMake[ast.SendStmt](tmp1316)
-//line parser/parser.gom:2736
+//line parser.gom:2736
 		return ast.Stmt_StmtSend{V0: tmp1317}
-//line parser/parser.gom:2729
+//line parser.gom:2729
 	case simpleStatement_SimpleIncDec:
-//line parser/parser.gom:2741
+//line parser.gom:2741
 		tmp1319 := v61.V0
-//line parser/parser.gom:2742
+//line parser.gom:2742
 		tmp1320 := ast.IncDecStmt{X: tmp1319.X, TokPos: tmp1319.TokPos, Tok: tmp1319.Tok}
-//line parser/parser.gom:2742
+//line parser.gom:2742
 		tmp1321 := rt.PtrMake[ast.IncDecStmt](tmp1320)
-//line parser/parser.gom:2742
+//line parser.gom:2742
 		return ast.Stmt_StmtIncDec{V0: tmp1321}
-//line parser/parser.gom:2729
+//line parser.gom:2729
 	case simpleStatement_SimpleLabeled:
-//line parser/parser.gom:2747
+//line parser.gom:2747
 		tmp1323 := v61.V0
-//line parser/parser.gom:2748
+//line parser.gom:2748
 		tmp1324 := ast.LabeledStmt{Label: tmp1323.Label, Colon: tmp1323.Colon, Stmt: tmp1323.Stmt}
-//line parser/parser.gom:2748
+//line parser.gom:2748
 		tmp1325 := rt.PtrMake[ast.LabeledStmt](tmp1324)
-//line parser/parser.gom:2748
+//line parser.gom:2748
 		return ast.Stmt_StmtLabeled{V0: tmp1325}
-//line parser/parser.gom:2729
+//line parser.gom:2729
 	case simpleStatement_SimpleBadLabel:
-//line parser/parser.gom:2753
+//line parser.gom:2753
 		tmp1327 := v61.V0
-//line parser/parser.gom:2754
+//line parser.gom:2754
 		tmp1328 := ast.ExprPos(tmp1327.X)
-//line parser/parser.gom:2754
+//line parser.gom:2754
 		tmp1329 := tmp1327.Colon + token.Pos(1)
-//line parser/parser.gom:2754
+//line parser.gom:2754
 		tmp1330 := ast.BadStmt{From: tmp1328, To: tmp1329}
-//line parser/parser.gom:2754
+//line parser.gom:2754
 		tmp1331 := rt.PtrMake[ast.BadStmt](tmp1330)
-//line parser/parser.gom:2754
+//line parser.gom:2754
 		return ast.Stmt_StmtBad{V0: tmp1331}
-//line parser/parser.gom:2754
+//line parser.gom:2754
 	default:
-//line parser/parser.gom:2728
+//line parser.gom:2728
 		panic(rt.InvalidVariant("SimpleStatement", stmt))
-//line parser/parser.gom:2729
+//line parser.gom:2729
 	}
-//line parser/parser.gom:2728
+//line parser.gom:2728
 }
 
-//line parser/parser.gom:2757
+//line parser.gom:2757
 func simpleStatementOptBoundary(stmtOpt option.Option[simpleStatement]) option.Option[ast.Stmt] {
-//line parser/parser.gom:2758
+//line parser.gom:2758
 	switch v62 := stmtOpt.(type) {
-//line parser/parser.gom:2758
+//line parser.gom:2758
 	case option.Option_Some[simpleStatement]:
-//line parser/parser.gom:2758
+//line parser.gom:2758
 		tmp1334 := simpleStatementBoundary(v62.V0)
-//line parser/parser.gom:2758
+//line parser.gom:2758
 		return option.Option_Some[ast.Stmt]{V0: tmp1334}
-//line parser/parser.gom:2758
+//line parser.gom:2758
 	case option.Option_None[simpleStatement]:
-//line parser/parser.gom:2759
+//line parser.gom:2759
 		return option.Option_None[ast.Stmt]{}
-//line parser/parser.gom:2759
+//line parser.gom:2759
 	default:
-//line parser/parser.gom:2757
+//line parser.gom:2757
 		panic(rt.InvalidVariant("Option", stmtOpt))
-//line parser/parser.gom:2758
+//line parser.gom:2758
 	}
-//line parser/parser.gom:2757
+//line parser.gom:2757
 }
 
-//line parser/parser.gom:2762
+//line parser.gom:2762
 func exprList1Last(xs exprList1) ast.Expr {
-//line parser/parser.gom:2762
+//line parser.gom:2762
 	tmp1335 := list_.Last[parsedExpr](xs.Rest)
-//line parser/parser.gom:2763
+//line parser.gom:2763
 	switch v63 := tmp1335.(type) {
-//line parser/parser.gom:2763
+//line parser.gom:2763
 	case option.Option_Some[parsedExpr]:
-//line parser/parser.gom:2763
+//line parser.gom:2763
 		return v63.V0.Expr
-//line parser/parser.gom:2763
+//line parser.gom:2763
 	case option.Option_None[parsedExpr]:
-//line parser/parser.gom:2764
+//line parser.gom:2764
 		return xs.First.Expr
-//line parser/parser.gom:2764
+//line parser.gom:2764
 	default:
-//line parser/parser.gom:2762
+//line parser.gom:2762
 		panic(rt.InvalidVariant("Option", tmp1335))
-//line parser/parser.gom:2763
+//line parser.gom:2763
 	}
-//line parser/parser.gom:2762
+//line parser.gom:2762
 }
 
-//line parser/parser.gom:2767
+//line parser.gom:2767
 func simpleStatementPos(stmt simpleStatement) token.Pos {
-//line parser/parser.gom:2768
+//line parser.gom:2768
 	switch v64 := stmt.(type) {
-//line parser/parser.gom:2768
+//line parser.gom:2768
 	case simpleStatement_SimpleExpression:
-//line parser/parser.gom:2768
+//line parser.gom:2768
 		return ast.ExprPos(v64.V0)
-//line parser/parser.gom:2768
+//line parser.gom:2768
 	case simpleStatement_SimpleAssignment:
-//line parser/parser.gom:2769
+//line parser.gom:2769
 		return ast.ExprPos(v64.V0.Lhs.First.Expr)
-//line parser/parser.gom:2768
+//line parser.gom:2768
 	case simpleStatement_SimpleSend:
-//line parser/parser.gom:2770
+//line parser.gom:2770
 		return ast.ExprPos(v64.V0.Chan)
-//line parser/parser.gom:2768
+//line parser.gom:2768
 	case simpleStatement_SimpleIncDec:
-//line parser/parser.gom:2771
+//line parser.gom:2771
 		return ast.ExprPos(v64.V0.X)
-//line parser/parser.gom:2768
+//line parser.gom:2768
 	case simpleStatement_SimpleLabeled:
-//line parser/parser.gom:2772
+//line parser.gom:2772
 		tmp1348 := ast.Expr(ast.Expr_ExprIdent{V0: v64.V0.Label})
-//line parser/parser.gom:2772
+//line parser.gom:2772
 		return ast.ExprPos(tmp1348)
-//line parser/parser.gom:2768
+//line parser.gom:2768
 	case simpleStatement_SimpleBadLabel:
-//line parser/parser.gom:2773
+//line parser.gom:2773
 		return ast.ExprPos(v64.V0.X)
-//line parser/parser.gom:2773
+//line parser.gom:2773
 	default:
-//line parser/parser.gom:2767
+//line parser.gom:2767
 		panic(rt.InvalidVariant("SimpleStatement", stmt))
-//line parser/parser.gom:2768
+//line parser.gom:2768
 	}
-//line parser/parser.gom:2767
+//line parser.gom:2767
 }
 
-//line parser/parser.gom:2776
+//line parser.gom:2776
 func simpleStatementEnd(stmt simpleStatement) token.Pos {
-//line parser/parser.gom:2777
+//line parser.gom:2777
 	switch v65 := stmt.(type) {
-//line parser/parser.gom:2777
+//line parser.gom:2777
 	case simpleStatement_SimpleExpression:
-//line parser/parser.gom:2777
+//line parser.gom:2777
 		return ast.ExprEnd(v65.V0)
-//line parser/parser.gom:2777
+//line parser.gom:2777
 	case simpleStatement_SimpleAssignment:
-//line parser/parser.gom:2778
+//line parser.gom:2778
 		tmp1355 := exprList1Last(v65.V0.Rhs)
-//line parser/parser.gom:2778
+//line parser.gom:2778
 		return ast.ExprEnd(tmp1355)
-//line parser/parser.gom:2777
+//line parser.gom:2777
 	case simpleStatement_SimpleSend:
-//line parser/parser.gom:2779
+//line parser.gom:2779
 		return ast.ExprEnd(v65.V0.Value)
-//line parser/parser.gom:2777
+//line parser.gom:2777
 	case simpleStatement_SimpleIncDec:
-//line parser/parser.gom:2780
+//line parser.gom:2780
 		return v65.V0.TokPos + token.Pos(2)
-//line parser/parser.gom:2777
+//line parser.gom:2777
 	case simpleStatement_SimpleLabeled:
-//line parser/parser.gom:2781
+//line parser.gom:2781
 		return ast.StmtEnd(v65.V0.Stmt)
-//line parser/parser.gom:2777
+//line parser.gom:2777
 	case simpleStatement_SimpleBadLabel:
-//line parser/parser.gom:2782
+//line parser.gom:2782
 		return v65.V0.Colon + token.Pos(1)
-//line parser/parser.gom:2782
+//line parser.gom:2782
 	default:
-//line parser/parser.gom:2776
+//line parser.gom:2776
 		panic(rt.InvalidVariant("SimpleStatement", stmt))
-//line parser/parser.gom:2777
+//line parser.gom:2777
 	}
-//line parser/parser.gom:2776
+//line parser.gom:2776
 }
 
-//line parser/parser.gom:2785
+//line parser.gom:2785
 func simpleStatementFoundName(stmt simpleStatement) string {
-//line parser/parser.gom:2786
+//line parser.gom:2786
 	switch stmt.(type) {
-//line parser/parser.gom:2786
+//line parser.gom:2786
 	case simpleStatement_SimpleExpression:
-//line parser/parser.gom:2787
+//line parser.gom:2787
 		return "simple statement"
-//line parser/parser.gom:2786
+//line parser.gom:2786
 	case simpleStatement_SimpleAssignment:
-//line parser/parser.gom:2786
+//line parser.gom:2786
 		return "assignment"
-//line parser/parser.gom:2786
+//line parser.gom:2786
 	case simpleStatement_SimpleSend:
-//line parser/parser.gom:2787
+//line parser.gom:2787
 		return "simple statement"
-//line parser/parser.gom:2786
+//line parser.gom:2786
 	case simpleStatement_SimpleIncDec:
-//line parser/parser.gom:2787
+//line parser.gom:2787
 		return "simple statement"
-//line parser/parser.gom:2786
+//line parser.gom:2786
 	case simpleStatement_SimpleLabeled:
-//line parser/parser.gom:2787
+//line parser.gom:2787
 		return "simple statement"
-//line parser/parser.gom:2786
+//line parser.gom:2786
 	case simpleStatement_SimpleBadLabel:
-//line parser/parser.gom:2787
+//line parser.gom:2787
 		return "simple statement"
-//line parser/parser.gom:2787
+//line parser.gom:2787
 	default:
-//line parser/parser.gom:2785
+//line parser.gom:2785
 		panic(rt.InvalidVariant("SimpleStatement", stmt))
-//line parser/parser.gom:2786
+//line parser.gom:2786
 	}
-//line parser/parser.gom:2785
+//line parser.gom:2785
 }
 
-//line parser/parser.gom:2790
+//line parser.gom:2790
 func simpleStatementExpr(p *parserState, stmt simpleStatement, want string) ast.Expr {
-//line parser/parser.gom:2791
+//line parser.gom:2791
 	switch v66 := stmt.(type) {
-//line parser/parser.gom:2791
+//line parser.gom:2791
 	case simpleStatement_SimpleExpression:
-//line parser/parser.gom:2791
+//line parser.gom:2791
 		return v66.V0
-//line parser/parser.gom:2791
+//line parser.gom:2791
 	case simpleStatement_SimpleAssignment:
-//line parser/parser.gom:2793
+//line parser.gom:2793
 		pos := simpleStatementPos(stmt)
-//line parser/parser.gom:2794
+//line parser.gom:2794
 		end := simpleStatementEnd(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1367 := want
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1368 := simpleStatementFoundName(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1369 := tmp1368
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1370 := "expected " + tmp1367 + ", found " + tmp1369 + " (missing parentheses around composite literal?)"
-//line parser/parser.gom:2795
+//line parser.gom:2795
 		addError(p, pos, tmp1370)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1371 := ast.BadExpr{From: pos, To: end}
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1372 := rt.PtrMake[ast.BadExpr](tmp1371)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		return ast.Expr_ExprBad{V0: tmp1372}
-//line parser/parser.gom:2791
+//line parser.gom:2791
 	case simpleStatement_SimpleSend:
-//line parser/parser.gom:2793
+//line parser.gom:2793
 		tmp1373 := simpleStatementPos(stmt)
-//line parser/parser.gom:2794
+//line parser.gom:2794
 		tmp1374 := simpleStatementEnd(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1375 := want
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1376 := simpleStatementFoundName(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1377 := tmp1376
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1378 := "expected " + tmp1375 + ", found " + tmp1377 + " (missing parentheses around composite literal?)"
-//line parser/parser.gom:2795
+//line parser.gom:2795
 		addError(p, tmp1373, tmp1378)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1379 := ast.BadExpr{From: tmp1373, To: tmp1374}
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1380 := rt.PtrMake[ast.BadExpr](tmp1379)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		return ast.Expr_ExprBad{V0: tmp1380}
-//line parser/parser.gom:2791
+//line parser.gom:2791
 	case simpleStatement_SimpleIncDec:
-//line parser/parser.gom:2793
+//line parser.gom:2793
 		tmp1381 := simpleStatementPos(stmt)
-//line parser/parser.gom:2794
+//line parser.gom:2794
 		tmp1382 := simpleStatementEnd(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1383 := want
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1384 := simpleStatementFoundName(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1385 := tmp1384
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1386 := "expected " + tmp1383 + ", found " + tmp1385 + " (missing parentheses around composite literal?)"
-//line parser/parser.gom:2795
+//line parser.gom:2795
 		addError(p, tmp1381, tmp1386)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1387 := ast.BadExpr{From: tmp1381, To: tmp1382}
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1388 := rt.PtrMake[ast.BadExpr](tmp1387)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		return ast.Expr_ExprBad{V0: tmp1388}
-//line parser/parser.gom:2791
+//line parser.gom:2791
 	case simpleStatement_SimpleLabeled:
-//line parser/parser.gom:2793
+//line parser.gom:2793
 		tmp1389 := simpleStatementPos(stmt)
-//line parser/parser.gom:2794
+//line parser.gom:2794
 		tmp1390 := simpleStatementEnd(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1391 := want
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1392 := simpleStatementFoundName(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1393 := tmp1392
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1394 := "expected " + tmp1391 + ", found " + tmp1393 + " (missing parentheses around composite literal?)"
-//line parser/parser.gom:2795
+//line parser.gom:2795
 		addError(p, tmp1389, tmp1394)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1395 := ast.BadExpr{From: tmp1389, To: tmp1390}
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1396 := rt.PtrMake[ast.BadExpr](tmp1395)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		return ast.Expr_ExprBad{V0: tmp1396}
-//line parser/parser.gom:2791
+//line parser.gom:2791
 	case simpleStatement_SimpleBadLabel:
-//line parser/parser.gom:2793
+//line parser.gom:2793
 		tmp1397 := simpleStatementPos(stmt)
-//line parser/parser.gom:2794
+//line parser.gom:2794
 		tmp1398 := simpleStatementEnd(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1399 := want
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1400 := simpleStatementFoundName(stmt)
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1401 := tmp1400
-//line parser/parser.gom:2798
+//line parser.gom:2798
 		tmp1402 := "expected " + tmp1399 + ", found " + tmp1401 + " (missing parentheses around composite literal?)"
-//line parser/parser.gom:2795
+//line parser.gom:2795
 		addError(p, tmp1397, tmp1402)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1403 := ast.BadExpr{From: tmp1397, To: tmp1398}
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		tmp1404 := rt.PtrMake[ast.BadExpr](tmp1403)
-//line parser/parser.gom:2799
+//line parser.gom:2799
 		return ast.Expr_ExprBad{V0: tmp1404}
-//line parser/parser.gom:2799
+//line parser.gom:2799
 	default:
-//line parser/parser.gom:2790
+//line parser.gom:2790
 		panic(rt.InvalidVariant("SimpleStatement", stmt))
-//line parser/parser.gom:2791
+//line parser.gom:2791
 	}
-//line parser/parser.gom:2790
+//line parser.gom:2790
 }
 
-//line parser/parser.gom:2803
+//line parser.gom:2803
 func simpleStatementExprOpt(p *parserState, stmtOpt option.Option[simpleStatement], want string) option.Option[ast.Expr] {
-//line parser/parser.gom:2804
+//line parser.gom:2804
 	switch v67 := stmtOpt.(type) {
-//line parser/parser.gom:2804
+//line parser.gom:2804
 	case option.Option_Some[simpleStatement]:
-//line parser/parser.gom:2804
+//line parser.gom:2804
 		tmp1407 := simpleStatementExpr(p, v67.V0, want)
-//line parser/parser.gom:2804
+//line parser.gom:2804
 		return option.Option_Some[ast.Expr]{V0: tmp1407}
-//line parser/parser.gom:2804
+//line parser.gom:2804
 	case option.Option_None[simpleStatement]:
-//line parser/parser.gom:2805
+//line parser.gom:2805
 		return option.Option_None[ast.Expr]{}
-//line parser/parser.gom:2805
+//line parser.gom:2805
 	default:
-//line parser/parser.gom:2803
+//line parser.gom:2803
 		panic(rt.InvalidVariant("Option", stmtOpt))
-//line parser/parser.gom:2804
+//line parser.gom:2804
 	}
-//line parser/parser.gom:2803
+//line parser.gom:2803
 }
 
-//line parser/parser.gom:2808
+//line parser.gom:2808
 func simpleAssignmentStatement(lhs exprList1, tokPos token.Pos, tok token.Token, rhs exprList1) simpleStatement {
-//line parser/parser.gom:2809
+//line parser.gom:2809
 	tmp1408 := simpleAssignmentData{Lhs: lhs, TokPos: tokPos, Tok: tok, Rhs: rhs}
-//line parser/parser.gom:2809
+//line parser.gom:2809
 	return simpleStatement_SimpleAssignment{V0: tmp1408}
-//line parser/parser.gom:2808
+//line parser.gom:2808
 }
 
-//line parser/parser.gom:2811
+//line parser.gom:2811
 func parsePlainAssignRhs(p *parserState, xs exprList1, tokPos token.Pos, tok token.Token) simpleStatement {
-//line parser/parser.gom:2812
+//line parser.gom:2812
 	tmp1409 := rhsContext(rhsContext_RhsContextInside{})
-//line parser/parser.gom:2812
+//line parser.gom:2812
 	ys := parseExprList1Context(p, tmp1409)
-//line parser/parser.gom:2813
+//line parser.gom:2813
 	return simpleAssignmentStatement(xs, tokPos, tok, ys)
-//line parser/parser.gom:2811
+//line parser.gom:2811
 }
 
-//line parser/parser.gom:2816
+//line parser.gom:2816
 func classifyRangeLhs(xs exprList1) rangeLhs {
-//line parser/parser.gom:2817
+//line parser.gom:2817
 	switch {
-//line parser/parser.gom:2817
+//line parser.gom:2817
 	case len(xs.Rest) == 0:
-//line parser/parser.gom:2817
+//line parser.gom:2817
 		return rangeLhs_RangeKey{V0: xs.First.Expr}
-//line parser/parser.gom:2817
+//line parser.gom:2817
 	case len(xs.Rest) != 0:
-//line parser/parser.gom:2817
+//line parser.gom:2817
 		tmp1410 := xs.Rest[0]
-//line parser/parser.gom:2817
+//line parser.gom:2817
 		tmp1411 := xs.Rest[1:]
-//line parser/parser.gom:2818
+//line parser.gom:2818
 		switch {
-//line parser/parser.gom:2818
+//line parser.gom:2818
 		case len(tmp1411) == 0:
-//line parser/parser.gom:2817
+//line parser.gom:2817
 			tmp1412 := tmp1410
-//line parser/parser.gom:2818
+//line parser.gom:2818
 			return rangeLhs_RangeKeyValue{V0: xs.First.Expr, V1: tmp1412.Expr}
-//line parser/parser.gom:2818
+//line parser.gom:2818
 		case len(tmp1411) != 0:
-//line parser/parser.gom:2819
+//line parser.gom:2819
 			switch {
-//line parser/parser.gom:2819
+//line parser.gom:2819
 			case len(tmp1411) != 0:
-//line parser/parser.gom:2819
+//line parser.gom:2819
 				tmp1415 := tmp1411[0]
-//line parser/parser.gom:2819
+//line parser.gom:2819
 				tmp1416 := tmp1411[1:]
-//line parser/parser.gom:2817
+//line parser.gom:2817
 				tmp1417 := tmp1410
-//line parser/parser.gom:2819
+//line parser.gom:2819
 				tmp1418 := tmp1415
-//line parser/parser.gom:2819
+//line parser.gom:2819
 				tmp1419 := tmp1416
-//line parser/parser.gom:2824
+//line parser.gom:2824
 				tmp1420 := parsedExprValues(tmp1419)
-//line parser/parser.gom:2820
+//line parser.gom:2820
 				tmp1421 := rangeExcessLhs{Key: xs.First.Expr, Value: tmp1417.Expr, Third: tmp1418.Expr, Rest: tmp1420}
-//line parser/parser.gom:2820
+//line parser.gom:2820
 				return rangeLhs_RangeExcess{V0: tmp1421}
-//line parser/parser.gom:2820
+//line parser.gom:2820
 			default:
-//line parser/parser.gom:2817
+//line parser.gom:2817
 				panic(rt.InvalidVariant("List", tmp1411))
-//line parser/parser.gom:2819
+//line parser.gom:2819
 			}
-//line parser/parser.gom:2819
+//line parser.gom:2819
 		default:
-//line parser/parser.gom:2817
+//line parser.gom:2817
 			panic(rt.InvalidVariant("List", tmp1411))
-//line parser/parser.gom:2818
+//line parser.gom:2818
 		}
-//line parser/parser.gom:2818
+//line parser.gom:2818
 	default:
-//line parser/parser.gom:2816
+//line parser.gom:2816
 		panic(rt.InvalidVariant("List", xs.Rest))
-//line parser/parser.gom:2817
+//line parser.gom:2817
 	}
-//line parser/parser.gom:2816
+//line parser.gom:2816
 }
 
-//line parser/parser.gom:2828
+//line parser.gom:2828
 func rangeAssignOpOpt(tok token.Token) option.Option[rangeAssignOp] {
-//line parser/parser.gom:2828
+//line parser.gom:2828
 	tmp1424 := tok == token.DEFINE
-//line parser/parser.gom:2828
+//line parser.gom:2828
 	if tmp1424 {
-//line parser/parser.gom:2829
+//line parser.gom:2829
 		tmp1425 := rangeAssignOp(rangeAssignOp_RangeOpDefine{})
-//line parser/parser.gom:2829
+//line parser.gom:2829
 		return option.Option_Some[rangeAssignOp]{V0: tmp1425}
-//line parser/parser.gom:2828
+//line parser.gom:2828
 	} else {
-//line parser/parser.gom:2830
+//line parser.gom:2830
 		tmp1422 := tok == token.ASSIGN
-//line parser/parser.gom:2830
+//line parser.gom:2830
 		if tmp1422 {
-//line parser/parser.gom:2830
+//line parser.gom:2830
 			tmp1423 := rangeAssignOp(rangeAssignOp_RangeOpAssign{})
-//line parser/parser.gom:2830
+//line parser.gom:2830
 			return option.Option_Some[rangeAssignOp]{V0: tmp1423}
-//line parser/parser.gom:2830
+//line parser.gom:2830
 		} else {
-//line parser/parser.gom:2830
+//line parser.gom:2830
 			return option.Option_None[rangeAssignOp]{}
-//line parser/parser.gom:2830
+//line parser.gom:2830
 		}
-//line parser/parser.gom:2828
+//line parser.gom:2828
 	}
-//line parser/parser.gom:2828
+//line parser.gom:2828
 }
 
-//line parser/parser.gom:2832
+//line parser.gom:2832
 func parseSimpleNonassign(p *parserState, xs exprList1, mode simpleStmtMode) simpleStatement {
-//line parser/parser.gom:2833
+//line parser.gom:2833
 	x := xs.First.Expr
-//line parser/parser.gom:2834
+//line parser.gom:2834
 	tmp1426 := list_.Length[parsedExpr](xs.Rest)
-//line parser/parser.gom:2834
+//line parser.gom:2834
 	tmp1427 := tmp1426 > 0
-//line parser/parser.gom:2834
+//line parser.gom:2834
 	if tmp1427 {
-//line parser/parser.gom:2834
+//line parser.gom:2834
 		tmp1428 := ast.ExprPos(x)
-//line parser/parser.gom:2834
+//line parser.gom:2834
 		errorExpected(p, tmp1428, "1 expression")
-//line parser/parser.gom:2834
+//line parser.gom:2834
 	} else {
-//line parser/parser.gom:2834
+//line parser.gom:2834
 		_ = struct{}{}
-//line parser/parser.gom:2834
+//line parser.gom:2834
 	}
-//line parser/parser.gom:2835
+//line parser.gom:2835
 	s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2836
+//line parser.gom:2836
 	tmp1435 := s1.Tok == token.COLON
-//line parser/parser.gom:2836
+//line parser.gom:2836
 	if tmp1435 {
-//line parser/parser.gom:2837
+//line parser.gom:2837
 		colon := s1.Pos
-//line parser/parser.gom:2838
+//line parser.gom:2838
 		next(p)
-//line parser/parser.gom:2839
+//line parser.gom:2839
 		tmp1436 := parsedExprIdentOpt(xs.First)
-//line parser/parser.gom:2840
+//line parser.gom:2840
 		switch v68 := tmp1436.(type) {
-//line parser/parser.gom:2840
+//line parser.gom:2840
 		case option.Option_Some[*ast.Ident]:
-//line parser/parser.gom:2840
+//line parser.gom:2840
 			tmp1440 := simpleModeAllowsLabel(mode)
-//line parser/parser.gom:2840
+//line parser.gom:2840
 			if tmp1440 {
-//line parser/parser.gom:2841
+//line parser.gom:2841
 				stmt := parseStmt(p)
-//line parser/parser.gom:2842
+//line parser.gom:2842
 				tmp1441 := simpleLabelData{Label: v68.V0, Colon: colon, Stmt: stmt}
-//line parser/parser.gom:2842
+//line parser.gom:2842
 				return simpleStatement_SimpleLabeled{V0: tmp1441}
-//line parser/parser.gom:2840
+//line parser.gom:2840
 			} else {
-//line parser/parser.gom:2844
+//line parser.gom:2844
 				addError(p, colon, "illegal label declaration")
-//line parser/parser.gom:2845
+//line parser.gom:2845
 				tmp1439 := simpleBadLabelData{X: x, Colon: colon}
-//line parser/parser.gom:2845
+//line parser.gom:2845
 				return simpleStatement_SimpleBadLabel{V0: tmp1439}
-//line parser/parser.gom:2840
+//line parser.gom:2840
 			}
-//line parser/parser.gom:2840
+//line parser.gom:2840
 		case option.Option_None[*ast.Ident]:
-//line parser/parser.gom:2848
+//line parser.gom:2848
 			addError(p, colon, "illegal label declaration")
-//line parser/parser.gom:2849
+//line parser.gom:2849
 			tmp1442 := simpleBadLabelData{X: x, Colon: colon}
-//line parser/parser.gom:2849
+//line parser.gom:2849
 			return simpleStatement_SimpleBadLabel{V0: tmp1442}
-//line parser/parser.gom:2849
+//line parser.gom:2849
 		default:
-//line parser/parser.gom:2839
+//line parser.gom:2839
 			panic(rt.InvalidVariant("Option", tmp1436))
-//line parser/parser.gom:2840
+//line parser.gom:2840
 		}
-//line parser/parser.gom:2836
+//line parser.gom:2836
 	} else {
-//line parser/parser.gom:2853
+//line parser.gom:2853
 		tmp1432 := s1.Tok == token.ARROW
-//line parser/parser.gom:2853
+//line parser.gom:2853
 		if tmp1432 {
-//line parser/parser.gom:2854
+//line parser.gom:2854
 			arrow := s1.Pos
-//line parser/parser.gom:2855
+//line parser.gom:2855
 			next(p)
-//line parser/parser.gom:2856
+//line parser.gom:2856
 			tmp1433 := parseRhs(p)
-//line parser/parser.gom:2856
+//line parser.gom:2856
 			tmp1434 := simpleSendData{Chan: x, Arrow: arrow, Value: tmp1433}
-//line parser/parser.gom:2856
+//line parser.gom:2856
 			return simpleStatement_SimpleSend{V0: tmp1434}
-//line parser/parser.gom:2853
+//line parser.gom:2853
 		} else {
-//line parser/parser.gom:2858
+//line parser.gom:2858
 			tmp1429 := s1.Tok == token.INC
-//line parser/parser.gom:2858
+//line parser.gom:2858
 			var tmp1430 bool
-//line parser/parser.gom:2858
+//line parser.gom:2858
 			if tmp1429 {
-//line parser/parser.gom:2858
+//line parser.gom:2858
 				tmp1430 = true
-//line parser/parser.gom:2858
+//line parser.gom:2858
 			} else {
-//line parser/parser.gom:2858
+//line parser.gom:2858
 				tmp1430 = s1.Tok == token.DEC
-//line parser/parser.gom:2858
+//line parser.gom:2858
 			}
-//line parser/parser.gom:2858
+//line parser.gom:2858
 			if tmp1430 {
-//line parser/parser.gom:2859
+//line parser.gom:2859
 				tokPos := s1.Pos
-//line parser/parser.gom:2860
+//line parser.gom:2860
 				tok := s1.Tok
-//line parser/parser.gom:2861
+//line parser.gom:2861
 				next(p)
-//line parser/parser.gom:2862
+//line parser.gom:2862
 				tmp1431 := simpleIncDecData{X: x, TokPos: tokPos, Tok: tok}
-//line parser/parser.gom:2862
+//line parser.gom:2862
 				return simpleStatement_SimpleIncDec{V0: tmp1431}
-//line parser/parser.gom:2858
+//line parser.gom:2858
 			} else {
-//line parser/parser.gom:2863
+//line parser.gom:2863
 				return simpleStatement_SimpleExpression{V0: x}
-//line parser/parser.gom:2858
+//line parser.gom:2858
 			}
-//line parser/parser.gom:2853
+//line parser.gom:2853
 		}
-//line parser/parser.gom:2836
+//line parser.gom:2836
 	}
-//line parser/parser.gom:2832
+//line parser.gom:2832
 }
 
-//line parser/parser.gom:2868
+//line parser.gom:2868
 func parseSimpleStart(p *parserState) simpleStmtStart {
-//line parser/parser.gom:2869
+//line parser.gom:2869
 	tmp1443 := rhsContext(rhsContext_RhsContextOutside{})
-//line parser/parser.gom:2869
+//line parser.gom:2869
 	xs := parseExprList1Context(p, tmp1443)
-//line parser/parser.gom:2870
+//line parser.gom:2870
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2871
+//line parser.gom:2871
 	tmp1444 := isAssignOp(s0.Tok)
-//line parser/parser.gom:2871
+//line parser.gom:2871
 	if tmp1444 {
-//line parser/parser.gom:2872
+//line parser.gom:2872
 		tokPos := s0.Pos
-//line parser/parser.gom:2873
+//line parser.gom:2873
 		tok := s0.Tok
-//line parser/parser.gom:2874
+//line parser.gom:2874
 		next(p)
-//line parser/parser.gom:2875
+//line parser.gom:2875
 		return simpleStmtStart_SimpleAssignStart{V0: xs, V1: tokPos, V2: tok}
-//line parser/parser.gom:2871
+//line parser.gom:2871
 	} else {
-//line parser/parser.gom:2876
+//line parser.gom:2876
 		return simpleStmtStart_SimpleNonassignStart{V0: xs}
-//line parser/parser.gom:2871
+//line parser.gom:2871
 	}
-//line parser/parser.gom:2868
+//line parser.gom:2868
 }
 
-//line parser/parser.gom:2879
+//line parser.gom:2879
 func parseSimpleStmtModeTree(p *parserState, mode simpleStmtMode) simpleStatement {
-//line parser/parser.gom:2880
+//line parser.gom:2880
 	start := parseSimpleStart(p)
-//line parser/parser.gom:2882
+//line parser.gom:2882
 	switch v69 := start.(type) {
-//line parser/parser.gom:2882
+//line parser.gom:2882
 	case simpleStmtStart_SimpleAssignStart:
-//line parser/parser.gom:2882
+//line parser.gom:2882
 		return parsePlainAssignRhs(p, v69.V0, v69.V1, v69.V2)
-//line parser/parser.gom:2882
+//line parser.gom:2882
 	case simpleStmtStart_SimpleNonassignStart:
-//line parser/parser.gom:2883
+//line parser.gom:2883
 		return parseSimpleNonassign(p, v69.V0, mode)
-//line parser/parser.gom:2883
+//line parser.gom:2883
 	default:
-//line parser/parser.gom:2881
+//line parser.gom:2881
 		panic(rt.InvalidVariant("SimpleStmtStart", start))
-//line parser/parser.gom:2882
+//line parser.gom:2882
 	}
-//line parser/parser.gom:2879
+//line parser.gom:2879
 }
 
-//line parser/parser.gom:2887
+//line parser.gom:2887
 func parseRangeOrSimple(p *parserState) rangeOrSimple {
-//line parser/parser.gom:2888
+//line parser.gom:2888
 	start := parseSimpleStart(p)
-//line parser/parser.gom:2890
+//line parser.gom:2890
 	switch v70 := start.(type) {
-//line parser/parser.gom:2890
+//line parser.gom:2890
 	case simpleStmtStart_SimpleAssignStart:
-//line parser/parser.gom:2890
+//line parser.gom:2890
 		tmp1452 := v70.V0
-//line parser/parser.gom:2890
+//line parser.gom:2890
 		tmp1453 := v70.V1
-//line parser/parser.gom:2890
+//line parser.gom:2890
 		tmp1454 := v70.V2
-//line parser/parser.gom:2891
+//line parser.gom:2891
 		sr := rt.RefGet[parserState](p)
-//line parser/parser.gom:2892
+//line parser.gom:2892
 		tmp1455 := rangeAssignOpOpt(tmp1454)
-//line parser/parser.gom:2893
+//line parser.gom:2893
 		switch v71 := tmp1455.(type) {
-//line parser/parser.gom:2893
+//line parser.gom:2893
 		case option.Option_Some[rangeAssignOp]:
-//line parser/parser.gom:2893
+//line parser.gom:2893
 			tmp1459 := sr.Tok == token.RANGE
-//line parser/parser.gom:2893
+//line parser.gom:2893
 			if tmp1459 {
-//line parser/parser.gom:2894
+//line parser.gom:2894
 				rangePos := sr.Pos
-//line parser/parser.gom:2895
+//line parser.gom:2895
 				next(p)
-//line parser/parser.gom:2896
+//line parser.gom:2896
 				x := parseRhs(p)
-//line parser/parser.gom:2899
+//line parser.gom:2899
 				tmp1460 := rangeAssignment{TokPos: tmp1453, Op: v71.V0}
-//line parser/parser.gom:2900
+//line parser.gom:2900
 				tmp1461 := classifyRangeLhs(tmp1452)
-//line parser/parser.gom:2898
+//line parser.gom:2898
 				tmp1462 := rangeBinding(rangeBinding_RangeAssigned{V0: tmp1460, V1: tmp1461})
-//line parser/parser.gom:2897
+//line parser.gom:2897
 				tmp1463 := rangeClause{Binding: tmp1462, RangePos: rangePos, X: x}
-//line parser/parser.gom:2897
+//line parser.gom:2897
 				return rangeOrSimple_ParsedRangeClause{V0: tmp1463}
-//line parser/parser.gom:2893
+//line parser.gom:2893
 			} else {
-//line parser/parser.gom:2904
+//line parser.gom:2904
 				tmp1458 := parsePlainAssignRhs(p, tmp1452, tmp1453, tmp1454)
-//line parser/parser.gom:2904
+//line parser.gom:2904
 				return rangeOrSimple_ParsedSimpleStmt{V0: tmp1458}
-//line parser/parser.gom:2893
+//line parser.gom:2893
 			}
-//line parser/parser.gom:2893
+//line parser.gom:2893
 		case option.Option_None[rangeAssignOp]:
-//line parser/parser.gom:2905
+//line parser.gom:2905
 			tmp1464 := parsePlainAssignRhs(p, tmp1452, tmp1453, tmp1454)
-//line parser/parser.gom:2905
+//line parser.gom:2905
 			return rangeOrSimple_ParsedSimpleStmt{V0: tmp1464}
-//line parser/parser.gom:2905
+//line parser.gom:2905
 		default:
-//line parser/parser.gom:2892
+//line parser.gom:2892
 			panic(rt.InvalidVariant("Option", tmp1455))
-//line parser/parser.gom:2893
+//line parser.gom:2893
 		}
-//line parser/parser.gom:2890
+//line parser.gom:2890
 	case simpleStmtStart_SimpleNonassignStart:
-//line parser/parser.gom:2908
+//line parser.gom:2908
 		tmp1467 := simpleStmtMode(simpleStmtMode_SimpleBasic{})
-//line parser/parser.gom:2908
+//line parser.gom:2908
 		tmp1468 := parseSimpleNonassign(p, v70.V0, tmp1467)
-//line parser/parser.gom:2908
+//line parser.gom:2908
 		return rangeOrSimple_ParsedSimpleStmt{V0: tmp1468}
-//line parser/parser.gom:2908
+//line parser.gom:2908
 	default:
-//line parser/parser.gom:2889
+//line parser.gom:2889
 		panic(rt.InvalidVariant("SimpleStmtStart", start))
-//line parser/parser.gom:2890
+//line parser.gom:2890
 	}
-//line parser/parser.gom:2887
+//line parser.gom:2887
 }
 
-//line parser/parser.gom:2930
+//line parser.gom:2930
 func parseIfHeader(p *parserState) ifHeaderShape {
-//line parser/parser.gom:2931
+//line parser.gom:2931
 	sInitial := rt.RefGet[parserState](p)
-//line parser/parser.gom:2932
+//line parser.gom:2932
 	tmp1483 := sInitial.Tok == token.LBRACE
-//line parser/parser.gom:2932
+//line parser.gom:2932
 	if tmp1483 {
-//line parser/parser.gom:2933
+//line parser.gom:2933
 		addError(p, sInitial.Pos, "missing condition in if statement")
-//line parser/parser.gom:2934
+//line parser.gom:2934
 		return ifHeaderShape_IfHeaderMissingCondition{V0: sInitial.Pos}
-//line parser/parser.gom:2932
+//line parser.gom:2932
 	} else {
-//line parser/parser.gom:2936
+//line parser.gom:2936
 		prevLevel := sInitial.ExprLev
-//line parser/parser.gom:2937
+//line parser.gom:2937
 		tmp1469 := int64(0)
-//line parser/parser.gom:2937
+//line parser.gom:2937
 		tmp1470 := tmp1469 - 1
-//line parser/parser.gom:2937
+//line parser.gom:2937
 		exprLevelSet(p, tmp1470)
-//line parser/parser.gom:2938
+//line parser.gom:2938
 		s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2939
+//line parser.gom:2939
 		tmp1471 := s0.Tok != token.SEMICOLON
-//line parser/parser.gom:2939
+//line parser.gom:2939
 		var init0 option.Option[simpleStatement]
-//line parser/parser.gom:2939
+//line parser.gom:2939
 		if tmp1471 {
-//line parser/parser.gom:2940
+//line parser.gom:2940
 			tmp1472 := s0.Tok == token.VAR
-//line parser/parser.gom:2940
+//line parser.gom:2940
 			if tmp1472 {
-//line parser/parser.gom:2941
+//line parser.gom:2941
 				next(p)
-//line parser/parser.gom:2942
+//line parser.gom:2942
 				afterVar := rt.RefGet[parserState](p)
-//line parser/parser.gom:2943
+//line parser.gom:2943
 				addError(p, afterVar.Pos, "var declaration not allowed in if initializer")
-//line parser/parser.gom:2940
+//line parser.gom:2940
 			} else {
-//line parser/parser.gom:2944
+//line parser.gom:2944
 				_ = struct{}{}
-//line parser/parser.gom:2940
+//line parser.gom:2940
 			}
-//line parser/parser.gom:2945
+//line parser.gom:2945
 			tmp1473 := simpleStmtMode(simpleStmtMode_SimpleBasic{})
-//line parser/parser.gom:2945
+//line parser.gom:2945
 			tmp1474 := parseSimpleStmtModeTree(p, tmp1473)
-//line parser/parser.gom:2945
+//line parser.gom:2945
 			init0 = option.Option_Some[simpleStatement]{V0: tmp1474}
-//line parser/parser.gom:2939
+//line parser.gom:2939
 		} else {
-//line parser/parser.gom:2946
+//line parser.gom:2946
 			init0 = option.Option_None[simpleStatement]{}
-//line parser/parser.gom:2939
+//line parser.gom:2939
 		}
-//line parser/parser.gom:2947
+//line parser.gom:2947
 		s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2948
+//line parser.gom:2948
 		tmp1477 := s1.Tok != token.LBRACE
-//line parser/parser.gom:2948
+//line parser.gom:2948
 		var parts ifHeaderParts
-//line parser/parser.gom:2948
+//line parser.gom:2948
 		if tmp1477 {
-//line parser/parser.gom:2949
+//line parser.gom:2949
 			tmp1478 := s1.Tok == token.SEMICOLON
-//line parser/parser.gom:2949
+//line parser.gom:2949
 			var semicolon option.Option[ifSemicolon]
-//line parser/parser.gom:2949
+//line parser.gom:2949
 			if tmp1478 {
-//line parser/parser.gom:2950
+//line parser.gom:2950
 				next(p)
-//line parser/parser.gom:2951
+//line parser.gom:2951
 				tmp1479 := ifSemicolon{Pos: s1.Pos, Lit: s1.Lit}
-//line parser/parser.gom:2951
+//line parser.gom:2951
 				semicolon = option.Option_Some[ifSemicolon]{V0: tmp1479}
-//line parser/parser.gom:2949
+//line parser.gom:2949
 			} else {
-//line parser/parser.gom:2952
+//line parser.gom:2952
 				expect(p, token.SEMICOLON)
-//line parser/parser.gom:2952
+//line parser.gom:2952
 				semicolon = option.Option_None[ifSemicolon]{}
-//line parser/parser.gom:2949
+//line parser.gom:2949
 			}
-//line parser/parser.gom:2953
+//line parser.gom:2953
 			s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2954
+//line parser.gom:2954
 			tmp1480 := s2.Tok != token.LBRACE
-//line parser/parser.gom:2954
+//line parser.gom:2954
 			var cond option.Option[simpleStatement]
-//line parser/parser.gom:2954
+//line parser.gom:2954
 			if tmp1480 {
-//line parser/parser.gom:2954
+//line parser.gom:2954
 				tmp1481 := simpleStmtMode(simpleStmtMode_SimpleBasic{})
-//line parser/parser.gom:2954
+//line parser.gom:2954
 				tmp1482 := parseSimpleStmtModeTree(p, tmp1481)
-//line parser/parser.gom:2954
+//line parser.gom:2954
 				cond = option.Option_Some[simpleStatement]{V0: tmp1482}
-//line parser/parser.gom:2954
+//line parser.gom:2954
 			} else {
-//line parser/parser.gom:2955
+//line parser.gom:2955
 				cond = option.Option_None[simpleStatement]{}
-//line parser/parser.gom:2954
+//line parser.gom:2954
 			}
-//line parser/parser.gom:2957
+//line parser.gom:2957
 			parts = ifHeaderParts{Init: init0, CondStmt: cond, Semicolon: semicolon}
-//line parser/parser.gom:2948
+//line parser.gom:2948
 		} else {
-//line parser/parser.gom:2958
+//line parser.gom:2958
 			tmp1475 := option.Option[simpleStatement](option.Option_None[simpleStatement]{})
-//line parser/parser.gom:2958
+//line parser.gom:2958
 			tmp1476 := option.Option[ifSemicolon](option.Option_None[ifSemicolon]{})
-//line parser/parser.gom:2958
+//line parser.gom:2958
 			parts = ifHeaderParts{Init: tmp1475, CondStmt: init0, Semicolon: tmp1476}
-//line parser/parser.gom:2948
+//line parser.gom:2948
 		}
-//line parser/parser.gom:2959
+//line parser.gom:2959
 		exprLevelSet(p, prevLevel)
-//line parser/parser.gom:2960
+//line parser.gom:2960
 		return ifHeaderShape_IfHeaderRegular{V0: parts}
-//line parser/parser.gom:2932
+//line parser.gom:2932
 	}
-//line parser/parser.gom:2930
+//line parser.gom:2930
 }
 
-//line parser/parser.gom:2964
+//line parser.gom:2964
 func ifHeaderBoundary(p *parserState, header ifHeaderShape) rt.Tuple2[option.Option[ast.Stmt], ast.Expr] {
-//line parser/parser.gom:2965
+//line parser.gom:2965
 	switch v72 := header.(type) {
-//line parser/parser.gom:2965
+//line parser.gom:2965
 	case ifHeaderShape_IfHeaderMissingCondition:
-//line parser/parser.gom:2965
+//line parser.gom:2965
 		tmp1485 := v72.V0
-//line parser/parser.gom:2966
+//line parser.gom:2966
 		tmp1486 := option.Option[ast.Stmt](option.Option_None[ast.Stmt]{})
-//line parser/parser.gom:2967
+//line parser.gom:2967
 		tmp1487 := ast.BadExpr{From: tmp1485, To: tmp1485}
-//line parser/parser.gom:2967
+//line parser.gom:2967
 		tmp1488 := rt.PtrMake[ast.BadExpr](tmp1487)
-//line parser/parser.gom:2967
+//line parser.gom:2967
 		tmp1489 := ast.Expr(ast.Expr_ExprBad{V0: tmp1488})
-//line parser/parser.gom:2965
+//line parser.gom:2965
 		return rt.Tuple2[option.Option[ast.Stmt], ast.Expr]{V0: tmp1486, V1: tmp1489}
-//line parser/parser.gom:2965
+//line parser.gom:2965
 	case ifHeaderShape_IfHeaderRegular:
-//line parser/parser.gom:2969
+//line parser.gom:2969
 		tmp1491 := v72.V0
-//line parser/parser.gom:2970
+//line parser.gom:2970
 		init := simpleStatementOptBoundary(tmp1491.Init)
-//line parser/parser.gom:2971
+//line parser.gom:2971
 		tmp1492 := simpleStatementExprOpt(p, tmp1491.CondStmt, "boolean expression")
-//line parser/parser.gom:2972
+//line parser.gom:2972
 		switch v73 := tmp1492.(type) {
-//line parser/parser.gom:2972
+//line parser.gom:2972
 		case option.Option_Some[ast.Expr]:
-//line parser/parser.gom:2972
+//line parser.gom:2972
 			return rt.Tuple2[option.Option[ast.Stmt], ast.Expr]{V0: init, V1: v73.V0}
-//line parser/parser.gom:2972
+//line parser.gom:2972
 		case option.Option_None[ast.Expr]:
-//line parser/parser.gom:2975
+//line parser.gom:2975
 			switch v74 := tmp1491.Semicolon.(type) {
-//line parser/parser.gom:2975
+//line parser.gom:2975
 			case option.Option_Some[ifSemicolon]:
-//line parser/parser.gom:2975
+//line parser.gom:2975
 				tmp1496 := v74.V0
-//line parser/parser.gom:2975
+//line parser.gom:2975
 				tmp1497 := tmp1496.Lit == "\n"
-//line parser/parser.gom:2975
+//line parser.gom:2975
 				if tmp1497 {
-//line parser/parser.gom:2976
+//line parser.gom:2976
 					addError(p, tmp1496.Pos, "unexpected newline, expecting { after if clause")
-//line parser/parser.gom:2975
+//line parser.gom:2975
 				} else {
-//line parser/parser.gom:2977
+//line parser.gom:2977
 					addError(p, tmp1496.Pos, "missing condition in if statement")
-//line parser/parser.gom:2975
+//line parser.gom:2975
 				}
-//line parser/parser.gom:2975
+//line parser.gom:2975
 			case option.Option_None[ifSemicolon]:
-//line parser/parser.gom:2978
+//line parser.gom:2978
 				_ = struct{}{}
-//line parser/parser.gom:2978
+//line parser.gom:2978
 			default:
-//line parser/parser.gom:2974
+//line parser.gom:2974
 				panic(rt.InvalidVariant("Option", tmp1491.Semicolon))
-//line parser/parser.gom:2975
+//line parser.gom:2975
 			}
-//line parser/parser.gom:2980
+//line parser.gom:2980
 			s := rt.RefGet[parserState](p)
-//line parser/parser.gom:2981
+//line parser.gom:2981
 			tmp1498 := ast.BadExpr{From: s.Pos, To: s.Pos}
-//line parser/parser.gom:2981
+//line parser.gom:2981
 			tmp1499 := rt.PtrMake[ast.BadExpr](tmp1498)
-//line parser/parser.gom:2981
+//line parser.gom:2981
 			tmp1500 := ast.Expr(ast.Expr_ExprBad{V0: tmp1499})
-//line parser/parser.gom:2981
+//line parser.gom:2981
 			return rt.Tuple2[option.Option[ast.Stmt], ast.Expr]{V0: init, V1: tmp1500}
-//line parser/parser.gom:2981
+//line parser.gom:2981
 		default:
-//line parser/parser.gom:2971
+//line parser.gom:2971
 			panic(rt.InvalidVariant("Option", tmp1492))
-//line parser/parser.gom:2972
+//line parser.gom:2972
 		}
-//line parser/parser.gom:2972
+//line parser.gom:2972
 	default:
-//line parser/parser.gom:2964
+//line parser.gom:2964
 		panic(rt.InvalidVariant("IfHeaderShape", header))
-//line parser/parser.gom:2965
+//line parser.gom:2965
 	}
-//line parser/parser.gom:2964
+//line parser.gom:2964
 }
 
-//line parser/parser.gom:2987
+//line parser.gom:2987
 func parseIfStmt(p *parserState) ast.Stmt {
-//line parser/parser.gom:2988
+//line parser.gom:2988
 	ok := nestEnter(p)
-//line parser/parser.gom:2989
+//line parser.gom:2989
 	tmp1501 := !ok
-//line parser/parser.gom:2989
+//line parser.gom:2989
 	if tmp1501 {
-//line parser/parser.gom:2989
+//line parser.gom:2989
 		return bailoutStmt(p)
-//line parser/parser.gom:2989
+//line parser.gom:2989
 	} else {
-//line parser/parser.gom:2989
+//line parser.gom:2989
 		stmt := parseIfStmtBody(p)
-//line parser/parser.gom:2989
+//line parser.gom:2989
 		nestDec(p)
-//line parser/parser.gom:2989
+//line parser.gom:2989
 		return stmt
-//line parser/parser.gom:2989
+//line parser.gom:2989
 	}
-//line parser/parser.gom:2987
+//line parser.gom:2987
 }
 
-//line parser/parser.gom:2992
+//line parser.gom:2992
 func parseIfStmtBody(p *parserState) ast.Stmt {
-//line parser/parser.gom:2993
+//line parser.gom:2993
 	pos := expect(p, token.IF)
-//line parser/parser.gom:2994
+//line parser.gom:2994
 	tmp1502 := parseIfHeader(p)
-//line parser/parser.gom:2994
+//line parser.gom:2994
 	tmp1503 := ifHeaderBoundary(p, tmp1502)
-//line parser/parser.gom:2994
+//line parser.gom:2994
 	init := tmp1503.V0
-//line parser/parser.gom:2994
+//line parser.gom:2994
 	cond := tmp1503.V1
-//line parser/parser.gom:2995
+//line parser.gom:2995
 	body := parseBody(p)
-//line parser/parser.gom:2996
+//line parser.gom:2996
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:2997
+//line parser.gom:2997
 	tmp1504 := s0.Tok == token.ELSE
-//line parser/parser.gom:2997
+//line parser.gom:2997
 	var elseStmt option.Option[ast.Stmt]
-//line parser/parser.gom:2997
+//line parser.gom:2997
 	if tmp1504 {
-//line parser/parser.gom:2998
+//line parser.gom:2998
 		next(p)
-//line parser/parser.gom:2999
+//line parser.gom:2999
 		s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3000
+//line parser.gom:3000
 		tmp1510 := s1.Tok == token.IF
-//line parser/parser.gom:3000
+//line parser.gom:3000
 		if tmp1510 {
-//line parser/parser.gom:3000
+//line parser.gom:3000
 			tmp1511 := parseIfStmt(p)
-//line parser/parser.gom:3000
+//line parser.gom:3000
 			elseStmt = option.Option_Some[ast.Stmt]{V0: tmp1511}
-//line parser/parser.gom:3000
+//line parser.gom:3000
 		} else {
-//line parser/parser.gom:3001
+//line parser.gom:3001
 			tmp1508 := s1.Tok == token.LBRACE
-//line parser/parser.gom:3001
+//line parser.gom:3001
 			if tmp1508 {
-//line parser/parser.gom:3002
+//line parser.gom:3002
 				elseBody := parseBody(p)
-//line parser/parser.gom:3003
+//line parser.gom:3003
 				expectSemi(p)
-//line parser/parser.gom:3004
+//line parser.gom:3004
 				tmp1509 := ast.Stmt(ast.Stmt_StmtBlock{V0: elseBody})
-//line parser/parser.gom:3004
+//line parser.gom:3004
 				elseStmt = option.Option_Some[ast.Stmt]{V0: tmp1509}
-//line parser/parser.gom:3001
+//line parser.gom:3001
 			} else {
-//line parser/parser.gom:3006
+//line parser.gom:3006
 				errorExpected(p, s1.Pos, "if statement or block")
-//line parser/parser.gom:3007
+//line parser.gom:3007
 				tmp1505 := ast.BadStmt{From: s1.Pos, To: s1.Pos}
-//line parser/parser.gom:3007
+//line parser.gom:3007
 				tmp1506 := rt.PtrMake[ast.BadStmt](tmp1505)
-//line parser/parser.gom:3007
+//line parser.gom:3007
 				tmp1507 := ast.Stmt(ast.Stmt_StmtBad{V0: tmp1506})
-//line parser/parser.gom:3007
+//line parser.gom:3007
 				elseStmt = option.Option_Some[ast.Stmt]{V0: tmp1507}
-//line parser/parser.gom:3001
+//line parser.gom:3001
 			}
-//line parser/parser.gom:3000
+//line parser.gom:3000
 		}
-//line parser/parser.gom:2997
+//line parser.gom:2997
 	} else {
-//line parser/parser.gom:3010
+//line parser.gom:3010
 		expectSemi(p)
-//line parser/parser.gom:3010
+//line parser.gom:3010
 		elseStmt = option.Option_None[ast.Stmt]{}
-//line parser/parser.gom:2997
+//line parser.gom:2997
 	}
-//line parser/parser.gom:3011
+//line parser.gom:3011
 	tmp1512 := ast.IfStmt{If: pos, Init: init, Cond: cond, Body: body, Else: elseStmt}
-//line parser/parser.gom:3011
+//line parser.gom:3011
 	tmp1513 := rt.PtrMake[ast.IfStmt](tmp1512)
-//line parser/parser.gom:3011
+//line parser.gom:3011
 	return ast.Stmt_StmtIf{V0: tmp1513}
-//line parser/parser.gom:2992
+//line parser.gom:2992
 }
 
-//line parser/parser.gom:3030
+//line parser.gom:3030
 func validateRangeBinding(binding rangeBinding) rangeBindingCheck {
-//line parser/parser.gom:3031
+//line parser.gom:3031
 	switch v75 := binding.(type) {
-//line parser/parser.gom:3031
+//line parser.gom:3031
 	case rangeBinding_RangeBare:
-//line parser/parser.gom:3031
+//line parser.gom:3031
 		tmp1514 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:3031
+//line parser.gom:3031
 		tmp1515 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:3031
+//line parser.gom:3031
 		tmp1516 := option.Option[rangeAssignment](option.Option_None[rangeAssignment]{})
-//line parser/parser.gom:3031
+//line parser.gom:3031
 		tmp1517 := rangeBoundaryBinding{Key: tmp1514, Value: tmp1515, Assignment: tmp1516}
-//line parser/parser.gom:3031
+//line parser.gom:3031
 		return rangeBindingCheck_RangeBindingValid{V0: tmp1517}
-//line parser/parser.gom:3031
+//line parser.gom:3031
 	case rangeBinding_RangeAssigned:
-//line parser/parser.gom:3032
+//line parser.gom:3032
 		tmp1519 := v75.V0
-//line parser/parser.gom:3032
+//line parser.gom:3032
 		tmp1520 := v75.V1
-//line parser/parser.gom:3033
+//line parser.gom:3033
 		switch v76 := tmp1520.(type) {
-//line parser/parser.gom:3033
+//line parser.gom:3033
 		case rangeLhs_RangeKey:
-//line parser/parser.gom:3033
+//line parser.gom:3033
 			tmp1523 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: v76.V0})
-//line parser/parser.gom:3033
+//line parser.gom:3033
 			tmp1524 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:3033
+//line parser.gom:3033
 			tmp1525 := option.Option[rangeAssignment](option.Option_Some[rangeAssignment]{V0: tmp1519})
-//line parser/parser.gom:3033
+//line parser.gom:3033
 			tmp1526 := rangeBoundaryBinding{Key: tmp1523, Value: tmp1524, Assignment: tmp1525}
-//line parser/parser.gom:3033
+//line parser.gom:3033
 			return rangeBindingCheck_RangeBindingValid{V0: tmp1526}
-//line parser/parser.gom:3033
+//line parser.gom:3033
 		case rangeLhs_RangeKeyValue:
-//line parser/parser.gom:3035
+//line parser.gom:3035
 			tmp1530 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: v76.V0})
-//line parser/parser.gom:3035
+//line parser.gom:3035
 			tmp1531 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: v76.V1})
-//line parser/parser.gom:3035
+//line parser.gom:3035
 			tmp1532 := option.Option[rangeAssignment](option.Option_Some[rangeAssignment]{V0: tmp1519})
-//line parser/parser.gom:3035
+//line parser.gom:3035
 			tmp1533 := rangeBoundaryBinding{Key: tmp1530, Value: tmp1531, Assignment: tmp1532}
-//line parser/parser.gom:3035
+//line parser.gom:3035
 			return rangeBindingCheck_RangeBindingValid{V0: tmp1533}
-//line parser/parser.gom:3033
+//line parser.gom:3033
 		case rangeLhs_RangeExcess:
-//line parser/parser.gom:3036
+//line parser.gom:3036
 			return rangeBindingCheck_RangeBindingExcess{V0: v76.V0}
-//line parser/parser.gom:3036
+//line parser.gom:3036
 		default:
-//line parser/parser.gom:3032
+//line parser.gom:3032
 			panic(rt.InvalidVariant("RangeLhs", tmp1520))
-//line parser/parser.gom:3033
+//line parser.gom:3033
 		}
-//line parser/parser.gom:3033
+//line parser.gom:3033
 	default:
-//line parser/parser.gom:3030
+//line parser.gom:3030
 		panic(rt.InvalidVariant("RangeBinding", binding))
-//line parser/parser.gom:3031
+//line parser.gom:3031
 	}
-//line parser/parser.gom:3030
+//line parser.gom:3030
 }
 
-//line parser/parser.gom:3040
+//line parser.gom:3040
 func rangeExcessLast(excess rangeExcessLhs) ast.Expr {
-//line parser/parser.gom:3040
+//line parser.gom:3040
 	tmp1536 := list_.Last[ast.Expr](excess.Rest)
-//line parser/parser.gom:3041
+//line parser.gom:3041
 	switch v77 := tmp1536.(type) {
-//line parser/parser.gom:3041
+//line parser.gom:3041
 	case option.Option_Some[ast.Expr]:
-//line parser/parser.gom:3041
+//line parser.gom:3041
 		return v77.V0
-//line parser/parser.gom:3041
+//line parser.gom:3041
 	case option.Option_None[ast.Expr]:
-//line parser/parser.gom:3042
+//line parser.gom:3042
 		return excess.Third
-//line parser/parser.gom:3042
+//line parser.gom:3042
 	default:
-//line parser/parser.gom:3040
+//line parser.gom:3040
 		panic(rt.InvalidVariant("Option", tmp1536))
-//line parser/parser.gom:3041
+//line parser.gom:3041
 	}
-//line parser/parser.gom:3040
+//line parser.gom:3040
 }
 
-//line parser/parser.gom:3045
+//line parser.gom:3045
 func rangeAssignOpToken(op rangeAssignOp) token.Token {
-//line parser/parser.gom:3046
+//line parser.gom:3046
 	switch op.(type) {
-//line parser/parser.gom:3046
+//line parser.gom:3046
 	case rangeAssignOp_RangeOpAssign:
-//line parser/parser.gom:3046
+//line parser.gom:3046
 		return token.ASSIGN
-//line parser/parser.gom:3046
+//line parser.gom:3046
 	case rangeAssignOp_RangeOpDefine:
-//line parser/parser.gom:3047
+//line parser.gom:3047
 		return token.DEFINE
-//line parser/parser.gom:3047
+//line parser.gom:3047
 	default:
-//line parser/parser.gom:3045
+//line parser.gom:3045
 		panic(rt.InvalidVariant("RangeAssignOp", op))
-//line parser/parser.gom:3046
+//line parser.gom:3046
 	}
-//line parser/parser.gom:3045
+//line parser.gom:3045
 }
 
-//line parser/parser.gom:3050
+//line parser.gom:3050
 func rangeAssignmentBoundary(assignment option.Option[rangeAssignment]) rt.Tuple2[token.Pos, token.Token] {
-//line parser/parser.gom:3051
+//line parser.gom:3051
 	switch v78 := assignment.(type) {
-//line parser/parser.gom:3051
+//line parser.gom:3051
 	case option.Option_Some[rangeAssignment]:
-//line parser/parser.gom:3051
+//line parser.gom:3051
 		tmp1540 := v78.V0
-//line parser/parser.gom:3051
+//line parser.gom:3051
 		tmp1541 := rangeAssignOpToken(tmp1540.Op)
-//line parser/parser.gom:3051
+//line parser.gom:3051
 		return rt.Tuple2[token.Pos, token.Token]{V0: tmp1540.TokPos, V1: tmp1541}
-//line parser/parser.gom:3051
+//line parser.gom:3051
 	case option.Option_None[rangeAssignment]:
-//line parser/parser.gom:3052
+//line parser.gom:3052
 		return rt.Tuple2[token.Pos, token.Token]{V0: token.NoPos, V1: token.ILLEGAL}
-//line parser/parser.gom:3052
+//line parser.gom:3052
 	default:
-//line parser/parser.gom:3050
+//line parser.gom:3050
 		panic(rt.InvalidVariant("Option", assignment))
-//line parser/parser.gom:3051
+//line parser.gom:3051
 	}
-//line parser/parser.gom:3050
+//line parser.gom:3050
 }
 
-//line parser/parser.gom:3068
+//line parser.gom:3068
 func parseClassicForTail(p *parserState, first option.Option[simpleStatement]) forClassicHeader {
-//line parser/parser.gom:3069
+//line parser.gom:3069
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3070
+//line parser.gom:3070
 	tmp1544 := s.Tok == token.SEMICOLON
-//line parser/parser.gom:3070
+//line parser.gom:3070
 	if tmp1544 {
-//line parser/parser.gom:3071
+//line parser.gom:3071
 		next(p)
-//line parser/parser.gom:3072
+//line parser.gom:3072
 		sCond := rt.RefGet[parserState](p)
-//line parser/parser.gom:3073
+//line parser.gom:3073
 		tmp1545 := sCond.Tok != token.SEMICOLON
-//line parser/parser.gom:3073
+//line parser.gom:3073
 		var cond option.Option[simpleStatement]
-//line parser/parser.gom:3073
+//line parser.gom:3073
 		if tmp1545 {
-//line parser/parser.gom:3073
+//line parser.gom:3073
 			tmp1546 := simpleStmtMode(simpleStmtMode_SimpleBasic{})
-//line parser/parser.gom:3073
+//line parser.gom:3073
 			tmp1547 := parseSimpleStmtModeTree(p, tmp1546)
-//line parser/parser.gom:3073
+//line parser.gom:3073
 			cond = option.Option_Some[simpleStatement]{V0: tmp1547}
-//line parser/parser.gom:3073
+//line parser.gom:3073
 		} else {
-//line parser/parser.gom:3074
+//line parser.gom:3074
 			cond = option.Option_None[simpleStatement]{}
-//line parser/parser.gom:3073
+//line parser.gom:3073
 		}
-//line parser/parser.gom:3076
+//line parser.gom:3076
 		expectSemi(p)
-//line parser/parser.gom:3077
+//line parser.gom:3077
 		sPost := rt.RefGet[parserState](p)
-//line parser/parser.gom:3078
+//line parser.gom:3078
 		tmp1548 := sPost.Tok != token.LBRACE
-//line parser/parser.gom:3078
+//line parser.gom:3078
 		var post option.Option[simpleStatement]
-//line parser/parser.gom:3078
+//line parser.gom:3078
 		if tmp1548 {
-//line parser/parser.gom:3078
+//line parser.gom:3078
 			tmp1549 := simpleStmtMode(simpleStmtMode_SimpleBasic{})
-//line parser/parser.gom:3078
+//line parser.gom:3078
 			tmp1550 := parseSimpleStmtModeTree(p, tmp1549)
-//line parser/parser.gom:3078
+//line parser.gom:3078
 			post = option.Option_Some[simpleStatement]{V0: tmp1550}
-//line parser/parser.gom:3078
+//line parser.gom:3078
 		} else {
-//line parser/parser.gom:3079
+//line parser.gom:3079
 			post = option.Option_None[simpleStatement]{}
-//line parser/parser.gom:3078
+//line parser.gom:3078
 		}
-//line parser/parser.gom:3081
+//line parser.gom:3081
 		return forClassicHeader{Init: first, Cond: cond, Post: post}
-//line parser/parser.gom:3070
+//line parser.gom:3070
 	} else {
-//line parser/parser.gom:3082
+//line parser.gom:3082
 		tmp1542 := option.Option[simpleStatement](option.Option_None[simpleStatement]{})
-//line parser/parser.gom:3082
+//line parser.gom:3082
 		tmp1543 := option.Option[simpleStatement](option.Option_None[simpleStatement]{})
-//line parser/parser.gom:3082
+//line parser.gom:3082
 		return forClassicHeader{Init: tmp1542, Cond: first, Post: tmp1543}
-//line parser/parser.gom:3070
+//line parser.gom:3070
 	}
-//line parser/parser.gom:3068
+//line parser.gom:3068
 }
 
-//line parser/parser.gom:3085
+//line parser.gom:3085
 func parseForHeader(p *parserState) forHeader {
-//line parser/parser.gom:3086
+//line parser.gom:3086
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3087
+//line parser.gom:3087
 	tmp1566 := s0.Tok == token.LBRACE
-//line parser/parser.gom:3087
+//line parser.gom:3087
 	if tmp1566 {
-//line parser/parser.gom:3087
+//line parser.gom:3087
 		tmp1567 := option.Option[simpleStatement](option.Option_None[simpleStatement]{})
-//line parser/parser.gom:3087
+//line parser.gom:3087
 		tmp1568 := option.Option[simpleStatement](option.Option_None[simpleStatement]{})
-//line parser/parser.gom:3087
+//line parser.gom:3087
 		tmp1569 := option.Option[simpleStatement](option.Option_None[simpleStatement]{})
-//line parser/parser.gom:3087
+//line parser.gom:3087
 		tmp1570 := forClassicHeader{Init: tmp1567, Cond: tmp1568, Post: tmp1569}
-//line parser/parser.gom:3087
+//line parser.gom:3087
 		return forHeader_ForClassic{V0: tmp1570}
-//line parser/parser.gom:3087
+//line parser.gom:3087
 	} else {
-//line parser/parser.gom:3088
+//line parser.gom:3088
 		prevLevel := s0.ExprLev
-//line parser/parser.gom:3089
+//line parser.gom:3089
 		tmp1551 := int64(0)
-//line parser/parser.gom:3089
+//line parser.gom:3089
 		tmp1552 := tmp1551 - 1
-//line parser/parser.gom:3089
+//line parser.gom:3089
 		exprLevelSet(p, tmp1552)
-//line parser/parser.gom:3090
+//line parser.gom:3090
 		sh0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3091
+//line parser.gom:3091
 		tmp1555 := sh0.Tok != token.SEMICOLON
-//line parser/parser.gom:3091
+//line parser.gom:3091
 		var header forHeader
-//line parser/parser.gom:3091
+//line parser.gom:3091
 		if tmp1555 {
-//line parser/parser.gom:3092
+//line parser.gom:3092
 			tmp1563 := sh0.Tok == token.RANGE
-//line parser/parser.gom:3092
+//line parser.gom:3092
 			if tmp1563 {
-//line parser/parser.gom:3093
+//line parser.gom:3093
 				rangePos := sh0.Pos
-//line parser/parser.gom:3094
+//line parser.gom:3094
 				next(p)
-//line parser/parser.gom:3095
+//line parser.gom:3095
 				x := parseRhs(p)
-//line parser/parser.gom:3096
+//line parser.gom:3096
 				tmp1564 := rangeBinding(rangeBinding_RangeBare{})
-//line parser/parser.gom:3096
+//line parser.gom:3096
 				tmp1565 := rangeClause{Binding: tmp1564, RangePos: rangePos, X: x}
-//line parser/parser.gom:3096
+//line parser.gom:3096
 				header = forHeader_ForRange{V0: tmp1565}
-//line parser/parser.gom:3092
+//line parser.gom:3092
 			} else {
-//line parser/parser.gom:3098
+//line parser.gom:3098
 				tmp1556 := parseRangeOrSimple(p)
-//line parser/parser.gom:3099
+//line parser.gom:3099
 				switch v79 := tmp1556.(type) {
-//line parser/parser.gom:3099
+//line parser.gom:3099
 				case rangeOrSimple_ParsedRangeClause:
-//line parser/parser.gom:3099
+//line parser.gom:3099
 					header = forHeader_ForRange{V0: v79.V0}
-//line parser/parser.gom:3099
+//line parser.gom:3099
 				case rangeOrSimple_ParsedSimpleStmt:
-//line parser/parser.gom:3100
+//line parser.gom:3100
 					tmp1561 := option.Option[simpleStatement](option.Option_Some[simpleStatement]{V0: v79.V0})
-//line parser/parser.gom:3100
+//line parser.gom:3100
 					tmp1562 := parseClassicForTail(p, tmp1561)
-//line parser/parser.gom:3100
+//line parser.gom:3100
 					header = forHeader_ForClassic{V0: tmp1562}
-//line parser/parser.gom:3100
+//line parser.gom:3100
 				default:
-//line parser/parser.gom:3098
+//line parser.gom:3098
 					panic(rt.InvalidVariant("RangeOrSimple", tmp1556))
-//line parser/parser.gom:3099
+//line parser.gom:3099
 				}
-//line parser/parser.gom:3092
+//line parser.gom:3092
 			}
-//line parser/parser.gom:3091
+//line parser.gom:3091
 		} else {
-//line parser/parser.gom:3103
+//line parser.gom:3103
 			tmp1553 := option.Option[simpleStatement](option.Option_None[simpleStatement]{})
-//line parser/parser.gom:3103
+//line parser.gom:3103
 			tmp1554 := parseClassicForTail(p, tmp1553)
-//line parser/parser.gom:3103
+//line parser.gom:3103
 			header = forHeader_ForClassic{V0: tmp1554}
-//line parser/parser.gom:3091
+//line parser.gom:3091
 		}
-//line parser/parser.gom:3104
+//line parser.gom:3104
 		exprLevelSet(p, prevLevel)
-//line parser/parser.gom:3105
+//line parser.gom:3105
 		return header
-//line parser/parser.gom:3087
+//line parser.gom:3087
 	}
-//line parser/parser.gom:3085
+//line parser.gom:3085
 }
 
-//line parser/parser.gom:3109
+//line parser.gom:3109
 func parseForStmt(p *parserState) ast.Stmt {
-//line parser/parser.gom:3110
+//line parser.gom:3110
 	pos := expect(p, token.FOR)
-//line parser/parser.gom:3111
+//line parser.gom:3111
 	header := parseForHeader(p)
-//line parser/parser.gom:3112
+//line parser.gom:3112
 	body := parseBody(p)
-//line parser/parser.gom:3113
+//line parser.gom:3113
 	expectSemi(p)
-//line parser/parser.gom:3115
+//line parser.gom:3115
 	switch v80 := header.(type) {
-//line parser/parser.gom:3115
+//line parser.gom:3115
 	case forHeader_ForClassic:
-//line parser/parser.gom:3135
+//line parser.gom:3135
 		tmp1572 := v80.V0
-//line parser/parser.gom:3138
+//line parser.gom:3138
 		tmp1573 := simpleStatementOptBoundary(tmp1572.Init)
-//line parser/parser.gom:3139
+//line parser.gom:3139
 		tmp1574 := simpleStatementExprOpt(p, tmp1572.Cond, "boolean or range expression")
-//line parser/parser.gom:3140
+//line parser.gom:3140
 		tmp1575 := simpleStatementOptBoundary(tmp1572.Post)
-//line parser/parser.gom:3136
+//line parser.gom:3136
 		tmp1576 := ast.ForStmt{For: pos, Init: tmp1573, Cond: tmp1574, Post: tmp1575, Body: body}
-//line parser/parser.gom:3136
+//line parser.gom:3136
 		tmp1577 := rt.PtrMake[ast.ForStmt](tmp1576)
-//line parser/parser.gom:3136
+//line parser.gom:3136
 		return ast.Stmt_StmtFor{V0: tmp1577}
-//line parser/parser.gom:3115
+//line parser.gom:3115
 	case forHeader_ForRange:
-//line parser/parser.gom:3115
+//line parser.gom:3115
 		tmp1579 := v80.V0
-//line parser/parser.gom:3115
+//line parser.gom:3115
 		tmp1580 := validateRangeBinding(tmp1579.Binding)
-//line parser/parser.gom:3116
+//line parser.gom:3116
 		switch v81 := tmp1580.(type) {
-//line parser/parser.gom:3116
+//line parser.gom:3116
 		case rangeBindingCheck_RangeBindingValid:
-//line parser/parser.gom:3121
+//line parser.gom:3121
 			tmp1582 := v81.V0
-//line parser/parser.gom:3122
+//line parser.gom:3122
 			tmp1583 := rangeAssignmentBoundary(tmp1582.Assignment)
-//line parser/parser.gom:3122
+//line parser.gom:3122
 			tokPos := tmp1583.V0
-//line parser/parser.gom:3122
+//line parser.gom:3122
 			tok := tmp1583.V1
-//line parser/parser.gom:3123
+//line parser.gom:3123
 			tmp1584 := ast.RangeStmt{For: pos, Key: tmp1582.Key, Value: tmp1582.Value, TokPos: tokPos, Tok: tok, Range: tmp1579.RangePos, X: tmp1579.X, Body: body}
-//line parser/parser.gom:3123
+//line parser.gom:3123
 			tmp1585 := rt.PtrMake[ast.RangeStmt](tmp1584)
-//line parser/parser.gom:3123
+//line parser.gom:3123
 			return ast.Stmt_StmtRange{V0: tmp1585}
-//line parser/parser.gom:3116
+//line parser.gom:3116
 		case rangeBindingCheck_RangeBindingExcess:
-//line parser/parser.gom:3117
+//line parser.gom:3117
 			last := rangeExcessLast(v81.V0)
-//line parser/parser.gom:3118
+//line parser.gom:3118
 			tmp1588 := ast.ExprPos(last)
-//line parser/parser.gom:3118
+//line parser.gom:3118
 			errorExpected(p, tmp1588, "at most 2 expressions")
-//line parser/parser.gom:3119
+//line parser.gom:3119
 			tmp1589 := ast.Stmt(ast.Stmt_StmtBlock{V0: body})
-//line parser/parser.gom:3119
+//line parser.gom:3119
 			tmp1590 := ast.StmtEnd(tmp1589)
-//line parser/parser.gom:3119
+//line parser.gom:3119
 			tmp1591 := ast.BadStmt{From: pos, To: tmp1590}
-//line parser/parser.gom:3119
+//line parser.gom:3119
 			tmp1592 := rt.PtrMake[ast.BadStmt](tmp1591)
-//line parser/parser.gom:3119
+//line parser.gom:3119
 			return ast.Stmt_StmtBad{V0: tmp1592}
-//line parser/parser.gom:3119
+//line parser.gom:3119
 		default:
-//line parser/parser.gom:3115
+//line parser.gom:3115
 			panic(rt.InvalidVariant("RangeBindingCheck", tmp1580))
-//line parser/parser.gom:3116
+//line parser.gom:3116
 		}
-//line parser/parser.gom:3116
+//line parser.gom:3116
 	default:
-//line parser/parser.gom:3114
+//line parser.gom:3114
 		panic(rt.InvalidVariant("ForHeader", header))
-//line parser/parser.gom:3115
+//line parser.gom:3115
 	}
-//line parser/parser.gom:3109
+//line parser.gom:3109
 }
 
-//line parser/parser.gom:3162
+//line parser.gom:3162
 func caseClauseBoundary(clause parsedCaseClause) ast.Stmt {
-//line parser/parser.gom:3163
+//line parser.gom:3163
 	switch v82 := clause.(type) {
-//line parser/parser.gom:3163
+//line parser.gom:3163
 	case parsedCaseClause_ParsedCaseExpressions:
-//line parser/parser.gom:3163
+//line parser.gom:3163
 		tmp1594 := v82.V0
-//line parser/parser.gom:3166
+//line parser.gom:3166
 		tmp1595 := exprList1ToList(tmp1594.List)
-//line parser/parser.gom:3166
+//line parser.gom:3166
 		tmp1596 := sliceOfList[ast.Expr](tmp1595)
-//line parser/parser.gom:3168
+//line parser.gom:3168
 		tmp1597 := sliceOfList[ast.Stmt](tmp1594.Body)
-//line parser/parser.gom:3164
+//line parser.gom:3164
 		tmp1598 := ast.CaseClause{Case: tmp1594.Case, List: tmp1596, Colon: tmp1594.Colon, Body: tmp1597}
-//line parser/parser.gom:3164
+//line parser.gom:3164
 		tmp1599 := rt.PtrMake[ast.CaseClause](tmp1598)
-//line parser/parser.gom:3164
+//line parser.gom:3164
 		return ast.Stmt_StmtCaseClause{V0: tmp1599}
-//line parser/parser.gom:3163
+//line parser.gom:3163
 	case parsedCaseClause_ParsedCaseDefault:
-//line parser/parser.gom:3170
+//line parser.gom:3170
 		tmp1601 := v82.V0
-//line parser/parser.gom:3173
+//line parser.gom:3173
 		tmp1602 := list_.List[ast.Expr]{}
-//line parser/parser.gom:3173
+//line parser.gom:3173
 		tmp1603 := sliceOfList[ast.Expr](tmp1602)
-//line parser/parser.gom:3175
+//line parser.gom:3175
 		tmp1604 := sliceOfList[ast.Stmt](tmp1601.Body)
-//line parser/parser.gom:3171
+//line parser.gom:3171
 		tmp1605 := ast.CaseClause{Case: tmp1601.Case, List: tmp1603, Colon: tmp1601.Colon, Body: tmp1604}
-//line parser/parser.gom:3171
+//line parser.gom:3171
 		tmp1606 := rt.PtrMake[ast.CaseClause](tmp1605)
-//line parser/parser.gom:3171
+//line parser.gom:3171
 		return ast.Stmt_StmtCaseClause{V0: tmp1606}
-//line parser/parser.gom:3171
+//line parser.gom:3171
 	default:
-//line parser/parser.gom:3162
+//line parser.gom:3162
 		panic(rt.InvalidVariant("ParsedCaseClause", clause))
-//line parser/parser.gom:3163
+//line parser.gom:3163
 	}
-//line parser/parser.gom:3162
+//line parser.gom:3162
 }
 
-//line parser/parser.gom:3179
+//line parser.gom:3179
 func parseCaseClause(p *parserState) parsedCaseClause {
-//line parser/parser.gom:3180
+//line parser.gom:3180
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3181
+//line parser.gom:3181
 	pos := s0.Pos
-//line parser/parser.gom:3182
+//line parser.gom:3182
 	tmp1609 := s0.Tok == token.CASE
-//line parser/parser.gom:3182
+//line parser.gom:3182
 	if tmp1609 {
-//line parser/parser.gom:3183
+//line parser.gom:3183
 		next(p)
-//line parser/parser.gom:3184
+//line parser.gom:3184
 		tmp1610 := rhsContext(rhsContext_RhsContextInside{})
-//line parser/parser.gom:3184
+//line parser.gom:3184
 		list := parseExprList1Context(p, tmp1610)
-//line parser/parser.gom:3185
+//line parser.gom:3185
 		colon := expect(p, token.COLON)
-//line parser/parser.gom:3186
+//line parser.gom:3186
 		tmp1611 := list_.List[ast.Stmt]{}
-//line parser/parser.gom:3186
+//line parser.gom:3186
 		body := parseStmtListLoop(p, tmp1611)
-//line parser/parser.gom:3187
+//line parser.gom:3187
 		tmp1612 := caseExpressionClauseData{Case: pos, List: list, Colon: colon, Body: body}
-//line parser/parser.gom:3187
+//line parser.gom:3187
 		return parsedCaseClause_ParsedCaseExpressions{V0: tmp1612}
-//line parser/parser.gom:3182
+//line parser.gom:3182
 	} else {
-//line parser/parser.gom:3189
+//line parser.gom:3189
 		expect(p, token.DEFAULT)
-//line parser/parser.gom:3190
+//line parser.gom:3190
 		colon1 := expect(p, token.COLON)
-//line parser/parser.gom:3191
+//line parser.gom:3191
 		tmp1607 := list_.List[ast.Stmt]{}
-//line parser/parser.gom:3191
+//line parser.gom:3191
 		body1 := parseStmtListLoop(p, tmp1607)
-//line parser/parser.gom:3192
+//line parser.gom:3192
 		tmp1608 := caseDefaultClauseData{Case: pos, Colon: colon1, Body: body1}
-//line parser/parser.gom:3192
+//line parser.gom:3192
 		return parsedCaseClause_ParsedCaseDefault{V0: tmp1608}
-//line parser/parser.gom:3182
+//line parser.gom:3182
 	}
-//line parser/parser.gom:3179
+//line parser.gom:3179
 }
 
-//line parser/parser.gom:3196
+//line parser.gom:3196
 func parseCaseClauseListLoop(p *parserState, acc list_.List[parsedCaseClause]) list_.List[parsedCaseClause] {
-//line parser/parser.gom:3196
+//line parser.gom:3196
 	for {
-//line parser/parser.gom:3197
+//line parser.gom:3197
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3198
+//line parser.gom:3198
 		tmp1613 := s.Tok == token.CASE
-//line parser/parser.gom:3198
+//line parser.gom:3198
 		var tmp1614 bool
-//line parser/parser.gom:3198
+//line parser.gom:3198
 		if tmp1613 {
-//line parser/parser.gom:3198
+//line parser.gom:3198
 			tmp1614 = true
-//line parser/parser.gom:3198
+//line parser.gom:3198
 		} else {
-//line parser/parser.gom:3198
+//line parser.gom:3198
 			tmp1614 = s.Tok == token.DEFAULT
-//line parser/parser.gom:3198
+//line parser.gom:3198
 		}
-//line parser/parser.gom:3198
+//line parser.gom:3198
 		if tmp1614 {
-//line parser/parser.gom:3199
+//line parser.gom:3199
 			tmp1615 := parseCaseClause(p)
-//line parser/parser.gom:3199
+//line parser.gom:3199
 			tmp1616 := append(list_.List[parsedCaseClause]{tmp1615}, acc...)
-//line parser/parser.gom:3199
+//line parser.gom:3199
 			acc = tmp1616
-//line parser/parser.gom:3199
+//line parser.gom:3199
 			continue
-//line parser/parser.gom:3198
+//line parser.gom:3198
 		} else {
-//line parser/parser.gom:3200
+//line parser.gom:3200
 			return list_.Rev[parsedCaseClause](acc)
-//line parser/parser.gom:3198
+//line parser.gom:3198
 		}
-//line parser/parser.gom:3196
+//line parser.gom:3196
 	}
-//line parser/parser.gom:3196
+//line parser.gom:3196
 }
 
-//line parser/parser.gom:3213
+//line parser.gom:3213
 func typeSwitchAssertionOpt(x parsedExpr) option.Option[typeSwitchAssertion] {
-//line parser/parser.gom:3213
+//line parser.gom:3213
 	tmp1617 := parsedExprTypeAssertionOpt(x)
-//line parser/parser.gom:3215
+//line parser.gom:3215
 	switch v83 := tmp1617.(type) {
-//line parser/parser.gom:3215
+//line parser.gom:3215
 	case option.Option_Some[typeAssertion]:
-//line parser/parser.gom:3215
+//line parser.gom:3215
 		tmp1619 := v83.V0
-//line parser/parser.gom:3216
+//line parser.gom:3216
 		switch v84 := tmp1619.TypeArg.(type) {
-//line parser/parser.gom:3216
+//line parser.gom:3216
 		case typeAssertTypeArg_TypeAssertConcreteType:
-//line parser/parser.gom:3223
+//line parser.gom:3223
 			return option.Option_None[typeSwitchAssertion]{}
-//line parser/parser.gom:3216
+//line parser.gom:3216
 		case typeAssertTypeArg_TypeAssertTypeKeyword:
-//line parser/parser.gom:3217
+//line parser.gom:3217
 			tmp1623 := typeSwitchAssertion{X: tmp1619.X, Lparen: tmp1619.Lparen, TypePos: v84.V0, Rparen: tmp1619.Rparen}
-//line parser/parser.gom:3217
+//line parser.gom:3217
 			return option.Option_Some[typeSwitchAssertion]{V0: tmp1623}
-//line parser/parser.gom:3217
+//line parser.gom:3217
 		default:
-//line parser/parser.gom:3215
+//line parser.gom:3215
 			panic(rt.InvalidVariant("TypeAssertTypeArg", tmp1619.TypeArg))
-//line parser/parser.gom:3216
+//line parser.gom:3216
 		}
-//line parser/parser.gom:3215
+//line parser.gom:3215
 	case option.Option_None[typeAssertion]:
-//line parser/parser.gom:3225
+//line parser.gom:3225
 		return option.Option_None[typeSwitchAssertion]{}
-//line parser/parser.gom:3225
+//line parser.gom:3225
 	default:
-//line parser/parser.gom:3213
+//line parser.gom:3213
 		panic(rt.InvalidVariant("Option", tmp1617))
-//line parser/parser.gom:3215
+//line parser.gom:3215
 	}
-//line parser/parser.gom:3213
+//line parser.gom:3213
 }
 
-//line parser/parser.gom:3228
+//line parser.gom:3228
 func typeSwitchAssertionExpr(assertion typeSwitchAssertion) ast.Expr {
-//line parser/parser.gom:3232
+//line parser.gom:3232
 	tmp1624 := typeAssertTypeArg(typeAssertTypeArg_TypeAssertTypeKeyword{V0: assertion.TypePos})
-//line parser/parser.gom:3229
+//line parser.gom:3229
 	tmp1625 := typeAssertion{X: assertion.X, Lparen: assertion.Lparen, TypeArg: tmp1624, Rparen: assertion.Rparen}
-//line parser/parser.gom:3229
+//line parser.gom:3229
 	return typeAssertionBoundary(tmp1625)
-//line parser/parser.gom:3228
+//line parser.gom:3228
 }
 
-//line parser/parser.gom:3240
+//line parser.gom:3240
 func switchAssignOpOpt(tok token.Token) option.Option[switchAssignOp] {
-//line parser/parser.gom:3240
+//line parser.gom:3240
 	tmp1628 := tok == token.ASSIGN
-//line parser/parser.gom:3240
+//line parser.gom:3240
 	if tmp1628 {
-//line parser/parser.gom:3241
+//line parser.gom:3241
 		tmp1629 := switchAssignOp(switchAssignOp_SwitchOpAssign{})
-//line parser/parser.gom:3241
+//line parser.gom:3241
 		return option.Option_Some[switchAssignOp]{V0: tmp1629}
-//line parser/parser.gom:3240
+//line parser.gom:3240
 	} else {
-//line parser/parser.gom:3242
+//line parser.gom:3242
 		tmp1626 := tok == token.DEFINE
-//line parser/parser.gom:3242
+//line parser.gom:3242
 		if tmp1626 {
-//line parser/parser.gom:3242
+//line parser.gom:3242
 			tmp1627 := switchAssignOp(switchAssignOp_SwitchOpDefine{})
-//line parser/parser.gom:3242
+//line parser.gom:3242
 			return option.Option_Some[switchAssignOp]{V0: tmp1627}
-//line parser/parser.gom:3242
+//line parser.gom:3242
 		} else {
-//line parser/parser.gom:3242
+//line parser.gom:3242
 			return option.Option_None[switchAssignOp]{}
-//line parser/parser.gom:3242
+//line parser.gom:3242
 		}
-//line parser/parser.gom:3240
+//line parser.gom:3240
 	}
-//line parser/parser.gom:3240
+//line parser.gom:3240
 }
 
-//line parser/parser.gom:3244
+//line parser.gom:3244
 func switchAssignOpToken(op switchAssignOp) token.Token {
-//line parser/parser.gom:3245
+//line parser.gom:3245
 	switch op.(type) {
-//line parser/parser.gom:3245
+//line parser.gom:3245
 	case switchAssignOp_SwitchOpAssign:
-//line parser/parser.gom:3245
+//line parser.gom:3245
 		return token.ASSIGN
-//line parser/parser.gom:3245
+//line parser.gom:3245
 	case switchAssignOp_SwitchOpDefine:
-//line parser/parser.gom:3246
+//line parser.gom:3246
 		return token.DEFINE
-//line parser/parser.gom:3246
+//line parser.gom:3246
 	default:
-//line parser/parser.gom:3244
+//line parser.gom:3244
 		panic(rt.InvalidVariant("SwitchAssignOp", op))
-//line parser/parser.gom:3245
+//line parser.gom:3245
 	}
-//line parser/parser.gom:3244
+//line parser.gom:3244
 }
 
-//line parser/parser.gom:3270
+//line parser.gom:3270
 func typeSwitchAssignmentStmt(assignment typeSwitchAssignment) ast.Stmt {
-//line parser/parser.gom:3272
+//line parser.gom:3272
 	tmp1630 := list_.List[ast.Expr]{assignment.Lhs}
-//line parser/parser.gom:3272
+//line parser.gom:3272
 	tmp1631 := sliceOfList[ast.Expr](tmp1630)
-//line parser/parser.gom:3274
+//line parser.gom:3274
 	tmp1632 := switchAssignOpToken(assignment.Op)
-//line parser/parser.gom:3275
+//line parser.gom:3275
 	tmp1633 := typeSwitchAssertionExpr(assignment.Assertion)
-//line parser/parser.gom:3275
+//line parser.gom:3275
 	tmp1634 := list_.List[ast.Expr]{tmp1633}
-//line parser/parser.gom:3275
+//line parser.gom:3275
 	tmp1635 := sliceOfList[ast.Expr](tmp1634)
-//line parser/parser.gom:3271
+//line parser.gom:3271
 	tmp1636 := ast.AssignStmt{Lhs: tmp1631, TokPos: assignment.TokPos, Tok: tmp1632, Rhs: tmp1635}
-//line parser/parser.gom:3271
+//line parser.gom:3271
 	tmp1637 := rt.PtrMake[ast.AssignStmt](tmp1636)
-//line parser/parser.gom:3271
+//line parser.gom:3271
 	return ast.Stmt_StmtAssign{V0: tmp1637}
-//line parser/parser.gom:3270
+//line parser.gom:3270
 }
 
-//line parser/parser.gom:3278
+//line parser.gom:3278
 func typeSwitchGuardStmt(guard typeSwitchGuard) ast.Stmt {
-//line parser/parser.gom:3279
+//line parser.gom:3279
 	switch v85 := guard.(type) {
-//line parser/parser.gom:3279
+//line parser.gom:3279
 	case typeSwitchGuard_TypeSwitchBare:
-//line parser/parser.gom:3281
+//line parser.gom:3281
 		tmp1640 := typeSwitchAssertionExpr(v85.V0)
-//line parser/parser.gom:3280
+//line parser.gom:3280
 		tmp1641 := ast.ExprStmt{X: tmp1640, GomNode: false}
-//line parser/parser.gom:3280
+//line parser.gom:3280
 		tmp1642 := rt.PtrMake[ast.ExprStmt](tmp1641)
-//line parser/parser.gom:3280
+//line parser.gom:3280
 		return ast.Stmt_StmtExprStmt{V0: tmp1642}
-//line parser/parser.gom:3279
+//line parser.gom:3279
 	case typeSwitchGuard_TypeSwitchAssigned:
-//line parser/parser.gom:3284
+//line parser.gom:3284
 		return typeSwitchAssignmentStmt(v85.V0)
-//line parser/parser.gom:3284
+//line parser.gom:3284
 	default:
-//line parser/parser.gom:3278
+//line parser.gom:3278
 		panic(rt.InvalidVariant("TypeSwitchGuard", guard))
-//line parser/parser.gom:3279
+//line parser.gom:3279
 	}
-//line parser/parser.gom:3278
+//line parser.gom:3278
 }
 
-//line parser/parser.gom:3287
+//line parser.gom:3287
 func switchSimpleStmt(simple switchSimple) ast.Stmt {
-//line parser/parser.gom:3288
+//line parser.gom:3288
 	switch v86 := simple.(type) {
-//line parser/parser.gom:3288
+//line parser.gom:3288
 	case switchSimple_SwitchPlainStmt:
-//line parser/parser.gom:3288
+//line parser.gom:3288
 		return simpleStatementBoundary(v86.V0)
-//line parser/parser.gom:3288
+//line parser.gom:3288
 	case switchSimple_SwitchTypeGuardStmt:
-//line parser/parser.gom:3289
+//line parser.gom:3289
 		return typeSwitchGuardStmt(v86.V0)
-//line parser/parser.gom:3289
+//line parser.gom:3289
 	default:
-//line parser/parser.gom:3287
+//line parser.gom:3287
 		panic(rt.InvalidVariant("SwitchSimple", simple))
-//line parser/parser.gom:3288
+//line parser.gom:3288
 	}
-//line parser/parser.gom:3287
+//line parser.gom:3287
 }
 
-//line parser/parser.gom:3292
+//line parser.gom:3292
 func parseSwitchAssignRhs(p *parserState, xs exprList1, tokPos token.Pos, tok token.Token) switchSimple {
-//line parser/parser.gom:3293
+//line parser.gom:3293
 	tmp1649 := rhsContext(rhsContext_RhsContextInside{})
-//line parser/parser.gom:3293
+//line parser.gom:3293
 	ys := parseExprList1Context(p, tmp1649)
-//line parser/parser.gom:3295
+//line parser.gom:3295
 	switch {
-//line parser/parser.gom:3295
+//line parser.gom:3295
 	case len(ys.Rest) == 0:
-//line parser/parser.gom:3296
+//line parser.gom:3296
 		switch {
-//line parser/parser.gom:3296
+//line parser.gom:3296
 		case len(xs.Rest) == 0:
-//line parser/parser.gom:3296
+//line parser.gom:3296
 			tmp1650 := switchAssignOpOpt(tok)
-//line parser/parser.gom:3297
+//line parser.gom:3297
 			switch v87 := tmp1650.(type) {
-//line parser/parser.gom:3297
+//line parser.gom:3297
 			case option.Option_Some[switchAssignOp]:
-//line parser/parser.gom:3297
+//line parser.gom:3297
 				tmp1652 := v87.V0
-//line parser/parser.gom:3297
+//line parser.gom:3297
 				tmp1653 := typeSwitchAssertionOpt(ys.First)
-//line parser/parser.gom:3298
+//line parser.gom:3298
 				switch v88 := tmp1653.(type) {
-//line parser/parser.gom:3298
+//line parser.gom:3298
 				case option.Option_Some[typeSwitchAssertion]:
-//line parser/parser.gom:3300
+//line parser.gom:3300
 					switch tmp1652.(type) {
-//line parser/parser.gom:3300
+//line parser.gom:3300
 					case switchAssignOp_SwitchOpAssign:
-//line parser/parser.gom:3300
+//line parser.gom:3300
 						addError(p, tokPos, "expected ':=', found '='")
-//line parser/parser.gom:3300
+//line parser.gom:3300
 					case switchAssignOp_SwitchOpDefine:
-//line parser/parser.gom:3301
+//line parser.gom:3301
 						_ = struct{}{}
-//line parser/parser.gom:3301
+//line parser.gom:3301
 					default:
-//line parser/parser.gom:3299
+//line parser.gom:3299
 						panic(rt.InvalidVariant("SwitchAssignOp", tmp1652))
-//line parser/parser.gom:3300
+//line parser.gom:3300
 					}
-//line parser/parser.gom:3303
+//line parser.gom:3303
 					tmp1656 := typeSwitchAssignment{Lhs: xs.First.Expr, TokPos: tokPos, Op: tmp1652, Assertion: v88.V0}
-//line parser/parser.gom:3303
+//line parser.gom:3303
 					tmp1657 := typeSwitchGuard(typeSwitchGuard_TypeSwitchAssigned{V0: tmp1656})
-//line parser/parser.gom:3303
+//line parser.gom:3303
 					return switchSimple_SwitchTypeGuardStmt{V0: tmp1657}
-//line parser/parser.gom:3298
+//line parser.gom:3298
 				case option.Option_None[typeSwitchAssertion]:
-//line parser/parser.gom:3310
+//line parser.gom:3310
 					tmp1658 := simpleAssignmentStatement(xs, tokPos, tok, ys)
-//line parser/parser.gom:3310
+//line parser.gom:3310
 					return switchSimple_SwitchPlainStmt{V0: tmp1658}
-//line parser/parser.gom:3310
+//line parser.gom:3310
 				default:
-//line parser/parser.gom:3297
+//line parser.gom:3297
 					panic(rt.InvalidVariant("Option", tmp1653))
-//line parser/parser.gom:3298
+//line parser.gom:3298
 				}
-//line parser/parser.gom:3297
+//line parser.gom:3297
 			case option.Option_None[switchAssignOp]:
-//line parser/parser.gom:3312
+//line parser.gom:3312
 				tmp1659 := simpleAssignmentStatement(xs, tokPos, tok, ys)
-//line parser/parser.gom:3312
+//line parser.gom:3312
 				return switchSimple_SwitchPlainStmt{V0: tmp1659}
-//line parser/parser.gom:3312
+//line parser.gom:3312
 			default:
-//line parser/parser.gom:3296
+//line parser.gom:3296
 				panic(rt.InvalidVariant("Option", tmp1650))
-//line parser/parser.gom:3297
+//line parser.gom:3297
 			}
-//line parser/parser.gom:3296
+//line parser.gom:3296
 		case len(xs.Rest) != 0:
-//line parser/parser.gom:3314
+//line parser.gom:3314
 			tmp1662 := simpleAssignmentStatement(xs, tokPos, tok, ys)
-//line parser/parser.gom:3314
+//line parser.gom:3314
 			return switchSimple_SwitchPlainStmt{V0: tmp1662}
-//line parser/parser.gom:3314
+//line parser.gom:3314
 		default:
-//line parser/parser.gom:3295
+//line parser.gom:3295
 			panic(rt.InvalidVariant("List", xs.Rest))
-//line parser/parser.gom:3296
+//line parser.gom:3296
 		}
-//line parser/parser.gom:3295
+//line parser.gom:3295
 	case len(ys.Rest) != 0:
-//line parser/parser.gom:3316
+//line parser.gom:3316
 		tmp1665 := simpleAssignmentStatement(xs, tokPos, tok, ys)
-//line parser/parser.gom:3316
+//line parser.gom:3316
 		return switchSimple_SwitchPlainStmt{V0: tmp1665}
-//line parser/parser.gom:3316
+//line parser.gom:3316
 	default:
-//line parser/parser.gom:3294
+//line parser.gom:3294
 		panic(rt.InvalidVariant("List", ys.Rest))
-//line parser/parser.gom:3295
+//line parser.gom:3295
 	}
-//line parser/parser.gom:3292
+//line parser.gom:3292
 }
 
-//line parser/parser.gom:3320
+//line parser.gom:3320
 func parseSwitchNonassign(p *parserState, xs exprList1) switchSimple {
-//line parser/parser.gom:3321
+//line parser.gom:3321
 	s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	tmp1666 := s1.Tok == token.COLON
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	var tmp1667 bool
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	if tmp1666 {
-//line parser/parser.gom:3323
+//line parser.gom:3323
 		tmp1667 = true
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	} else {
-//line parser/parser.gom:3323
+//line parser.gom:3323
 		tmp1667 = s1.Tok == token.ARROW
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	}
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	var tmp1668 bool
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	if tmp1667 {
-//line parser/parser.gom:3323
+//line parser.gom:3323
 		tmp1668 = true
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	} else {
-//line parser/parser.gom:3323
+//line parser.gom:3323
 		tmp1668 = s1.Tok == token.INC
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	}
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	var plainSuffix bool
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	if tmp1668 {
-//line parser/parser.gom:3323
+//line parser.gom:3323
 		plainSuffix = true
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	} else {
-//line parser/parser.gom:3323
+//line parser.gom:3323
 		plainSuffix = s1.Tok == token.DEC
-//line parser/parser.gom:3323
+//line parser.gom:3323
 	}
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	tmp1671 := list_.Length[parsedExpr](xs.Rest)
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	tmp1672 := tmp1671 == 0
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	var tmp1673 bool
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	if tmp1672 {
-//line parser/parser.gom:3324
+//line parser.gom:3324
 		tmp1673 = !plainSuffix
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	} else {
-//line parser/parser.gom:3324
+//line parser.gom:3324
 		tmp1673 = false
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	}
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	if tmp1673 {
-//line parser/parser.gom:3325
+//line parser.gom:3325
 		tmp1674 := typeSwitchAssertionOpt(xs.First)
-//line parser/parser.gom:3326
+//line parser.gom:3326
 		switch v89 := tmp1674.(type) {
-//line parser/parser.gom:3326
+//line parser.gom:3326
 		case option.Option_Some[typeSwitchAssertion]:
-//line parser/parser.gom:3326
+//line parser.gom:3326
 			tmp1677 := typeSwitchGuard(typeSwitchGuard_TypeSwitchBare{V0: v89.V0})
-//line parser/parser.gom:3326
+//line parser.gom:3326
 			return switchSimple_SwitchTypeGuardStmt{V0: tmp1677}
-//line parser/parser.gom:3326
+//line parser.gom:3326
 		case option.Option_None[typeSwitchAssertion]:
-//line parser/parser.gom:3327
+//line parser.gom:3327
 			tmp1678 := simpleStmtMode(simpleStmtMode_SimpleBasic{})
-//line parser/parser.gom:3327
+//line parser.gom:3327
 			tmp1679 := parseSimpleNonassign(p, xs, tmp1678)
-//line parser/parser.gom:3327
+//line parser.gom:3327
 			return switchSimple_SwitchPlainStmt{V0: tmp1679}
-//line parser/parser.gom:3327
+//line parser.gom:3327
 		default:
-//line parser/parser.gom:3325
+//line parser.gom:3325
 			panic(rt.InvalidVariant("Option", tmp1674))
-//line parser/parser.gom:3326
+//line parser.gom:3326
 		}
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	} else {
-//line parser/parser.gom:3329
+//line parser.gom:3329
 		tmp1669 := simpleStmtMode(simpleStmtMode_SimpleBasic{})
-//line parser/parser.gom:3329
+//line parser.gom:3329
 		tmp1670 := parseSimpleNonassign(p, xs, tmp1669)
-//line parser/parser.gom:3329
+//line parser.gom:3329
 		return switchSimple_SwitchPlainStmt{V0: tmp1670}
-//line parser/parser.gom:3324
+//line parser.gom:3324
 	}
-//line parser/parser.gom:3320
+//line parser.gom:3320
 }
 
-//line parser/parser.gom:3332
+//line parser.gom:3332
 func parseSwitchSimple(p *parserState) switchSimple {
-//line parser/parser.gom:3333
+//line parser.gom:3333
 	start := parseSimpleStart(p)
-//line parser/parser.gom:3335
+//line parser.gom:3335
 	switch v90 := start.(type) {
-//line parser/parser.gom:3335
+//line parser.gom:3335
 	case simpleStmtStart_SimpleAssignStart:
-//line parser/parser.gom:3335
+//line parser.gom:3335
 		return parseSwitchAssignRhs(p, v90.V0, v90.V1, v90.V2)
-//line parser/parser.gom:3335
+//line parser.gom:3335
 	case simpleStmtStart_SimpleNonassignStart:
-//line parser/parser.gom:3336
+//line parser.gom:3336
 		return parseSwitchNonassign(p, v90.V0)
-//line parser/parser.gom:3336
+//line parser.gom:3336
 	default:
-//line parser/parser.gom:3334
+//line parser.gom:3334
 		panic(rt.InvalidVariant("SimpleStmtStart", start))
-//line parser/parser.gom:3335
+//line parser.gom:3335
 	}
-//line parser/parser.gom:3332
+//line parser.gom:3332
 }
 
-//line parser/parser.gom:3340
+//line parser.gom:3340
 func parseSwitchHeader(p *parserState) switchHeader {
-//line parser/parser.gom:3341
+//line parser.gom:3341
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3342
+//line parser.gom:3342
 	tmp1697 := s0.Tok == token.LBRACE
-//line parser/parser.gom:3342
+//line parser.gom:3342
 	if tmp1697 {
-//line parser/parser.gom:3342
+//line parser.gom:3342
 		tmp1698 := option.Option[ast.Stmt](option.Option_None[ast.Stmt]{})
-//line parser/parser.gom:3342
+//line parser.gom:3342
 		tmp1699 := option.Option[switchSimple](option.Option_None[switchSimple]{})
-//line parser/parser.gom:3342
+//line parser.gom:3342
 		return switchHeader{Init: tmp1698, Guard: tmp1699}
-//line parser/parser.gom:3342
+//line parser.gom:3342
 	} else {
-//line parser/parser.gom:3343
+//line parser.gom:3343
 		prevLevel := s0.ExprLev
-//line parser/parser.gom:3344
+//line parser.gom:3344
 		tmp1686 := int64(0)
-//line parser/parser.gom:3344
+//line parser.gom:3344
 		tmp1687 := tmp1686 - 1
-//line parser/parser.gom:3344
+//line parser.gom:3344
 		exprLevelSet(p, tmp1687)
-//line parser/parser.gom:3345
+//line parser.gom:3345
 		sh0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3346
+//line parser.gom:3346
 		tmp1688 := sh0.Tok != token.SEMICOLON
-//line parser/parser.gom:3346
+//line parser.gom:3346
 		var first option.Option[switchSimple]
-//line parser/parser.gom:3346
+//line parser.gom:3346
 		if tmp1688 {
-//line parser/parser.gom:3346
+//line parser.gom:3346
 			tmp1689 := parseSwitchSimple(p)
-//line parser/parser.gom:3346
+//line parser.gom:3346
 			first = option.Option_Some[switchSimple]{V0: tmp1689}
-//line parser/parser.gom:3346
+//line parser.gom:3346
 		} else {
-//line parser/parser.gom:3346
+//line parser.gom:3346
 			first = option.Option_None[switchSimple]{}
-//line parser/parser.gom:3346
+//line parser.gom:3346
 		}
-//line parser/parser.gom:3347
+//line parser.gom:3347
 		sh1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3348
+//line parser.gom:3348
 		tmp1691 := sh1.Tok == token.SEMICOLON
-//line parser/parser.gom:3348
+//line parser.gom:3348
 		var header switchHeader
-//line parser/parser.gom:3348
+//line parser.gom:3348
 		if tmp1691 {
-//line parser/parser.gom:3349
+//line parser.gom:3349
 			next(p)
-//line parser/parser.gom:3350
+//line parser.gom:3350
 			var init option.Option[ast.Stmt]
-//line parser/parser.gom:3351
+//line parser.gom:3351
 			switch v91 := first.(type) {
-//line parser/parser.gom:3351
+//line parser.gom:3351
 			case option.Option_Some[switchSimple]:
-//line parser/parser.gom:3351
+//line parser.gom:3351
 				tmp1694 := switchSimpleStmt(v91.V0)
-//line parser/parser.gom:3351
+//line parser.gom:3351
 				init = option.Option_Some[ast.Stmt]{V0: tmp1694}
-//line parser/parser.gom:3351
+//line parser.gom:3351
 			case option.Option_None[switchSimple]:
-//line parser/parser.gom:3352
+//line parser.gom:3352
 				init = option.Option_None[ast.Stmt]{}
-//line parser/parser.gom:3352
+//line parser.gom:3352
 			default:
-//line parser/parser.gom:3350
+//line parser.gom:3350
 				panic(rt.InvalidVariant("Option", first))
-//line parser/parser.gom:3351
+//line parser.gom:3351
 			}
-//line parser/parser.gom:3354
+//line parser.gom:3354
 			sh2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3355
+//line parser.gom:3355
 			tmp1695 := sh2.Tok != token.LBRACE
-//line parser/parser.gom:3355
+//line parser.gom:3355
 			var guard option.Option[switchSimple]
-//line parser/parser.gom:3355
+//line parser.gom:3355
 			if tmp1695 {
-//line parser/parser.gom:3355
+//line parser.gom:3355
 				tmp1696 := parseSwitchSimple(p)
-//line parser/parser.gom:3355
+//line parser.gom:3355
 				guard = option.Option_Some[switchSimple]{V0: tmp1696}
-//line parser/parser.gom:3355
+//line parser.gom:3355
 			} else {
-//line parser/parser.gom:3355
+//line parser.gom:3355
 				guard = option.Option_None[switchSimple]{}
-//line parser/parser.gom:3355
+//line parser.gom:3355
 			}
-//line parser/parser.gom:3356
+//line parser.gom:3356
 			header = switchHeader{Init: init, Guard: guard}
-//line parser/parser.gom:3348
+//line parser.gom:3348
 		} else {
-//line parser/parser.gom:3357
+//line parser.gom:3357
 			tmp1690 := option.Option[ast.Stmt](option.Option_None[ast.Stmt]{})
-//line parser/parser.gom:3357
+//line parser.gom:3357
 			header = switchHeader{Init: tmp1690, Guard: first}
-//line parser/parser.gom:3348
+//line parser.gom:3348
 		}
-//line parser/parser.gom:3358
+//line parser.gom:3358
 		exprLevelSet(p, prevLevel)
-//line parser/parser.gom:3359
+//line parser.gom:3359
 		return header
-//line parser/parser.gom:3342
+//line parser.gom:3342
 	}
-//line parser/parser.gom:3340
+//line parser.gom:3340
 }
 
-//line parser/parser.gom:3363
+//line parser.gom:3363
 func parseSwitchStmt(p *parserState) ast.Stmt {
-//line parser/parser.gom:3364
+//line parser.gom:3364
 	pos := expect(p, token.SWITCH)
-//line parser/parser.gom:3365
+//line parser.gom:3365
 	header := parseSwitchHeader(p)
-//line parser/parser.gom:3366
+//line parser.gom:3366
 	lbrace := expect(p, token.LBRACE)
-//line parser/parser.gom:3367
+//line parser.gom:3367
 	tmp1700 := list_.List[parsedCaseClause]{}
-//line parser/parser.gom:3367
+//line parser.gom:3367
 	clauses := parseCaseClauseListLoop(p, tmp1700)
-//line parser/parser.gom:3368
+//line parser.gom:3368
 	rbrace := expect(p, token.RBRACE)
-//line parser/parser.gom:3369
+//line parser.gom:3369
 	expectSemi(p)
-//line parser/parser.gom:3370
+//line parser.gom:3370
 	clauseStmts := list_.Map[parsedCaseClause, ast.Stmt](caseClauseBoundary, clauses)
-//line parser/parser.gom:3372
+//line parser.gom:3372
 	tmp1701 := sliceOfList[ast.Stmt](clauseStmts)
-//line parser/parser.gom:3372
+//line parser.gom:3372
 	tmp1702 := ast.BlockStmt{Lbrace: lbrace, List: tmp1701, Rbrace: rbrace}
-//line parser/parser.gom:3372
+//line parser.gom:3372
 	body := rt.PtrMake[ast.BlockStmt](tmp1702)
-//line parser/parser.gom:3374
+//line parser.gom:3374
 	switch v92 := header.Guard.(type) {
-//line parser/parser.gom:3374
+//line parser.gom:3374
 	case option.Option_Some[switchSimple]:
-//line parser/parser.gom:3374
+//line parser.gom:3374
 		tmp1704 := v92.V0
-//line parser/parser.gom:3375
+//line parser.gom:3375
 		switch v93 := tmp1704.(type) {
-//line parser/parser.gom:3375
+//line parser.gom:3375
 		case switchSimple_SwitchPlainStmt:
-//line parser/parser.gom:3386
+//line parser.gom:3386
 			tmp1707 := simpleStatementExpr(p, v93.V0, "switch expression")
-//line parser/parser.gom:3386
+//line parser.gom:3386
 			tmp1708 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: tmp1707})
-//line parser/parser.gom:3383
+//line parser.gom:3383
 			tmp1709 := ast.SwitchStmt{Switch: pos, Init: header.Init, Tag: tmp1708, Body: body}
-//line parser/parser.gom:3383
+//line parser.gom:3383
 			tmp1710 := rt.PtrMake[ast.SwitchStmt](tmp1709)
-//line parser/parser.gom:3383
+//line parser.gom:3383
 			return ast.Stmt_StmtSwitch{V0: tmp1710}
-//line parser/parser.gom:3375
+//line parser.gom:3375
 		case switchSimple_SwitchTypeGuardStmt:
-//line parser/parser.gom:3379
+//line parser.gom:3379
 			tmp1713 := typeSwitchGuardStmt(v93.V0)
-//line parser/parser.gom:3376
+//line parser.gom:3376
 			tmp1714 := ast.TypeSwitchStmt{Switch: pos, Init: header.Init, Assign: tmp1713, Body: body}
-//line parser/parser.gom:3376
+//line parser.gom:3376
 			tmp1715 := rt.PtrMake[ast.TypeSwitchStmt](tmp1714)
-//line parser/parser.gom:3376
+//line parser.gom:3376
 			return ast.Stmt_StmtTypeSwitch{V0: tmp1715}
-//line parser/parser.gom:3376
+//line parser.gom:3376
 		default:
-//line parser/parser.gom:3374
+//line parser.gom:3374
 			panic(rt.InvalidVariant("SwitchSimple", tmp1704))
-//line parser/parser.gom:3375
+//line parser.gom:3375
 		}
-//line parser/parser.gom:3374
+//line parser.gom:3374
 	case option.Option_None[switchSimple]:
-//line parser/parser.gom:3394
+//line parser.gom:3394
 		tmp1716 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:3391
+//line parser.gom:3391
 		tmp1717 := ast.SwitchStmt{Switch: pos, Init: header.Init, Tag: tmp1716, Body: body}
-//line parser/parser.gom:3391
+//line parser.gom:3391
 		tmp1718 := rt.PtrMake[ast.SwitchStmt](tmp1717)
-//line parser/parser.gom:3391
+//line parser.gom:3391
 		return ast.Stmt_StmtSwitch{V0: tmp1718}
-//line parser/parser.gom:3391
+//line parser.gom:3391
 	default:
-//line parser/parser.gom:3373
+//line parser.gom:3373
 		panic(rt.InvalidVariant("Option", header.Guard))
-//line parser/parser.gom:3374
+//line parser.gom:3374
 	}
-//line parser/parser.gom:3363
+//line parser.gom:3363
 }
 
-//line parser/parser.gom:3454
+//line parser.gom:3454
 func classifyCommSingleLhs(p *parserState, xs exprList1) commSingleLhs {
-//line parser/parser.gom:3455
+//line parser.gom:3455
 	switch {
-//line parser/parser.gom:3455
+//line parser.gom:3455
 	case len(xs.Rest) == 0:
-//line parser/parser.gom:3455
+//line parser.gom:3455
 		return commSingleLhs_CommSingle{V0: xs.First.Expr}
-//line parser/parser.gom:3455
+//line parser.gom:3455
 	case len(xs.Rest) != 0:
-//line parser/parser.gom:3455
+//line parser.gom:3455
 		tmp1719 := xs.Rest[0]
-//line parser/parser.gom:3455
+//line parser.gom:3455
 		tmp1720 := xs.Rest[1:]
-//line parser/parser.gom:3455
+//line parser.gom:3455
 		tmp1721 := tmp1719
-//line parser/parser.gom:3455
+//line parser.gom:3455
 		tmp1722 := tmp1720
-//line parser/parser.gom:3457
+//line parser.gom:3457
 		first := xs.First.Expr
-//line parser/parser.gom:3458
+//line parser.gom:3458
 		tmp1723 := ast.ExprPos(first)
-//line parser/parser.gom:3458
+//line parser.gom:3458
 		errorExpected(p, tmp1723, "1 expression")
-//line parser/parser.gom:3459
+//line parser.gom:3459
 		tmp1724 := parsedExprValues(tmp1722)
-//line parser/parser.gom:3459
+//line parser.gom:3459
 		tmp1725 := commSingleExcessData{First: first, Second: tmp1721.Expr, Rest: tmp1724}
-//line parser/parser.gom:3459
+//line parser.gom:3459
 		return commSingleLhs_CommSingleExcess{V0: tmp1725}
-//line parser/parser.gom:3459
+//line parser.gom:3459
 	default:
-//line parser/parser.gom:3454
+//line parser.gom:3454
 		panic(rt.InvalidVariant("List", xs.Rest))
-//line parser/parser.gom:3455
+//line parser.gom:3455
 	}
-//line parser/parser.gom:3454
+//line parser.gom:3454
 }
 
-//line parser/parser.gom:3463
+//line parser.gom:3463
 func classifyCommAssignLhs(p *parserState, xs exprList1) commAssignLhs {
-//line parser/parser.gom:3464
+//line parser.gom:3464
 	switch {
-//line parser/parser.gom:3464
+//line parser.gom:3464
 	case len(xs.Rest) == 0:
-//line parser/parser.gom:3464
+//line parser.gom:3464
 		return commAssignLhs_CommAssignOne{V0: xs.First.Expr}
-//line parser/parser.gom:3464
+//line parser.gom:3464
 	case len(xs.Rest) != 0:
-//line parser/parser.gom:3464
+//line parser.gom:3464
 		tmp1726 := xs.Rest[0]
-//line parser/parser.gom:3464
+//line parser.gom:3464
 		tmp1727 := xs.Rest[1:]
-//line parser/parser.gom:3465
+//line parser.gom:3465
 		switch {
-//line parser/parser.gom:3465
+//line parser.gom:3465
 		case len(tmp1727) == 0:
-//line parser/parser.gom:3464
+//line parser.gom:3464
 			tmp1728 := tmp1726
-//line parser/parser.gom:3465
+//line parser.gom:3465
 			return commAssignLhs_CommAssignPair{V0: xs.First.Expr, V1: tmp1728.Expr}
-//line parser/parser.gom:3465
+//line parser.gom:3465
 		case len(tmp1727) != 0:
-//line parser/parser.gom:3466
+//line parser.gom:3466
 			switch {
-//line parser/parser.gom:3466
+//line parser.gom:3466
 			case len(tmp1727) != 0:
-//line parser/parser.gom:3466
+//line parser.gom:3466
 				tmp1731 := tmp1727[0]
-//line parser/parser.gom:3466
+//line parser.gom:3466
 				tmp1732 := tmp1727[1:]
-//line parser/parser.gom:3464
+//line parser.gom:3464
 				tmp1733 := tmp1726
-//line parser/parser.gom:3466
+//line parser.gom:3466
 				tmp1734 := tmp1731
-//line parser/parser.gom:3466
+//line parser.gom:3466
 				tmp1735 := tmp1732
-//line parser/parser.gom:3467
+//line parser.gom:3467
 				first := xs.First.Expr
-//line parser/parser.gom:3468
+//line parser.gom:3468
 				tmp1736 := ast.ExprPos(first)
-//line parser/parser.gom:3468
+//line parser.gom:3468
 				errorExpected(p, tmp1736, "1 or 2 expressions")
-//line parser/parser.gom:3473
+//line parser.gom:3473
 				tmp1737 := parsedExprValues(tmp1735)
-//line parser/parser.gom:3469
+//line parser.gom:3469
 				tmp1738 := commAssignExcessData{First: first, Second: tmp1733.Expr, Third: tmp1734.Expr, Rest: tmp1737}
-//line parser/parser.gom:3469
+//line parser.gom:3469
 				return commAssignLhs_CommAssignExcess{V0: tmp1738}
-//line parser/parser.gom:3469
+//line parser.gom:3469
 			default:
-//line parser/parser.gom:3464
+//line parser.gom:3464
 				panic(rt.InvalidVariant("List", tmp1727))
-//line parser/parser.gom:3466
+//line parser.gom:3466
 			}
-//line parser/parser.gom:3466
+//line parser.gom:3466
 		default:
-//line parser/parser.gom:3464
+//line parser.gom:3464
 			panic(rt.InvalidVariant("List", tmp1727))
-//line parser/parser.gom:3465
+//line parser.gom:3465
 		}
-//line parser/parser.gom:3465
+//line parser.gom:3465
 	default:
-//line parser/parser.gom:3463
+//line parser.gom:3463
 		panic(rt.InvalidVariant("List", xs.Rest))
-//line parser/parser.gom:3464
+//line parser.gom:3464
 	}
-//line parser/parser.gom:3463
+//line parser.gom:3463
 }
 
-//line parser/parser.gom:3478
+//line parser.gom:3478
 func commAssignOpOpt(tok token.Token) option.Option[commAssignOp] {
-//line parser/parser.gom:3478
+//line parser.gom:3478
 	tmp1741 := tok == token.ASSIGN
-//line parser/parser.gom:3478
+//line parser.gom:3478
 	if tmp1741 {
-//line parser/parser.gom:3479
+//line parser.gom:3479
 		tmp1742 := commAssignOp(commAssignOp_CommOpAssign{})
-//line parser/parser.gom:3479
+//line parser.gom:3479
 		return option.Option_Some[commAssignOp]{V0: tmp1742}
-//line parser/parser.gom:3478
+//line parser.gom:3478
 	} else {
-//line parser/parser.gom:3480
+//line parser.gom:3480
 		tmp1739 := tok == token.DEFINE
-//line parser/parser.gom:3480
+//line parser.gom:3480
 		if tmp1739 {
-//line parser/parser.gom:3480
+//line parser.gom:3480
 			tmp1740 := commAssignOp(commAssignOp_CommOpDefine{})
-//line parser/parser.gom:3480
+//line parser.gom:3480
 			return option.Option_Some[commAssignOp]{V0: tmp1740}
-//line parser/parser.gom:3480
+//line parser.gom:3480
 		} else {
-//line parser/parser.gom:3480
+//line parser.gom:3480
 			return option.Option_None[commAssignOp]{}
-//line parser/parser.gom:3480
+//line parser.gom:3480
 		}
-//line parser/parser.gom:3478
+//line parser.gom:3478
 	}
-//line parser/parser.gom:3478
+//line parser.gom:3478
 }
 
-//line parser/parser.gom:3482
+//line parser.gom:3482
 func commAssignOpToken(op commAssignOp) token.Token {
-//line parser/parser.gom:3483
+//line parser.gom:3483
 	switch op.(type) {
-//line parser/parser.gom:3483
+//line parser.gom:3483
 	case commAssignOp_CommOpAssign:
-//line parser/parser.gom:3483
+//line parser.gom:3483
 		return token.ASSIGN
-//line parser/parser.gom:3483
+//line parser.gom:3483
 	case commAssignOp_CommOpDefine:
-//line parser/parser.gom:3484
+//line parser.gom:3484
 		return token.DEFINE
-//line parser/parser.gom:3484
+//line parser.gom:3484
 	default:
-//line parser/parser.gom:3482
+//line parser.gom:3482
 		panic(rt.InvalidVariant("CommAssignOp", op))
-//line parser/parser.gom:3483
+//line parser.gom:3483
 	}
-//line parser/parser.gom:3482
+//line parser.gom:3482
 }
 
-//line parser/parser.gom:3487
+//line parser.gom:3487
 func commSingleExpr(lhs commSingleLhs) ast.Expr {
-//line parser/parser.gom:3488
+//line parser.gom:3488
 	switch v94 := lhs.(type) {
-//line parser/parser.gom:3488
+//line parser.gom:3488
 	case commSingleLhs_CommSingle:
-//line parser/parser.gom:3488
+//line parser.gom:3488
 		return v94.V0
-//line parser/parser.gom:3488
+//line parser.gom:3488
 	case commSingleLhs_CommSingleExcess:
-//line parser/parser.gom:3489
+//line parser.gom:3489
 		return v94.V0.First
-//line parser/parser.gom:3489
+//line parser.gom:3489
 	default:
-//line parser/parser.gom:3487
+//line parser.gom:3487
 		panic(rt.InvalidVariant("CommSingleLhs", lhs))
-//line parser/parser.gom:3488
+//line parser.gom:3488
 	}
-//line parser/parser.gom:3487
+//line parser.gom:3487
 }
 
-//line parser/parser.gom:3492
+//line parser.gom:3492
 func commAssignLhsExprs(lhs commAssignLhs) list_.List[ast.Expr] {
-//line parser/parser.gom:3493
+//line parser.gom:3493
 	switch v95 := lhs.(type) {
-//line parser/parser.gom:3493
+//line parser.gom:3493
 	case commAssignLhs_CommAssignOne:
-//line parser/parser.gom:3493
+//line parser.gom:3493
 		return list_.List[ast.Expr]{v95.V0}
-//line parser/parser.gom:3493
+//line parser.gom:3493
 	case commAssignLhs_CommAssignPair:
-//line parser/parser.gom:3494
+//line parser.gom:3494
 		return list_.List[ast.Expr]{v95.V0, v95.V1}
-//line parser/parser.gom:3493
+//line parser.gom:3493
 	case commAssignLhs_CommAssignExcess:
-//line parser/parser.gom:3495
+//line parser.gom:3495
 		tmp1753 := v95.V0
-//line parser/parser.gom:3495
+//line parser.gom:3495
 		return list_.List[ast.Expr]{tmp1753.First, tmp1753.Second}
-//line parser/parser.gom:3495
+//line parser.gom:3495
 	default:
-//line parser/parser.gom:3492
+//line parser.gom:3492
 		panic(rt.InvalidVariant("CommAssignLhs", lhs))
-//line parser/parser.gom:3493
+//line parser.gom:3493
 	}
-//line parser/parser.gom:3492
+//line parser.gom:3492
 }
 
-//line parser/parser.gom:3498
+//line parser.gom:3498
 func commStatementBoundary(comm commStatement) ast.Stmt {
-//line parser/parser.gom:3499
+//line parser.gom:3499
 	switch v96 := comm.(type) {
-//line parser/parser.gom:3499
+//line parser.gom:3499
 	case commStatement_CommSend:
-//line parser/parser.gom:3499
+//line parser.gom:3499
 		tmp1755 := v96.V0
-//line parser/parser.gom:3501
+//line parser.gom:3501
 		tmp1756 := commSingleExpr(tmp1755.Lhs)
-//line parser/parser.gom:3500
+//line parser.gom:3500
 		tmp1757 := ast.SendStmt{Chan: tmp1756, Arrow: tmp1755.Arrow, Value: tmp1755.Value}
-//line parser/parser.gom:3500
+//line parser.gom:3500
 		tmp1758 := rt.PtrMake[ast.SendStmt](tmp1757)
-//line parser/parser.gom:3500
+//line parser.gom:3500
 		return ast.Stmt_StmtSend{V0: tmp1758}
-//line parser/parser.gom:3499
+//line parser.gom:3499
 	case commStatement_CommRecvAssign:
-//line parser/parser.gom:3505
+//line parser.gom:3505
 		tmp1760 := v96.V0
-//line parser/parser.gom:3507
+//line parser.gom:3507
 		tmp1761 := commAssignLhsExprs(tmp1760.Lhs)
-//line parser/parser.gom:3507
+//line parser.gom:3507
 		tmp1762 := sliceOfList[ast.Expr](tmp1761)
-//line parser/parser.gom:3509
+//line parser.gom:3509
 		tmp1763 := commAssignOpToken(tmp1760.Op)
-//line parser/parser.gom:3510
+//line parser.gom:3510
 		tmp1764 := list_.List[ast.Expr]{tmp1760.Rhs}
-//line parser/parser.gom:3510
+//line parser.gom:3510
 		tmp1765 := sliceOfList[ast.Expr](tmp1764)
-//line parser/parser.gom:3506
+//line parser.gom:3506
 		tmp1766 := ast.AssignStmt{Lhs: tmp1762, TokPos: tmp1760.TokPos, Tok: tmp1763, Rhs: tmp1765}
-//line parser/parser.gom:3506
+//line parser.gom:3506
 		tmp1767 := rt.PtrMake[ast.AssignStmt](tmp1766)
-//line parser/parser.gom:3506
+//line parser.gom:3506
 		return ast.Stmt_StmtAssign{V0: tmp1767}
-//line parser/parser.gom:3499
+//line parser.gom:3499
 	case commStatement_CommRecvExpr:
-//line parser/parser.gom:3513
+//line parser.gom:3513
 		tmp1770 := commSingleExpr(v96.V0)
-//line parser/parser.gom:3513
+//line parser.gom:3513
 		tmp1771 := ast.ExprStmt{X: tmp1770, GomNode: false}
-//line parser/parser.gom:3513
+//line parser.gom:3513
 		tmp1772 := rt.PtrMake[ast.ExprStmt](tmp1771)
-//line parser/parser.gom:3513
+//line parser.gom:3513
 		return ast.Stmt_StmtExprStmt{V0: tmp1772}
-//line parser/parser.gom:3513
+//line parser.gom:3513
 	default:
-//line parser/parser.gom:3498
+//line parser.gom:3498
 		panic(rt.InvalidVariant("CommStatement", comm))
-//line parser/parser.gom:3499
+//line parser.gom:3499
 	}
-//line parser/parser.gom:3498
+//line parser.gom:3498
 }
 
-//line parser/parser.gom:3516
+//line parser.gom:3516
 func commClauseBoundary(clause parsedCommClause) ast.Stmt {
-//line parser/parser.gom:3517
+//line parser.gom:3517
 	switch v97 := clause.(type) {
-//line parser/parser.gom:3517
+//line parser.gom:3517
 	case parsedCommClause_CommCaseClause:
-//line parser/parser.gom:3517
+//line parser.gom:3517
 		tmp1774 := v97.V0
-//line parser/parser.gom:3520
+//line parser.gom:3520
 		tmp1775 := commStatementBoundary(tmp1774.Comm)
-//line parser/parser.gom:3520
+//line parser.gom:3520
 		tmp1776 := option.Option[ast.Stmt](option.Option_Some[ast.Stmt]{V0: tmp1775})
-//line parser/parser.gom:3522
+//line parser.gom:3522
 		tmp1777 := sliceOfList[ast.Stmt](tmp1774.Body)
-//line parser/parser.gom:3518
+//line parser.gom:3518
 		tmp1778 := ast.CommClause{Case: tmp1774.Case, Comm: tmp1776, Colon: tmp1774.Colon, Body: tmp1777}
-//line parser/parser.gom:3518
+//line parser.gom:3518
 		tmp1779 := rt.PtrMake[ast.CommClause](tmp1778)
-//line parser/parser.gom:3518
+//line parser.gom:3518
 		return ast.Stmt_StmtCommClause{V0: tmp1779}
-//line parser/parser.gom:3517
+//line parser.gom:3517
 	case parsedCommClause_CommDefaultClause:
-//line parser/parser.gom:3524
+//line parser.gom:3524
 		tmp1781 := v97.V0
-//line parser/parser.gom:3527
+//line parser.gom:3527
 		tmp1782 := option.Option[ast.Stmt](option.Option_None[ast.Stmt]{})
-//line parser/parser.gom:3529
+//line parser.gom:3529
 		tmp1783 := sliceOfList[ast.Stmt](tmp1781.Body)
-//line parser/parser.gom:3525
+//line parser.gom:3525
 		tmp1784 := ast.CommClause{Case: tmp1781.Case, Comm: tmp1782, Colon: tmp1781.Colon, Body: tmp1783}
-//line parser/parser.gom:3525
+//line parser.gom:3525
 		tmp1785 := rt.PtrMake[ast.CommClause](tmp1784)
-//line parser/parser.gom:3525
+//line parser.gom:3525
 		return ast.Stmt_StmtCommClause{V0: tmp1785}
-//line parser/parser.gom:3525
+//line parser.gom:3525
 	default:
-//line parser/parser.gom:3516
+//line parser.gom:3516
 		panic(rt.InvalidVariant("ParsedCommClause", clause))
-//line parser/parser.gom:3517
+//line parser.gom:3517
 	}
-//line parser/parser.gom:3516
+//line parser.gom:3516
 }
 
-//line parser/parser.gom:3533
+//line parser.gom:3533
 func parseCommClause(p *parserState) parsedCommClause {
-//line parser/parser.gom:3534
+//line parser.gom:3534
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3535
+//line parser.gom:3535
 	pos := s0.Pos
-//line parser/parser.gom:3536
+//line parser.gom:3536
 	tmp1788 := s0.Tok == token.CASE
-//line parser/parser.gom:3536
+//line parser.gom:3536
 	if tmp1788 {
-//line parser/parser.gom:3537
+//line parser.gom:3537
 		next(p)
-//line parser/parser.gom:3538
+//line parser.gom:3538
 		tmp1789 := rhsContext(rhsContext_RhsContextOutside{})
-//line parser/parser.gom:3538
+//line parser.gom:3538
 		lhs := parseExprList1Context(p, tmp1789)
-//line parser/parser.gom:3539
+//line parser.gom:3539
 		s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3540
+//line parser.gom:3540
 		tmp1796 := s1.Tok == token.ARROW
-//line parser/parser.gom:3540
+//line parser.gom:3540
 		var comm commStatement
-//line parser/parser.gom:3540
+//line parser.gom:3540
 		if tmp1796 {
-//line parser/parser.gom:3541
+//line parser.gom:3541
 			commLhs := classifyCommSingleLhs(p, lhs)
-//line parser/parser.gom:3542
+//line parser.gom:3542
 			arrow := s1.Pos
-//line parser/parser.gom:3543
+//line parser.gom:3543
 			next(p)
-//line parser/parser.gom:3544
+//line parser.gom:3544
 			tmp1797 := parseRhs(p)
-//line parser/parser.gom:3544
+//line parser.gom:3544
 			tmp1798 := commSendData{Lhs: commLhs, Arrow: arrow, Value: tmp1797}
-//line parser/parser.gom:3544
+//line parser.gom:3544
 			comm = commStatement_CommSend{V0: tmp1798}
-//line parser/parser.gom:3540
+//line parser.gom:3540
 		} else {
-//line parser/parser.gom:3546
+//line parser.gom:3546
 			tmp1790 := commAssignOpOpt(s1.Tok)
-//line parser/parser.gom:3547
+//line parser.gom:3547
 			switch v98 := tmp1790.(type) {
-//line parser/parser.gom:3547
+//line parser.gom:3547
 			case option.Option_Some[commAssignOp]:
-//line parser/parser.gom:3548
+//line parser.gom:3548
 				commLhs1 := classifyCommAssignLhs(p, lhs)
-//line parser/parser.gom:3549
+//line parser.gom:3549
 				tokPos := s1.Pos
-//line parser/parser.gom:3550
+//line parser.gom:3550
 				next(p)
-//line parser/parser.gom:3551
+//line parser.gom:3551
 				tmp1793 := parseRhs(p)
-//line parser/parser.gom:3551
+//line parser.gom:3551
 				tmp1794 := commRecvAssignData{Lhs: commLhs1, TokPos: tokPos, Op: v98.V0, Rhs: tmp1793}
-//line parser/parser.gom:3551
+//line parser.gom:3551
 				comm = commStatement_CommRecvAssign{V0: tmp1794}
-//line parser/parser.gom:3547
+//line parser.gom:3547
 			case option.Option_None[commAssignOp]:
-//line parser/parser.gom:3553
+//line parser.gom:3553
 				tmp1795 := classifyCommSingleLhs(p, lhs)
-//line parser/parser.gom:3553
+//line parser.gom:3553
 				comm = commStatement_CommRecvExpr{V0: tmp1795}
-//line parser/parser.gom:3553
+//line parser.gom:3553
 			default:
-//line parser/parser.gom:3546
+//line parser.gom:3546
 				panic(rt.InvalidVariant("Option", tmp1790))
-//line parser/parser.gom:3547
+//line parser.gom:3547
 			}
-//line parser/parser.gom:3540
+//line parser.gom:3540
 		}
-//line parser/parser.gom:3556
+//line parser.gom:3556
 		colon := expect(p, token.COLON)
-//line parser/parser.gom:3557
+//line parser.gom:3557
 		tmp1799 := list_.List[ast.Stmt]{}
-//line parser/parser.gom:3557
+//line parser.gom:3557
 		body := parseStmtListLoop(p, tmp1799)
-//line parser/parser.gom:3558
+//line parser.gom:3558
 		tmp1800 := commCaseClauseData{Case: pos, Comm: comm, Colon: colon, Body: body}
-//line parser/parser.gom:3558
+//line parser.gom:3558
 		return parsedCommClause_CommCaseClause{V0: tmp1800}
-//line parser/parser.gom:3536
+//line parser.gom:3536
 	} else {
-//line parser/parser.gom:3560
+//line parser.gom:3560
 		expect(p, token.DEFAULT)
-//line parser/parser.gom:3561
+//line parser.gom:3561
 		colon1 := expect(p, token.COLON)
-//line parser/parser.gom:3562
+//line parser.gom:3562
 		tmp1786 := list_.List[ast.Stmt]{}
-//line parser/parser.gom:3562
+//line parser.gom:3562
 		body1 := parseStmtListLoop(p, tmp1786)
-//line parser/parser.gom:3563
+//line parser.gom:3563
 		tmp1787 := commDefaultClauseData{Case: pos, Colon: colon1, Body: body1}
-//line parser/parser.gom:3563
+//line parser.gom:3563
 		return parsedCommClause_CommDefaultClause{V0: tmp1787}
-//line parser/parser.gom:3536
+//line parser.gom:3536
 	}
-//line parser/parser.gom:3533
+//line parser.gom:3533
 }
 
-//line parser/parser.gom:3567
+//line parser.gom:3567
 func parseCommClauseListLoop(p *parserState, acc list_.List[parsedCommClause]) list_.List[parsedCommClause] {
-//line parser/parser.gom:3567
+//line parser.gom:3567
 	for {
-//line parser/parser.gom:3568
+//line parser.gom:3568
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3569
+//line parser.gom:3569
 		tmp1801 := s.Tok == token.CASE
-//line parser/parser.gom:3569
+//line parser.gom:3569
 		var tmp1802 bool
-//line parser/parser.gom:3569
+//line parser.gom:3569
 		if tmp1801 {
-//line parser/parser.gom:3569
+//line parser.gom:3569
 			tmp1802 = true
-//line parser/parser.gom:3569
+//line parser.gom:3569
 		} else {
-//line parser/parser.gom:3569
+//line parser.gom:3569
 			tmp1802 = s.Tok == token.DEFAULT
-//line parser/parser.gom:3569
+//line parser.gom:3569
 		}
-//line parser/parser.gom:3569
+//line parser.gom:3569
 		if tmp1802 {
-//line parser/parser.gom:3570
+//line parser.gom:3570
 			tmp1803 := parseCommClause(p)
-//line parser/parser.gom:3570
+//line parser.gom:3570
 			tmp1804 := append(list_.List[parsedCommClause]{tmp1803}, acc...)
-//line parser/parser.gom:3570
+//line parser.gom:3570
 			acc = tmp1804
-//line parser/parser.gom:3570
+//line parser.gom:3570
 			continue
-//line parser/parser.gom:3569
+//line parser.gom:3569
 		} else {
-//line parser/parser.gom:3571
+//line parser.gom:3571
 			return list_.Rev[parsedCommClause](acc)
-//line parser/parser.gom:3569
+//line parser.gom:3569
 		}
-//line parser/parser.gom:3567
+//line parser.gom:3567
 	}
-//line parser/parser.gom:3567
+//line parser.gom:3567
 }
 
-//line parser/parser.gom:3574
+//line parser.gom:3574
 func parseSelectStmt(p *parserState) ast.Stmt {
-//line parser/parser.gom:3575
+//line parser.gom:3575
 	pos := expect(p, token.SELECT)
-//line parser/parser.gom:3576
+//line parser.gom:3576
 	lbrace := expect(p, token.LBRACE)
-//line parser/parser.gom:3577
+//line parser.gom:3577
 	tmp1805 := list_.List[parsedCommClause]{}
-//line parser/parser.gom:3577
+//line parser.gom:3577
 	clauses := parseCommClauseListLoop(p, tmp1805)
-//line parser/parser.gom:3578
+//line parser.gom:3578
 	rbrace := expect(p, token.RBRACE)
-//line parser/parser.gom:3579
+//line parser.gom:3579
 	expectSemi(p)
-//line parser/parser.gom:3580
+//line parser.gom:3580
 	clauseStmts := list_.Map[parsedCommClause, ast.Stmt](commClauseBoundary, clauses)
-//line parser/parser.gom:3582
+//line parser.gom:3582
 	tmp1806 := sliceOfList[ast.Stmt](clauseStmts)
-//line parser/parser.gom:3582
+//line parser.gom:3582
 	tmp1807 := ast.BlockStmt{Lbrace: lbrace, List: tmp1806, Rbrace: rbrace}
-//line parser/parser.gom:3582
+//line parser.gom:3582
 	body := rt.PtrMake[ast.BlockStmt](tmp1807)
-//line parser/parser.gom:3583
+//line parser.gom:3583
 	tmp1808 := ast.SelectStmt{Select: pos, Body: body}
-//line parser/parser.gom:3583
+//line parser.gom:3583
 	tmp1809 := rt.PtrMake[ast.SelectStmt](tmp1808)
-//line parser/parser.gom:3583
+//line parser.gom:3583
 	return ast.Stmt_StmtSelect{V0: tmp1809}
-//line parser/parser.gom:3574
+//line parser.gom:3574
 }
 
-//line parser/parser.gom:3586
+//line parser.gom:3586
 func callStmtBoundary(keyword token.Token, pos token.Pos, call parsedCall) ast.Stmt {
-//line parser/parser.gom:3586
+//line parser.gom:3586
 	tmp1813 := keyword == token.GO
-//line parser/parser.gom:3586
+//line parser.gom:3586
 	if tmp1813 {
-//line parser/parser.gom:3587
+//line parser.gom:3587
 		tmp1814 := callPtrBoundary(call)
-//line parser/parser.gom:3587
+//line parser.gom:3587
 		tmp1815 := ast.GoStmt{Go: pos, Call: tmp1814}
-//line parser/parser.gom:3587
+//line parser.gom:3587
 		tmp1816 := rt.PtrMake[ast.GoStmt](tmp1815)
-//line parser/parser.gom:3587
+//line parser.gom:3587
 		return ast.Stmt_StmtGo{V0: tmp1816}
-//line parser/parser.gom:3586
+//line parser.gom:3586
 	} else {
-//line parser/parser.gom:3588
+//line parser.gom:3588
 		tmp1810 := callPtrBoundary(call)
-//line parser/parser.gom:3588
+//line parser.gom:3588
 		tmp1811 := ast.DeferStmt{Defer: pos, Call: tmp1810}
-//line parser/parser.gom:3588
+//line parser.gom:3588
 		tmp1812 := rt.PtrMake[ast.DeferStmt](tmp1811)
-//line parser/parser.gom:3588
+//line parser.gom:3588
 		return ast.Stmt_StmtDefer{V0: tmp1812}
-//line parser/parser.gom:3586
+//line parser.gom:3586
 	}
-//line parser/parser.gom:3586
+//line parser.gom:3586
 }
 
-//line parser/parser.gom:3591
+//line parser.gom:3591
 func parseCallStmt(p *parserState, keyword token.Token) ast.Stmt {
-//line parser/parser.gom:3592
+//line parser.gom:3592
 	pos := expect(p, keyword)
-//line parser/parser.gom:3593
+//line parser.gom:3593
 	x := parseRhsAnnotated(p)
-//line parser/parser.gom:3594
+//line parser.gom:3594
 	expectSemi(p)
-//line parser/parser.gom:3595
+//line parser.gom:3595
 	tmp1817 := keyword == token.GO
-//line parser/parser.gom:3595
+//line parser.gom:3595
 	var callType string
-//line parser/parser.gom:3595
+//line parser.gom:3595
 	if tmp1817 {
-//line parser/parser.gom:3595
+//line parser.gom:3595
 		callType = "go"
-//line parser/parser.gom:3595
+//line parser.gom:3595
 	} else {
-//line parser/parser.gom:3595
+//line parser.gom:3595
 		callType = "defer"
-//line parser/parser.gom:3595
+//line parser.gom:3595
 	}
-//line parser/parser.gom:3596
+//line parser.gom:3596
 	tmp1818 := keyword == token.GO
-//line parser/parser.gom:3596
+//line parser.gom:3596
 	var keywordLen token.Pos
-//line parser/parser.gom:3596
+//line parser.gom:3596
 	if tmp1818 {
-//line parser/parser.gom:3596
+//line parser.gom:3596
 		keywordLen = token.Pos(2)
-//line parser/parser.gom:3596
+//line parser.gom:3596
 	} else {
-//line parser/parser.gom:3596
+//line parser.gom:3596
 		keywordLen = token.Pos(5)
-//line parser/parser.gom:3596
+//line parser.gom:3596
 	}
-//line parser/parser.gom:3597
+//line parser.gom:3597
 	tmp1819 := pos + keywordLen
-//line parser/parser.gom:3597
+//line parser.gom:3597
 	tmp1820 := ast.BadStmt{From: pos, To: tmp1819}
-//line parser/parser.gom:3597
+//line parser.gom:3597
 	tmp1821 := rt.PtrMake[ast.BadStmt](tmp1820)
-//line parser/parser.gom:3597
+//line parser.gom:3597
 	badStmt := ast.Stmt(ast.Stmt_StmtBad{V0: tmp1821})
-//line parser/parser.gom:3598
+//line parser.gom:3598
 	tmp1822 := parsedExprCallOpt(x)
-//line parser/parser.gom:3599
+//line parser.gom:3599
 	switch v99 := tmp1822.(type) {
-//line parser/parser.gom:3599
+//line parser.gom:3599
 	case option.Option_Some[callWitness]:
-//line parser/parser.gom:3599
+//line parser.gom:3599
 		tmp1824 := v99.V0
-//line parser/parser.gom:3600
+//line parser.gom:3600
 		switch v100 := tmp1824.(type) {
-//line parser/parser.gom:3600
+//line parser.gom:3600
 		case callWitness_CallRoot:
-//line parser/parser.gom:3600
+//line parser.gom:3600
 			return callStmtBoundary(keyword, pos, v100.V0)
-//line parser/parser.gom:3600
+//line parser.gom:3600
 		case callWitness_CallParenthesized:
-//line parser/parser.gom:3602
+//line parser.gom:3602
 			tmp1829 := ast.ExprPos(x.Expr)
-//line parser/parser.gom:3602
+//line parser.gom:3602
 			tmp1830 := callType
-//line parser/parser.gom:3602
+//line parser.gom:3602
 			tmp1831 := "expression in " + tmp1830 + " must not be parenthesized"
-//line parser/parser.gom:3602
+//line parser.gom:3602
 			addError(p, tmp1829, tmp1831)
-//line parser/parser.gom:3603
+//line parser.gom:3603
 			return callStmtBoundary(keyword, pos, v100.V0)
-//line parser/parser.gom:3603
+//line parser.gom:3603
 		default:
-//line parser/parser.gom:3599
+//line parser.gom:3599
 			panic(rt.InvalidVariant("CallWitness", tmp1824))
-//line parser/parser.gom:3600
+//line parser.gom:3600
 		}
-//line parser/parser.gom:3599
+//line parser.gom:3599
 	case option.Option_None[callWitness]:
-//line parser/parser.gom:3607
+//line parser.gom:3607
 		tmp1832 := compositeHeadWitnessParenthesized(x.CompositeHead)
-//line parser/parser.gom:3607
+//line parser.gom:3607
 		if tmp1832 {
-//line parser/parser.gom:3608
+//line parser.gom:3608
 			tmp1833 := ast.ExprPos(x.Expr)
-//line parser/parser.gom:3608
+//line parser.gom:3608
 			tmp1834 := callType
-//line parser/parser.gom:3608
+//line parser.gom:3608
 			tmp1835 := "expression in " + tmp1834 + " must not be parenthesized"
-//line parser/parser.gom:3608
+//line parser.gom:3608
 			addError(p, tmp1833, tmp1835)
-//line parser/parser.gom:3607
+//line parser.gom:3607
 		} else {
-//line parser/parser.gom:3609
+//line parser.gom:3609
 			_ = struct{}{}
-//line parser/parser.gom:3607
+//line parser.gom:3607
 		}
-//line parser/parser.gom:3610
+//line parser.gom:3610
 		tmp1839 := parsedExprBadUnparen(x)
-//line parser/parser.gom:3610
+//line parser.gom:3610
 		if tmp1839 {
-//line parser/parser.gom:3610
+//line parser.gom:3610
 			_ = struct{}{}
-//line parser/parser.gom:3610
+//line parser.gom:3610
 		} else {
-//line parser/parser.gom:3611
+//line parser.gom:3611
 			tmp1836 := ast.ExprEnd(x.Expr)
-//line parser/parser.gom:3611
+//line parser.gom:3611
 			tmp1837 := callType
-//line parser/parser.gom:3611
+//line parser.gom:3611
 			tmp1838 := "expression in " + tmp1837 + " must be function call"
-//line parser/parser.gom:3611
+//line parser.gom:3611
 			addError(p, tmp1836, tmp1838)
-//line parser/parser.gom:3610
+//line parser.gom:3610
 		}
-//line parser/parser.gom:3613
+//line parser.gom:3613
 		return badStmt
-//line parser/parser.gom:3613
+//line parser.gom:3613
 	default:
-//line parser/parser.gom:3598
+//line parser.gom:3598
 		panic(rt.InvalidVariant("Option", tmp1822))
-//line parser/parser.gom:3599
+//line parser.gom:3599
 	}
-//line parser/parser.gom:3591
+//line parser.gom:3591
 }
 
-//line parser/parser.gom:3618
+//line parser.gom:3618
 func parseReturnStmt(p *parserState) ast.Stmt {
-//line parser/parser.gom:3619
+//line parser.gom:3619
 	pos := expect(p, token.RETURN)
-//line parser/parser.gom:3620
+//line parser.gom:3620
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	tmp1841 := s.Tok == token.SEMICOLON
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	var tmp1842 bool
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	if tmp1841 {
-//line parser/parser.gom:3621
+//line parser.gom:3621
 		tmp1842 = true
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	} else {
-//line parser/parser.gom:3621
+//line parser.gom:3621
 		tmp1842 = s.Tok == token.RBRACE
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	}
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	var results list_.List[ast.Expr]
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	if tmp1842 {
-//line parser/parser.gom:3621
+//line parser.gom:3621
 		results = list_.List[ast.Expr]{}
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	} else {
-//line parser/parser.gom:3622
+//line parser.gom:3622
 		tmp1840 := rhsContext(rhsContext_RhsContextInside{})
-//line parser/parser.gom:3622
+//line parser.gom:3622
 		results = parseExprListContext(p, tmp1840)
-//line parser/parser.gom:3621
+//line parser.gom:3621
 	}
-//line parser/parser.gom:3624
+//line parser.gom:3624
 	expectSemi(p)
-//line parser/parser.gom:3625
+//line parser.gom:3625
 	tmp1843 := sliceOfList[ast.Expr](results)
-//line parser/parser.gom:3625
+//line parser.gom:3625
 	tmp1844 := ast.ReturnStmt{Return: pos, Results: tmp1843}
-//line parser/parser.gom:3625
+//line parser.gom:3625
 	tmp1845 := rt.PtrMake[ast.ReturnStmt](tmp1844)
-//line parser/parser.gom:3625
+//line parser.gom:3625
 	return ast.Stmt_StmtReturn{V0: tmp1845}
-//line parser/parser.gom:3618
+//line parser.gom:3618
 }
 
-//line parser/parser.gom:3628
+//line parser.gom:3628
 func parseBranchStmt(p *parserState) ast.Stmt {
-//line parser/parser.gom:3629
+//line parser.gom:3629
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3630
+//line parser.gom:3630
 	pos := s0.Pos
-//line parser/parser.gom:3631
+//line parser.gom:3631
 	tok := s0.Tok
-//line parser/parser.gom:3632
+//line parser.gom:3632
 	next(p)
-//line parser/parser.gom:3633
+//line parser.gom:3633
 	s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	tmp1846 := tok == token.GOTO
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	var tmp1849 bool
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	if tmp1846 {
-//line parser/parser.gom:3634
+//line parser.gom:3634
 		tmp1849 = true
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	} else {
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		tmp1847 := tok == token.CONTINUE
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		var tmp1848 bool
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		if tmp1847 {
-//line parser/parser.gom:3635
+//line parser.gom:3635
 			tmp1848 = true
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		} else {
-//line parser/parser.gom:3635
+//line parser.gom:3635
 			tmp1848 = tok == token.BREAK
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		}
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		if tmp1848 {
-//line parser/parser.gom:3635
+//line parser.gom:3635
 			tmp1849 = s1.Tok == token.IDENT
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		} else {
-//line parser/parser.gom:3635
+//line parser.gom:3635
 			tmp1849 = false
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		}
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	}
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	var label *ast.Ident
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	if tmp1849 {
-//line parser/parser.gom:3635
+//line parser.gom:3635
 		label = parseIdent(p)
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	} else {
-//line parser/parser.gom:3636
+//line parser.gom:3636
 		label = rt.Nil[*ast.Ident]()
-//line parser/parser.gom:3634
+//line parser.gom:3634
 	}
-//line parser/parser.gom:3638
+//line parser.gom:3638
 	expectSemi(p)
-//line parser/parser.gom:3639
+//line parser.gom:3639
 	tmp1850 := ast.BranchStmt{TokPos: pos, Tok: tok, Label: label}
-//line parser/parser.gom:3639
+//line parser.gom:3639
 	tmp1851 := rt.PtrMake[ast.BranchStmt](tmp1850)
-//line parser/parser.gom:3639
+//line parser.gom:3639
 	return ast.Stmt_StmtBranch{V0: tmp1851}
-//line parser/parser.gom:3628
+//line parser.gom:3628
 }
 
-//line parser/parser.gom:3642
+//line parser.gom:3642
 func parseStmt(p *parserState) ast.Stmt {
-//line parser/parser.gom:3643
+//line parser.gom:3643
 	ok := nestEnter(p)
-//line parser/parser.gom:3644
+//line parser.gom:3644
 	tmp1852 := !ok
-//line parser/parser.gom:3644
+//line parser.gom:3644
 	if tmp1852 {
-//line parser/parser.gom:3644
+//line parser.gom:3644
 		return bailoutStmt(p)
-//line parser/parser.gom:3644
+//line parser.gom:3644
 	} else {
-//line parser/parser.gom:3644
+//line parser.gom:3644
 		stmt := parseStmtBody(p)
-//line parser/parser.gom:3644
+//line parser.gom:3644
 		nestDec(p)
-//line parser/parser.gom:3644
+//line parser.gom:3644
 		return stmt
-//line parser/parser.gom:3644
+//line parser.gom:3644
 	}
-//line parser/parser.gom:3642
+//line parser.gom:3642
 }
 
-//line parser/parser.gom:3647
+//line parser.gom:3647
 func parseStmtBody(p *parserState) ast.Stmt {
-//line parser/parser.gom:3648
+//line parser.gom:3648
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3649
+//line parser.gom:3649
 	tmp1853 := s.Tok
-//line parser/parser.gom:3650
+//line parser.gom:3650
 	tmp1854 := tmp1853 == token.CONST
-//line parser/parser.gom:3650
+//line parser.gom:3650
 	var tmp1855 bool
-//line parser/parser.gom:3650
+//line parser.gom:3650
 	if tmp1854 {
-//line parser/parser.gom:3650
+//line parser.gom:3650
 		tmp1855 = true
-//line parser/parser.gom:3650
+//line parser.gom:3650
 	} else {
-//line parser/parser.gom:3650
+//line parser.gom:3650
 		tmp1855 = tmp1853 == token.VAR
-//line parser/parser.gom:3650
+//line parser.gom:3650
 	}
-//line parser/parser.gom:3650
+//line parser.gom:3650
 	if tmp1855 {
-//line parser/parser.gom:3651
+//line parser.gom:3651
 		decl := parseGenValue(p, tmp1853)
-//line parser/parser.gom:3652
+//line parser.gom:3652
 		tmp1856 := ast.DeclStmt{Decl: decl, GomNode: false}
-//line parser/parser.gom:3652
+//line parser.gom:3652
 		tmp1857 := rt.PtrMake[ast.DeclStmt](tmp1856)
-//line parser/parser.gom:3652
+//line parser.gom:3652
 		return ast.Stmt_StmtDeclStmt{V0: tmp1857}
-//line parser/parser.gom:3650
+//line parser.gom:3650
 	} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 		tmp1858 := s.Tok
-//line parser/parser.gom:3654
+//line parser.gom:3654
 		tmp1859 := tmp1858 == token.TYPE
-//line parser/parser.gom:3654
+//line parser.gom:3654
 		if tmp1859 {
-//line parser/parser.gom:3655
+//line parser.gom:3655
 			decl1 := parseGenType(p)
-//line parser/parser.gom:3656
+//line parser.gom:3656
 			tmp1860 := ast.DeclStmt{Decl: decl1, GomNode: false}
-//line parser/parser.gom:3656
+//line parser.gom:3656
 			tmp1861 := rt.PtrMake[ast.DeclStmt](tmp1860)
-//line parser/parser.gom:3656
+//line parser.gom:3656
 			return ast.Stmt_StmtDeclStmt{V0: tmp1861}
-//line parser/parser.gom:3654
+//line parser.gom:3654
 		} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 			tmp1862 := s.Tok
-//line parser/parser.gom:3658
+//line parser.gom:3658
 			tmp1863 := tmp1862 == token.GO
-//line parser/parser.gom:3658
+//line parser.gom:3658
 			var tmp1864 bool
-//line parser/parser.gom:3658
+//line parser.gom:3658
 			if tmp1863 {
-//line parser/parser.gom:3658
+//line parser.gom:3658
 				tmp1864 = true
-//line parser/parser.gom:3658
+//line parser.gom:3658
 			} else {
-//line parser/parser.gom:3658
+//line parser.gom:3658
 				tmp1864 = tmp1862 == token.DEFER
-//line parser/parser.gom:3658
+//line parser.gom:3658
 			}
-//line parser/parser.gom:3658
+//line parser.gom:3658
 			if tmp1864 {
-//line parser/parser.gom:3658
+//line parser.gom:3658
 				return parseCallStmt(p, tmp1862)
-//line parser/parser.gom:3658
+//line parser.gom:3658
 			} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 				tmp1865 := s.Tok
-//line parser/parser.gom:3659
+//line parser.gom:3659
 				tmp1866 := tmp1865 == token.RETURN
-//line parser/parser.gom:3659
+//line parser.gom:3659
 				if tmp1866 {
-//line parser/parser.gom:3659
+//line parser.gom:3659
 					return parseReturnStmt(p)
-//line parser/parser.gom:3659
+//line parser.gom:3659
 				} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 					tmp1867 := s.Tok
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					tmp1868 := tmp1867 == token.BREAK
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					var tmp1869 bool
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					if tmp1868 {
-//line parser/parser.gom:3660
+//line parser.gom:3660
 						tmp1869 = true
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					} else {
-//line parser/parser.gom:3660
+//line parser.gom:3660
 						tmp1869 = tmp1867 == token.CONTINUE
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					}
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					var tmp1870 bool
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					if tmp1869 {
-//line parser/parser.gom:3660
+//line parser.gom:3660
 						tmp1870 = true
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					} else {
-//line parser/parser.gom:3660
+//line parser.gom:3660
 						tmp1870 = tmp1867 == token.GOTO
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					}
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					var tmp1871 bool
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					if tmp1870 {
-//line parser/parser.gom:3660
+//line parser.gom:3660
 						tmp1871 = true
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					} else {
-//line parser/parser.gom:3660
+//line parser.gom:3660
 						tmp1871 = tmp1867 == token.FALLTHROUGH
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					}
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					if tmp1871 {
-//line parser/parser.gom:3661
+//line parser.gom:3661
 						return parseBranchStmt(p)
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 						tmp1872 := s.Tok
-//line parser/parser.gom:3662
+//line parser.gom:3662
 						tmp1873 := tmp1872 == token.LBRACE
-//line parser/parser.gom:3662
+//line parser.gom:3662
 						if tmp1873 {
-//line parser/parser.gom:3663
+//line parser.gom:3663
 							block := parseBody(p)
-//line parser/parser.gom:3664
+//line parser.gom:3664
 							expectSemi(p)
-//line parser/parser.gom:3665
+//line parser.gom:3665
 							return ast.Stmt_StmtBlock{V0: block}
-//line parser/parser.gom:3662
+//line parser.gom:3662
 						} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 							tmp1874 := s.Tok
-//line parser/parser.gom:3667
+//line parser.gom:3667
 							tmp1875 := tmp1874 == token.IF
-//line parser/parser.gom:3667
+//line parser.gom:3667
 							if tmp1875 {
-//line parser/parser.gom:3667
+//line parser.gom:3667
 								return parseIfStmt(p)
-//line parser/parser.gom:3667
+//line parser.gom:3667
 							} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 								tmp1876 := s.Tok
-//line parser/parser.gom:3668
+//line parser.gom:3668
 								tmp1877 := tmp1876 == token.SWITCH
-//line parser/parser.gom:3668
+//line parser.gom:3668
 								if tmp1877 {
-//line parser/parser.gom:3668
+//line parser.gom:3668
 									return parseSwitchStmt(p)
-//line parser/parser.gom:3668
+//line parser.gom:3668
 								} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 									tmp1878 := s.Tok
-//line parser/parser.gom:3669
+//line parser.gom:3669
 									tmp1879 := tmp1878 == token.SELECT
-//line parser/parser.gom:3669
+//line parser.gom:3669
 									if tmp1879 {
-//line parser/parser.gom:3669
+//line parser.gom:3669
 										return parseSelectStmt(p)
-//line parser/parser.gom:3669
+//line parser.gom:3669
 									} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 										tmp1880 := s.Tok
-//line parser/parser.gom:3670
+//line parser.gom:3670
 										tmp1881 := tmp1880 == token.FOR
-//line parser/parser.gom:3670
+//line parser.gom:3670
 										if tmp1881 {
-//line parser/parser.gom:3670
+//line parser.gom:3670
 											return parseForStmt(p)
-//line parser/parser.gom:3670
+//line parser.gom:3670
 										} else {
-//line parser/parser.gom:3649
+//line parser.gom:3649
 											tmp1882 := s.Tok
-//line parser/parser.gom:3671
+//line parser.gom:3671
 											tmp1883 := tmp1882 == token.SEMICOLON
-//line parser/parser.gom:3671
+//line parser.gom:3671
 											if tmp1883 {
-//line parser/parser.gom:3672
+//line parser.gom:3672
 												pos := s.Pos
-//line parser/parser.gom:3673
+//line parser.gom:3673
 												implicit := s.Lit == "\n"
-//line parser/parser.gom:3674
+//line parser.gom:3674
 												next(p)
-//line parser/parser.gom:3675
+//line parser.gom:3675
 												tmp1884 := ast.EmptyStmt{Semicolon: pos, Implicit: implicit}
-//line parser/parser.gom:3675
+//line parser.gom:3675
 												tmp1885 := rt.PtrMake[ast.EmptyStmt](tmp1884)
-//line parser/parser.gom:3675
+//line parser.gom:3675
 												return ast.Stmt_StmtEmpty{V0: tmp1885}
-//line parser/parser.gom:3671
+//line parser.gom:3671
 											} else {
-//line parser/parser.gom:3678
+//line parser.gom:3678
 												tmp1891 := mayStartExpr(s.Tok)
-//line parser/parser.gom:3678
+//line parser.gom:3678
 												if tmp1891 {
-//line parser/parser.gom:3679
+//line parser.gom:3679
 													tmp1892 := simpleStmtMode(simpleStmtMode_SimpleLabelOk{})
-//line parser/parser.gom:3679
+//line parser.gom:3679
 													stmt := parseSimpleStmtModeTree(p, tmp1892)
-//line parser/parser.gom:3681
+//line parser.gom:3681
 													switch stmt.(type) {
-//line parser/parser.gom:3681
+//line parser.gom:3681
 													case simpleStatement_SimpleExpression:
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														expectSemi(p)
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														_ = struct{}{}
-//line parser/parser.gom:3681
+//line parser.gom:3681
 													case simpleStatement_SimpleAssignment:
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														expectSemi(p)
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														_ = struct{}{}
-//line parser/parser.gom:3681
+//line parser.gom:3681
 													case simpleStatement_SimpleSend:
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														expectSemi(p)
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														_ = struct{}{}
-//line parser/parser.gom:3681
+//line parser.gom:3681
 													case simpleStatement_SimpleIncDec:
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														expectSemi(p)
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														_ = struct{}{}
-//line parser/parser.gom:3681
+//line parser.gom:3681
 													case simpleStatement_SimpleLabeled:
-//line parser/parser.gom:3681
+//line parser.gom:3681
 														_ = struct{}{}
-//line parser/parser.gom:3681
+//line parser.gom:3681
 													case simpleStatement_SimpleBadLabel:
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														expectSemi(p)
-//line parser/parser.gom:3682
+//line parser.gom:3682
 														_ = struct{}{}
-//line parser/parser.gom:3682
+//line parser.gom:3682
 													default:
-//line parser/parser.gom:3680
+//line parser.gom:3680
 														panic(rt.InvalidVariant("SimpleStatement", stmt))
-//line parser/parser.gom:3681
+//line parser.gom:3681
 													}
-//line parser/parser.gom:3684
+//line parser.gom:3684
 													return simpleStatementBoundary(stmt)
-//line parser/parser.gom:3678
+//line parser.gom:3678
 												} else {
-//line parser/parser.gom:3686
+//line parser.gom:3686
 													tmp1888 := s.Tok == token.RBRACE
-//line parser/parser.gom:3686
+//line parser.gom:3686
 													if tmp1888 {
-//line parser/parser.gom:3687
+//line parser.gom:3687
 														tmp1889 := ast.EmptyStmt{Semicolon: s.Pos, Implicit: true}
-//line parser/parser.gom:3687
+//line parser.gom:3687
 														tmp1890 := rt.PtrMake[ast.EmptyStmt](tmp1889)
-//line parser/parser.gom:3687
+//line parser.gom:3687
 														return ast.Stmt_StmtEmpty{V0: tmp1890}
-//line parser/parser.gom:3686
+//line parser.gom:3686
 													} else {
-//line parser/parser.gom:3689
+//line parser.gom:3689
 														errorExpected(p, s.Pos, "statement")
-//line parser/parser.gom:3690
+//line parser.gom:3690
 														advance(p, isStmtStart)
-//line parser/parser.gom:3691
+//line parser.gom:3691
 														s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3692
+//line parser.gom:3692
 														tmp1886 := ast.BadStmt{From: s.Pos, To: s2.Pos}
-//line parser/parser.gom:3692
+//line parser.gom:3692
 														tmp1887 := rt.PtrMake[ast.BadStmt](tmp1886)
-//line parser/parser.gom:3692
+//line parser.gom:3692
 														return ast.Stmt_StmtBad{V0: tmp1887}
-//line parser/parser.gom:3686
+//line parser.gom:3686
 													}
-//line parser/parser.gom:3678
+//line parser.gom:3678
 												}
-//line parser/parser.gom:3671
+//line parser.gom:3671
 											}
-//line parser/parser.gom:3670
+//line parser.gom:3670
 										}
-//line parser/parser.gom:3669
+//line parser.gom:3669
 									}
-//line parser/parser.gom:3668
+//line parser.gom:3668
 								}
-//line parser/parser.gom:3667
+//line parser.gom:3667
 							}
-//line parser/parser.gom:3662
+//line parser.gom:3662
 						}
-//line parser/parser.gom:3660
+//line parser.gom:3660
 					}
-//line parser/parser.gom:3659
+//line parser.gom:3659
 				}
-//line parser/parser.gom:3658
+//line parser.gom:3658
 			}
-//line parser/parser.gom:3654
+//line parser.gom:3654
 		}
-//line parser/parser.gom:3650
+//line parser.gom:3650
 	}
-//line parser/parser.gom:3647
+//line parser.gom:3647
 }
 
-//line parser/parser.gom:3699
+//line parser.gom:3699
 func parseStmtListLoop(p *parserState, acc list_.List[ast.Stmt]) list_.List[ast.Stmt] {
-//line parser/parser.gom:3699
+//line parser.gom:3699
 	for {
-//line parser/parser.gom:3700
+//line parser.gom:3700
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		tmp1896 := bailoutActive(s.Bailout)
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		var tmp1897 bool
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		if tmp1896 {
-//line parser/parser.gom:3701
+//line parser.gom:3701
 			tmp1897 = true
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		} else {
-//line parser/parser.gom:3702
+//line parser.gom:3702
 			tmp1897 = s.Tok == token.CASE
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		}
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		var tmp1898 bool
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		if tmp1897 {
-//line parser/parser.gom:3701
+//line parser.gom:3701
 			tmp1898 = true
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		} else {
-//line parser/parser.gom:3703
+//line parser.gom:3703
 			tmp1898 = s.Tok == token.DEFAULT
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		}
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		var tmp1899 bool
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		if tmp1898 {
-//line parser/parser.gom:3701
+//line parser.gom:3701
 			tmp1899 = true
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		} else {
-//line parser/parser.gom:3704
+//line parser.gom:3704
 			tmp1899 = s.Tok == token.RBRACE
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		}
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		var tmp1900 bool
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		if tmp1899 {
-//line parser/parser.gom:3701
+//line parser.gom:3701
 			tmp1900 = true
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		} else {
-//line parser/parser.gom:3705
+//line parser.gom:3705
 			tmp1900 = s.Tok == token.EOF
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		}
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		if tmp1900 {
-//line parser/parser.gom:3705
+//line parser.gom:3705
 			return list_.Rev[ast.Stmt](acc)
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		} else {
-//line parser/parser.gom:3705
+//line parser.gom:3705
 			tmp1894 := parseStmt(p)
-//line parser/parser.gom:3705
+//line parser.gom:3705
 			tmp1895 := append(list_.List[ast.Stmt]{tmp1894}, acc...)
-//line parser/parser.gom:3705
+//line parser.gom:3705
 			acc = tmp1895
-//line parser/parser.gom:3705
+//line parser.gom:3705
 			continue
-//line parser/parser.gom:3701
+//line parser.gom:3701
 		}
-//line parser/parser.gom:3699
+//line parser.gom:3699
 	}
-//line parser/parser.gom:3699
+//line parser.gom:3699
 }
 
-//line parser/parser.gom:3708
+//line parser.gom:3708
 func parseBody(p *parserState) *ast.BlockStmt {
-//line parser/parser.gom:3709
+//line parser.gom:3709
 	lbrace := expect(p, token.LBRACE)
-//line parser/parser.gom:3710
+//line parser.gom:3710
 	tmp1901 := list_.List[ast.Stmt]{}
-//line parser/parser.gom:3710
+//line parser.gom:3710
 	stmts := parseStmtListLoop(p, tmp1901)
-//line parser/parser.gom:3711
+//line parser.gom:3711
 	rbrace := expect2(p, token.RBRACE)
-//line parser/parser.gom:3712
+//line parser.gom:3712
 	tmp1902 := sliceOfList[ast.Stmt](stmts)
-//line parser/parser.gom:3712
+//line parser.gom:3712
 	tmp1903 := ast.BlockStmt{Lbrace: lbrace, List: tmp1902, Rbrace: rbrace}
-//line parser/parser.gom:3712
+//line parser.gom:3712
 	return rt.PtrMake[ast.BlockStmt](tmp1903)
-//line parser/parser.gom:3708
+//line parser.gom:3708
 }
 
-//line parser/parser.gom:3715
+//line parser.gom:3715
 func tryIdentOrType(p *parserState) option.Option[ast.Expr] {
-//line parser/parser.gom:3715
+//line parser.gom:3715
 	tmp1904 := tryIdentOrTypeAnnotated(p)
-//line parser/parser.gom:3716
+//line parser.gom:3716
 	switch v101 := tmp1904.(type) {
-//line parser/parser.gom:3716
+//line parser.gom:3716
 	case option.Option_Some[parsedExpr]:
-//line parser/parser.gom:3716
+//line parser.gom:3716
 		return option.Option_Some[ast.Expr]{V0: v101.V0.Expr}
-//line parser/parser.gom:3716
+//line parser.gom:3716
 	case option.Option_None[parsedExpr]:
-//line parser/parser.gom:3717
+//line parser.gom:3717
 		return option.Option_None[ast.Expr]{}
-//line parser/parser.gom:3717
+//line parser.gom:3717
 	default:
-//line parser/parser.gom:3715
+//line parser.gom:3715
 		panic(rt.InvalidVariant("Option", tmp1904))
-//line parser/parser.gom:3716
+//line parser.gom:3716
 	}
-//line parser/parser.gom:3715
+//line parser.gom:3715
 }
 
-//line parser/parser.gom:3720
+//line parser.gom:3720
 func tryIdentOrTypeAnnotated(p *parserState) option.Option[parsedExpr] {
-//line parser/parser.gom:3721
+//line parser.gom:3721
 	ok := nestEnter(p)
-//line parser/parser.gom:3722
+//line parser.gom:3722
 	tmp1907 := !ok
-//line parser/parser.gom:3722
+//line parser.gom:3722
 	if tmp1907 {
-//line parser/parser.gom:3722
+//line parser.gom:3722
 		return option.Option_None[parsedExpr]{}
-//line parser/parser.gom:3722
+//line parser.gom:3722
 	} else {
-//line parser/parser.gom:3722
+//line parser.gom:3722
 		typ := tryIdentOrTypeBody(p)
-//line parser/parser.gom:3722
+//line parser.gom:3722
 		nestDec(p)
-//line parser/parser.gom:3722
+//line parser.gom:3722
 		return typ
-//line parser/parser.gom:3722
+//line parser.gom:3722
 	}
-//line parser/parser.gom:3720
+//line parser.gom:3720
 }
 
-//line parser/parser.gom:3725
+//line parser.gom:3725
 func tryIdentOrTypeBody(p *parserState) option.Option[parsedExpr] {
-//line parser/parser.gom:3726
+//line parser.gom:3726
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3727
+//line parser.gom:3727
 	tmp1908 := isTypeStart(s.Tok)
-//line parser/parser.gom:3727
+//line parser.gom:3727
 	if tmp1908 {
-//line parser/parser.gom:3727
+//line parser.gom:3727
 		tmp1909 := parseTypeDirectAnnotated(p)
-//line parser/parser.gom:3727
+//line parser.gom:3727
 		return option.Option_Some[parsedExpr]{V0: tmp1909}
-//line parser/parser.gom:3727
+//line parser.gom:3727
 	} else {
-//line parser/parser.gom:3727
+//line parser.gom:3727
 		return option.Option_None[parsedExpr]{}
-//line parser/parser.gom:3727
+//line parser.gom:3727
 	}
-//line parser/parser.gom:3725
+//line parser.gom:3725
 }
 
-//line parser/parser.gom:3740
+//line parser.gom:3740
 func parseValueInitializerOpt(p *parserState, typ option.Option[ast.Expr]) valueSpecTail {
-//line parser/parser.gom:3741
+//line parser.gom:3741
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3742
+//line parser.gom:3742
 	tmp1910 := s.Tok == token.ASSIGN
-//line parser/parser.gom:3742
+//line parser.gom:3742
 	if tmp1910 {
-//line parser/parser.gom:3743
+//line parser.gom:3743
 		next(p)
-//line parser/parser.gom:3744
+//line parser.gom:3744
 		tmp1911 := rhsContext(rhsContext_RhsContextInside{})
-//line parser/parser.gom:3744
+//line parser.gom:3744
 		tmp1912 := parseExprList1Context(p, tmp1911)
-//line parser/parser.gom:3744
+//line parser.gom:3744
 		tmp1913 := valueSpecInitializerData{Typ: typ, Values: tmp1912}
-//line parser/parser.gom:3744
+//line parser.gom:3744
 		return valueSpecTail_ValueSpecInitializer{V0: tmp1913}
-//line parser/parser.gom:3742
+//line parser.gom:3742
 	} else {
-//line parser/parser.gom:3745
+//line parser.gom:3745
 		return valueSpecTail_ValueSpecNoInitializer{V0: typ}
-//line parser/parser.gom:3742
+//line parser.gom:3742
 	}
-//line parser/parser.gom:3740
+//line parser.gom:3740
 }
 
-//line parser/parser.gom:3748
+//line parser.gom:3748
 func parseValueTail(p *parserState, keyword token.Token) valueSpecTail {
-//line parser/parser.gom:3749
+//line parser.gom:3749
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3750
+//line parser.gom:3750
 	tmp1916 := keyword == token.CONST
-//line parser/parser.gom:3750
+//line parser.gom:3750
 	if tmp1916 {
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		tmp1918 := s0.Tok != token.EOF
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		var tmp1919 bool
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		if tmp1918 {
-//line parser/parser.gom:3751
+//line parser.gom:3751
 			tmp1919 = s0.Tok != token.SEMICOLON
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		} else {
-//line parser/parser.gom:3751
+//line parser.gom:3751
 			tmp1919 = false
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		}
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		var tmp1920 bool
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		if tmp1919 {
-//line parser/parser.gom:3751
+//line parser.gom:3751
 			tmp1920 = s0.Tok != token.RPAREN
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		} else {
-//line parser/parser.gom:3751
+//line parser.gom:3751
 			tmp1920 = false
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		}
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		if tmp1920 {
-//line parser/parser.gom:3752
+//line parser.gom:3752
 			typ := tryIdentOrType(p)
-//line parser/parser.gom:3753
+//line parser.gom:3753
 			return parseValueInitializerOpt(p, typ)
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		} else {
-//line parser/parser.gom:3754
+//line parser.gom:3754
 			tmp1917 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:3754
+//line parser.gom:3754
 			return valueSpecTail_ValueSpecNoInitializer{V0: tmp1917}
-//line parser/parser.gom:3751
+//line parser.gom:3751
 		}
-//line parser/parser.gom:3750
+//line parser.gom:3750
 	} else {
-//line parser/parser.gom:3756
+//line parser.gom:3756
 		tmp1914 := s0.Tok != token.ASSIGN
-//line parser/parser.gom:3756
+//line parser.gom:3756
 		var typ1 option.Option[ast.Expr]
-//line parser/parser.gom:3756
+//line parser.gom:3756
 		if tmp1914 {
-//line parser/parser.gom:3756
+//line parser.gom:3756
 			tmp1915 := parseType(p)
-//line parser/parser.gom:3756
+//line parser.gom:3756
 			typ1 = option.Option_Some[ast.Expr]{V0: tmp1915}
-//line parser/parser.gom:3756
+//line parser.gom:3756
 		} else {
-//line parser/parser.gom:3756
+//line parser.gom:3756
 			typ1 = option.Option_None[ast.Expr]{}
-//line parser/parser.gom:3756
+//line parser.gom:3756
 		}
-//line parser/parser.gom:3757
+//line parser.gom:3757
 		return parseValueInitializerOpt(p, typ1)
-//line parser/parser.gom:3750
+//line parser.gom:3750
 	}
-//line parser/parser.gom:3748
+//line parser.gom:3748
 }
 
-//line parser/parser.gom:3761
+//line parser.gom:3761
 func valueSpecTailBoundary(tail valueSpecTail) rt.Tuple2[option.Option[ast.Expr], list_.List[ast.Expr]] {
-//line parser/parser.gom:3762
+//line parser.gom:3762
 	switch v102 := tail.(type) {
-//line parser/parser.gom:3762
+//line parser.gom:3762
 	case valueSpecTail_ValueSpecNoInitializer:
-//line parser/parser.gom:3762
+//line parser.gom:3762
 		tmp1923 := list_.List[ast.Expr]{}
-//line parser/parser.gom:3762
+//line parser.gom:3762
 		return rt.Tuple2[option.Option[ast.Expr], list_.List[ast.Expr]]{V0: v102.V0, V1: tmp1923}
-//line parser/parser.gom:3762
+//line parser.gom:3762
 	case valueSpecTail_ValueSpecInitializer:
-//line parser/parser.gom:3763
+//line parser.gom:3763
 		tmp1925 := v102.V0
-//line parser/parser.gom:3763
+//line parser.gom:3763
 		tmp1926 := exprList1ToList(tmp1925.Values)
-//line parser/parser.gom:3763
+//line parser.gom:3763
 		return rt.Tuple2[option.Option[ast.Expr], list_.List[ast.Expr]]{V0: tmp1925.Typ, V1: tmp1926}
-//line parser/parser.gom:3763
+//line parser.gom:3763
 	default:
-//line parser/parser.gom:3761
+//line parser.gom:3761
 		panic(rt.InvalidVariant("ValueSpecTail", tail))
-//line parser/parser.gom:3762
+//line parser.gom:3762
 	}
-//line parser/parser.gom:3761
+//line parser.gom:3761
 }
 
-//line parser/parser.gom:3766
+//line parser.gom:3766
 func parseValueSpec(p *parserState, doc *ast.CommentGroup, keyword token.Token) ast.Spec {
-//line parser/parser.gom:3767
+//line parser.gom:3767
 	names := parseIdentList(p)
-//line parser/parser.gom:3768
+//line parser.gom:3768
 	tmp1927 := parseValueTail(p, keyword)
-//line parser/parser.gom:3768
+//line parser.gom:3768
 	tmp1928 := valueSpecTailBoundary(tmp1927)
-//line parser/parser.gom:3768
+//line parser.gom:3768
 	typ := tmp1928.V0
-//line parser/parser.gom:3768
+//line parser.gom:3768
 	values := tmp1928.V1
-//line parser/parser.gom:3769
+//line parser.gom:3769
 	comment := expectSemi(p)
-//line parser/parser.gom:3772
+//line parser.gom:3772
 	tmp1929 := sliceOfList[*ast.Ident](names)
-//line parser/parser.gom:3774
+//line parser.gom:3774
 	tmp1930 := sliceOfList[ast.Expr](values)
-//line parser/parser.gom:3770
+//line parser.gom:3770
 	tmp1931 := ast.ValueSpec{Doc: doc, Names: tmp1929, Type: typ, Values: tmp1930, Comment: comment}
-//line parser/parser.gom:3770
+//line parser.gom:3770
 	tmp1932 := rt.PtrMake[ast.ValueSpec](tmp1931)
-//line parser/parser.gom:3770
+//line parser.gom:3770
 	return ast.Spec_SpecValue{V0: tmp1932}
-//line parser/parser.gom:3766
+//line parser.gom:3766
 }
 
-//line parser/parser.gom:3779
+//line parser.gom:3779
 func parseImportSpecListLoop(p *parserState, acc list_.List[ast.Spec]) list_.List[ast.Spec] {
-//line parser/parser.gom:3779
+//line parser.gom:3779
 	for {
-//line parser/parser.gom:3780
+//line parser.gom:3780
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3781
+//line parser.gom:3781
 		tmp1936 := s.Tok == token.RPAREN
-//line parser/parser.gom:3781
+//line parser.gom:3781
 		var tmp1937 bool
-//line parser/parser.gom:3781
+//line parser.gom:3781
 		if tmp1936 {
-//line parser/parser.gom:3781
+//line parser.gom:3781
 			tmp1937 = true
-//line parser/parser.gom:3781
+//line parser.gom:3781
 		} else {
-//line parser/parser.gom:3781
+//line parser.gom:3781
 			tmp1937 = s.Tok == token.EOF
-//line parser/parser.gom:3781
+//line parser.gom:3781
 		}
-//line parser/parser.gom:3781
+//line parser.gom:3781
 		if tmp1937 {
-//line parser/parser.gom:3781
+//line parser.gom:3781
 			return list_.Rev[ast.Spec](acc)
-//line parser/parser.gom:3781
+//line parser.gom:3781
 		} else {
-//line parser/parser.gom:3782
+//line parser.gom:3782
 			tmp1933 := commentGroupPtr(s.LeadComment)
-//line parser/parser.gom:3782
+//line parser.gom:3782
 			tmp1934 := parseImportSpec(p, tmp1933)
-//line parser/parser.gom:3782
+//line parser.gom:3782
 			tmp1935 := append(list_.List[ast.Spec]{tmp1934}, acc...)
-//line parser/parser.gom:3782
+//line parser.gom:3782
 			acc = tmp1935
-//line parser/parser.gom:3782
+//line parser.gom:3782
 			continue
-//line parser/parser.gom:3781
+//line parser.gom:3781
 		}
-//line parser/parser.gom:3779
+//line parser.gom:3779
 	}
-//line parser/parser.gom:3779
+//line parser.gom:3779
 }
 
-//line parser/parser.gom:3802
+//line parser.gom:3802
 func genDeclBoundary(decl parsedGenDecl) ast.Decl {
-//line parser/parser.gom:3803
+//line parser.gom:3803
 	var positions rt.Tuple3[token.Pos, list_.List[ast.Spec], token.Pos]
-//line parser/parser.gom:3804
+//line parser.gom:3804
 	switch v103 := decl.Shape.(type) {
-//line parser/parser.gom:3804
+//line parser.gom:3804
 	case genDeclShape_GenDeclGroup:
-//line parser/parser.gom:3804
+//line parser.gom:3804
 		tmp1939 := v103.V0
-//line parser/parser.gom:3804
+//line parser.gom:3804
 		positions = rt.Tuple3[token.Pos, list_.List[ast.Spec], token.Pos]{V0: tmp1939.Lparen, V1: tmp1939.Specs, V2: tmp1939.Rparen}
-//line parser/parser.gom:3804
+//line parser.gom:3804
 	case genDeclShape_GenDeclSingle:
-//line parser/parser.gom:3805
+//line parser.gom:3805
 		tmp1942 := list_.List[ast.Spec]{v103.V0}
-//line parser/parser.gom:3805
+//line parser.gom:3805
 		positions = rt.Tuple3[token.Pos, list_.List[ast.Spec], token.Pos]{V0: token.NoPos, V1: tmp1942, V2: token.NoPos}
-//line parser/parser.gom:3805
+//line parser.gom:3805
 	default:
-//line parser/parser.gom:3803
+//line parser.gom:3803
 		panic(rt.InvalidVariant("GenDeclShape", decl.Shape))
-//line parser/parser.gom:3804
+//line parser.gom:3804
 	}
-//line parser/parser.gom:3807
+//line parser.gom:3807
 	lparen := positions.V0
-//line parser/parser.gom:3807
+//line parser.gom:3807
 	specs := positions.V1
-//line parser/parser.gom:3807
+//line parser.gom:3807
 	rparen := positions.V2
-//line parser/parser.gom:3813
+//line parser.gom:3813
 	tmp1943 := sliceOfList[ast.Spec](specs)
-//line parser/parser.gom:3808
+//line parser.gom:3808
 	tmp1944 := ast.GenDecl{Doc: decl.Doc, TokPos: decl.TokPos, Tok: decl.Tok, Lparen: lparen, Specs: tmp1943, Rparen: rparen}
-//line parser/parser.gom:3808
+//line parser.gom:3808
 	tmp1945 := rt.PtrMake[ast.GenDecl](tmp1944)
-//line parser/parser.gom:3808
+//line parser.gom:3808
 	return ast.Decl_DeclGen{V0: tmp1945}
-//line parser/parser.gom:3802
+//line parser.gom:3802
 }
 
-//line parser/parser.gom:3818
+//line parser.gom:3818
 func parseGenImport(p *parserState) ast.Decl {
-//line parser/parser.gom:3819
+//line parser.gom:3819
 	tmp1946 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3819
+//line parser.gom:3819
 	doc := commentGroupPtr(tmp1946.LeadComment)
-//line parser/parser.gom:3820
+//line parser.gom:3820
 	pos := expect(p, token.IMPORT)
-//line parser/parser.gom:3821
+//line parser.gom:3821
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3822
+//line parser.gom:3822
 	tmp1949 := s0.Tok == token.LPAREN
-//line parser/parser.gom:3822
+//line parser.gom:3822
 	var shape genDeclShape
-//line parser/parser.gom:3822
+//line parser.gom:3822
 	if tmp1949 {
-//line parser/parser.gom:3823
+//line parser.gom:3823
 		lparen := s0.Pos
-//line parser/parser.gom:3824
+//line parser.gom:3824
 		next(p)
-//line parser/parser.gom:3825
+//line parser.gom:3825
 		tmp1950 := list_.List[ast.Spec]{}
-//line parser/parser.gom:3825
+//line parser.gom:3825
 		specs := parseImportSpecListLoop(p, tmp1950)
-//line parser/parser.gom:3826
+//line parser.gom:3826
 		rparen := expect(p, token.RPAREN)
-//line parser/parser.gom:3827
+//line parser.gom:3827
 		expectSemi(p)
-//line parser/parser.gom:3828
+//line parser.gom:3828
 		tmp1951 := genDeclGroupData{Lparen: lparen, Specs: specs, Rparen: rparen}
-//line parser/parser.gom:3828
+//line parser.gom:3828
 		shape = genDeclShape_GenDeclGroup{V0: tmp1951}
-//line parser/parser.gom:3822
+//line parser.gom:3822
 	} else {
-//line parser/parser.gom:3829
+//line parser.gom:3829
 		tmp1947 := rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:3829
+//line parser.gom:3829
 		tmp1948 := parseImportSpec(p, tmp1947)
-//line parser/parser.gom:3829
+//line parser.gom:3829
 		shape = genDeclShape_GenDeclSingle{V0: tmp1948}
-//line parser/parser.gom:3822
+//line parser.gom:3822
 	}
-//line parser/parser.gom:3830
+//line parser.gom:3830
 	tmp1952 := parsedGenDecl{Doc: doc, TokPos: pos, Tok: token.IMPORT, Shape: shape}
-//line parser/parser.gom:3830
+//line parser.gom:3830
 	return genDeclBoundary(tmp1952)
-//line parser/parser.gom:3818
+//line parser.gom:3818
 }
 
-//line parser/parser.gom:3833
+//line parser.gom:3833
 func parseValueSpecListLoop(p *parserState, keyword token.Token, acc list_.List[ast.Spec]) list_.List[ast.Spec] {
-//line parser/parser.gom:3833
+//line parser.gom:3833
 	for {
-//line parser/parser.gom:3834
+//line parser.gom:3834
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:3835
+//line parser.gom:3835
 		tmp1956 := s.Tok == token.RPAREN
-//line parser/parser.gom:3835
+//line parser.gom:3835
 		var tmp1957 bool
-//line parser/parser.gom:3835
+//line parser.gom:3835
 		if tmp1956 {
-//line parser/parser.gom:3835
+//line parser.gom:3835
 			tmp1957 = true
-//line parser/parser.gom:3835
+//line parser.gom:3835
 		} else {
-//line parser/parser.gom:3835
+//line parser.gom:3835
 			tmp1957 = s.Tok == token.EOF
-//line parser/parser.gom:3835
+//line parser.gom:3835
 		}
-//line parser/parser.gom:3835
+//line parser.gom:3835
 		if tmp1957 {
-//line parser/parser.gom:3835
+//line parser.gom:3835
 			return list_.Rev[ast.Spec](acc)
-//line parser/parser.gom:3835
+//line parser.gom:3835
 		} else {
-//line parser/parser.gom:3839
+//line parser.gom:3839
 			tmp1953 := commentGroupPtr(s.LeadComment)
-//line parser/parser.gom:3839
+//line parser.gom:3839
 			tmp1954 := parseValueSpec(p, tmp1953, keyword)
-//line parser/parser.gom:3839
+//line parser.gom:3839
 			tmp1955 := append(list_.List[ast.Spec]{tmp1954}, acc...)
-//line parser/parser.gom:3836
+//line parser.gom:3836
 			acc = tmp1955
-//line parser/parser.gom:3836
+//line parser.gom:3836
 			continue
-//line parser/parser.gom:3835
+//line parser.gom:3835
 		}
-//line parser/parser.gom:3833
+//line parser.gom:3833
 	}
-//line parser/parser.gom:3833
+//line parser.gom:3833
 }
 
-//line parser/parser.gom:3843
+//line parser.gom:3843
 func parseGenValue(p *parserState, keyword token.Token) ast.Decl {
-//line parser/parser.gom:3844
+//line parser.gom:3844
 	tmp1958 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3844
+//line parser.gom:3844
 	doc := commentGroupPtr(tmp1958.LeadComment)
-//line parser/parser.gom:3845
+//line parser.gom:3845
 	pos := expect(p, keyword)
-//line parser/parser.gom:3846
+//line parser.gom:3846
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3847
+//line parser.gom:3847
 	tmp1961 := s0.Tok == token.LPAREN
-//line parser/parser.gom:3847
+//line parser.gom:3847
 	var shape genDeclShape
-//line parser/parser.gom:3847
+//line parser.gom:3847
 	if tmp1961 {
-//line parser/parser.gom:3848
+//line parser.gom:3848
 		lparen := s0.Pos
-//line parser/parser.gom:3849
+//line parser.gom:3849
 		next(p)
-//line parser/parser.gom:3850
+//line parser.gom:3850
 		tmp1962 := list_.List[ast.Spec]{}
-//line parser/parser.gom:3850
+//line parser.gom:3850
 		specs := parseValueSpecListLoop(p, keyword, tmp1962)
-//line parser/parser.gom:3851
+//line parser.gom:3851
 		rparen := expect(p, token.RPAREN)
-//line parser/parser.gom:3852
+//line parser.gom:3852
 		expectSemi(p)
-//line parser/parser.gom:3853
+//line parser.gom:3853
 		tmp1963 := genDeclGroupData{Lparen: lparen, Specs: specs, Rparen: rparen}
-//line parser/parser.gom:3853
+//line parser.gom:3853
 		shape = genDeclShape_GenDeclGroup{V0: tmp1963}
-//line parser/parser.gom:3847
+//line parser.gom:3847
 	} else {
-//line parser/parser.gom:3854
+//line parser.gom:3854
 		tmp1959 := rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:3854
+//line parser.gom:3854
 		tmp1960 := parseValueSpec(p, tmp1959, keyword)
-//line parser/parser.gom:3854
+//line parser.gom:3854
 		shape = genDeclShape_GenDeclSingle{V0: tmp1960}
-//line parser/parser.gom:3847
+//line parser.gom:3847
 	}
-//line parser/parser.gom:3855
+//line parser.gom:3855
 	tmp1964 := parsedGenDecl{Doc: doc, TokPos: pos, Tok: keyword, Shape: shape}
-//line parser/parser.gom:3855
+//line parser.gom:3855
 	return genDeclBoundary(tmp1964)
-//line parser/parser.gom:3843
+//line parser.gom:3843
 }
 
-//line parser/parser.gom:3858
+//line parser.gom:3858
 func parseArrayLenAfterIdent(p *parserState, ident *ast.Ident) parsedExpr {
-//line parser/parser.gom:3859
+//line parser.gom:3859
 	exprLevelInc(p)
-//line parser/parser.gom:3860
+//line parser.gom:3860
 	tmp1965 := identParsedExpr(ident)
-//line parser/parser.gom:3860
+//line parser.gom:3860
 	x0 := parsePrimaryTail(p, tmp1965)
-//line parser/parser.gom:3861
+//line parser.gom:3861
 	len_ := parseBinaryTail(p, 1, x0)
-//line parser/parser.gom:3862
+//line parser.gom:3862
 	exprLevelDec(p)
-//line parser/parser.gom:3863
+//line parser.gom:3863
 	return len_
-//line parser/parser.gom:3858
+//line parser.gom:3858
 }
 
-//line parser/parser.gom:3866
+//line parser.gom:3866
 func typeParamSuffixStart(tok token.Token) bool {
-//line parser/parser.gom:3867
+//line parser.gom:3867
 	tmp1966 := tok == token.COMMA
-//line parser/parser.gom:3867
+//line parser.gom:3867
 	var tmp1967 bool
-//line parser/parser.gom:3867
+//line parser.gom:3867
 	if tmp1966 {
-//line parser/parser.gom:3867
+//line parser.gom:3867
 		tmp1967 = true
-//line parser/parser.gom:3867
+//line parser.gom:3867
 	} else {
-//line parser/parser.gom:3867
+//line parser.gom:3867
 		tmp1967 = tok == token.TILDE
-//line parser/parser.gom:3867
+//line parser.gom:3867
 	}
-//line parser/parser.gom:3867
+//line parser.gom:3867
 	if tmp1967 {
-//line parser/parser.gom:3867
+//line parser.gom:3867
 		return true
-//line parser/parser.gom:3867
+//line parser.gom:3867
 	} else {
-//line parser/parser.gom:3867
+//line parser.gom:3867
 		return isTypeStart(tok)
-//line parser/parser.gom:3867
+//line parser.gom:3867
 	}
-//line parser/parser.gom:3866
+//line parser.gom:3866
 }
 
-//line parser/parser.gom:3871
+//line parser.gom:3871
 func extractTypeNameShape(shape typeParamShape, force bool) option.Option[typeNameSplit] {
-//line parser/parser.gom:3872
+//line parser.gom:3872
 	switch v104 := shape.(type) {
-//line parser/parser.gom:3872
+//line parser.gom:3872
 	case typeParamShape_TypeShapeIdent:
-//line parser/parser.gom:3872
+//line parser.gom:3872
 		tmp1970 := option.Option[ast.Expr](option.Option_None[ast.Expr]{})
-//line parser/parser.gom:3872
+//line parser.gom:3872
 		tmp1971 := typeNameSplit{Name: v104.V0, Typ: tmp1970}
-//line parser/parser.gom:3872
+//line parser.gom:3872
 		return option.Option_Some[typeNameSplit]{V0: tmp1971}
-//line parser/parser.gom:3872
+//line parser.gom:3872
 	case typeParamShape_TypeShapeBinary:
-//line parser/parser.gom:3873
+//line parser.gom:3873
 		tmp1973 := v104.V0
-//line parser/parser.gom:3873
+//line parser.gom:3873
 		tmp1987 := tmp1973.Op == token.MUL
-//line parser/parser.gom:3873
+//line parser.gom:3873
 		if tmp1987 {
-//line parser/parser.gom:3874
+//line parser.gom:3874
 			tmp1988 := rt.PtrGet[typeParamShape](tmp1973.XShape)
-//line parser/parser.gom:3875
+//line parser.gom:3875
 			switch v105 := tmp1988.(type) {
-//line parser/parser.gom:3875
+//line parser.gom:3875
 			case typeParamShape_TypeShapeIdent:
-//line parser/parser.gom:3875
+//line parser.gom:3875
 				var tmp1991 bool
-//line parser/parser.gom:3875
+//line parser.gom:3875
 				if force {
-//line parser/parser.gom:3875
+//line parser.gom:3875
 					tmp1991 = true
-//line parser/parser.gom:3875
+//line parser.gom:3875
 				} else {
-//line parser/parser.gom:3875
+//line parser.gom:3875
 					tmp1991 = typeElemIsDefinitely(tmp1973.YTypeElem)
-//line parser/parser.gom:3875
+//line parser.gom:3875
 				}
-//line parser/parser.gom:3875
+//line parser.gom:3875
 				if tmp1991 {
-//line parser/parser.gom:3878
+//line parser.gom:3878
 					tmp1992 := ast.StarExpr{Star: tmp1973.OpPos, X: tmp1973.Y}
-//line parser/parser.gom:3878
+//line parser.gom:3878
 					tmp1993 := rt.PtrMake[ast.StarExpr](tmp1992)
-//line parser/parser.gom:3878
+//line parser.gom:3878
 					tmp1994 := ast.Expr(ast.Expr_ExprStar{V0: tmp1993})
-//line parser/parser.gom:3878
+//line parser.gom:3878
 					tmp1995 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: tmp1994})
-//line parser/parser.gom:3876
+//line parser.gom:3876
 					tmp1996 := typeNameSplit{Name: v105.V0, Typ: tmp1995}
-//line parser/parser.gom:3876
+//line parser.gom:3876
 					return option.Option_Some[typeNameSplit]{V0: tmp1996}
-//line parser/parser.gom:3875
+//line parser.gom:3875
 				} else {
-//line parser/parser.gom:3880
+//line parser.gom:3880
 					return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3875
+//line parser.gom:3875
 				}
-//line parser/parser.gom:3875
+//line parser.gom:3875
 			case typeParamShape_TypeShapeBinary:
-//line parser/parser.gom:3881
+//line parser.gom:3881
 				return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3875
+//line parser.gom:3875
 			case typeParamShape_TypeShapeCall:
-//line parser/parser.gom:3881
+//line parser.gom:3881
 				return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3875
+//line parser.gom:3875
 			case typeParamShape_TypeShapeTypeElement:
-//line parser/parser.gom:3881
+//line parser.gom:3881
 				return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3875
+//line parser.gom:3875
 			case typeParamShape_TypeShapeOther:
-//line parser/parser.gom:3881
+//line parser.gom:3881
 				return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3881
+//line parser.gom:3881
 			default:
-//line parser/parser.gom:3874
+//line parser.gom:3874
 				panic(rt.InvalidVariant("TypeParamShape", tmp1988))
-//line parser/parser.gom:3875
+//line parser.gom:3875
 			}
-//line parser/parser.gom:3873
+//line parser.gom:3873
 		} else {
-//line parser/parser.gom:3884
+//line parser.gom:3884
 			tmp1974 := tmp1973.Op == token.OR
-//line parser/parser.gom:3884
+//line parser.gom:3884
 			if tmp1974 {
-//line parser/parser.gom:3886
+//line parser.gom:3886
 				tmp1975 := rt.PtrGet[typeParamShape](tmp1973.XShape)
-//line parser/parser.gom:3887
+//line parser.gom:3887
 				var tmp1976 bool
-//line parser/parser.gom:3887
+//line parser.gom:3887
 				if force {
-//line parser/parser.gom:3887
+//line parser.gom:3887
 					tmp1976 = true
-//line parser/parser.gom:3887
+//line parser.gom:3887
 				} else {
-//line parser/parser.gom:3887
+//line parser.gom:3887
 					tmp1976 = typeElemIsDefinitely(tmp1973.YTypeElem)
-//line parser/parser.gom:3887
+//line parser.gom:3887
 				}
-//line parser/parser.gom:3885
+//line parser.gom:3885
 				tmp1977 := extractTypeNameShape(tmp1975, tmp1976)
-//line parser/parser.gom:3888
+//line parser.gom:3888
 				switch v106 := tmp1977.(type) {
-//line parser/parser.gom:3888
+//line parser.gom:3888
 				case option.Option_Some[typeNameSplit]:
-//line parser/parser.gom:3888
+//line parser.gom:3888
 					tmp1979 := v106.V0
-//line parser/parser.gom:3889
+//line parser.gom:3889
 					switch v107 := tmp1979.Typ.(type) {
-//line parser/parser.gom:3889
+//line parser.gom:3889
 					case option.Option_Some[ast.Expr]:
-//line parser/parser.gom:3892
+//line parser.gom:3892
 						tmp1982 := ast.BinaryExpr{X: v107.V0, OpPos: tmp1973.OpPos, Op: tmp1973.Op, Y: tmp1973.Y}
-//line parser/parser.gom:3892
+//line parser.gom:3892
 						tmp1983 := rt.PtrMake[ast.BinaryExpr](tmp1982)
-//line parser/parser.gom:3892
+//line parser.gom:3892
 						tmp1984 := ast.Expr(ast.Expr_ExprBinary{V0: tmp1983})
-//line parser/parser.gom:3892
+//line parser.gom:3892
 						tmp1985 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: tmp1984})
-//line parser/parser.gom:3890
+//line parser.gom:3890
 						tmp1986 := typeNameSplit{Name: tmp1979.Name, Typ: tmp1985}
-//line parser/parser.gom:3890
+//line parser.gom:3890
 						return option.Option_Some[typeNameSplit]{V0: tmp1986}
-//line parser/parser.gom:3889
+//line parser.gom:3889
 					case option.Option_None[ast.Expr]:
-//line parser/parser.gom:3899
+//line parser.gom:3899
 						return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3899
+//line parser.gom:3899
 					default:
-//line parser/parser.gom:3888
+//line parser.gom:3888
 						panic(rt.InvalidVariant("Option", tmp1979.Typ))
-//line parser/parser.gom:3889
+//line parser.gom:3889
 					}
-//line parser/parser.gom:3888
+//line parser.gom:3888
 				case option.Option_None[typeNameSplit]:
-//line parser/parser.gom:3901
+//line parser.gom:3901
 					return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3901
+//line parser.gom:3901
 				default:
-//line parser/parser.gom:3885
+//line parser.gom:3885
 					panic(rt.InvalidVariant("Option", tmp1977))
-//line parser/parser.gom:3888
+//line parser.gom:3888
 				}
-//line parser/parser.gom:3884
+//line parser.gom:3884
 			} else {
-//line parser/parser.gom:3903
+//line parser.gom:3903
 				return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3884
+//line parser.gom:3884
 			}
-//line parser/parser.gom:3873
+//line parser.gom:3873
 		}
-//line parser/parser.gom:3872
+//line parser.gom:3872
 	case typeParamShape_TypeShapeCall:
-//line parser/parser.gom:3905
+//line parser.gom:3905
 		tmp1998 := v104.V0
-//line parser/parser.gom:3906
+//line parser.gom:3906
 		switch v108 := tmp1998.FunIdent.(type) {
-//line parser/parser.gom:3906
+//line parser.gom:3906
 		case option.Option_Some[*ast.Ident]:
-//line parser/parser.gom:3907
+//line parser.gom:3907
 			switch tmp1998.Ellipsis.(type) {
-//line parser/parser.gom:3907
+//line parser.gom:3907
 			case option.Option_Some[token.Pos]:
-//line parser/parser.gom:3907
+//line parser.gom:3907
 				return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3907
+//line parser.gom:3907
 			case option.Option_None[token.Pos]:
-//line parser/parser.gom:3909
+//line parser.gom:3909
 				switch {
-//line parser/parser.gom:3909
+//line parser.gom:3909
 				case len(tmp1998.Args) == 0:
-//line parser/parser.gom:3919
+//line parser.gom:3919
 					return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3909
+//line parser.gom:3909
 				case len(tmp1998.Args) != 0:
-//line parser/parser.gom:3909
+//line parser.gom:3909
 					tmp2002 := tmp1998.Args[0]
-//line parser/parser.gom:3909
+//line parser.gom:3909
 					tmp2003 := tmp1998.Args[1:]
-//line parser/parser.gom:3909
+//line parser.gom:3909
 					switch {
-//line parser/parser.gom:3909
+//line parser.gom:3909
 					case len(tmp2003) == 0:
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						tmp2004 := tmp2002
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						var tmp2005 bool
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						if force {
-//line parser/parser.gom:3909
+//line parser.gom:3909
 							tmp2005 = true
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						} else {
-//line parser/parser.gom:3909
+//line parser.gom:3909
 							tmp2005 = typeElemIsDefinitely(tmp2004.TypeElem)
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						}
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						if tmp2005 {
-//line parser/parser.gom:3912
+//line parser.gom:3912
 							tmp2006 := ast.ParenExpr{Lparen: tmp1998.Lparen, X: tmp2004.Expr, Rparen: tmp1998.Rparen}
-//line parser/parser.gom:3912
+//line parser.gom:3912
 							tmp2007 := rt.PtrMake[ast.ParenExpr](tmp2006)
-//line parser/parser.gom:3912
+//line parser.gom:3912
 							tmp2008 := ast.Expr(ast.Expr_ExprParen{V0: tmp2007})
-//line parser/parser.gom:3912
+//line parser.gom:3912
 							tmp2009 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: tmp2008})
-//line parser/parser.gom:3910
+//line parser.gom:3910
 							tmp2010 := typeNameSplit{Name: v108.V0, Typ: tmp2009}
-//line parser/parser.gom:3910
+//line parser.gom:3910
 							return option.Option_Some[typeNameSplit]{V0: tmp2010}
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						} else {
-//line parser/parser.gom:3918
+//line parser.gom:3918
 							return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						}
-//line parser/parser.gom:3909
+//line parser.gom:3909
 					case len(tmp2003) != 0:
-//line parser/parser.gom:3919
+//line parser.gom:3919
 						return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3919
+//line parser.gom:3919
 					default:
-//line parser/parser.gom:3909
+//line parser.gom:3909
 						panic(rt.InvalidVariant("List", tmp2003))
-//line parser/parser.gom:3909
+//line parser.gom:3909
 					}
-//line parser/parser.gom:3909
+//line parser.gom:3909
 				default:
-//line parser/parser.gom:3908
+//line parser.gom:3908
 					panic(rt.InvalidVariant("List", tmp1998.Args))
-//line parser/parser.gom:3909
+//line parser.gom:3909
 				}
-//line parser/parser.gom:3909
+//line parser.gom:3909
 			default:
-//line parser/parser.gom:3906
+//line parser.gom:3906
 				panic(rt.InvalidVariant("Option", tmp1998.Ellipsis))
-//line parser/parser.gom:3907
+//line parser.gom:3907
 			}
-//line parser/parser.gom:3906
+//line parser.gom:3906
 		case option.Option_None[*ast.Ident]:
-//line parser/parser.gom:3922
+//line parser.gom:3922
 			return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3922
+//line parser.gom:3922
 		default:
-//line parser/parser.gom:3905
+//line parser.gom:3905
 			panic(rt.InvalidVariant("Option", tmp1998.FunIdent))
-//line parser/parser.gom:3906
+//line parser.gom:3906
 		}
-//line parser/parser.gom:3872
+//line parser.gom:3872
 	case typeParamShape_TypeShapeTypeElement:
-//line parser/parser.gom:3924
+//line parser.gom:3924
 		return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3872
+//line parser.gom:3872
 	case typeParamShape_TypeShapeOther:
-//line parser/parser.gom:3925
+//line parser.gom:3925
 		return option.Option_None[typeNameSplit]{}
-//line parser/parser.gom:3925
+//line parser.gom:3925
 	default:
-//line parser/parser.gom:3871
+//line parser.gom:3871
 		panic(rt.InvalidVariant("TypeParamShape", shape))
-//line parser/parser.gom:3872
+//line parser.gom:3872
 	}
-//line parser/parser.gom:3871
+//line parser.gom:3871
 }
 
-//line parser/parser.gom:3928
+//line parser.gom:3928
 func extractName(x parsedExpr, force bool) typeNameExtraction {
-//line parser/parser.gom:3928
+//line parser.gom:3928
 	tmp2013 := extractTypeNameShape(x.TypeParamShape, force)
-//line parser/parser.gom:3931
+//line parser.gom:3931
 	switch v109 := tmp2013.(type) {
-//line parser/parser.gom:3931
+//line parser.gom:3931
 	case option.Option_Some[typeNameSplit]:
-//line parser/parser.gom:3931
+//line parser.gom:3931
 		tmp2015 := v109.V0
-//line parser/parser.gom:3932
+//line parser.gom:3932
 		switch v110 := tmp2015.Typ.(type) {
-//line parser/parser.gom:3932
+//line parser.gom:3932
 		case option.Option_Some[ast.Expr]:
-//line parser/parser.gom:3932
+//line parser.gom:3932
 			return typeNameExtraction_ExtractedNamedType{V0: tmp2015.Name, V1: v110.V0}
-//line parser/parser.gom:3932
+//line parser.gom:3932
 		case option.Option_None[ast.Expr]:
-//line parser/parser.gom:3933
+//line parser.gom:3933
 			return typeNameExtraction_ExtractedNameOnly{V0: tmp2015.Name}
-//line parser/parser.gom:3933
+//line parser.gom:3933
 		default:
-//line parser/parser.gom:3931
+//line parser.gom:3931
 			panic(rt.InvalidVariant("Option", tmp2015.Typ))
-//line parser/parser.gom:3932
+//line parser.gom:3932
 		}
-//line parser/parser.gom:3931
+//line parser.gom:3931
 	case option.Option_None[typeNameSplit]:
-//line parser/parser.gom:3935
+//line parser.gom:3935
 		return typeNameExtraction_ExtractedTypeExpr{V0: x.Expr}
-//line parser/parser.gom:3935
+//line parser.gom:3935
 	default:
-//line parser/parser.gom:3928
+//line parser.gom:3928
 		panic(rt.InvalidVariant("Option", tmp2013))
-//line parser/parser.gom:3931
+//line parser.gom:3931
 	}
-//line parser/parser.gom:3928
+//line parser.gom:3928
 }
 
-//line parser/parser.gom:3951
+//line parser.gom:3951
 func parseTypeSpecBody(p *parserState, name *ast.Ident) typeSpecParts {
-//line parser/parser.gom:3952
+//line parser.gom:3952
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3953
+//line parser.gom:3953
 	tmp2021 := s0.Tok == token.LBRACK
-//line parser/parser.gom:3953
+//line parser.gom:3953
 	if tmp2021 {
-//line parser/parser.gom:3954
+//line parser.gom:3954
 		lbrack := s0.Pos
-//line parser/parser.gom:3955
+//line parser.gom:3955
 		next(p)
-//line parser/parser.gom:3956
+//line parser.gom:3956
 		s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3957
+//line parser.gom:3957
 		tmp2025 := s1.Tok == token.IDENT
-//line parser/parser.gom:3957
+//line parser.gom:3957
 		if tmp2025 {
-//line parser/parser.gom:3958
+//line parser.gom:3958
 			first := parseIdent(p)
-//line parser/parser.gom:3959
+//line parser.gom:3959
 			s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3960
+//line parser.gom:3960
 			tmp2026 := s2.Tok == token.LBRACK
-//line parser/parser.gom:3960
+//line parser.gom:3960
 			var x parsedExpr
-//line parser/parser.gom:3960
+//line parser.gom:3960
 			if tmp2026 {
-//line parser/parser.gom:3960
+//line parser.gom:3960
 				x = identParsedExpr(first)
-//line parser/parser.gom:3960
+//line parser.gom:3960
 			} else {
-//line parser/parser.gom:3961
+//line parser.gom:3961
 				x = parseArrayLenAfterIdent(p, first)
-//line parser/parser.gom:3960
+//line parser.gom:3960
 			}
-//line parser/parser.gom:3963
+//line parser.gom:3963
 			s3 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3964
+//line parser.gom:3964
 			tmp2027 := s3.Tok == token.COMMA
-//line parser/parser.gom:3964
+//line parser.gom:3964
 			tmp2028 := extractName(x, tmp2027)
-//line parser/parser.gom:3964
+//line parser.gom:3964
 			var firstPartOpt option.Option[paramPart]
-//line parser/parser.gom:3965
+//line parser.gom:3965
 			switch v111 := tmp2028.(type) {
-//line parser/parser.gom:3965
+//line parser.gom:3965
 			case typeNameExtraction_ExtractedNamedType:
-//line parser/parser.gom:3965
+//line parser.gom:3965
 				tmp2032 := paramType(paramType_ParamRegularType{V0: v111.V1})
-//line parser/parser.gom:3965
+//line parser.gom:3965
 				tmp2033 := paramPart(paramPart_ParamNamed{V0: v111.V0, V1: tmp2032})
-//line parser/parser.gom:3965
+//line parser.gom:3965
 				firstPartOpt = option.Option_Some[paramPart]{V0: tmp2033}
-//line parser/parser.gom:3965
+//line parser.gom:3965
 			case typeNameExtraction_ExtractedNameOnly:
-//line parser/parser.gom:3966
+//line parser.gom:3966
 				tmp2036 := s3.Tok != token.RBRACK
-//line parser/parser.gom:3966
+//line parser.gom:3966
 				if tmp2036 {
-//line parser/parser.gom:3967
+//line parser.gom:3967
 					tmp2037 := parseTypeParamAfterName(p, v111.V0)
-//line parser/parser.gom:3967
+//line parser.gom:3967
 					firstPartOpt = option.Option_Some[paramPart]{V0: tmp2037}
-//line parser/parser.gom:3966
+//line parser.gom:3966
 				} else {
-//line parser/parser.gom:3968
+//line parser.gom:3968
 					firstPartOpt = option.Option_None[paramPart]{}
-//line parser/parser.gom:3966
+//line parser.gom:3966
 				}
-//line parser/parser.gom:3965
+//line parser.gom:3965
 			case typeNameExtraction_ExtractedTypeExpr:
-//line parser/parser.gom:3969
+//line parser.gom:3969
 				firstPartOpt = option.Option_None[paramPart]{}
-//line parser/parser.gom:3969
+//line parser.gom:3969
 			default:
-//line parser/parser.gom:3964
+//line parser.gom:3964
 				panic(rt.InvalidVariant("TypeNameExtraction", tmp2028))
-//line parser/parser.gom:3965
+//line parser.gom:3965
 			}
-//line parser/parser.gom:3972
+//line parser.gom:3972
 			switch v112 := firstPartOpt.(type) {
-//line parser/parser.gom:3972
+//line parser.gom:3972
 			case option.Option_Some[paramPart]:
-//line parser/parser.gom:3973
+//line parser.gom:3973
 				tmp2041 := list_.List[paramPart]{v112.V0}
-//line parser/parser.gom:3973
+//line parser.gom:3973
 				parts := parseParamPartsAfterFirstLoop(p, token.RBRACK, tmp2041)
-//line parser/parser.gom:3975
+//line parser.gom:3975
 				tmp2042 := ellipsisPolicy(ellipsisPolicy_EllipsisRejected{})
-//line parser/parser.gom:3975
+//line parser.gom:3975
 				tmp2043 := rt.PtrGet[ast.Ident](first)
-//line parser/parser.gom:3975
+//line parser.gom:3975
 				fields := paramsToFields(p, token.RBRACK, tmp2042, tmp2043.NamePos, parts)
-//line parser/parser.gom:3976
+//line parser.gom:3976
 				rbrack := expect(p, token.RBRACK)
-//line parser/parser.gom:3980
+//line parser.gom:3980
 				tmp2044 := sliceOfList[*ast.Field](fields)
-//line parser/parser.gom:3978
+//line parser.gom:3978
 				tmp2045 := ast.FieldList{Opening: lbrack, List: tmp2044, Closing: rbrack}
-//line parser/parser.gom:3978
+//line parser.gom:3978
 				typeParams := rt.PtrMake[ast.FieldList](tmp2045)
-//line parser/parser.gom:3983
+//line parser.gom:3983
 				s4 := rt.RefGet[parserState](p)
-//line parser/parser.gom:3984
+//line parser.gom:3984
 				tmp2046 := s4.Tok == token.ASSIGN
-//line parser/parser.gom:3984
+//line parser.gom:3984
 				var assign option.Option[token.Pos]
-//line parser/parser.gom:3984
+//line parser.gom:3984
 				if tmp2046 {
-//line parser/parser.gom:3984
+//line parser.gom:3984
 					pos := s4.Pos
-//line parser/parser.gom:3984
+//line parser.gom:3984
 					next(p)
-//line parser/parser.gom:3984
+//line parser.gom:3984
 					assign = option.Option_Some[token.Pos]{V0: pos}
-//line parser/parser.gom:3984
+//line parser.gom:3984
 				} else {
-//line parser/parser.gom:3985
+//line parser.gom:3985
 					assign = option.Option_None[token.Pos]{}
-//line parser/parser.gom:3984
+//line parser.gom:3984
 				}
-//line parser/parser.gom:3987
+//line parser.gom:3987
 				tmp2047 := option.Option[*ast.FieldList](option.Option_Some[*ast.FieldList]{V0: typeParams})
-//line parser/parser.gom:3987
+//line parser.gom:3987
 				tmp2048 := parseType(p)
-//line parser/parser.gom:3987
+//line parser.gom:3987
 				return typeSpecParts{TypeParams: tmp2047, Assign: assign, Typ: tmp2048}
-//line parser/parser.gom:3972
+//line parser.gom:3972
 			case option.Option_None[paramPart]:
-//line parser/parser.gom:3991
+//line parser.gom:3991
 				tmp2049 := option.Option[*ast.FieldList](option.Option_None[*ast.FieldList]{})
-//line parser/parser.gom:3992
+//line parser.gom:3992
 				tmp2050 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:3993
+//line parser.gom:3993
 				tmp2051 := option.Option[ast.Expr](option.Option_Some[ast.Expr]{V0: x.Expr})
-//line parser/parser.gom:3993
+//line parser.gom:3993
 				tmp2052 := finishArrayType(p, lbrack, tmp2051)
-//line parser/parser.gom:3990
+//line parser.gom:3990
 				return typeSpecParts{TypeParams: tmp2049, Assign: tmp2050, Typ: tmp2052}
-//line parser/parser.gom:3990
+//line parser.gom:3990
 			default:
-//line parser/parser.gom:3971
+//line parser.gom:3971
 				panic(rt.InvalidVariant("Option", firstPartOpt))
-//line parser/parser.gom:3972
+//line parser.gom:3972
 			}
-//line parser/parser.gom:3957
+//line parser.gom:3957
 		} else {
-//line parser/parser.gom:3998
+//line parser.gom:3998
 			tmp2022 := option.Option[*ast.FieldList](option.Option_None[*ast.FieldList]{})
-//line parser/parser.gom:3999
+//line parser.gom:3999
 			tmp2023 := option.Option[token.Pos](option.Option_None[token.Pos]{})
-//line parser/parser.gom:4000
+//line parser.gom:4000
 			tmp2024 := parseArrayTypeAfterOpen(p, lbrack)
-//line parser/parser.gom:3997
+//line parser.gom:3997
 			return typeSpecParts{TypeParams: tmp2022, Assign: tmp2023, Typ: tmp2024}
-//line parser/parser.gom:3957
+//line parser.gom:3957
 		}
-//line parser/parser.gom:3953
+//line parser.gom:3953
 	} else {
-//line parser/parser.gom:4004
+//line parser.gom:4004
 		tmp2018 := s0.Tok == token.ASSIGN
-//line parser/parser.gom:4004
+//line parser.gom:4004
 		var assign1 option.Option[token.Pos]
-//line parser/parser.gom:4004
+//line parser.gom:4004
 		if tmp2018 {
-//line parser/parser.gom:4004
+//line parser.gom:4004
 			pos1 := s0.Pos
-//line parser/parser.gom:4004
+//line parser.gom:4004
 			next(p)
-//line parser/parser.gom:4004
+//line parser.gom:4004
 			assign1 = option.Option_Some[token.Pos]{V0: pos1}
-//line parser/parser.gom:4004
+//line parser.gom:4004
 		} else {
-//line parser/parser.gom:4004
+//line parser.gom:4004
 			assign1 = option.Option_None[token.Pos]{}
-//line parser/parser.gom:4004
+//line parser.gom:4004
 		}
-//line parser/parser.gom:4005
+//line parser.gom:4005
 		tmp2019 := option.Option[*ast.FieldList](option.Option_None[*ast.FieldList]{})
-//line parser/parser.gom:4005
+//line parser.gom:4005
 		tmp2020 := parseType(p)
-//line parser/parser.gom:4005
+//line parser.gom:4005
 		return typeSpecParts{TypeParams: tmp2019, Assign: assign1, Typ: tmp2020}
-//line parser/parser.gom:3953
+//line parser.gom:3953
 	}
-//line parser/parser.gom:3951
+//line parser.gom:3951
 }
 
-//line parser/parser.gom:4009
+//line parser.gom:4009
 func parseTypeSpec(p *parserState, doc *ast.CommentGroup) ast.Spec {
-//line parser/parser.gom:4010
+//line parser.gom:4010
 	name := parseIdent(p)
-//line parser/parser.gom:4011
+//line parser.gom:4011
 	parts := parseTypeSpecBody(p, name)
-//line parser/parser.gom:4012
+//line parser.gom:4012
 	comment := expectSemi(p)
-//line parser/parser.gom:4013
+//line parser.gom:4013
 	var typeParams *ast.FieldList
-//line parser/parser.gom:4014
+//line parser.gom:4014
 	switch v113 := parts.TypeParams.(type) {
-//line parser/parser.gom:4014
+//line parser.gom:4014
 	case option.Option_Some[*ast.FieldList]:
-//line parser/parser.gom:4014
+//line parser.gom:4014
 		typeParams = v113.V0
-//line parser/parser.gom:4014
+//line parser.gom:4014
 	case option.Option_None[*ast.FieldList]:
-//line parser/parser.gom:4015
+//line parser.gom:4015
 		typeParams = rt.Nil[*ast.FieldList]()
-//line parser/parser.gom:4015
+//line parser.gom:4015
 	default:
-//line parser/parser.gom:4013
+//line parser.gom:4013
 		panic(rt.InvalidVariant("Option", parts.TypeParams))
-//line parser/parser.gom:4014
+//line parser.gom:4014
 	}
-//line parser/parser.gom:4017
+//line parser.gom:4017
 	var assign token.Pos
-//line parser/parser.gom:4018
+//line parser.gom:4018
 	switch v114 := parts.Assign.(type) {
-//line parser/parser.gom:4018
+//line parser.gom:4018
 	case option.Option_Some[token.Pos]:
-//line parser/parser.gom:4018
+//line parser.gom:4018
 		assign = v114.V0
-//line parser/parser.gom:4018
+//line parser.gom:4018
 	case option.Option_None[token.Pos]:
-//line parser/parser.gom:4019
+//line parser.gom:4019
 		assign = token.NoPos
-//line parser/parser.gom:4019
+//line parser.gom:4019
 	default:
-//line parser/parser.gom:4017
+//line parser.gom:4017
 		panic(rt.InvalidVariant("Option", parts.Assign))
-//line parser/parser.gom:4018
+//line parser.gom:4018
 	}
-//line parser/parser.gom:4021
+//line parser.gom:4021
 	tmp2057 := ast.TypeSpec{Doc: doc, Name: name, TypeParams: typeParams, Assign: assign, Type: parts.Typ, Comment: comment}
-//line parser/parser.gom:4021
+//line parser.gom:4021
 	tmp2058 := rt.PtrMake[ast.TypeSpec](tmp2057)
-//line parser/parser.gom:4021
+//line parser.gom:4021
 	return ast.Spec_SpecType{V0: tmp2058}
-//line parser/parser.gom:4009
+//line parser.gom:4009
 }
 
-//line parser/parser.gom:4031
+//line parser.gom:4031
 func parseTypeSpecListLoop(p *parserState, acc list_.List[ast.Spec]) list_.List[ast.Spec] {
-//line parser/parser.gom:4031
+//line parser.gom:4031
 	for {
-//line parser/parser.gom:4032
+//line parser.gom:4032
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:4033
+//line parser.gom:4033
 		tmp2062 := s.Tok == token.RPAREN
-//line parser/parser.gom:4033
+//line parser.gom:4033
 		var tmp2063 bool
-//line parser/parser.gom:4033
+//line parser.gom:4033
 		if tmp2062 {
-//line parser/parser.gom:4033
+//line parser.gom:4033
 			tmp2063 = true
-//line parser/parser.gom:4033
+//line parser.gom:4033
 		} else {
-//line parser/parser.gom:4033
+//line parser.gom:4033
 			tmp2063 = s.Tok == token.EOF
-//line parser/parser.gom:4033
+//line parser.gom:4033
 		}
-//line parser/parser.gom:4033
+//line parser.gom:4033
 		if tmp2063 {
-//line parser/parser.gom:4033
+//line parser.gom:4033
 			return list_.Rev[ast.Spec](acc)
-//line parser/parser.gom:4033
+//line parser.gom:4033
 		} else {
-//line parser/parser.gom:4034
+//line parser.gom:4034
 			tmp2059 := commentGroupPtr(s.LeadComment)
-//line parser/parser.gom:4034
+//line parser.gom:4034
 			tmp2060 := parseTypeSpec(p, tmp2059)
-//line parser/parser.gom:4034
+//line parser.gom:4034
 			tmp2061 := append(list_.List[ast.Spec]{tmp2060}, acc...)
-//line parser/parser.gom:4034
+//line parser.gom:4034
 			acc = tmp2061
-//line parser/parser.gom:4034
+//line parser.gom:4034
 			continue
-//line parser/parser.gom:4033
+//line parser.gom:4033
 		}
-//line parser/parser.gom:4031
+//line parser.gom:4031
 	}
-//line parser/parser.gom:4031
+//line parser.gom:4031
 }
 
-//line parser/parser.gom:4038
+//line parser.gom:4038
 func parseGenType(p *parserState) ast.Decl {
-//line parser/parser.gom:4039
+//line parser.gom:4039
 	tmp2064 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4039
+//line parser.gom:4039
 	doc := commentGroupPtr(tmp2064.LeadComment)
-//line parser/parser.gom:4040
+//line parser.gom:4040
 	pos := expect(p, token.TYPE)
-//line parser/parser.gom:4041
+//line parser.gom:4041
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4042
+//line parser.gom:4042
 	tmp2067 := s0.Tok == token.LPAREN
-//line parser/parser.gom:4042
+//line parser.gom:4042
 	var shape genDeclShape
-//line parser/parser.gom:4042
+//line parser.gom:4042
 	if tmp2067 {
-//line parser/parser.gom:4043
+//line parser.gom:4043
 		lparen := s0.Pos
-//line parser/parser.gom:4044
+//line parser.gom:4044
 		next(p)
-//line parser/parser.gom:4045
+//line parser.gom:4045
 		tmp2068 := list_.List[ast.Spec]{}
-//line parser/parser.gom:4045
+//line parser.gom:4045
 		specs := parseTypeSpecListLoop(p, tmp2068)
-//line parser/parser.gom:4046
+//line parser.gom:4046
 		rparen := expect(p, token.RPAREN)
-//line parser/parser.gom:4047
+//line parser.gom:4047
 		expectSemi(p)
-//line parser/parser.gom:4048
+//line parser.gom:4048
 		tmp2069 := genDeclGroupData{Lparen: lparen, Specs: specs, Rparen: rparen}
-//line parser/parser.gom:4048
+//line parser.gom:4048
 		shape = genDeclShape_GenDeclGroup{V0: tmp2069}
-//line parser/parser.gom:4042
+//line parser.gom:4042
 	} else {
-//line parser/parser.gom:4049
+//line parser.gom:4049
 		tmp2065 := rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:4049
+//line parser.gom:4049
 		tmp2066 := parseTypeSpec(p, tmp2065)
-//line parser/parser.gom:4049
+//line parser.gom:4049
 		shape = genDeclShape_GenDeclSingle{V0: tmp2066}
-//line parser/parser.gom:4042
+//line parser.gom:4042
 	}
-//line parser/parser.gom:4050
+//line parser.gom:4050
 	tmp2070 := parsedGenDecl{Doc: doc, TokPos: pos, Tok: token.TYPE, Shape: shape}
-//line parser/parser.gom:4050
+//line parser.gom:4050
 	return genDeclBoundary(tmp2070)
-//line parser/parser.gom:4038
+//line parser.gom:4038
 }
 
-//line parser/parser.gom:4067
+//line parser.gom:4067
 func funcDeclBoundary(decl parsedFuncDecl) ast.Decl {
-//line parser/parser.gom:4068
+//line parser.gom:4068
 	var recv *ast.FieldList
-//line parser/parser.gom:4069
+//line parser.gom:4069
 	switch v115 := decl.Recv.(type) {
-//line parser/parser.gom:4069
+//line parser.gom:4069
 	case option.Option_Some[*ast.FieldList]:
-//line parser/parser.gom:4069
+//line parser.gom:4069
 		recv = v115.V0
-//line parser/parser.gom:4069
+//line parser.gom:4069
 	case option.Option_None[*ast.FieldList]:
-//line parser/parser.gom:4070
+//line parser.gom:4070
 		recv = rt.Nil[*ast.FieldList]()
-//line parser/parser.gom:4070
+//line parser.gom:4070
 	default:
-//line parser/parser.gom:4068
+//line parser.gom:4068
 		panic(rt.InvalidVariant("Option", decl.Recv))
-//line parser/parser.gom:4069
+//line parser.gom:4069
 	}
-//line parser/parser.gom:4072
+//line parser.gom:4072
 	var typeParams *ast.FieldList
-//line parser/parser.gom:4073
+//line parser.gom:4073
 	switch v116 := decl.TypeParams.(type) {
-//line parser/parser.gom:4073
+//line parser.gom:4073
 	case option.Option_Some[*ast.FieldList]:
-//line parser/parser.gom:4073
+//line parser.gom:4073
 		typeParams = v116.V0
-//line parser/parser.gom:4073
+//line parser.gom:4073
 	case option.Option_None[*ast.FieldList]:
-//line parser/parser.gom:4074
+//line parser.gom:4074
 		typeParams = rt.Nil[*ast.FieldList]()
-//line parser/parser.gom:4074
+//line parser.gom:4074
 	default:
-//line parser/parser.gom:4072
+//line parser.gom:4072
 		panic(rt.InvalidVariant("Option", decl.TypeParams))
-//line parser/parser.gom:4073
+//line parser.gom:4073
 	}
-//line parser/parser.gom:4076
+//line parser.gom:4076
 	var body *ast.BlockStmt
-//line parser/parser.gom:4077
+//line parser.gom:4077
 	switch v117 := decl.Body.(type) {
-//line parser/parser.gom:4077
+//line parser.gom:4077
 	case option.Option_Some[*ast.BlockStmt]:
-//line parser/parser.gom:4077
+//line parser.gom:4077
 		body = v117.V0
-//line parser/parser.gom:4077
+//line parser.gom:4077
 	case option.Option_None[*ast.BlockStmt]:
-//line parser/parser.gom:4078
+//line parser.gom:4078
 		body = rt.Nil[*ast.BlockStmt]()
-//line parser/parser.gom:4078
+//line parser.gom:4078
 	default:
-//line parser/parser.gom:4076
+//line parser.gom:4076
 		panic(rt.InvalidVariant("Option", decl.Body))
-//line parser/parser.gom:4077
+//line parser.gom:4077
 	}
-//line parser/parser.gom:4081
+//line parser.gom:4081
 	tmp2077 := ast.FuncType{Func: decl.FuncPos, TypeParams: typeParams, Params: decl.Params, Results: decl.Results}
-//line parser/parser.gom:4081
+//line parser.gom:4081
 	typ := rt.PtrMake[ast.FuncType](tmp2077)
-//line parser/parser.gom:4087
+//line parser.gom:4087
 	tmp2078 := ast.FuncDecl{Doc: decl.Doc, Recv: recv, Name: decl.Name, Type: typ, Body: body}
-//line parser/parser.gom:4087
+//line parser.gom:4087
 	tmp2079 := rt.PtrMake[ast.FuncDecl](tmp2078)
-//line parser/parser.gom:4087
+//line parser.gom:4087
 	return ast.Decl_DeclFunc{V0: tmp2079}
-//line parser/parser.gom:4067
+//line parser.gom:4067
 }
 
-//line parser/parser.gom:4096
+//line parser.gom:4096
 func parseFuncDecl(p *parserState) parsedFuncDecl {
-//line parser/parser.gom:4097
+//line parser.gom:4097
 	tmp2080 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4097
+//line parser.gom:4097
 	doc := commentGroupPtr(tmp2080.LeadComment)
-//line parser/parser.gom:4098
+//line parser.gom:4098
 	pos := expect(p, token.FUNC)
-//line parser/parser.gom:4099
+//line parser.gom:4099
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4100
+//line parser.gom:4100
 	tmp2081 := s0.Tok == token.LPAREN
-//line parser/parser.gom:4100
+//line parser.gom:4100
 	var recv option.Option[*ast.FieldList]
-//line parser/parser.gom:4100
+//line parser.gom:4100
 	if tmp2081 {
-//line parser/parser.gom:4101
+//line parser.gom:4101
 		tmp2082 := parameterListRole(parameterListRole_ParameterListParams{})
-//line parser/parser.gom:4101
+//line parser.gom:4101
 		tmp2083 := parseParameters(p, tmp2082)
-//line parser/parser.gom:4101
+//line parser.gom:4101
 		tmp2084 := parameterListBoundary(tmp2083)
-//line parser/parser.gom:4101
+//line parser.gom:4101
 		recv = option.Option_Some[*ast.FieldList]{V0: tmp2084}
-//line parser/parser.gom:4100
+//line parser.gom:4100
 	} else {
-//line parser/parser.gom:4102
+//line parser.gom:4102
 		recv = option.Option_None[*ast.FieldList]{}
-//line parser/parser.gom:4100
+//line parser.gom:4100
 	}
-//line parser/parser.gom:4103
+//line parser.gom:4103
 	name := parseIdent(p)
-//line parser/parser.gom:4104
+//line parser.gom:4104
 	sTp := rt.RefGet[parserState](p)
-//line parser/parser.gom:4105
+//line parser.gom:4105
 	tmp2085 := sTp.Tok == token.LBRACK
-//line parser/parser.gom:4105
+//line parser.gom:4105
 	var typeParams option.Option[*ast.FieldList]
-//line parser/parser.gom:4105
+//line parser.gom:4105
 	if tmp2085 {
-//line parser/parser.gom:4105
+//line parser.gom:4105
 		typeParams = parseTypeParameters(p)
-//line parser/parser.gom:4105
+//line parser.gom:4105
 	} else {
-//line parser/parser.gom:4105
+//line parser.gom:4105
 		typeParams = option.Option_None[*ast.FieldList]{}
-//line parser/parser.gom:4105
+//line parser.gom:4105
 	}
-//line parser/parser.gom:4106
+//line parser.gom:4106
 	tmp2086 := parameterListRole(parameterListRole_ParameterListParams{})
-//line parser/parser.gom:4106
+//line parser.gom:4106
 	tmp2087 := parseParameters(p, tmp2086)
-//line parser/parser.gom:4106
+//line parser.gom:4106
 	params := parameterListBoundary(tmp2087)
-//line parser/parser.gom:4107
+//line parser.gom:4107
 	tmp2088 := parameterListRole(parameterListRole_ParameterListResults{})
-//line parser/parser.gom:4107
+//line parser.gom:4107
 	tmp2089 := parseParameters(p, tmp2088)
-//line parser/parser.gom:4107
+//line parser.gom:4107
 	results := parameterListBoundary(tmp2089)
-//line parser/parser.gom:4108
+//line parser.gom:4108
 	s1 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4109
+//line parser.gom:4109
 	tmp2092 := s1.Tok == token.LBRACE
-//line parser/parser.gom:4109
+//line parser.gom:4109
 	var body option.Option[*ast.BlockStmt]
-//line parser/parser.gom:4109
+//line parser.gom:4109
 	if tmp2092 {
-//line parser/parser.gom:4110
+//line parser.gom:4110
 		body0 := parseBody(p)
-//line parser/parser.gom:4111
+//line parser.gom:4111
 		expectSemi(p)
-//line parser/parser.gom:4112
+//line parser.gom:4112
 		body = option.Option_Some[*ast.BlockStmt]{V0: body0}
-//line parser/parser.gom:4109
+//line parser.gom:4109
 	} else {
-//line parser/parser.gom:4114
+//line parser.gom:4114
 		tmp2090 := s1.Tok == token.SEMICOLON
-//line parser/parser.gom:4114
+//line parser.gom:4114
 		if tmp2090 {
-//line parser/parser.gom:4115
+//line parser.gom:4115
 			next(p)
-//line parser/parser.gom:4116
+//line parser.gom:4116
 			s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4117
+//line parser.gom:4117
 			tmp2091 := s2.Tok == token.LBRACE
-//line parser/parser.gom:4117
+//line parser.gom:4117
 			if tmp2091 {
-//line parser/parser.gom:4118
+//line parser.gom:4118
 				addError(p, s2.Pos, "unexpected semicolon or newline before {")
-//line parser/parser.gom:4119
+//line parser.gom:4119
 				body01 := parseBody(p)
-//line parser/parser.gom:4120
+//line parser.gom:4120
 				expectSemi(p)
-//line parser/parser.gom:4121
+//line parser.gom:4121
 				body = option.Option_Some[*ast.BlockStmt]{V0: body01}
-//line parser/parser.gom:4117
+//line parser.gom:4117
 			} else {
-//line parser/parser.gom:4122
+//line parser.gom:4122
 				body = option.Option_None[*ast.BlockStmt]{}
-//line parser/parser.gom:4117
+//line parser.gom:4117
 			}
-//line parser/parser.gom:4114
+//line parser.gom:4114
 		} else {
-//line parser/parser.gom:4123
+//line parser.gom:4123
 			expectSemi(p)
-//line parser/parser.gom:4123
+//line parser.gom:4123
 			body = option.Option_None[*ast.BlockStmt]{}
-//line parser/parser.gom:4114
+//line parser.gom:4114
 		}
-//line parser/parser.gom:4109
+//line parser.gom:4109
 	}
-//line parser/parser.gom:4125
+//line parser.gom:4125
 	return parsedFuncDecl{Doc: doc, FuncPos: pos, Recv: recv, Name: name, TypeParams: typeParams, Params: params, Results: results, Body: body}
-//line parser/parser.gom:4096
+//line parser.gom:4096
 }
 
-//line parser/parser.gom:4137
+//line parser.gom:4137
 func parseDecl(p *parserState) ast.Decl {
-//line parser/parser.gom:4138
+//line parser.gom:4138
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:4139
+//line parser.gom:4139
 	tmp2100 := s.Tok == token.IMPORT
-//line parser/parser.gom:4139
+//line parser.gom:4139
 	if tmp2100 {
-//line parser/parser.gom:4139
+//line parser.gom:4139
 		return parseGenImport(p)
-//line parser/parser.gom:4139
+//line parser.gom:4139
 	} else {
-//line parser/parser.gom:4140
+//line parser.gom:4140
 		tmp2098 := s.Tok == token.CONST
-//line parser/parser.gom:4140
+//line parser.gom:4140
 		var tmp2099 bool
-//line parser/parser.gom:4140
+//line parser.gom:4140
 		if tmp2098 {
-//line parser/parser.gom:4140
+//line parser.gom:4140
 			tmp2099 = true
-//line parser/parser.gom:4140
+//line parser.gom:4140
 		} else {
-//line parser/parser.gom:4140
+//line parser.gom:4140
 			tmp2099 = s.Tok == token.VAR
-//line parser/parser.gom:4140
+//line parser.gom:4140
 		}
-//line parser/parser.gom:4140
+//line parser.gom:4140
 		if tmp2099 {
-//line parser/parser.gom:4140
+//line parser.gom:4140
 			return parseGenValue(p, s.Tok)
-//line parser/parser.gom:4140
+//line parser.gom:4140
 		} else {
-//line parser/parser.gom:4141
+//line parser.gom:4141
 			tmp2097 := s.Tok == token.TYPE
-//line parser/parser.gom:4141
+//line parser.gom:4141
 			if tmp2097 {
-//line parser/parser.gom:4141
+//line parser.gom:4141
 				return parseGenType(p)
-//line parser/parser.gom:4141
+//line parser.gom:4141
 			} else {
-//line parser/parser.gom:4142
+//line parser.gom:4142
 				tmp2095 := s.Tok == token.FUNC
-//line parser/parser.gom:4142
+//line parser.gom:4142
 				if tmp2095 {
-//line parser/parser.gom:4142
+//line parser.gom:4142
 					tmp2096 := parseFuncDecl(p)
-//line parser/parser.gom:4142
+//line parser.gom:4142
 					return funcDeclBoundary(tmp2096)
-//line parser/parser.gom:4142
+//line parser.gom:4142
 				} else {
-//line parser/parser.gom:4143
+//line parser.gom:4143
 					errorExpected(p, s.Pos, "declaration")
-//line parser/parser.gom:4144
+//line parser.gom:4144
 					advance(p, isDeclStart)
-//line parser/parser.gom:4145
+//line parser.gom:4145
 					s2 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4146
+//line parser.gom:4146
 					tmp2093 := ast.BadDecl{From: s.Pos, To: s2.Pos}
-//line parser/parser.gom:4146
+//line parser.gom:4146
 					tmp2094 := rt.PtrMake[ast.BadDecl](tmp2093)
-//line parser/parser.gom:4146
+//line parser.gom:4146
 					return ast.Decl_DeclBad{V0: tmp2094}
-//line parser/parser.gom:4142
+//line parser.gom:4142
 				}
-//line parser/parser.gom:4141
+//line parser.gom:4141
 			}
-//line parser/parser.gom:4140
+//line parser.gom:4140
 		}
-//line parser/parser.gom:4139
+//line parser.gom:4139
 	}
-//line parser/parser.gom:4137
+//line parser.gom:4137
 }
 
-//line parser/parser.gom:4153
+//line parser.gom:4153
 func parseImportsLoop(p *parserState, acc list_.List[ast.Decl]) list_.List[ast.Decl] {
-//line parser/parser.gom:4153
+//line parser.gom:4153
 	for {
-//line parser/parser.gom:4154
+//line parser.gom:4154
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:4155
+//line parser.gom:4155
 		tmp2101 := s.Tok == token.IMPORT
-//line parser/parser.gom:4155
+//line parser.gom:4155
 		if tmp2101 {
-//line parser/parser.gom:4155
+//line parser.gom:4155
 			tmp2102 := parseGenImport(p)
-//line parser/parser.gom:4155
+//line parser.gom:4155
 			tmp2103 := append(list_.List[ast.Decl]{tmp2102}, acc...)
-//line parser/parser.gom:4155
+//line parser.gom:4155
 			acc = tmp2103
-//line parser/parser.gom:4155
+//line parser.gom:4155
 			continue
-//line parser/parser.gom:4155
+//line parser.gom:4155
 		} else {
-//line parser/parser.gom:4156
+//line parser.gom:4156
 			return list_.Rev[ast.Decl](acc)
-//line parser/parser.gom:4155
+//line parser.gom:4155
 		}
-//line parser/parser.gom:4153
+//line parser.gom:4153
 	}
-//line parser/parser.gom:4153
+//line parser.gom:4153
 }
 
-//line parser/parser.gom:4160
+//line parser.gom:4160
 func parseBodyDeclsLoop(p *parserState, prev token.Token, acc list_.List[ast.Decl]) list_.List[ast.Decl] {
-//line parser/parser.gom:4160
+//line parser.gom:4160
 	for {
-//line parser/parser.gom:4161
+//line parser.gom:4161
 		s := rt.RefGet[parserState](p)
-//line parser/parser.gom:4162
+//line parser.gom:4162
 		tmp2108 := s.Tok == token.EOF
-//line parser/parser.gom:4162
+//line parser.gom:4162
 		if tmp2108 {
-//line parser/parser.gom:4162
+//line parser.gom:4162
 			return list_.Rev[ast.Decl](acc)
-//line parser/parser.gom:4162
+//line parser.gom:4162
 		} else {
-//line parser/parser.gom:4163
+//line parser.gom:4163
 			tmp2104 := s.Tok == token.IMPORT
-//line parser/parser.gom:4163
+//line parser.gom:4163
 			var tmp2105 bool
-//line parser/parser.gom:4163
+//line parser.gom:4163
 			if tmp2104 {
-//line parser/parser.gom:4163
+//line parser.gom:4163
 				tmp2105 = prev != token.IMPORT
-//line parser/parser.gom:4163
+//line parser.gom:4163
 			} else {
-//line parser/parser.gom:4163
+//line parser.gom:4163
 				tmp2105 = false
-//line parser/parser.gom:4163
+//line parser.gom:4163
 			}
-//line parser/parser.gom:4163
+//line parser.gom:4163
 			if tmp2105 {
-//line parser/parser.gom:4164
+//line parser.gom:4164
 				addError(p, s.Pos, "imports must appear before other declarations")
-//line parser/parser.gom:4163
+//line parser.gom:4163
 			} else {
-//line parser/parser.gom:4165
+//line parser.gom:4165
 				_ = struct{}{}
-//line parser/parser.gom:4163
+//line parser.gom:4163
 			}
-//line parser/parser.gom:4166
+//line parser.gom:4166
 			tmp2106 := parseDecl(p)
-//line parser/parser.gom:4166
+//line parser.gom:4166
 			tmp2107 := append(list_.List[ast.Decl]{tmp2106}, acc...)
-//line parser/parser.gom:4166
+//line parser.gom:4166
 			prev, acc = s.Tok, tmp2107
-//line parser/parser.gom:4166
+//line parser.gom:4166
 			continue
-//line parser/parser.gom:4162
+//line parser.gom:4162
 		}
-//line parser/parser.gom:4160
+//line parser.gom:4160
 	}
-//line parser/parser.gom:4160
+//line parser.gom:4160
 }
 
-//line parser/parser.gom:4170
+//line parser.gom:4170
 func parseErrorLess(a, b ParseError) bool {
-//line parser/parser.gom:4170
+//line parser.gom:4170
 	tmp2127 := a.Pos.Filename
-//line parser/parser.gom:4170
+//line parser.gom:4170
 	tmp2128 := b.Pos.Filename
-//line parser/parser.gom:4170
+//line parser.gom:4170
 	tmp2129 := tmp2127 != tmp2128
-//line parser/parser.gom:4170
+//line parser.gom:4170
 	if tmp2129 {
-//line parser/parser.gom:4171
+//line parser.gom:4171
 		tmp2130 := a.Pos.Filename
-//line parser/parser.gom:4171
+//line parser.gom:4171
 		tmp2131 := b.Pos.Filename
-//line parser/parser.gom:4171
+//line parser.gom:4171
 		return tmp2130 < tmp2131
-//line parser/parser.gom:4170
+//line parser.gom:4170
 	} else {
-//line parser/parser.gom:4173
+//line parser.gom:4173
 		tmp2118 := a.Pos.Line
-//line parser/parser.gom:4173
+//line parser.gom:4173
 		tmp2119 := int64(tmp2118)
-//line parser/parser.gom:4173
+//line parser.gom:4173
 		tmp2120 := b.Pos.Line
-//line parser/parser.gom:4173
+//line parser.gom:4173
 		tmp2121 := int64(tmp2120)
-//line parser/parser.gom:4173
+//line parser.gom:4173
 		tmp2122 := tmp2119 != tmp2121
-//line parser/parser.gom:4173
+//line parser.gom:4173
 		if tmp2122 {
-//line parser/parser.gom:4173
+//line parser.gom:4173
 			tmp2123 := a.Pos.Line
-//line parser/parser.gom:4173
+//line parser.gom:4173
 			tmp2124 := int64(tmp2123)
-//line parser/parser.gom:4173
+//line parser.gom:4173
 			tmp2125 := b.Pos.Line
-//line parser/parser.gom:4173
+//line parser.gom:4173
 			tmp2126 := int64(tmp2125)
-//line parser/parser.gom:4173
+//line parser.gom:4173
 			return tmp2124 < tmp2126
-//line parser/parser.gom:4173
+//line parser.gom:4173
 		} else {
-//line parser/parser.gom:4174
+//line parser.gom:4174
 			tmp2109 := a.Pos.Column
-//line parser/parser.gom:4174
+//line parser.gom:4174
 			tmp2110 := int64(tmp2109)
-//line parser/parser.gom:4174
+//line parser.gom:4174
 			tmp2111 := b.Pos.Column
-//line parser/parser.gom:4174
+//line parser.gom:4174
 			tmp2112 := int64(tmp2111)
-//line parser/parser.gom:4174
+//line parser.gom:4174
 			tmp2113 := tmp2110 != tmp2112
-//line parser/parser.gom:4174
+//line parser.gom:4174
 			if tmp2113 {
-//line parser/parser.gom:4174
+//line parser.gom:4174
 				tmp2114 := a.Pos.Column
-//line parser/parser.gom:4174
+//line parser.gom:4174
 				tmp2115 := int64(tmp2114)
-//line parser/parser.gom:4174
+//line parser.gom:4174
 				tmp2116 := b.Pos.Column
-//line parser/parser.gom:4174
+//line parser.gom:4174
 				tmp2117 := int64(tmp2116)
-//line parser/parser.gom:4174
+//line parser.gom:4174
 				return tmp2115 < tmp2117
-//line parser/parser.gom:4174
+//line parser.gom:4174
 			} else {
-//line parser/parser.gom:4174
+//line parser.gom:4174
 				return a.Message < b.Message
-//line parser/parser.gom:4174
+//line parser.gom:4174
 			}
-//line parser/parser.gom:4173
+//line parser.gom:4173
 		}
-//line parser/parser.gom:4170
+//line parser.gom:4170
 	}
-//line parser/parser.gom:4170
+//line parser.gom:4170
 }
 
-//line parser/parser.gom:4178
+//line parser.gom:4178
 func parserErrors(s parserState) list_.List[ParseError] {
-//line parser/parser.gom:4179
+//line parser.gom:4179
 	tmp2132 := parseErrorLess
-//line parser/parser.gom:4179
+//line parser.gom:4179
 	tmp2133 := list_.Rev[ParseError](s.ErrorsRev)
-//line parser/parser.gom:4179
+//line parser.gom:4179
 	return list_.SortBy[ParseError](tmp2132, tmp2133)
-//line parser/parser.gom:4178
+//line parser.gom:4178
 }
 
-//line parser/parser.gom:4181
+//line parser.gom:4181
 func ParseExpr(file *token.File, src string, mode int64) ParseExprResult {
-//line parser/parser.gom:4182
+//line parser.gom:4182
 	p := initParser(file, src, mode)
-//line parser/parser.gom:4183
+//line parser.gom:4183
 	expr := parseRhs(p)
-//line parser/parser.gom:4184
+//line parser.gom:4184
 	s0 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4185
+//line parser.gom:4185
 	tmp2134 := s0.Tok == token.SEMICOLON
-//line parser/parser.gom:4185
+//line parser.gom:4185
 	var tmp2135 bool
-//line parser/parser.gom:4185
+//line parser.gom:4185
 	if tmp2134 {
-//line parser/parser.gom:4185
+//line parser.gom:4185
 		tmp2135 = s0.Lit == "\n"
-//line parser/parser.gom:4185
+//line parser.gom:4185
 	} else {
-//line parser/parser.gom:4185
+//line parser.gom:4185
 		tmp2135 = false
-//line parser/parser.gom:4185
+//line parser.gom:4185
 	}
-//line parser/parser.gom:4185
+//line parser.gom:4185
 	if tmp2135 {
-//line parser/parser.gom:4185
+//line parser.gom:4185
 		next(p)
-//line parser/parser.gom:4185
+//line parser.gom:4185
 	} else {
-//line parser/parser.gom:4185
+//line parser.gom:4185
 		_ = struct{}{}
-//line parser/parser.gom:4185
+//line parser.gom:4185
 	}
-//line parser/parser.gom:4186
+//line parser.gom:4186
 	expect(p, token.EOF)
-//line parser/parser.gom:4187
+//line parser.gom:4187
 	s := rt.RefGet[parserState](p)
-//line parser/parser.gom:4188
+//line parser.gom:4188
 	tmp2136 := bailoutActive(s.Bailout)
-//line parser/parser.gom:4188
+//line parser.gom:4188
 	var resultExpr option.Option[ast.Expr]
-//line parser/parser.gom:4188
+//line parser.gom:4188
 	if tmp2136 {
-//line parser/parser.gom:4188
+//line parser.gom:4188
 		resultExpr = option.Option_None[ast.Expr]{}
-//line parser/parser.gom:4188
+//line parser.gom:4188
 	} else {
-//line parser/parser.gom:4188
+//line parser.gom:4188
 		resultExpr = option.Option_Some[ast.Expr]{V0: expr}
-//line parser/parser.gom:4188
+//line parser.gom:4188
 	}
-//line parser/parser.gom:4189
+//line parser.gom:4189
 	tmp2137 := parserErrors(s)
-//line parser/parser.gom:4189
+//line parser.gom:4189
 	return ParseExprResult{Expr: resultExpr, Errors: tmp2137}
-//line parser/parser.gom:4181
+//line parser.gom:4181
 }
 
-//line parser/parser.gom:4192
+//line parser.gom:4192
 func emptyFile(file *token.File) *ast.File {
-//line parser/parser.gom:4194
+//line parser.gom:4194
 	tmp2138 := rt.Nil[*ast.CommentGroup]()
-//line parser/parser.gom:4196
+//line parser.gom:4196
 	tmp2139 := rt.Nil[*ast.Object]()
-//line parser/parser.gom:4196
+//line parser.gom:4196
 	tmp2140 := ast.Ident{NamePos: token.NoPos, Name: "", Obj: tmp2139}
-//line parser/parser.gom:4196
+//line parser.gom:4196
 	tmp2141 := rt.PtrMake[ast.Ident](tmp2140)
-//line parser/parser.gom:4197
+//line parser.gom:4197
 	tmp2142 := list_.List[ast.Decl]{}
-//line parser/parser.gom:4197
+//line parser.gom:4197
 	tmp2143 := sliceOfList[ast.Decl](tmp2142)
-//line parser/parser.gom:4198
+//line parser.gom:4198
 	tmp2144 := file.Base()
-//line parser/parser.gom:4198
+//line parser.gom:4198
 	tmp2145 := int64(tmp2144)
-//line parser/parser.gom:4198
+//line parser.gom:4198
 	tmp2146 := token.Pos(tmp2145)
-//line parser/parser.gom:4199
+//line parser.gom:4199
 	tmp2147 := file.End()
-//line parser/parser.gom:4200
+//line parser.gom:4200
 	tmp2148 := rt.Nil[*ast.AstScope]()
-//line parser/parser.gom:4201
+//line parser.gom:4201
 	tmp2149 := list_.List[*ast.ImportSpec]{}
-//line parser/parser.gom:4201
+//line parser.gom:4201
 	tmp2150 := sliceOfList[*ast.ImportSpec](tmp2149)
-//line parser/parser.gom:4202
+//line parser.gom:4202
 	tmp2151 := rt.Nil[[]*ast.Ident]()
-//line parser/parser.gom:4203
+//line parser.gom:4203
 	tmp2152 := list_.List[*ast.CommentGroup]{}
-//line parser/parser.gom:4203
+//line parser.gom:4203
 	tmp2153 := sliceOfList[*ast.CommentGroup](tmp2152)
-//line parser/parser.gom:4193
+//line parser.gom:4193
 	tmp2154 := ast.File{Doc: tmp2138, Package: token.NoPos, Name: tmp2141, Decls: tmp2143, FileStart: tmp2146, FileEnd: tmp2147, Scope: tmp2148, Imports: tmp2150, Unresolved: tmp2151, Comments: tmp2153, GoVersion: ""}
-//line parser/parser.gom:4193
+//line parser.gom:4193
 	return rt.PtrMake[ast.File](tmp2154)
-//line parser/parser.gom:4192
+//line parser.gom:4192
 }
 
-//line parser/parser.gom:4207
+//line parser.gom:4207
 func ParseFile(file *token.File, src string, mode int64) ParseResult {
-//line parser/parser.gom:4208
+//line parser.gom:4208
 	p := initParser(file, src, mode)
-//line parser/parser.gom:4209
+//line parser.gom:4209
 	sInitial := rt.RefGet[parserState](p)
-//line parser/parser.gom:4210
+//line parser.gom:4210
 	tmp2180 := list_.Length[ParseError](sInitial.ErrorsRev)
-//line parser/parser.gom:4210
+//line parser.gom:4210
 	tmp2181 := tmp2180 != 0
-//line parser/parser.gom:4210
+//line parser.gom:4210
 	if tmp2181 {
-//line parser/parser.gom:4211
+//line parser.gom:4211
 		tmp2182 := emptyFile(file)
-//line parser/parser.gom:4211
+//line parser.gom:4211
 		tmp2183 := parserErrors(sInitial)
-//line parser/parser.gom:4211
+//line parser.gom:4211
 		return ParseResult{File: tmp2182, Errors: tmp2183}
-//line parser/parser.gom:4210
+//line parser.gom:4210
 	} else {
-//line parser/parser.gom:4213
+//line parser.gom:4213
 		tmp2155 := rt.RefGet[parserState](p)
-//line parser/parser.gom:4213
+//line parser.gom:4213
 		doc := commentGroupPtr(tmp2155.LeadComment)
-//line parser/parser.gom:4214
+//line parser.gom:4214
 		packagePos := expect(p, token.PACKAGE)
-//line parser/parser.gom:4215
+//line parser.gom:4215
 		name := parseIdent(p)
-//line parser/parser.gom:4216
+//line parser.gom:4216
 		sName := rt.RefGet[parserState](p)
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		tmp2156 := rt.PtrGet[ast.Ident](name)
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		tmp2157 := tmp2156.Name == "_"
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		var tmp2158 bool
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		if tmp2157 {
-//line parser/parser.gom:4217
+//line parser.gom:4217
 			tmp2158 = modeHas(mode, DeclarationErrors)
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		} else {
-//line parser/parser.gom:4217
+//line parser.gom:4217
 			tmp2158 = false
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		}
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		if tmp2158 {
-//line parser/parser.gom:4218
+//line parser.gom:4218
 			addError(p, sName.Pos, "invalid package name _")
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		} else {
-//line parser/parser.gom:4219
+//line parser.gom:4219
 			_ = struct{}{}
-//line parser/parser.gom:4217
+//line parser.gom:4217
 		}
-//line parser/parser.gom:4220
+//line parser.gom:4220
 		expectSemi(p)
-//line parser/parser.gom:4221
+//line parser.gom:4221
 		sClause := rt.RefGet[parserState](p)
-//line parser/parser.gom:4222
+//line parser.gom:4222
 		tmp2176 := list_.Length[ParseError](sClause.ErrorsRev)
-//line parser/parser.gom:4222
+//line parser.gom:4222
 		tmp2177 := tmp2176 != 0
-//line parser/parser.gom:4222
+//line parser.gom:4222
 		if tmp2177 {
-//line parser/parser.gom:4223
+//line parser.gom:4223
 			tmp2178 := emptyFile(file)
-//line parser/parser.gom:4223
+//line parser.gom:4223
 			tmp2179 := parserErrors(sClause)
-//line parser/parser.gom:4223
+//line parser.gom:4223
 			return ParseResult{File: tmp2178, Errors: tmp2179}
-//line parser/parser.gom:4222
+//line parser.gom:4222
 		} else {
-//line parser/parser.gom:4225
+//line parser.gom:4225
 			tmp2162 := modeHas(mode, PackageClauseOnly)
-//line parser/parser.gom:4225
+//line parser.gom:4225
 			var decls list_.List[ast.Decl]
-//line parser/parser.gom:4225
+//line parser.gom:4225
 			if tmp2162 {
-//line parser/parser.gom:4225
+//line parser.gom:4225
 				decls = list_.List[ast.Decl]{}
-//line parser/parser.gom:4225
+//line parser.gom:4225
 			} else {
-//line parser/parser.gom:4226
+//line parser.gom:4226
 				tmp2159 := list_.List[ast.Decl]{}
-//line parser/parser.gom:4226
+//line parser.gom:4226
 				importDecls := parseImportsLoop(p, tmp2159)
-//line parser/parser.gom:4227
+//line parser.gom:4227
 				tmp2161 := modeHas(mode, ImportsOnly)
-//line parser/parser.gom:4227
+//line parser.gom:4227
 				if tmp2161 {
-//line parser/parser.gom:4227
+//line parser.gom:4227
 					decls = importDecls
-//line parser/parser.gom:4227
+//line parser.gom:4227
 				} else {
-//line parser/parser.gom:4228
+//line parser.gom:4228
 					tmp2160 := list_.Rev[ast.Decl](importDecls)
-//line parser/parser.gom:4228
+//line parser.gom:4228
 					decls = parseBodyDeclsLoop(p, token.IMPORT, tmp2160)
-//line parser/parser.gom:4227
+//line parser.gom:4227
 				}
-//line parser/parser.gom:4225
+//line parser.gom:4225
 			}
-//line parser/parser.gom:4231
+//line parser.gom:4231
 			s := rt.RefGet[parserState](p)
-//line parser/parser.gom:4232
+//line parser.gom:4232
 			errors := parserErrors(s)
-//line parser/parser.gom:4233
+//line parser.gom:4233
 			tmp2175 := bailoutActive(s.Bailout)
-//line parser/parser.gom:4233
+//line parser.gom:4233
 			var resultFile *ast.File
-//line parser/parser.gom:4233
+//line parser.gom:4233
 			if tmp2175 {
-//line parser/parser.gom:4233
+//line parser.gom:4233
 				resultFile = emptyFile(file)
-//line parser/parser.gom:4233
+//line parser.gom:4233
 			} else {
-//line parser/parser.gom:4238
+//line parser.gom:4238
 				tmp2163 := sliceOfList[ast.Decl](decls)
-//line parser/parser.gom:4239
+//line parser.gom:4239
 				tmp2164 := file.Base()
-//line parser/parser.gom:4239
+//line parser.gom:4239
 				tmp2165 := int64(tmp2164)
-//line parser/parser.gom:4239
+//line parser.gom:4239
 				tmp2166 := token.Pos(tmp2165)
-//line parser/parser.gom:4240
+//line parser.gom:4240
 				tmp2167 := file.End()
-//line parser/parser.gom:4241
+//line parser.gom:4241
 				tmp2168 := rt.Nil[*ast.AstScope]()
-//line parser/parser.gom:4242
+//line parser.gom:4242
 				tmp2169 := list_.Rev[*ast.ImportSpec](s.ImportsRev)
-//line parser/parser.gom:4242
+//line parser.gom:4242
 				tmp2170 := sliceOfList[*ast.ImportSpec](tmp2169)
-//line parser/parser.gom:4243
+//line parser.gom:4243
 				tmp2171 := rt.Nil[[]*ast.Ident]()
-//line parser/parser.gom:4244
+//line parser.gom:4244
 				tmp2172 := list_.Rev[*ast.CommentGroup](s.CommentsRev)
-//line parser/parser.gom:4244
+//line parser.gom:4244
 				tmp2173 := sliceOfList[*ast.CommentGroup](tmp2172)
-//line parser/parser.gom:4234
+//line parser.gom:4234
 				tmp2174 := ast.File{Doc: doc, Package: packagePos, Name: name, Decls: tmp2163, FileStart: tmp2166, FileEnd: tmp2167, Scope: tmp2168, Imports: tmp2170, Unresolved: tmp2171, Comments: tmp2173, GoVersion: s.GoVersion}
-//line parser/parser.gom:4234
+//line parser.gom:4234
 				resultFile = rt.PtrMake[ast.File](tmp2174)
-//line parser/parser.gom:4233
+//line parser.gom:4233
 			}
-//line parser/parser.gom:4248
+//line parser.gom:4248
 			return ParseResult{File: resultFile, Errors: errors}
-//line parser/parser.gom:4222
+//line parser.gom:4222
 		}
-//line parser/parser.gom:4210
+//line parser.gom:4210
 	}
-//line parser/parser.gom:4207
+//line parser.gom:4207
 }

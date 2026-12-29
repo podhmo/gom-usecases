@@ -14,3941 +14,3941 @@ import (
 	utf8 "unicode/utf8"
 )
 
-//line scanner/scanner.gom:10
+//line scanner.gom:10
 type ScanOptions struct {
-//line scanner/scanner.gom:10
+//line scanner.gom:10
 	ScanComments bool
-//line scanner/scanner.gom:10
+//line scanner.gom:10
 	DontInsertSemis bool
-//line scanner/scanner.gom:10
+//line scanner.gom:10
 }
 
-//line scanner/scanner.gom:10
+//line scanner.gom:10
 func gomShowInit_ScanOptions() {
-//line scanner/scanner.gom:10
+//line scanner.gom:10
 	_ = rt.RegisterShowRecord(rt.TypeOf[ScanOptions](), false, "scan_comments", "dont_insert_semis")
-//line scanner/scanner.gom:10
+//line scanner.gom:10
 }
 
-//line scanner/scanner.gom:10
+//line scanner.gom:10
 var _ = func() bool { gomShowInit_ScanOptions(); return true }()
 
-//line scanner/scanner.gom:12
+//line scanner.gom:12
 type ScanError struct {
-//line scanner/scanner.gom:12
+//line scanner.gom:12
 	Pos token.Position
-//line scanner/scanner.gom:12
+//line scanner.gom:12
 	Message string
-//line scanner/scanner.gom:12
+//line scanner.gom:12
 }
 
-//line scanner/scanner.gom:12
+//line scanner.gom:12
 func gomShowInit_ScanError() {
-//line scanner/scanner.gom:12
+//line scanner.gom:12
 	_ = rt.RegisterShowRecord(rt.TypeOf[ScanError](), false, "pos", "message")
-//line scanner/scanner.gom:12
+//line scanner.gom:12
 }
 
-//line scanner/scanner.gom:12
+//line scanner.gom:12
 var _ = func() bool { gomShowInit_ScanError(); return true }()
 
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 type ScanToken struct {
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 	Pos token.Pos
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 	Tok token.Token
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 	Lit string
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 }
 
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 func gomShowInit_ScanToken() {
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 	_ = rt.RegisterShowRecord(rt.TypeOf[ScanToken](), false, "pos", "tok", "lit")
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 }
 
-//line scanner/scanner.gom:14
+//line scanner.gom:14
 var _ = func() bool { gomShowInit_ScanToken(); return true }()
 
-//line scanner/scanner.gom:16
+//line scanner.gom:16
 type ScannerState struct {
-//line scanner/scanner.gom:17
+//line scanner.gom:17
 	File *token.File
-//line scanner/scanner.gom:18
+//line scanner.gom:18
 	Dir string
-//line scanner/scanner.gom:19
+//line scanner.gom:19
 	Src string
-//line scanner/scanner.gom:20
+//line scanner.gom:20
 	ScanComments bool
-//line scanner/scanner.gom:21
+//line scanner.gom:21
 	DontInsertSemis bool
-//line scanner/scanner.gom:22
+//line scanner.gom:22
 	Ch int32
-//line scanner/scanner.gom:23
+//line scanner.gom:23
 	Offset int64
-//line scanner/scanner.gom:24
+//line scanner.gom:24
 	RdOffset int64
-//line scanner/scanner.gom:25
+//line scanner.gom:25
 	LineOffset int64
-//line scanner/scanner.gom:26
+//line scanner.gom:26
 	InsertSemi bool
-//line scanner/scanner.gom:27
+//line scanner.gom:27
 	NlPos token.Pos
-//line scanner/scanner.gom:28
+//line scanner.gom:28
 	EndPosValid bool
-//line scanner/scanner.gom:29
+//line scanner.gom:29
 	EndPos token.Pos
-//line scanner/scanner.gom:30
+//line scanner.gom:30
 	ErrorCount int64
-//line scanner/scanner.gom:31
+//line scanner.gom:31
 	ErrorsRev list.List[ScanError]
-//line scanner/scanner.gom:16
+//line scanner.gom:16
 }
 
-//line scanner/scanner.gom:16
+//line scanner.gom:16
 func gomShowInit_ScannerState() {
-//line scanner/scanner.gom:16
+//line scanner.gom:16
 	_ = rt.RegisterShowRecord(rt.TypeOf[ScannerState](), false, "file", "dir", "src", "scan_comments", "dont_insert_semis", "ch", "offset", "rd_offset", "line_offset", "insert_semi", "nl_pos", "end_pos_valid", "end_pos", "error_count", "errors_rev")
-//line scanner/scanner.gom:16
+//line scanner.gom:16
 }
 
-//line scanner/scanner.gom:16
+//line scanner.gom:16
 var _ = func() bool { gomShowInit_ScannerState(); return true }()
 
-//line scanner/scanner.gom:34
+//line scanner.gom:34
 func byteAt(s string, i int64) int64 {
-//line scanner/scanner.gom:34
+//line scanner.gom:34
 	tmp1 := str.Get(i, s)
-//line scanner/scanner.gom:35
+//line scanner.gom:35
 	switch v := tmp1.(type) {
-//line scanner/scanner.gom:35
+//line scanner.gom:35
 	case option.Option_Some[byte]:
-//line scanner/scanner.gom:35
+//line scanner.gom:35
 		return int64(v.V0)
-//line scanner/scanner.gom:35
+//line scanner.gom:35
 	case option.Option_None[byte]:
-//line scanner/scanner.gom:36
+//line scanner.gom:36
 		return 0
-//line scanner/scanner.gom:36
+//line scanner.gom:36
 	default:
-//line scanner/scanner.gom:34
+//line scanner.gom:34
 		panic(rt.InvalidVariant("Option", tmp1))
-//line scanner/scanner.gom:35
+//line scanner.gom:35
 	}
-//line scanner/scanner.gom:34
+//line scanner.gom:34
 }
 
-//line scanner/scanner.gom:39
+//line scanner.gom:39
 func byteIs(s string, i, want int64) bool {
-//line scanner/scanner.gom:39
+//line scanner.gom:39
 	tmp4 := byteAt(s, i)
-//line scanner/scanner.gom:39
+//line scanner.gom:39
 	return tmp4 == want
-//line scanner/scanner.gom:39
+//line scanner.gom:39
 }
 
-//line scanner/scanner.gom:41
+//line scanner.gom:41
 func lower(ch int32) int32 {
-//line scanner/scanner.gom:41
+//line scanner.gom:41
 	return 32 | ch
-//line scanner/scanner.gom:41
+//line scanner.gom:41
 }
 
-//line scanner/scanner.gom:43
+//line scanner.gom:43
 func isDecimal(ch int32) bool {
-//line scanner/scanner.gom:43
+//line scanner.gom:43
 	tmp5 := 48 <= ch
-//line scanner/scanner.gom:43
+//line scanner.gom:43
 	if tmp5 {
-//line scanner/scanner.gom:43
+//line scanner.gom:43
 		return ch <= 57
-//line scanner/scanner.gom:43
+//line scanner.gom:43
 	} else {
-//line scanner/scanner.gom:43
+//line scanner.gom:43
 		return false
-//line scanner/scanner.gom:43
+//line scanner.gom:43
 	}
-//line scanner/scanner.gom:43
+//line scanner.gom:43
 }
 
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 func isHex(ch int32) bool {
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 	tmp6 := 48 <= ch
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 	var tmp7 bool
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 	if tmp6 {
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 		tmp7 = ch <= 57
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 	} else {
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 		tmp7 = false
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 	}
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 	if tmp7 {
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 		return true
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 	} else {
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 		tmp8 := lower(ch)
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 		tmp9 := 97 <= tmp8
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 		if tmp9 {
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 			tmp10 := lower(ch)
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 			return tmp10 <= 102
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 		} else {
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 			return false
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 		}
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 	}
-//line scanner/scanner.gom:45
+//line scanner.gom:45
 }
 
-//line scanner/scanner.gom:47
+//line scanner.gom:47
 func isLetter(ch int32) bool {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	tmp11 := lower(ch)
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	tmp12 := 97 <= tmp11
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	var tmp14 bool
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	if tmp12 {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		tmp13 := lower(ch)
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		tmp14 = tmp13 <= 122
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	} else {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		tmp14 = false
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	}
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	var tmp15 bool
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	if tmp14 {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		tmp15 = true
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	} else {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		tmp15 = ch == 95
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	}
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	if tmp15 {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		return true
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	} else {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		tmp16 := ch >= 128
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		if tmp16 {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 			return unicode.IsLetter(ch)
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		} else {
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 			return false
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 		}
-//line scanner/scanner.gom:48
+//line scanner.gom:48
 	}
-//line scanner/scanner.gom:47
+//line scanner.gom:47
 }
 
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 func isDigit(ch int32) bool {
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 	tmp17 := isDecimal(ch)
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 	if tmp17 {
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 		return true
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 	} else {
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 		tmp18 := ch >= 128
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 		if tmp18 {
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 			return unicode.IsDigit(ch)
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 		} else {
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 			return false
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 		}
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 	}
-//line scanner/scanner.gom:50
+//line scanner.gom:50
 }
 
-//line scanner/scanner.gom:52
+//line scanner.gom:52
 func addError(sc *ScannerState, offs int64, msg string) struct{} {
-//line scanner/scanner.gom:53
+//line scanner.gom:53
 	s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:54
+//line scanner.gom:54
 	tmp19 := int(offs)
-//line scanner/scanner.gom:54
+//line scanner.gom:54
 	tmp20 := s.File.Pos(tmp19)
-//line scanner/scanner.gom:54
+//line scanner.gom:54
 	pos := s.File.Position(tmp20)
-//line scanner/scanner.gom:55
+//line scanner.gom:55
 	err := ScanError{Pos: pos, Message: msg}
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	tmp21 := s.ErrorCount + 1
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	tmp22 := append(list.List[ScanError]{err}, s.ErrorsRev...)
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	var tmp23 ScannerState
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	u := s
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	u.ErrorCount = tmp21
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	u.ErrorsRev = tmp22
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	tmp23 = u
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	rt.RefSet[ScannerState](sc, tmp23)
-//line scanner/scanner.gom:56
+//line scanner.gom:56
 	return struct{}{}
-//line scanner/scanner.gom:52
+//line scanner.gom:52
 }
 
-//line scanner/scanner.gom:59
+//line scanner.gom:59
 func next(sc *ScannerState) struct{} {
-//line scanner/scanner.gom:60
+//line scanner.gom:60
 	s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:61
+//line scanner.gom:61
 	lenSrc := str.Length(s.Src)
-//line scanner/scanner.gom:62
+//line scanner.gom:62
 	tmp28 := s.RdOffset < lenSrc
-//line scanner/scanner.gom:62
+//line scanner.gom:62
 	if tmp28 {
-//line scanner/scanner.gom:63
+//line scanner.gom:63
 		offset := s.RdOffset
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 		tmp29 := s.Ch == 10
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 		var lineOffset int64
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 		if tmp29 {
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 			tmp30 := int(offset)
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 			s.File.AddLine(tmp30)
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 			lineOffset = offset
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 		} else {
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 			lineOffset = s.LineOffset
-//line scanner/scanner.gom:64
+//line scanner.gom:64
 		}
-//line scanner/scanner.gom:65
+//line scanner.gom:65
 		tail := str.Slice(s.RdOffset, lenSrc, s.Src)
-//line scanner/scanner.gom:66
+//line scanner.gom:66
 		var tmp31 rt.Tuple2[int32, int64]
-//line scanner/scanner.gom:66
+//line scanner.gom:66
 		a, b := utf8.DecodeRuneInString(tail)
-//line scanner/scanner.gom:66
+//line scanner.gom:66
 		tmp31 = rt.Tuple2[int32, int64]{V0: a, V1: int64(b)}
-//line scanner/scanner.gom:66
+//line scanner.gom:66
 		r := tmp31.V0
-//line scanner/scanner.gom:66
+//line scanner.gom:66
 		w := tmp31.V1
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		tmp32 := int32(utf8.RuneError)
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		tmp33 := r == tmp32
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		var tmp34 bool
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		if tmp33 {
-//line scanner/scanner.gom:69
+//line scanner.gom:69
 			tmp34 = w == 1
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		} else {
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 			tmp34 = false
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		}
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		var tmp35 bool
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		if tmp34 {
-//line scanner/scanner.gom:70
+//line scanner.gom:70
 			tmp35 = offset == 0
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		} else {
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 			tmp35 = false
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		}
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		var tmp37 bool
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		if tmp35 {
-//line scanner/scanner.gom:71
+//line scanner.gom:71
 			tmp36 := str.Length(tail)
-//line scanner/scanner.gom:71
+//line scanner.gom:71
 			tmp37 = tmp36 >= 2
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		} else {
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 			tmp37 = false
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		}
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		var isUtf16 bool
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		if tmp37 {
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			tmp38 := byteAt(tail, 0)
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			tmp39 := tmp38 == 255
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			var tmp41 bool
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			if tmp39 {
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 				tmp40 := byteAt(tail, 1)
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 				tmp41 = tmp40 == 254
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			} else {
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 				tmp41 = false
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			}
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			if tmp41 {
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 				isUtf16 = true
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			} else {
-//line scanner/scanner.gom:73
+//line scanner.gom:73
 				tmp42 := byteAt(tail, 0)
-//line scanner/scanner.gom:73
+//line scanner.gom:73
 				tmp43 := tmp42 == 254
-//line scanner/scanner.gom:73
+//line scanner.gom:73
 				if tmp43 {
-//line scanner/scanner.gom:73
+//line scanner.gom:73
 					tmp44 := byteAt(tail, 1)
-//line scanner/scanner.gom:73
+//line scanner.gom:73
 					isUtf16 = tmp44 == 255
-//line scanner/scanner.gom:73
+//line scanner.gom:73
 				} else {
-//line scanner/scanner.gom:73
+//line scanner.gom:73
 					isUtf16 = false
-//line scanner/scanner.gom:73
+//line scanner.gom:73
 				}
-//line scanner/scanner.gom:72
+//line scanner.gom:72
 			}
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		} else {
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 			isUtf16 = false
-//line scanner/scanner.gom:68
+//line scanner.gom:68
 		}
-//line scanner/scanner.gom:74
+//line scanner.gom:74
 		var consumed int64
-//line scanner/scanner.gom:74
+//line scanner.gom:74
 		if isUtf16 {
-//line scanner/scanner.gom:74
+//line scanner.gom:74
 			tmp45 := str.Length(tail)
-//line scanner/scanner.gom:74
+//line scanner.gom:74
 			consumed = tmp45 + w
-//line scanner/scanner.gom:74
+//line scanner.gom:74
 		} else {
-//line scanner/scanner.gom:74
+//line scanner.gom:74
 			consumed = w
-//line scanner/scanner.gom:74
+//line scanner.gom:74
 		}
-//line scanner/scanner.gom:79
+//line scanner.gom:79
 		tmp46 := s.RdOffset + consumed
-//line scanner/scanner.gom:77
+//line scanner.gom:77
 		var tmp47 ScannerState
-//line scanner/scanner.gom:77
+//line scanner.gom:77
 		u1 := s
-//line scanner/scanner.gom:80
+//line scanner.gom:80
 		u1.Ch = r
-//line scanner/scanner.gom:78
+//line scanner.gom:78
 		u1.Offset = offset
-//line scanner/scanner.gom:79
+//line scanner.gom:79
 		u1.RdOffset = tmp46
-//line scanner/scanner.gom:81
+//line scanner.gom:81
 		u1.LineOffset = lineOffset
-//line scanner/scanner.gom:81
+//line scanner.gom:81
 		tmp47 = u1
-//line scanner/scanner.gom:75
+//line scanner.gom:75
 		rt.RefSet[ScannerState](sc, tmp47)
-//line scanner/scanner.gom:83
+//line scanner.gom:83
 		tmp53 := r == 0
-//line scanner/scanner.gom:83
+//line scanner.gom:83
 		if tmp53 {
-//line scanner/scanner.gom:83
+//line scanner.gom:83
 			return addError(sc, offset, "illegal character NUL")
-//line scanner/scanner.gom:83
+//line scanner.gom:83
 		} else {
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			tmp50 := int32(utf8.RuneError)
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			tmp51 := r == tmp50
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			var tmp52 bool
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			if tmp51 {
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 				tmp52 = w == 1
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			} else {
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 				tmp52 = false
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			}
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			if tmp52 {
-//line scanner/scanner.gom:85
+//line scanner.gom:85
 				if isUtf16 {
-//line scanner/scanner.gom:85
+//line scanner.gom:85
 					return addError(sc, offset, "illegal UTF-8 encoding (got UTF-16)")
-//line scanner/scanner.gom:85
+//line scanner.gom:85
 				} else {
-//line scanner/scanner.gom:86
+//line scanner.gom:86
 					return addError(sc, offset, "illegal UTF-8 encoding")
-//line scanner/scanner.gom:85
+//line scanner.gom:85
 				}
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			} else {
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 				tmp48 := r == 65279
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 				var tmp49 bool
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 				if tmp48 {
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 					tmp49 = offset > 0
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 				} else {
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 					tmp49 = false
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 				}
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 				if tmp49 {
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 					return addError(sc, offset, "illegal byte order mark")
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 				} else {
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 					return struct{}{}
-//line scanner/scanner.gom:89
+//line scanner.gom:89
 				}
-//line scanner/scanner.gom:84
+//line scanner.gom:84
 			}
-//line scanner/scanner.gom:83
+//line scanner.gom:83
 		}
-//line scanner/scanner.gom:62
+//line scanner.gom:62
 	} else {
-//line scanner/scanner.gom:93
+//line scanner.gom:93
 		offset1 := lenSrc
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 		tmp24 := s.Ch == 10
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 		var lineOffset1 int64
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 		if tmp24 {
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 			tmp25 := int(offset1)
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 			s.File.AddLine(tmp25)
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 			lineOffset1 = offset1
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 		} else {
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 			lineOffset1 = s.LineOffset
-//line scanner/scanner.gom:94
+//line scanner.gom:94
 		}
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		tmp26 := int32(-1)
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		var tmp27 ScannerState
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		u2 := s
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		u2.Ch = tmp26
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		u2.Offset = offset1
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		u2.LineOffset = lineOffset1
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		tmp27 = u2
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		rt.RefSet[ScannerState](sc, tmp27)
-//line scanner/scanner.gom:95
+//line scanner.gom:95
 		return struct{}{}
-//line scanner/scanner.gom:62
+//line scanner.gom:62
 	}
-//line scanner/scanner.gom:59
+//line scanner.gom:59
 }
 
-//line scanner/scanner.gom:99
+//line scanner.gom:99
 func peek(sc *ScannerState) int64 {
-//line scanner/scanner.gom:100
+//line scanner.gom:100
 	s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:101
+//line scanner.gom:101
 	tmp54 := str.Length(s.Src)
-//line scanner/scanner.gom:101
+//line scanner.gom:101
 	tmp55 := s.RdOffset < tmp54
-//line scanner/scanner.gom:101
+//line scanner.gom:101
 	if tmp55 {
-//line scanner/scanner.gom:101
+//line scanner.gom:101
 		return byteAt(s.Src, s.RdOffset)
-//line scanner/scanner.gom:101
+//line scanner.gom:101
 	} else {
-//line scanner/scanner.gom:101
+//line scanner.gom:101
 		return 0
-//line scanner/scanner.gom:101
+//line scanner.gom:101
 	}
-//line scanner/scanner.gom:99
+//line scanner.gom:99
 }
 
-//line scanner/scanner.gom:104
+//line scanner.gom:104
 func InitScanner(file *token.File, src string, options ScanOptions) *ScannerState {
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 	tmp56 := file.Size()
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 	tmp57 := int64(tmp56)
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 	tmp58 := str.Length(src)
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 	tmp59 := tmp57 != tmp58
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 	if tmp59 {
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 		tmp60 := file.Size()
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 		tmp61 := int64(tmp60)
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 		tmp62 := str.Length(src)
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 		scannerPanicSize(tmp61, tmp62)
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 	} else {
-//line scanner/scanner.gom:106
+//line scanner.gom:106
 		_ = struct{}{}
-//line scanner/scanner.gom:105
+//line scanner.gom:105
 	}
-//line scanner/scanner.gom:108
+//line scanner.gom:108
 	tmp63 := file.Name()
-//line scanner/scanner.gom:108
+//line scanner.gom:108
 	var tmp64 rt.Tuple2[string, string]
-//line scanner/scanner.gom:108
+//line scanner.gom:108
 	a1, b1 := filepath.Split(tmp63)
-//line scanner/scanner.gom:108
+//line scanner.gom:108
 	tmp64 = rt.Tuple2[string, string]{V0: a1, V1: b1}
-//line scanner/scanner.gom:108
+//line scanner.gom:108
 	dir := tmp64.V0
-//line scanner/scanner.gom:108
+//line scanner.gom:108
 	_ = tmp64.V1
-//line scanner/scanner.gom:125
+//line scanner.gom:125
 	tmp65 := list.List[ScanError]{}
-//line scanner/scanner.gom:110
+//line scanner.gom:110
 	tmp66 := ScannerState{File: file, Dir: dir, Src: src, ScanComments: options.ScanComments, DontInsertSemis: options.DontInsertSemis, Ch: 32, Offset: 0, RdOffset: 0, LineOffset: 0, InsertSemi: false, NlPos: token.NoPos, EndPosValid: true, EndPos: token.NoPos, ErrorCount: 0, ErrorsRev: tmp65}
-//line scanner/scanner.gom:110
+//line scanner.gom:110
 	sc := rt.RefNew[ScannerState](tmp66)
-//line scanner/scanner.gom:127
+//line scanner.gom:127
 	next(sc)
-//line scanner/scanner.gom:128
+//line scanner.gom:128
 	tmp67 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:128
+//line scanner.gom:128
 	tmp68 := tmp67.Ch == 65279
-//line scanner/scanner.gom:128
+//line scanner.gom:128
 	if tmp68 {
-//line scanner/scanner.gom:128
+//line scanner.gom:128
 		next(sc)
-//line scanner/scanner.gom:128
+//line scanner.gom:128
 	} else {
-//line scanner/scanner.gom:128
+//line scanner.gom:128
 		_ = struct{}{}
-//line scanner/scanner.gom:128
+//line scanner.gom:128
 	}
-//line scanner/scanner.gom:129
+//line scanner.gom:129
 	return sc
-//line scanner/scanner.gom:104
+//line scanner.gom:104
 }
 
-//line scanner/scanner.gom:132
+//line scanner.gom:132
 func scanIdentLoop(sc *ScannerState) struct{} {
-//line scanner/scanner.gom:132
+//line scanner.gom:132
 	for {
-//line scanner/scanner.gom:133
+//line scanner.gom:133
 		tmp69 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:133
+//line scanner.gom:133
 		ch := tmp69.Ch
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 		tmp70 := isLetter(ch)
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 		var tmp71 bool
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 		if tmp70 {
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 			tmp71 = true
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 		} else {
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 			tmp71 = isDigit(ch)
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 		}
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 		if tmp71 {
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 			next(sc)
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 			continue
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 		} else {
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 			return struct{}{}
-//line scanner/scanner.gom:134
+//line scanner.gom:134
 		}
-//line scanner/scanner.gom:132
+//line scanner.gom:132
 	}
-//line scanner/scanner.gom:132
+//line scanner.gom:132
 }
 
-//line scanner/scanner.gom:137
+//line scanner.gom:137
 func scanIdentifier(sc *ScannerState) string {
-//line scanner/scanner.gom:138
+//line scanner.gom:138
 	s0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:139
+//line scanner.gom:139
 	offs := s0.Offset
-//line scanner/scanner.gom:140
+//line scanner.gom:140
 	next(sc)
-//line scanner/scanner.gom:141
+//line scanner.gom:141
 	scanIdentLoop(sc)
-//line scanner/scanner.gom:142
+//line scanner.gom:142
 	s1 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:143
+//line scanner.gom:143
 	return str.Slice(offs, s1.Offset, s1.Src)
-//line scanner/scanner.gom:137
+//line scanner.gom:137
 }
 
-//line scanner/scanner.gom:146
+//line scanner.gom:146
 func scanIdentOrKeyword(sc *ScannerState) rt.Tuple3[token.Token, string, bool] {
-//line scanner/scanner.gom:147
+//line scanner.gom:147
 	lit := scanIdentifier(sc)
-//line scanner/scanner.gom:148
+//line scanner.gom:148
 	tmp72 := str.Length(lit)
-//line scanner/scanner.gom:148
+//line scanner.gom:148
 	tmp73 := tmp72 > 1
-//line scanner/scanner.gom:148
+//line scanner.gom:148
 	if tmp73 {
-//line scanner/scanner.gom:149
+//line scanner.gom:149
 		tok := token.Lookup(lit)
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		tmp74 := tok == token.IDENT
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		var tmp75 bool
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		if tmp74 {
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 			tmp75 = true
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		} else {
-//line scanner/scanner.gom:152
+//line scanner.gom:152
 			tmp75 = tok == token.BREAK
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		}
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		var tmp76 bool
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		if tmp75 {
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 			tmp76 = true
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		} else {
-//line scanner/scanner.gom:153
+//line scanner.gom:153
 			tmp76 = tok == token.CONTINUE
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		}
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		var tmp77 bool
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		if tmp76 {
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 			tmp77 = true
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		} else {
-//line scanner/scanner.gom:154
+//line scanner.gom:154
 			tmp77 = tok == token.FALLTHROUGH
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		}
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		var insert bool
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		if tmp77 {
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 			insert = true
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		} else {
-//line scanner/scanner.gom:155
+//line scanner.gom:155
 			insert = tok == token.RETURN
-//line scanner/scanner.gom:151
+//line scanner.gom:151
 		}
-//line scanner/scanner.gom:156
+//line scanner.gom:156
 		return rt.Tuple3[token.Token, string, bool]{V0: tok, V1: lit, V2: insert}
-//line scanner/scanner.gom:148
+//line scanner.gom:148
 	} else {
-//line scanner/scanner.gom:157
+//line scanner.gom:157
 		return rt.Tuple3[token.Token, string, bool]{V0: token.IDENT, V1: lit, V2: true}
-//line scanner/scanner.gom:148
+//line scanner.gom:148
 	}
-//line scanner/scanner.gom:146
+//line scanner.gom:146
 }
 
-//line scanner/scanner.gom:160
+//line scanner.gom:160
 func skipWhitespace(sc *ScannerState) struct{} {
-//line scanner/scanner.gom:160
+//line scanner.gom:160
 	for {
-//line scanner/scanner.gom:161
+//line scanner.gom:161
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		tmp78 := s.Ch == 32
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		var tmp79 bool
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		if tmp78 {
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			tmp79 = true
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		} else {
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			tmp79 = s.Ch == 9
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		}
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		var tmp81 bool
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		if tmp79 {
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			tmp81 = true
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		} else {
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			tmp80 := s.Ch == 10
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			if tmp80 {
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 				tmp81 = !s.InsertSemi
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			} else {
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 				tmp81 = false
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			}
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		}
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		var tmp82 bool
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		if tmp81 {
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			tmp82 = true
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		} else {
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 			tmp82 = s.Ch == 13
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		}
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		if tmp82 {
-//line scanner/scanner.gom:163
+//line scanner.gom:163
 			next(sc)
-//line scanner/scanner.gom:164
+//line scanner.gom:164
 			continue
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		} else {
-//line scanner/scanner.gom:165
+//line scanner.gom:165
 			return struct{}{}
-//line scanner/scanner.gom:162
+//line scanner.gom:162
 		}
-//line scanner/scanner.gom:160
+//line scanner.gom:160
 	}
-//line scanner/scanner.gom:160
+//line scanner.gom:160
 }
 
-//line scanner/scanner.gom:168
+//line scanner.gom:168
 func finishScan(sc *ScannerState, pos token.Pos, tok token.Token, lit string, insert bool) ScanToken {
-//line scanner/scanner.gom:169
+//line scanner.gom:169
 	s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 	tmp83 := !s.DontInsertSemis
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 	if tmp83 {
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 		var tmp84 ScannerState
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 		u3 := s
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 		u3.InsertSemi = insert
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 		tmp84 = u3
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 		rt.RefSet[ScannerState](sc, tmp84)
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 		_ = struct{}{}
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 	} else {
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 		_ = struct{}{}
-//line scanner/scanner.gom:170
+//line scanner.gom:170
 	}
-//line scanner/scanner.gom:171
+//line scanner.gom:171
 	return ScanToken{Pos: pos, Tok: tok, Lit: lit}
-//line scanner/scanner.gom:168
+//line scanner.gom:168
 }
 
-//line scanner/scanner.gom:174
+//line scanner.gom:174
 func scanEscapeDigits(sc *ScannerState, n, base, x int64) rt.Tuple2[bool, int64] {
-//line scanner/scanner.gom:174
+//line scanner.gom:174
 	for {
-//line scanner/scanner.gom:174
+//line scanner.gom:174
 		tmp92 := n == 0
-//line scanner/scanner.gom:174
+//line scanner.gom:174
 		if tmp92 {
-//line scanner/scanner.gom:175
+//line scanner.gom:175
 			return rt.Tuple2[bool, int64]{V0: true, V1: x}
-//line scanner/scanner.gom:174
+//line scanner.gom:174
 		} else {
-//line scanner/scanner.gom:176
+//line scanner.gom:176
 			s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:177
+//line scanner.gom:177
 			d := digitVal(s.Ch)
-//line scanner/scanner.gom:178
+//line scanner.gom:178
 			tmp88 := d >= base
-//line scanner/scanner.gom:178
+//line scanner.gom:178
 			if tmp88 {
-//line scanner/scanner.gom:179
+//line scanner.gom:179
 				tmp91 := s.Ch < 0
-//line scanner/scanner.gom:179
+//line scanner.gom:179
 				var msg string
-//line scanner/scanner.gom:179
+//line scanner.gom:179
 				if tmp91 {
-//line scanner/scanner.gom:179
+//line scanner.gom:179
 					msg = "escape sequence not terminated"
-//line scanner/scanner.gom:179
+//line scanner.gom:179
 				} else {
-//line scanner/scanner.gom:180
+//line scanner.gom:180
 					tmp89 := int32(s.Ch)
-//line scanner/scanner.gom:180
+//line scanner.gom:180
 					tmp90 := any(tmp89)
-//line scanner/scanner.gom:180
+//line scanner.gom:180
 					msg = fmt.Sprintf("illegal character %#U in escape sequence", tmp90)
-//line scanner/scanner.gom:179
+//line scanner.gom:179
 				}
-//line scanner/scanner.gom:182
+//line scanner.gom:182
 				addError(sc, s.Offset, msg)
-//line scanner/scanner.gom:183
+//line scanner.gom:183
 				return rt.Tuple2[bool, int64]{V0: false, V1: x}
-//line scanner/scanner.gom:178
+//line scanner.gom:178
 			} else {
-//line scanner/scanner.gom:184
+//line scanner.gom:184
 				next(sc)
-//line scanner/scanner.gom:184
+//line scanner.gom:184
 				tmp85 := n - 1
-//line scanner/scanner.gom:184
+//line scanner.gom:184
 				tmp86 := x * base
-//line scanner/scanner.gom:184
+//line scanner.gom:184
 				tmp87 := tmp86 + d
-//line scanner/scanner.gom:184
+//line scanner.gom:184
 				n, x = tmp85, tmp87
-//line scanner/scanner.gom:184
+//line scanner.gom:184
 				continue
-//line scanner/scanner.gom:178
+//line scanner.gom:178
 			}
-//line scanner/scanner.gom:174
+//line scanner.gom:174
 		}
-//line scanner/scanner.gom:174
+//line scanner.gom:174
 	}
-//line scanner/scanner.gom:174
+//line scanner.gom:174
 }
 
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 func digitVal(ch int32) int64 {
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 	tmp100 := 48 <= ch
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 	var tmp101 bool
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 	if tmp100 {
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 		tmp101 = ch <= 57
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 	} else {
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 		tmp101 = false
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 	}
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 	if tmp101 {
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 		tmp102 := int64(ch)
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 		return tmp102 - 48
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 	} else {
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		tmp93 := lower(ch)
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		tmp94 := 97 <= tmp93
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		var tmp96 bool
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		if tmp94 {
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 			tmp95 := lower(ch)
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 			tmp96 = tmp95 <= 102
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		} else {
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 			tmp96 = false
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		}
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		if tmp96 {
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 			tmp97 := lower(ch)
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 			tmp98 := int64(tmp97)
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 			tmp99 := tmp98 - 97
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 			return tmp99 + 10
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		} else {
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 			return 16
-//line scanner/scanner.gom:188
+//line scanner.gom:188
 		}
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 	}
-//line scanner/scanner.gom:187
+//line scanner.gom:187
 }
 
-//line scanner/scanner.gom:191
+//line scanner.gom:191
 func scanEscape(sc *ScannerState, quote int32) bool {
-//line scanner/scanner.gom:192
+//line scanner.gom:192
 	s0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:193
+//line scanner.gom:193
 	offs := s0.Offset
-//line scanner/scanner.gom:194
+//line scanner.gom:194
 	ch := s0.Ch
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	tmp116 := ch == 97
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	var tmp117 bool
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp116 {
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 		tmp117 = true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:196
+//line scanner.gom:196
 		tmp117 = ch == 98
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	var tmp118 bool
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp117 {
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 		tmp118 = true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:197
+//line scanner.gom:197
 		tmp118 = ch == 102
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	var tmp119 bool
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp118 {
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 		tmp119 = true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:198
+//line scanner.gom:198
 		tmp119 = ch == 110
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	var tmp120 bool
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp119 {
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 		tmp120 = true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:199
+//line scanner.gom:199
 		tmp120 = ch == 114
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	var tmp121 bool
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp120 {
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 		tmp121 = true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:200
+//line scanner.gom:200
 		tmp121 = ch == 116
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	var tmp122 bool
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp121 {
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 		tmp122 = true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:201
+//line scanner.gom:201
 		tmp122 = ch == 118
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	var tmp123 bool
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp122 {
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 		tmp123 = true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:202
+//line scanner.gom:202
 		tmp123 = ch == 92
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	var tmp124 bool
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp123 {
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 		tmp124 = true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:203
+//line scanner.gom:203
 		tmp124 = ch == quote
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	if tmp124 {
-//line scanner/scanner.gom:203
+//line scanner.gom:203
 		next(sc)
-//line scanner/scanner.gom:203
+//line scanner.gom:203
 		return true
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	} else {
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		tmp106 := 48 <= ch
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		var tmp107 bool
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		if tmp106 {
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 			tmp107 = ch <= 55
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		} else {
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 			tmp107 = false
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		}
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		var tmp108 rt.Tuple4[int64, int64, int64, bool]
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		if tmp107 {
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 			tmp108 = rt.Tuple4[int64, int64, int64, bool]{V0: 3, V1: 8, V2: 255, V3: false}
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		} else {
-//line scanner/scanner.gom:205
+//line scanner.gom:205
 			tmp105 := ch == 120
-//line scanner/scanner.gom:205
+//line scanner.gom:205
 			if tmp105 {
-//line scanner/scanner.gom:205
+//line scanner.gom:205
 				tmp108 = rt.Tuple4[int64, int64, int64, bool]{V0: 2, V1: 16, V2: 255, V3: true}
-//line scanner/scanner.gom:205
+//line scanner.gom:205
 			} else {
-//line scanner/scanner.gom:206
+//line scanner.gom:206
 				tmp104 := ch == 117
-//line scanner/scanner.gom:206
+//line scanner.gom:206
 				if tmp104 {
-//line scanner/scanner.gom:206
+//line scanner.gom:206
 					tmp108 = rt.Tuple4[int64, int64, int64, bool]{V0: 4, V1: 16, V2: 1114111, V3: true}
-//line scanner/scanner.gom:206
+//line scanner.gom:206
 				} else {
-//line scanner/scanner.gom:207
+//line scanner.gom:207
 					tmp103 := ch == 85
-//line scanner/scanner.gom:207
+//line scanner.gom:207
 					if tmp103 {
-//line scanner/scanner.gom:207
+//line scanner.gom:207
 						tmp108 = rt.Tuple4[int64, int64, int64, bool]{V0: 8, V1: 16, V2: 1114111, V3: true}
-//line scanner/scanner.gom:207
+//line scanner.gom:207
 					} else {
-//line scanner/scanner.gom:207
+//line scanner.gom:207
 						tmp108 = rt.Tuple4[int64, int64, int64, bool]{V0: 0, V1: 0, V2: 0, V3: false}
-//line scanner/scanner.gom:207
+//line scanner.gom:207
 					}
-//line scanner/scanner.gom:206
+//line scanner.gom:206
 				}
-//line scanner/scanner.gom:205
+//line scanner.gom:205
 			}
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		}
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		n := tmp108.V0
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		base := tmp108.V1
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		max_ := tmp108.V2
-//line scanner/scanner.gom:204
+//line scanner.gom:204
 		consumeFirst := tmp108.V3
-//line scanner/scanner.gom:211
+//line scanner.gom:211
 		tmp114 := n == 0
-//line scanner/scanner.gom:211
+//line scanner.gom:211
 		if tmp114 {
-//line scanner/scanner.gom:212
+//line scanner.gom:212
 			tmp115 := ch < 0
-//line scanner/scanner.gom:212
+//line scanner.gom:212
 			var msg string
-//line scanner/scanner.gom:212
+//line scanner.gom:212
 			if tmp115 {
-//line scanner/scanner.gom:212
+//line scanner.gom:212
 				msg = "escape sequence not terminated"
-//line scanner/scanner.gom:212
+//line scanner.gom:212
 			} else {
-//line scanner/scanner.gom:212
+//line scanner.gom:212
 				msg = "unknown escape sequence"
-//line scanner/scanner.gom:212
+//line scanner.gom:212
 			}
-//line scanner/scanner.gom:213
+//line scanner.gom:213
 			addError(sc, offs, msg)
-//line scanner/scanner.gom:214
+//line scanner.gom:214
 			return false
-//line scanner/scanner.gom:211
+//line scanner.gom:211
 		} else {
-//line scanner/scanner.gom:216
+//line scanner.gom:216
 			if consumeFirst {
-//line scanner/scanner.gom:216
+//line scanner.gom:216
 				next(sc)
-//line scanner/scanner.gom:216
+//line scanner.gom:216
 			} else {
-//line scanner/scanner.gom:216
+//line scanner.gom:216
 				_ = struct{}{}
-//line scanner/scanner.gom:216
+//line scanner.gom:216
 			}
-//line scanner/scanner.gom:217
+//line scanner.gom:217
 			tmp109 := scanEscapeDigits(sc, n, base, 0)
-//line scanner/scanner.gom:217
+//line scanner.gom:217
 			ok := tmp109.V0
-//line scanner/scanner.gom:217
+//line scanner.gom:217
 			x := tmp109.V1
-//line scanner/scanner.gom:218
+//line scanner.gom:218
 			tmp113 := !ok
-//line scanner/scanner.gom:218
+//line scanner.gom:218
 			if tmp113 {
-//line scanner/scanner.gom:218
+//line scanner.gom:218
 				return false
-//line scanner/scanner.gom:218
+//line scanner.gom:218
 			} else {
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 				tmp110 := x > max_
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 				var tmp112 bool
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 				if tmp110 {
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 					tmp112 = true
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 				} else {
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 					tmp111 := 55296 <= x
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 					if tmp111 {
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 						tmp112 = x < 57344
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 					} else {
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 						tmp112 = false
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 					}
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 				}
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 				if tmp112 {
-//line scanner/scanner.gom:220
+//line scanner.gom:220
 					addError(sc, offs, "escape sequence is invalid Unicode code point")
-//line scanner/scanner.gom:221
+//line scanner.gom:221
 					return false
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 				} else {
-//line scanner/scanner.gom:222
+//line scanner.gom:222
 					return true
-//line scanner/scanner.gom:219
+//line scanner.gom:219
 				}
-//line scanner/scanner.gom:218
+//line scanner.gom:218
 			}
-//line scanner/scanner.gom:211
+//line scanner.gom:211
 		}
-//line scanner/scanner.gom:195
+//line scanner.gom:195
 	}
-//line scanner/scanner.gom:191
+//line scanner.gom:191
 }
 
-//line scanner/scanner.gom:228
+//line scanner.gom:228
 func scanRuneLoop(sc *ScannerState, offs, n int64, valid bool) rt.Tuple2[int64, bool] {
-//line scanner/scanner.gom:228
+//line scanner.gom:228
 	for {
-//line scanner/scanner.gom:229
+//line scanner.gom:229
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:230
+//line scanner.gom:230
 		ch := s.Ch
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 		tmp129 := ch == 10
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 		var tmp130 bool
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 		if tmp129 {
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 			tmp130 = true
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 		} else {
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 			tmp130 = ch < 0
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 		}
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 		if tmp130 {
-//line scanner/scanner.gom:232
+//line scanner.gom:232
 			if valid {
-//line scanner/scanner.gom:232
+//line scanner.gom:232
 				addError(sc, offs, "rune literal not terminated")
-//line scanner/scanner.gom:232
+//line scanner.gom:232
 			} else {
-//line scanner/scanner.gom:232
+//line scanner.gom:232
 				_ = struct{}{}
-//line scanner/scanner.gom:232
+//line scanner.gom:232
 			}
-//line scanner/scanner.gom:233
+//line scanner.gom:233
 			return rt.Tuple2[int64, bool]{V0: n, V1: false}
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 		} else {
-//line scanner/scanner.gom:235
+//line scanner.gom:235
 			next(sc)
-//line scanner/scanner.gom:236
+//line scanner.gom:236
 			tmp128 := ch == 39
-//line scanner/scanner.gom:236
+//line scanner.gom:236
 			if tmp128 {
-//line scanner/scanner.gom:236
+//line scanner.gom:236
 				return rt.Tuple2[int64, bool]{V0: n, V1: valid}
-//line scanner/scanner.gom:236
+//line scanner.gom:236
 			} else {
-//line scanner/scanner.gom:237
+//line scanner.gom:237
 				tmp125 := ch == 92
-//line scanner/scanner.gom:237
+//line scanner.gom:237
 				var valid2 bool
-//line scanner/scanner.gom:237
+//line scanner.gom:237
 				if tmp125 {
-//line scanner/scanner.gom:237
+//line scanner.gom:237
 					tmp126 := scanEscape(sc, 39)
-//line scanner/scanner.gom:237
+//line scanner.gom:237
 					valid2 = tmp126 && valid
-//line scanner/scanner.gom:237
+//line scanner.gom:237
 				} else {
-//line scanner/scanner.gom:237
+//line scanner.gom:237
 					valid2 = valid
-//line scanner/scanner.gom:237
+//line scanner.gom:237
 				}
-//line scanner/scanner.gom:238
+//line scanner.gom:238
 				tmp127 := n + 1
-//line scanner/scanner.gom:238
+//line scanner.gom:238
 				n, valid = tmp127, valid2
-//line scanner/scanner.gom:238
+//line scanner.gom:238
 				continue
-//line scanner/scanner.gom:236
+//line scanner.gom:236
 			}
-//line scanner/scanner.gom:231
+//line scanner.gom:231
 		}
-//line scanner/scanner.gom:228
+//line scanner.gom:228
 	}
-//line scanner/scanner.gom:228
+//line scanner.gom:228
 }
 
-//line scanner/scanner.gom:243
+//line scanner.gom:243
 func scanRune(sc *ScannerState) string {
-//line scanner/scanner.gom:244
+//line scanner.gom:244
 	s0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:245
+//line scanner.gom:245
 	offs := s0.Offset - 1
-//line scanner/scanner.gom:246
+//line scanner.gom:246
 	tmp131 := scanRuneLoop(sc, offs, 0, true)
-//line scanner/scanner.gom:246
+//line scanner.gom:246
 	n := tmp131.V0
-//line scanner/scanner.gom:246
+//line scanner.gom:246
 	valid := tmp131.V1
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 	var tmp132 bool
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 	if valid {
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 		tmp132 = n != 1
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 	} else {
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 		tmp132 = false
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 	}
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 	if tmp132 {
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 		addError(sc, offs, "illegal rune literal")
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 	} else {
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 		_ = struct{}{}
-//line scanner/scanner.gom:247
+//line scanner.gom:247
 	}
-//line scanner/scanner.gom:248
+//line scanner.gom:248
 	s1 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:249
+//line scanner.gom:249
 	return str.Slice(offs, s1.Offset, s1.Src)
-//line scanner/scanner.gom:243
+//line scanner.gom:243
 }
 
-//line scanner/scanner.gom:252
+//line scanner.gom:252
 func scanStringLoop(sc *ScannerState, offs int64) struct{} {
-//line scanner/scanner.gom:252
+//line scanner.gom:252
 	for {
-//line scanner/scanner.gom:253
+//line scanner.gom:253
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:254
+//line scanner.gom:254
 		ch := s.Ch
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 		tmp135 := ch == 10
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 		var tmp136 bool
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 		if tmp135 {
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 			tmp136 = true
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 		} else {
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 			tmp136 = ch < 0
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 		}
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 		if tmp136 {
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 			return addError(sc, offs, "string literal not terminated")
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 		} else {
-//line scanner/scanner.gom:256
+//line scanner.gom:256
 			next(sc)
-//line scanner/scanner.gom:257
+//line scanner.gom:257
 			tmp134 := ch == 34
-//line scanner/scanner.gom:257
+//line scanner.gom:257
 			if tmp134 {
-//line scanner/scanner.gom:257
+//line scanner.gom:257
 				return struct{}{}
-//line scanner/scanner.gom:257
+//line scanner.gom:257
 			} else {
-//line scanner/scanner.gom:258
+//line scanner.gom:258
 				tmp133 := ch == 92
-//line scanner/scanner.gom:258
+//line scanner.gom:258
 				if tmp133 {
-//line scanner/scanner.gom:258
+//line scanner.gom:258
 					scanEscape(sc, 34)
-//line scanner/scanner.gom:258
+//line scanner.gom:258
 					_ = struct{}{}
-//line scanner/scanner.gom:258
+//line scanner.gom:258
 				} else {
-//line scanner/scanner.gom:258
+//line scanner.gom:258
 					_ = struct{}{}
-//line scanner/scanner.gom:258
+//line scanner.gom:258
 				}
-//line scanner/scanner.gom:259
+//line scanner.gom:259
 				continue
-//line scanner/scanner.gom:257
+//line scanner.gom:257
 			}
-//line scanner/scanner.gom:255
+//line scanner.gom:255
 		}
-//line scanner/scanner.gom:252
+//line scanner.gom:252
 	}
-//line scanner/scanner.gom:252
+//line scanner.gom:252
 }
 
-//line scanner/scanner.gom:264
+//line scanner.gom:264
 func scanString(sc *ScannerState) string {
-//line scanner/scanner.gom:265
+//line scanner.gom:265
 	s0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:266
+//line scanner.gom:266
 	offs := s0.Offset - 1
-//line scanner/scanner.gom:267
+//line scanner.gom:267
 	scanStringLoop(sc, offs)
-//line scanner/scanner.gom:268
+//line scanner.gom:268
 	s1 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:269
+//line scanner.gom:269
 	return str.Slice(offs, s1.Offset, s1.Src)
-//line scanner/scanner.gom:264
+//line scanner.gom:264
 }
 
-//line scanner/scanner.gom:272
+//line scanner.gom:272
 func scanRawStringLoop(sc *ScannerState, offs int64, hasCr bool) bool {
-//line scanner/scanner.gom:272
+//line scanner.gom:272
 	for {
-//line scanner/scanner.gom:273
+//line scanner.gom:273
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:274
+//line scanner.gom:274
 		ch := s.Ch
-//line scanner/scanner.gom:275
+//line scanner.gom:275
 		tmp139 := ch < 0
-//line scanner/scanner.gom:275
+//line scanner.gom:275
 		if tmp139 {
-//line scanner/scanner.gom:275
+//line scanner.gom:275
 			addError(sc, offs, "raw string literal not terminated")
-//line scanner/scanner.gom:275
+//line scanner.gom:275
 			return hasCr
-//line scanner/scanner.gom:275
+//line scanner.gom:275
 		} else {
-//line scanner/scanner.gom:276
+//line scanner.gom:276
 			next(sc)
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 			tmp138 := ch == 96
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 			if tmp138 {
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 				return hasCr
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 			} else {
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 				var tmp137 bool
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 				if hasCr {
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 					tmp137 = true
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 				} else {
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 					tmp137 = ch == 13
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 				}
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 				hasCr = tmp137
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 				continue
-//line scanner/scanner.gom:277
+//line scanner.gom:277
 			}
-//line scanner/scanner.gom:275
+//line scanner.gom:275
 		}
-//line scanner/scanner.gom:272
+//line scanner.gom:272
 	}
-//line scanner/scanner.gom:272
+//line scanner.gom:272
 }
 
-//line scanner/scanner.gom:281
+//line scanner.gom:281
 func scanRawString(sc *ScannerState) string {
-//line scanner/scanner.gom:282
+//line scanner.gom:282
 	s0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:283
+//line scanner.gom:283
 	offs := s0.Offset - 1
-//line scanner/scanner.gom:284
+//line scanner.gom:284
 	hasCr := scanRawStringLoop(sc, offs, false)
-//line scanner/scanner.gom:285
+//line scanner.gom:285
 	s1 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:286
+//line scanner.gom:286
 	lit := str.Slice(offs, s1.Offset, s1.Src)
-//line scanner/scanner.gom:287
+//line scanner.gom:287
 	if hasCr {
-//line scanner/scanner.gom:287
+//line scanner.gom:287
 		return stripCr(lit, false)
-//line scanner/scanner.gom:287
+//line scanner.gom:287
 	} else {
-//line scanner/scanner.gom:287
+//line scanner.gom:287
 		return lit
-//line scanner/scanner.gom:287
+//line scanner.gom:287
 	}
-//line scanner/scanner.gom:281
+//line scanner.gom:281
 }
 
-//line scanner/scanner.gom:290
+//line scanner.gom:290
 func scanLineCommentLoop(sc *ScannerState, numCr int64) int64 {
-//line scanner/scanner.gom:290
+//line scanner.gom:290
 	for {
-//line scanner/scanner.gom:291
+//line scanner.gom:291
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 		tmp140 := s.Ch != 10
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 		var tmp141 bool
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 		if tmp140 {
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 			tmp141 = s.Ch >= 0
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 		} else {
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 			tmp141 = false
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 		}
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 		if tmp141 {
-//line scanner/scanner.gom:293
+//line scanner.gom:293
 			next(sc)
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 			tmp142 := s.Ch == 13
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 			var tmp143 int64
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 			if tmp142 {
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 				tmp143 = 1
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 			} else {
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 				tmp143 = 0
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 			}
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 			tmp144 := numCr + tmp143
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 			numCr = tmp144
-//line scanner/scanner.gom:294
+//line scanner.gom:294
 			continue
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 		} else {
-//line scanner/scanner.gom:295
+//line scanner.gom:295
 			return numCr
-//line scanner/scanner.gom:292
+//line scanner.gom:292
 		}
-//line scanner/scanner.gom:290
+//line scanner.gom:290
 	}
-//line scanner/scanner.gom:290
+//line scanner.gom:290
 }
 
-//line scanner/scanner.gom:298
+//line scanner.gom:298
 func scanBlockCommentLoop(sc *ScannerState, numCr, nlOffset int64) rt.Tuple3[int64, int64, bool] {
-//line scanner/scanner.gom:298
+//line scanner.gom:298
 	for {
-//line scanner/scanner.gom:299
+//line scanner.gom:299
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:300
+//line scanner.gom:300
 		tmp145 := s.Ch >= 0
-//line scanner/scanner.gom:300
+//line scanner.gom:300
 		if tmp145 {
-//line scanner/scanner.gom:301
+//line scanner.gom:301
 			ch := s.Ch
-//line scanner/scanner.gom:302
+//line scanner.gom:302
 			tmp146 := ch == 13
-//line scanner/scanner.gom:302
+//line scanner.gom:302
 			var tmp147 int64
-//line scanner/scanner.gom:302
+//line scanner.gom:302
 			if tmp146 {
-//line scanner/scanner.gom:302
+//line scanner.gom:302
 				tmp147 = 1
-//line scanner/scanner.gom:302
+//line scanner.gom:302
 			} else {
-//line scanner/scanner.gom:302
+//line scanner.gom:302
 				tmp147 = 0
-//line scanner/scanner.gom:302
+//line scanner.gom:302
 			}
-//line scanner/scanner.gom:302
+//line scanner.gom:302
 			numCr2 := numCr + tmp147
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			tmp148 := ch == 10
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			var tmp149 bool
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			if tmp148 {
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 				tmp149 = nlOffset == 0
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			} else {
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 				tmp149 = false
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			}
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			var nlOffset2 int64
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			if tmp149 {
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 				nlOffset2 = s.Offset
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			} else {
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 				nlOffset2 = nlOffset
-//line scanner/scanner.gom:303
+//line scanner.gom:303
 			}
-//line scanner/scanner.gom:304
+//line scanner.gom:304
 			next(sc)
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 			tmp150 := ch == 42
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 			var tmp152 bool
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 			if tmp150 {
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 				tmp151 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 				tmp152 = tmp151.Ch == 47
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 			} else {
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 				tmp152 = false
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 			}
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 			if tmp152 {
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 				next(sc)
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 				return rt.Tuple3[int64, int64, bool]{V0: numCr2, V1: nlOffset2, V2: true}
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 			} else {
-//line scanner/scanner.gom:306
+//line scanner.gom:306
 				numCr, nlOffset = numCr2, nlOffset2
-//line scanner/scanner.gom:306
+//line scanner.gom:306
 				continue
-//line scanner/scanner.gom:305
+//line scanner.gom:305
 			}
-//line scanner/scanner.gom:300
+//line scanner.gom:300
 		} else {
-//line scanner/scanner.gom:308
+//line scanner.gom:308
 			return rt.Tuple3[int64, int64, bool]{V0: numCr, V1: nlOffset, V2: false}
-//line scanner/scanner.gom:300
+//line scanner.gom:300
 		}
-//line scanner/scanner.gom:298
+//line scanner.gom:298
 	}
-//line scanner/scanner.gom:298
+//line scanner.gom:298
 }
 
-//line scanner/scanner.gom:311
+//line scanner.gom:311
 func scanComment(sc *ScannerState) rt.Tuple2[string, int64] {
-//line scanner/scanner.gom:312
+//line scanner.gom:312
 	s0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:313
+//line scanner.gom:313
 	offs := s0.Offset - 1
-//line scanner/scanner.gom:314
+//line scanner.gom:314
 	tmp162 := s0.Ch == 47
-//line scanner/scanner.gom:314
+//line scanner.gom:314
 	if tmp162 {
-//line scanner/scanner.gom:315
+//line scanner.gom:315
 		next(sc)
-//line scanner/scanner.gom:316
+//line scanner.gom:316
 		numCr := scanLineCommentLoop(sc, 0)
-//line scanner/scanner.gom:317
+//line scanner.gom:317
 		s1 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:318
+//line scanner.gom:318
 		tmp163 := s1.Ch == 10
-//line scanner/scanner.gom:318
+//line scanner.gom:318
 		var tmp164 int64
-//line scanner/scanner.gom:318
+//line scanner.gom:318
 		if tmp163 {
-//line scanner/scanner.gom:318
+//line scanner.gom:318
 			tmp164 = 1
-//line scanner/scanner.gom:318
+//line scanner.gom:318
 		} else {
-//line scanner/scanner.gom:318
+//line scanner.gom:318
 			tmp164 = 0
-//line scanner/scanner.gom:318
+//line scanner.gom:318
 		}
-//line scanner/scanner.gom:318
+//line scanner.gom:318
 		nextPos := s1.Offset + tmp164
-//line scanner/scanner.gom:319
+//line scanner.gom:319
 		raw := str.Slice(offs, s1.Offset, s1.Src)
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		tmp165 := numCr > 0
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		var tmp167 bool
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		if tmp165 {
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 			tmp166 := str.Length(raw)
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 			tmp167 = tmp166 >= 2
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		} else {
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 			tmp167 = false
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		}
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		var chopTrailingCr bool
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		if tmp167 {
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 			tmp168 := str.Length(raw)
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 			tmp169 := tmp168 - 1
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 			tmp170 := byteAt(raw, tmp169)
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 			chopTrailingCr = tmp170 == 13
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		} else {
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 			chopTrailingCr = false
-//line scanner/scanner.gom:321
+//line scanner.gom:321
 		}
-//line scanner/scanner.gom:322
+//line scanner.gom:322
 		var directiveLit string
-//line scanner/scanner.gom:322
+//line scanner.gom:322
 		if chopTrailingCr {
-//line scanner/scanner.gom:322
+//line scanner.gom:322
 			tmp171 := str.Length(raw)
-//line scanner/scanner.gom:322
+//line scanner.gom:322
 			tmp172 := tmp171 - 1
-//line scanner/scanner.gom:322
+//line scanner.gom:322
 			directiveLit = str.Slice(0, tmp172, raw)
-//line scanner/scanner.gom:322
+//line scanner.gom:322
 		} else {
-//line scanner/scanner.gom:322
+//line scanner.gom:322
 			directiveLit = raw
-//line scanner/scanner.gom:322
+//line scanner.gom:322
 		}
-//line scanner/scanner.gom:323
+//line scanner.gom:323
 		var numCr2 int64
-//line scanner/scanner.gom:323
+//line scanner.gom:323
 		if chopTrailingCr {
-//line scanner/scanner.gom:323
+//line scanner.gom:323
 			numCr2 = numCr - 1
-//line scanner/scanner.gom:323
+//line scanner.gom:323
 		} else {
-//line scanner/scanner.gom:323
+//line scanner.gom:323
 			numCr2 = numCr
-//line scanner/scanner.gom:323
+//line scanner.gom:323
 		}
-//line scanner/scanner.gom:324
+//line scanner.gom:324
 		tmp173 := numCr2 > 0
-//line scanner/scanner.gom:324
+//line scanner.gom:324
 		var lit string
-//line scanner/scanner.gom:324
+//line scanner.gom:324
 		if tmp173 {
-//line scanner/scanner.gom:324
+//line scanner.gom:324
 			lit = stripCr(directiveLit, false)
-//line scanner/scanner.gom:324
+//line scanner.gom:324
 		} else {
-//line scanner/scanner.gom:324
+//line scanner.gom:324
 			lit = directiveLit
-//line scanner/scanner.gom:324
+//line scanner.gom:324
 		}
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 		tmp174 := byteIs(directiveLit, 1, 42)
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 		var tmp175 bool
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 		if tmp174 {
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 			tmp175 = true
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 		} else {
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 			tmp175 = offs == s1.LineOffset
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 		}
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 		if tmp175 {
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			tmp176 := str.Length(directiveLit)
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			tmp177 := tmp176 >= 7
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			var tmp179 bool
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			if tmp177 {
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 				tmp178 := str.Slice(2, 7, directiveLit)
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 				tmp179 = tmp178 == "line "
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			} else {
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 				tmp179 = false
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			}
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			if tmp179 {
-//line scanner/scanner.gom:327
+//line scanner.gom:327
 				updateLineInfo(sc, nextPos, offs, directiveLit)
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			} else {
-//line scanner/scanner.gom:328
+//line scanner.gom:328
 				_ = struct{}{}
-//line scanner/scanner.gom:326
+//line scanner.gom:326
 			}
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 		} else {
-//line scanner/scanner.gom:329
+//line scanner.gom:329
 			_ = struct{}{}
-//line scanner/scanner.gom:325
+//line scanner.gom:325
 		}
-//line scanner/scanner.gom:330
+//line scanner.gom:330
 		return rt.Tuple2[string, int64]{V0: lit, V1: 0}
-//line scanner/scanner.gom:314
+//line scanner.gom:314
 	} else {
-//line scanner/scanner.gom:332
+//line scanner.gom:332
 		next(sc)
-//line scanner/scanner.gom:333
+//line scanner.gom:333
 		tmp153 := scanBlockCommentLoop(sc, 0, 0)
-//line scanner/scanner.gom:333
+//line scanner.gom:333
 		numCr1 := tmp153.V0
-//line scanner/scanner.gom:333
+//line scanner.gom:333
 		nlOffset := tmp153.V1
-//line scanner/scanner.gom:333
+//line scanner.gom:333
 		closed := tmp153.V2
-//line scanner/scanner.gom:334
+//line scanner.gom:334
 		tmp154 := !closed
-//line scanner/scanner.gom:334
+//line scanner.gom:334
 		if tmp154 {
-//line scanner/scanner.gom:334
+//line scanner.gom:334
 			addError(sc, offs, "comment not terminated")
-//line scanner/scanner.gom:334
+//line scanner.gom:334
 		} else {
-//line scanner/scanner.gom:334
+//line scanner.gom:334
 			_ = struct{}{}
-//line scanner/scanner.gom:334
+//line scanner.gom:334
 		}
-//line scanner/scanner.gom:335
+//line scanner.gom:335
 		s11 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:336
+//line scanner.gom:336
 		raw1 := str.Slice(offs, s11.Offset, s11.Src)
-//line scanner/scanner.gom:337
+//line scanner.gom:337
 		tmp155 := numCr1 > 0
-//line scanner/scanner.gom:337
+//line scanner.gom:337
 		var lit1 string
-//line scanner/scanner.gom:337
+//line scanner.gom:337
 		if tmp155 {
-//line scanner/scanner.gom:337
+//line scanner.gom:337
 			lit1 = stripCr(raw1, true)
-//line scanner/scanner.gom:337
+//line scanner.gom:337
 		} else {
-//line scanner/scanner.gom:337
+//line scanner.gom:337
 			lit1 = raw1
-//line scanner/scanner.gom:337
+//line scanner.gom:337
 		}
-//line scanner/scanner.gom:338
+//line scanner.gom:338
 		var nextPos1 int64
-//line scanner/scanner.gom:338
+//line scanner.gom:338
 		if closed {
-//line scanner/scanner.gom:338
+//line scanner.gom:338
 			nextPos1 = s11.Offset
-//line scanner/scanner.gom:338
+//line scanner.gom:338
 		} else {
-//line scanner/scanner.gom:338
+//line scanner.gom:338
 			nextPos1 = -1
-//line scanner/scanner.gom:338
+//line scanner.gom:338
 		}
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 		var tmp157 bool
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 		if closed {
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 			tmp156 := offs == s11.LineOffset
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 			if tmp156 {
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 				tmp157 = true
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 			} else {
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 				tmp157 = byteIs(raw1, 1, 42)
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 			}
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 		} else {
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 			tmp157 = false
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 		}
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 		if tmp157 {
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			tmp158 := str.Length(raw1)
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			tmp159 := tmp158 >= 7
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			var tmp161 bool
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			if tmp159 {
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 				tmp160 := str.Slice(2, 7, raw1)
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 				tmp161 = tmp160 == "line "
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			} else {
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 				tmp161 = false
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			}
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			if tmp161 {
-//line scanner/scanner.gom:341
+//line scanner.gom:341
 				updateLineInfo(sc, nextPos1, offs, raw1)
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			} else {
-//line scanner/scanner.gom:342
+//line scanner.gom:342
 				_ = struct{}{}
-//line scanner/scanner.gom:340
+//line scanner.gom:340
 			}
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 		} else {
-//line scanner/scanner.gom:343
+//line scanner.gom:343
 			_ = struct{}{}
-//line scanner/scanner.gom:339
+//line scanner.gom:339
 		}
-//line scanner/scanner.gom:344
+//line scanner.gom:344
 		return rt.Tuple2[string, int64]{V0: lit1, V1: nlOffset}
-//line scanner/scanner.gom:314
+//line scanner.gom:314
 	}
-//line scanner/scanner.gom:311
+//line scanner.gom:311
 }
 
-//line scanner/scanner.gom:348
+//line scanner.gom:348
 func trailingDigits(text string) rt.Tuple3[int64, int64, bool] {
-//line scanner/scanner.gom:349
+//line scanner.gom:349
 	tmp180 := byte(58)
-//line scanner/scanner.gom:349
+//line scanner.gom:349
 	i := lastIndexByte(text, tmp180)
-//line scanner/scanner.gom:350
+//line scanner.gom:350
 	tmp186 := i < 0
-//line scanner/scanner.gom:350
+//line scanner.gom:350
 	if tmp186 {
-//line scanner/scanner.gom:350
+//line scanner.gom:350
 		return rt.Tuple3[int64, int64, bool]{V0: 0, V1: 0, V2: false}
-//line scanner/scanner.gom:350
+//line scanner.gom:350
 	} else {
-//line scanner/scanner.gom:351
+//line scanner.gom:351
 		tmp181 := i + 1
-//line scanner/scanner.gom:351
+//line scanner.gom:351
 		tmp182 := str.Length(text)
-//line scanner/scanner.gom:351
+//line scanner.gom:351
 		tmp183 := str.Slice(tmp181, tmp182, text)
-//line scanner/scanner.gom:351
+//line scanner.gom:351
 		tmp184 := parseUint10(tmp183)
-//line scanner/scanner.gom:351
+//line scanner.gom:351
 		n := tmp184.V0
-//line scanner/scanner.gom:351
+//line scanner.gom:351
 		ok := tmp184.V1
-//line scanner/scanner.gom:352
+//line scanner.gom:352
 		tmp185 := i + 1
-//line scanner/scanner.gom:352
+//line scanner.gom:352
 		return rt.Tuple3[int64, int64, bool]{V0: tmp185, V1: n, V2: ok}
-//line scanner/scanner.gom:350
+//line scanner.gom:350
 	}
-//line scanner/scanner.gom:348
+//line scanner.gom:348
 }
 
-//line scanner/scanner.gom:356
+//line scanner.gom:356
 func updateLineInfo(sc *ScannerState, nextPos, offs int64, input string) struct{} {
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 	tmp187 := byteIs(input, 1, 42)
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 	var text0 string
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 	if tmp187 {
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 		tmp188 := str.Length(input)
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 		tmp189 := tmp188 - 2
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 		text0 = str.Slice(0, tmp189, input)
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 	} else {
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 		text0 = input
-//line scanner/scanner.gom:357
+//line scanner.gom:357
 	}
-//line scanner/scanner.gom:358
+//line scanner.gom:358
 	tmp190 := str.Length(text0)
-//line scanner/scanner.gom:358
+//line scanner.gom:358
 	text1 := str.Slice(7, tmp190, text0)
-//line scanner/scanner.gom:359
+//line scanner.gom:359
 	offs2 := offs + 7
-//line scanner/scanner.gom:360
+//line scanner.gom:360
 	tmp191 := trailingDigits(text1)
-//line scanner/scanner.gom:360
+//line scanner.gom:360
 	i0 := tmp191.V0
-//line scanner/scanner.gom:360
+//line scanner.gom:360
 	n0 := tmp191.V1
-//line scanner/scanner.gom:360
+//line scanner.gom:360
 	ok0 := tmp191.V2
-//line scanner/scanner.gom:361
+//line scanner.gom:361
 	tmp238 := i0 == 0
-//line scanner/scanner.gom:361
+//line scanner.gom:361
 	if tmp238 {
-//line scanner/scanner.gom:361
+//line scanner.gom:361
 		return struct{}{}
-//line scanner/scanner.gom:361
+//line scanner.gom:361
 	} else {
-//line scanner/scanner.gom:362
+//line scanner.gom:362
 		tmp232 := !ok0
-//line scanner/scanner.gom:362
+//line scanner.gom:362
 		if tmp232 {
-//line scanner/scanner.gom:363
+//line scanner.gom:363
 			tmp233 := offs2 + i0
-//line scanner/scanner.gom:363
+//line scanner.gom:363
 			tmp234 := str.Length(text1)
-//line scanner/scanner.gom:363
+//line scanner.gom:363
 			tmp235 := str.Slice(i0, tmp234, text1)
-//line scanner/scanner.gom:363
+//line scanner.gom:363
 			tmp236 := tmp235
-//line scanner/scanner.gom:363
+//line scanner.gom:363
 			tmp237 := "invalid line number: " + tmp236
-//line scanner/scanner.gom:363
+//line scanner.gom:363
 			return addError(sc, tmp233, tmp237)
-//line scanner/scanner.gom:362
+//line scanner.gom:362
 		} else {
-//line scanner/scanner.gom:365
+//line scanner.gom:365
 			maxLineCol := int64(1073741824)
-//line scanner/scanner.gom:366
+//line scanner.gom:366
 			tmp192 := i0 - 1
-//line scanner/scanner.gom:366
+//line scanner.gom:366
 			before0 := str.Slice(0, tmp192, text1)
-//line scanner/scanner.gom:367
+//line scanner.gom:367
 			tmp193 := trailingDigits(before0)
-//line scanner/scanner.gom:367
+//line scanner.gom:367
 			i1 := tmp193.V0
-//line scanner/scanner.gom:367
+//line scanner.gom:367
 			n1 := tmp193.V1
-//line scanner/scanner.gom:367
+//line scanner.gom:367
 			ok1 := tmp193.V2
-//line scanner/scanner.gom:368
+//line scanner.gom:368
 			if ok1 {
-//line scanner/scanner.gom:369
+//line scanner.gom:369
 				line := n1
-//line scanner/scanner.gom:370
+//line scanner.gom:370
 				col := n0
-//line scanner/scanner.gom:371
+//line scanner.gom:371
 				iLine := i1
-//line scanner/scanner.gom:372
+//line scanner.gom:372
 				iCol := i0
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 				tmp225 := col == 0
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 				var tmp226 bool
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 				if tmp225 {
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 					tmp226 = true
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 				} else {
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 					tmp226 = col > maxLineCol
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 				}
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 				if tmp226 {
-//line scanner/scanner.gom:376
+//line scanner.gom:376
 					tmp227 := offs2 + iCol
-//line scanner/scanner.gom:377
+//line scanner.gom:377
 					tmp228 := str.Length(text1)
-//line scanner/scanner.gom:377
+//line scanner.gom:377
 					tmp229 := str.Slice(iCol, tmp228, text1)
-//line scanner/scanner.gom:377
+//line scanner.gom:377
 					tmp230 := tmp229
-//line scanner/scanner.gom:377
+//line scanner.gom:377
 					tmp231 := "invalid column number: " + tmp230
-//line scanner/scanner.gom:374
+//line scanner.gom:374
 					return addError(sc, tmp227, tmp231)
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 				} else {
-//line scanner/scanner.gom:379
+//line scanner.gom:379
 					tmp207 := iCol - 1
-//line scanner/scanner.gom:379
+//line scanner.gom:379
 					text2 := str.Slice(0, tmp207, text1)
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 					tmp218 := line == 0
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 					var tmp219 bool
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 					if tmp218 {
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 						tmp219 = true
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 					} else {
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 						tmp219 = line > maxLineCol
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 					}
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 					if tmp219 {
-//line scanner/scanner.gom:383
+//line scanner.gom:383
 						tmp220 := offs2 + iLine
-//line scanner/scanner.gom:384
+//line scanner.gom:384
 						tmp221 := str.Length(text2)
-//line scanner/scanner.gom:384
+//line scanner.gom:384
 						tmp222 := str.Slice(iLine, tmp221, text2)
-//line scanner/scanner.gom:384
+//line scanner.gom:384
 						tmp223 := tmp222
-//line scanner/scanner.gom:384
+//line scanner.gom:384
 						tmp224 := "invalid line number: " + tmp223
-//line scanner/scanner.gom:381
+//line scanner.gom:381
 						return addError(sc, tmp220, tmp224)
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 					} else {
-//line scanner/scanner.gom:386
+//line scanner.gom:386
 						tmp208 := iLine - 1
-//line scanner/scanner.gom:386
+//line scanner.gom:386
 						filename0 := str.Slice(0, tmp208, text2)
-//line scanner/scanner.gom:387
+//line scanner.gom:387
 						s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 						tmp210 := filename0 == ""
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 						var filename1 string
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 						if tmp210 {
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 							tmp211 := int(offs)
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 							tmp212 := s.File.Pos(tmp211)
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 							tmp213 := s.File.Position(tmp212)
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 							tmp214 := tmp213.Filename
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 							filename1 = tmp214
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 						} else {
-//line scanner/scanner.gom:389
+//line scanner.gom:389
 							cleaned := filepath.Clean(filename0)
-//line scanner/scanner.gom:390
+//line scanner.gom:390
 							tmp209 := filepath.IsAbs(cleaned)
-//line scanner/scanner.gom:390
+//line scanner.gom:390
 							if tmp209 {
-//line scanner/scanner.gom:390
+//line scanner.gom:390
 								filename1 = cleaned
-//line scanner/scanner.gom:390
+//line scanner.gom:390
 							} else {
-//line scanner/scanner.gom:390
+//line scanner.gom:390
 								filename1 = filepath.Join(s.Dir, cleaned)
-//line scanner/scanner.gom:390
+//line scanner.gom:390
 							}
-//line scanner/scanner.gom:388
+//line scanner.gom:388
 						}
-//line scanner/scanner.gom:392
+//line scanner.gom:392
 						tmp215 := int(nextPos)
-//line scanner/scanner.gom:392
+//line scanner.gom:392
 						tmp216 := int(line)
-//line scanner/scanner.gom:392
+//line scanner.gom:392
 						tmp217 := int(col)
-//line scanner/scanner.gom:392
+//line scanner.gom:392
 						s.File.AddLineColumnInfo(tmp215, filename1, tmp216, tmp217)
-//line scanner/scanner.gom:392
+//line scanner.gom:392
 						return struct{}{}
-//line scanner/scanner.gom:380
+//line scanner.gom:380
 					}
-//line scanner/scanner.gom:373
+//line scanner.gom:373
 				}
-//line scanner/scanner.gom:368
+//line scanner.gom:368
 			} else {
-//line scanner/scanner.gom:396
+//line scanner.gom:396
 				line1 := n0
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 				tmp200 := line1 == 0
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 				var tmp201 bool
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 				if tmp200 {
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 					tmp201 = true
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 				} else {
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 					tmp201 = line1 > maxLineCol
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 				}
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 				if tmp201 {
-//line scanner/scanner.gom:398
+//line scanner.gom:398
 					tmp202 := offs2 + i0
-//line scanner/scanner.gom:398
+//line scanner.gom:398
 					tmp203 := str.Length(text1)
-//line scanner/scanner.gom:398
+//line scanner.gom:398
 					tmp204 := str.Slice(i0, tmp203, text1)
-//line scanner/scanner.gom:398
+//line scanner.gom:398
 					tmp205 := tmp204
-//line scanner/scanner.gom:398
+//line scanner.gom:398
 					tmp206 := "invalid line number: " + tmp205
-//line scanner/scanner.gom:398
+//line scanner.gom:398
 					return addError(sc, tmp202, tmp206)
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 				} else {
-//line scanner/scanner.gom:400
+//line scanner.gom:400
 					tmp194 := i0 - 1
-//line scanner/scanner.gom:400
+//line scanner.gom:400
 					filename01 := str.Slice(0, tmp194, text1)
-//line scanner/scanner.gom:401
+//line scanner.gom:401
 					s1 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:402
+//line scanner.gom:402
 					tmp196 := filename01 == ""
-//line scanner/scanner.gom:402
+//line scanner.gom:402
 					var filename11 string
-//line scanner/scanner.gom:402
+//line scanner.gom:402
 					if tmp196 {
-//line scanner/scanner.gom:402
+//line scanner.gom:402
 						filename11 = filename01
-//line scanner/scanner.gom:402
+//line scanner.gom:402
 					} else {
-//line scanner/scanner.gom:403
+//line scanner.gom:403
 						cleaned1 := filepath.Clean(filename01)
-//line scanner/scanner.gom:404
+//line scanner.gom:404
 						tmp195 := filepath.IsAbs(cleaned1)
-//line scanner/scanner.gom:404
+//line scanner.gom:404
 						if tmp195 {
-//line scanner/scanner.gom:404
+//line scanner.gom:404
 							filename11 = cleaned1
-//line scanner/scanner.gom:404
+//line scanner.gom:404
 						} else {
-//line scanner/scanner.gom:404
+//line scanner.gom:404
 							filename11 = filepath.Join(s1.Dir, cleaned1)
-//line scanner/scanner.gom:404
+//line scanner.gom:404
 						}
-//line scanner/scanner.gom:402
+//line scanner.gom:402
 					}
-//line scanner/scanner.gom:406
+//line scanner.gom:406
 					tmp197 := int(nextPos)
-//line scanner/scanner.gom:406
+//line scanner.gom:406
 					tmp198 := int(line1)
-//line scanner/scanner.gom:406
+//line scanner.gom:406
 					tmp199 := int(0)
-//line scanner/scanner.gom:406
+//line scanner.gom:406
 					s1.File.AddLineColumnInfo(tmp197, filename11, tmp198, tmp199)
-//line scanner/scanner.gom:406
+//line scanner.gom:406
 					return struct{}{}
-//line scanner/scanner.gom:397
+//line scanner.gom:397
 				}
-//line scanner/scanner.gom:368
+//line scanner.gom:368
 			}
-//line scanner/scanner.gom:362
+//line scanner.gom:362
 		}
-//line scanner/scanner.gom:361
+//line scanner.gom:361
 	}
-//line scanner/scanner.gom:356
+//line scanner.gom:356
 }
 
-//line scanner/scanner.gom:413
+//line scanner.gom:413
 func scanNumber(sc *ScannerState) rt.Tuple2[token.Token, string] {
-//line scanner/scanner.gom:414
+//line scanner.gom:414
 	s0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:415
+//line scanner.gom:415
 	offs := s0.Offset
-//line scanner/scanner.gom:416
+//line scanner.gom:416
 	tokRef := rt.RefNew[token.Token](token.ILLEGAL)
-//line scanner/scanner.gom:417
+//line scanner.gom:417
 	baseRef := rt.RefNew[int64](10)
-//line scanner/scanner.gom:418
+//line scanner.gom:418
 	prefixRef := rt.RefNew[int32](0)
-//line scanner/scanner.gom:419
+//line scanner.gom:419
 	digsepRef := rt.RefNew[int64](0)
-//line scanner/scanner.gom:420
+//line scanner.gom:420
 	tmp239 := int64(-1)
-//line scanner/scanner.gom:420
+//line scanner.gom:420
 	invalidRef := rt.RefNew[int64](tmp239)
-//line scanner/scanner.gom:421
+//line scanner.gom:421
 	tmp240 := s0.Ch != 46
-//line scanner/scanner.gom:421
+//line scanner.gom:421
 	if tmp240 {
-//line scanner/scanner.gom:422
+//line scanner.gom:422
 		rt.RefSet[token.Token](tokRef, token.INT)
-//line scanner/scanner.gom:423
+//line scanner.gom:423
 		tmp241 := s0.Ch == 48
-//line scanner/scanner.gom:423
+//line scanner.gom:423
 		if tmp241 {
-//line scanner/scanner.gom:424
+//line scanner.gom:424
 			next(sc)
-//line scanner/scanner.gom:425
+//line scanner.gom:425
 			tmp242 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:425
+//line scanner.gom:425
 			lc := lower(tmp242.Ch)
-//line scanner/scanner.gom:426
+//line scanner.gom:426
 			tmp245 := lc == 120
-//line scanner/scanner.gom:426
+//line scanner.gom:426
 			if tmp245 {
-//line scanner/scanner.gom:426
+//line scanner.gom:426
 				next(sc)
-//line scanner/scanner.gom:426
+//line scanner.gom:426
 				rt.RefSet[int64](baseRef, 16)
-//line scanner/scanner.gom:426
+//line scanner.gom:426
 				rt.RefSet[int32](prefixRef, 120)
-//line scanner/scanner.gom:426
+//line scanner.gom:426
 				_ = struct{}{}
-//line scanner/scanner.gom:426
+//line scanner.gom:426
 			} else {
-//line scanner/scanner.gom:427
+//line scanner.gom:427
 				tmp244 := lc == 111
-//line scanner/scanner.gom:427
+//line scanner.gom:427
 				if tmp244 {
-//line scanner/scanner.gom:427
+//line scanner.gom:427
 					next(sc)
-//line scanner/scanner.gom:427
+//line scanner.gom:427
 					rt.RefSet[int64](baseRef, 8)
-//line scanner/scanner.gom:427
+//line scanner.gom:427
 					rt.RefSet[int32](prefixRef, 111)
-//line scanner/scanner.gom:427
+//line scanner.gom:427
 					_ = struct{}{}
-//line scanner/scanner.gom:427
+//line scanner.gom:427
 				} else {
-//line scanner/scanner.gom:428
+//line scanner.gom:428
 					tmp243 := lc == 98
-//line scanner/scanner.gom:428
+//line scanner.gom:428
 					if tmp243 {
-//line scanner/scanner.gom:428
+//line scanner.gom:428
 						next(sc)
-//line scanner/scanner.gom:428
+//line scanner.gom:428
 						rt.RefSet[int64](baseRef, 2)
-//line scanner/scanner.gom:428
+//line scanner.gom:428
 						rt.RefSet[int32](prefixRef, 98)
-//line scanner/scanner.gom:428
+//line scanner.gom:428
 						_ = struct{}{}
-//line scanner/scanner.gom:428
+//line scanner.gom:428
 					} else {
-//line scanner/scanner.gom:429
+//line scanner.gom:429
 						rt.RefSet[int64](baseRef, 8)
-//line scanner/scanner.gom:430
+//line scanner.gom:430
 						rt.RefSet[int32](prefixRef, 48)
-//line scanner/scanner.gom:431
+//line scanner.gom:431
 						rt.RefSet[int64](digsepRef, 1)
-//line scanner/scanner.gom:431
+//line scanner.gom:431
 						_ = struct{}{}
-//line scanner/scanner.gom:428
+//line scanner.gom:428
 					}
-//line scanner/scanner.gom:427
+//line scanner.gom:427
 				}
-//line scanner/scanner.gom:426
+//line scanner.gom:426
 			}
-//line scanner/scanner.gom:423
+//line scanner.gom:423
 		} else {
-//line scanner/scanner.gom:435
+//line scanner.gom:435
 			_ = struct{}{}
-//line scanner/scanner.gom:423
+//line scanner.gom:423
 		}
-//line scanner/scanner.gom:436
+//line scanner.gom:436
 		tmp246 := rt.RefGet[int64](baseRef)
-//line scanner/scanner.gom:436
+//line scanner.gom:436
 		tmp247 := rt.RefGet[int64](invalidRef)
-//line scanner/scanner.gom:436
+//line scanner.gom:436
 		tmp248 := scanDigits(sc, tmp246, tmp247, 0)
-//line scanner/scanner.gom:436
+//line scanner.gom:436
 		ds := tmp248.V0
-//line scanner/scanner.gom:436
+//line scanner.gom:436
 		invalid := tmp248.V1
-//line scanner/scanner.gom:437
+//line scanner.gom:437
 		rt.RefSet[int64](invalidRef, invalid)
-//line scanner/scanner.gom:438
+//line scanner.gom:438
 		tmp249 := rt.RefGet[int64](digsepRef)
-//line scanner/scanner.gom:438
+//line scanner.gom:438
 		tmp250 := tmp249 | ds
-//line scanner/scanner.gom:438
+//line scanner.gom:438
 		rt.RefSet[int64](digsepRef, tmp250)
-//line scanner/scanner.gom:438
+//line scanner.gom:438
 		_ = struct{}{}
-//line scanner/scanner.gom:421
+//line scanner.gom:421
 	} else {
-//line scanner/scanner.gom:439
+//line scanner.gom:439
 		_ = struct{}{}
-//line scanner/scanner.gom:421
+//line scanner.gom:421
 	}
-//line scanner/scanner.gom:440
+//line scanner.gom:440
 	tmp251 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:440
+//line scanner.gom:440
 	tmp252 := tmp251.Ch == 46
-//line scanner/scanner.gom:440
+//line scanner.gom:440
 	if tmp252 {
-//line scanner/scanner.gom:441
+//line scanner.gom:441
 		rt.RefSet[token.Token](tokRef, token.FLOAT)
-//line scanner/scanner.gom:442
+//line scanner.gom:442
 		prefix := rt.RefGet[int32](prefixRef)
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 		tmp253 := prefix == 111
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 		var tmp254 bool
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 		if tmp253 {
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 			tmp254 = true
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 		} else {
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 			tmp254 = prefix == 98
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 		}
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 		if tmp254 {
-//line scanner/scanner.gom:444
+//line scanner.gom:444
 			tmp255 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:444
+//line scanner.gom:444
 			tmp256 := litname(prefix)
-//line scanner/scanner.gom:444
+//line scanner.gom:444
 			tmp257 := tmp256
-//line scanner/scanner.gom:444
+//line scanner.gom:444
 			tmp258 := "invalid radix point in " + tmp257
-//line scanner/scanner.gom:444
+//line scanner.gom:444
 			addError(sc, tmp255.Offset, tmp258)
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 		} else {
-//line scanner/scanner.gom:445
+//line scanner.gom:445
 			_ = struct{}{}
-//line scanner/scanner.gom:443
+//line scanner.gom:443
 		}
-//line scanner/scanner.gom:446
+//line scanner.gom:446
 		next(sc)
-//line scanner/scanner.gom:447
+//line scanner.gom:447
 		tmp259 := rt.RefGet[int64](baseRef)
-//line scanner/scanner.gom:447
+//line scanner.gom:447
 		tmp260 := rt.RefGet[int64](invalidRef)
-//line scanner/scanner.gom:447
+//line scanner.gom:447
 		tmp261 := scanDigits(sc, tmp259, tmp260, 0)
-//line scanner/scanner.gom:447
+//line scanner.gom:447
 		ds1 := tmp261.V0
-//line scanner/scanner.gom:447
+//line scanner.gom:447
 		invalid1 := tmp261.V1
-//line scanner/scanner.gom:448
+//line scanner.gom:448
 		rt.RefSet[int64](invalidRef, invalid1)
-//line scanner/scanner.gom:449
+//line scanner.gom:449
 		tmp262 := rt.RefGet[int64](digsepRef)
-//line scanner/scanner.gom:449
+//line scanner.gom:449
 		tmp263 := tmp262 | ds1
-//line scanner/scanner.gom:449
+//line scanner.gom:449
 		rt.RefSet[int64](digsepRef, tmp263)
-//line scanner/scanner.gom:449
+//line scanner.gom:449
 		_ = struct{}{}
-//line scanner/scanner.gom:440
+//line scanner.gom:440
 	} else {
-//line scanner/scanner.gom:450
+//line scanner.gom:450
 		_ = struct{}{}
-//line scanner/scanner.gom:440
+//line scanner.gom:440
 	}
-//line scanner/scanner.gom:451
+//line scanner.gom:451
 	tmp264 := rt.RefGet[int64](digsepRef)
-//line scanner/scanner.gom:451
+//line scanner.gom:451
 	tmp265 := tmp264 & 1
-//line scanner/scanner.gom:451
+//line scanner.gom:451
 	tmp266 := tmp265 == 0
-//line scanner/scanner.gom:451
+//line scanner.gom:451
 	if tmp266 {
-//line scanner/scanner.gom:452
+//line scanner.gom:452
 		tmp267 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:452
+//line scanner.gom:452
 		tmp268 := rt.RefGet[int32](prefixRef)
-//line scanner/scanner.gom:452
+//line scanner.gom:452
 		tmp269 := litname(tmp268)
-//line scanner/scanner.gom:452
+//line scanner.gom:452
 		tmp270 := tmp269
-//line scanner/scanner.gom:452
+//line scanner.gom:452
 		tmp271 := tmp270 + " has no digits"
-//line scanner/scanner.gom:452
+//line scanner.gom:452
 		addError(sc, tmp267.Offset, tmp271)
-//line scanner/scanner.gom:451
+//line scanner.gom:451
 	} else {
-//line scanner/scanner.gom:453
+//line scanner.gom:453
 		_ = struct{}{}
-//line scanner/scanner.gom:451
+//line scanner.gom:451
 	}
-//line scanner/scanner.gom:454
+//line scanner.gom:454
 	tmp272 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:454
+//line scanner.gom:454
 	e := lower(tmp272.Ch)
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 	tmp278 := e == 101
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 	var tmp279 bool
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 	if tmp278 {
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 		tmp279 = true
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 	} else {
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 		tmp279 = e == 112
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 	}
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 	if tmp279 {
-//line scanner/scanner.gom:456
+//line scanner.gom:456
 		prefix1 := rt.RefGet[int32](prefixRef)
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		tmp287 := e == 101
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		var tmp288 bool
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		if tmp287 {
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 			tmp288 = prefix1 != 0
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		} else {
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 			tmp288 = false
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		}
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		var tmp289 bool
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		if tmp288 {
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 			tmp289 = prefix1 != 48
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		} else {
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 			tmp289 = false
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		}
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		if tmp289 {
-//line scanner/scanner.gom:460
+//line scanner.gom:460
 			tmp290 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:461
+//line scanner.gom:461
 			tmp291 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:461
+//line scanner.gom:461
 			tmp292 := int32(tmp291.Ch)
-//line scanner/scanner.gom:461
+//line scanner.gom:461
 			tmp293 := any(tmp292)
-//line scanner/scanner.gom:461
+//line scanner.gom:461
 			tmp294 := fmt.Sprintf("%q exponent requires decimal mantissa", tmp293)
-//line scanner/scanner.gom:458
+//line scanner.gom:458
 			addError(sc, tmp290.Offset, tmp294)
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		} else {
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 			tmp280 := e == 112
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 			var tmp281 bool
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 			if tmp280 {
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 				tmp281 = prefix1 != 120
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 			} else {
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 				tmp281 = false
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 			}
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 			if tmp281 {
-//line scanner/scanner.gom:466
+//line scanner.gom:466
 				tmp282 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:467
+//line scanner.gom:467
 				tmp283 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:467
+//line scanner.gom:467
 				tmp284 := int32(tmp283.Ch)
-//line scanner/scanner.gom:467
+//line scanner.gom:467
 				tmp285 := any(tmp284)
-//line scanner/scanner.gom:467
+//line scanner.gom:467
 				tmp286 := fmt.Sprintf("%q exponent requires hexadecimal mantissa", tmp285)
-//line scanner/scanner.gom:464
+//line scanner.gom:464
 				addError(sc, tmp282.Offset, tmp286)
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 			} else {
-//line scanner/scanner.gom:468
+//line scanner.gom:468
 				_ = struct{}{}
-//line scanner/scanner.gom:463
+//line scanner.gom:463
 			}
-//line scanner/scanner.gom:457
+//line scanner.gom:457
 		}
-//line scanner/scanner.gom:470
+//line scanner.gom:470
 		next(sc)
-//line scanner/scanner.gom:471
+//line scanner.gom:471
 		rt.RefSet[token.Token](tokRef, token.FLOAT)
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		tmp295 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		tmp296 := tmp295.Ch == 43
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		var tmp298 bool
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		if tmp296 {
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 			tmp298 = true
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		} else {
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 			tmp297 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 			tmp298 = tmp297.Ch == 45
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		}
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		if tmp298 {
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 			next(sc)
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		} else {
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 			_ = struct{}{}
-//line scanner/scanner.gom:472
+//line scanner.gom:472
 		}
-//line scanner/scanner.gom:473
+//line scanner.gom:473
 		tmp299 := rt.RefGet[int64](invalidRef)
-//line scanner/scanner.gom:473
+//line scanner.gom:473
 		tmp300 := scanDigits(sc, 10, tmp299, 0)
-//line scanner/scanner.gom:473
+//line scanner.gom:473
 		ds2 := tmp300.V0
-//line scanner/scanner.gom:473
+//line scanner.gom:473
 		invalid2 := tmp300.V1
-//line scanner/scanner.gom:474
+//line scanner.gom:474
 		rt.RefSet[int64](invalidRef, invalid2)
-//line scanner/scanner.gom:475
+//line scanner.gom:475
 		tmp301 := rt.RefGet[int64](digsepRef)
-//line scanner/scanner.gom:475
+//line scanner.gom:475
 		tmp302 := tmp301 | ds2
-//line scanner/scanner.gom:475
+//line scanner.gom:475
 		rt.RefSet[int64](digsepRef, tmp302)
-//line scanner/scanner.gom:476
+//line scanner.gom:476
 		tmp303 := ds2 & 1
-//line scanner/scanner.gom:476
+//line scanner.gom:476
 		tmp304 := tmp303 == 0
-//line scanner/scanner.gom:476
+//line scanner.gom:476
 		if tmp304 {
-//line scanner/scanner.gom:476
+//line scanner.gom:476
 			tmp305 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:476
+//line scanner.gom:476
 			addError(sc, tmp305.Offset, "exponent has no digits")
-//line scanner/scanner.gom:476
+//line scanner.gom:476
 		} else {
-//line scanner/scanner.gom:476
+//line scanner.gom:476
 			_ = struct{}{}
-//line scanner/scanner.gom:476
+//line scanner.gom:476
 		}
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 	} else {
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		tmp273 := rt.RefGet[int32](prefixRef)
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		tmp274 := tmp273 == 120
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		var tmp276 bool
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		if tmp274 {
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 			tmp275 := rt.RefGet[token.Token](tokRef)
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 			tmp276 = tmp275 == token.FLOAT
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		} else {
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 			tmp276 = false
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		}
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		if tmp276 {
-//line scanner/scanner.gom:479
+//line scanner.gom:479
 			tmp277 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:479
+//line scanner.gom:479
 			addError(sc, tmp277.Offset, "hexadecimal mantissa requires a 'p' exponent")
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		} else {
-//line scanner/scanner.gom:480
+//line scanner.gom:480
 			_ = struct{}{}
-//line scanner/scanner.gom:478
+//line scanner.gom:478
 		}
-//line scanner/scanner.gom:455
+//line scanner.gom:455
 	}
-//line scanner/scanner.gom:482
+//line scanner.gom:482
 	tmp306 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:482
+//line scanner.gom:482
 	tmp307 := tmp306.Ch == 105
-//line scanner/scanner.gom:482
+//line scanner.gom:482
 	if tmp307 {
-//line scanner/scanner.gom:482
+//line scanner.gom:482
 		rt.RefSet[token.Token](tokRef, token.IMAG)
-//line scanner/scanner.gom:482
+//line scanner.gom:482
 		next(sc)
-//line scanner/scanner.gom:482
+//line scanner.gom:482
 	} else {
-//line scanner/scanner.gom:482
+//line scanner.gom:482
 		_ = struct{}{}
-//line scanner/scanner.gom:482
+//line scanner.gom:482
 	}
-//line scanner/scanner.gom:483
+//line scanner.gom:483
 	s1 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:484
+//line scanner.gom:484
 	lit := str.Slice(offs, s1.Offset, s1.Src)
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	tmp308 := rt.RefGet[token.Token](tokRef)
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	tmp309 := tmp308 == token.INT
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	var tmp311 bool
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	if tmp309 {
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 		tmp310 := rt.RefGet[int64](invalidRef)
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 		tmp311 = tmp310 >= 0
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	} else {
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 		tmp311 = false
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	}
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	if tmp311 {
-//line scanner/scanner.gom:486
+//line scanner.gom:486
 		tmp312 := rt.RefGet[int64](invalidRef)
-//line scanner/scanner.gom:486
+//line scanner.gom:486
 		tmp313 := tmp312 - offs
-//line scanner/scanner.gom:486
+//line scanner.gom:486
 		bad := byteAt(lit, tmp313)
-//line scanner/scanner.gom:489
+//line scanner.gom:489
 		tmp314 := rt.RefGet[int64](invalidRef)
-//line scanner/scanner.gom:490
+//line scanner.gom:490
 		tmp315 := int32(bad)
-//line scanner/scanner.gom:490
+//line scanner.gom:490
 		tmp316 := int32(tmp315)
-//line scanner/scanner.gom:490
+//line scanner.gom:490
 		tmp317 := any(tmp316)
-//line scanner/scanner.gom:490
+//line scanner.gom:490
 		tmp318 := rt.RefGet[int32](prefixRef)
-//line scanner/scanner.gom:490
+//line scanner.gom:490
 		tmp319 := litname(tmp318)
-//line scanner/scanner.gom:490
+//line scanner.gom:490
 		tmp320 := any(tmp319)
-//line scanner/scanner.gom:490
+//line scanner.gom:490
 		tmp321 := fmt.Sprintf("invalid digit %q in %s", tmp317, tmp320)
-//line scanner/scanner.gom:487
+//line scanner.gom:487
 		addError(sc, tmp314, tmp321)
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	} else {
-//line scanner/scanner.gom:491
+//line scanner.gom:491
 		_ = struct{}{}
-//line scanner/scanner.gom:485
+//line scanner.gom:485
 	}
-//line scanner/scanner.gom:492
+//line scanner.gom:492
 	tmp322 := rt.RefGet[int64](digsepRef)
-//line scanner/scanner.gom:492
+//line scanner.gom:492
 	tmp323 := tmp322 & 2
-//line scanner/scanner.gom:492
+//line scanner.gom:492
 	tmp324 := tmp323 != 0
-//line scanner/scanner.gom:492
+//line scanner.gom:492
 	if tmp324 {
-//line scanner/scanner.gom:493
+//line scanner.gom:493
 		i := invalidSep(lit)
-//line scanner/scanner.gom:494
+//line scanner.gom:494
 		tmp325 := i >= 0
-//line scanner/scanner.gom:494
+//line scanner.gom:494
 		if tmp325 {
-//line scanner/scanner.gom:494
+//line scanner.gom:494
 			tmp326 := offs + i
-//line scanner/scanner.gom:494
+//line scanner.gom:494
 			addError(sc, tmp326, "'_' must separate successive digits")
-//line scanner/scanner.gom:494
+//line scanner.gom:494
 		} else {
-//line scanner/scanner.gom:494
+//line scanner.gom:494
 			_ = struct{}{}
-//line scanner/scanner.gom:494
+//line scanner.gom:494
 		}
-//line scanner/scanner.gom:492
+//line scanner.gom:492
 	} else {
-//line scanner/scanner.gom:495
+//line scanner.gom:495
 		_ = struct{}{}
-//line scanner/scanner.gom:492
+//line scanner.gom:492
 	}
-//line scanner/scanner.gom:496
+//line scanner.gom:496
 	tmp327 := rt.RefGet[token.Token](tokRef)
-//line scanner/scanner.gom:496
+//line scanner.gom:496
 	return rt.Tuple2[token.Token, string]{V0: tmp327, V1: lit}
-//line scanner/scanner.gom:413
+//line scanner.gom:413
 }
 
-//line scanner/scanner.gom:499
+//line scanner.gom:499
 func scanDigits(sc *ScannerState, base, invalid, digsep int64) rt.Tuple2[int64, int64] {
-//line scanner/scanner.gom:499
+//line scanner.gom:499
 	for {
-//line scanner/scanner.gom:500
+//line scanner.gom:500
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:501
+//line scanner.gom:501
 		tmp328 := base <= 10
-//line scanner/scanner.gom:501
+//line scanner.gom:501
 		var digitOk bool
-//line scanner/scanner.gom:501
+//line scanner.gom:501
 		if tmp328 {
-//line scanner/scanner.gom:501
+//line scanner.gom:501
 			digitOk = isDecimal(s.Ch)
-//line scanner/scanner.gom:501
+//line scanner.gom:501
 		} else {
-//line scanner/scanner.gom:501
+//line scanner.gom:501
 			digitOk = isHex(s.Ch)
-//line scanner/scanner.gom:501
+//line scanner.gom:501
 		}
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 		var tmp329 bool
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 		if digitOk {
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 			tmp329 = true
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 		} else {
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 			tmp329 = s.Ch == 95
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 		}
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 		if tmp329 {
-//line scanner/scanner.gom:503
+//line scanner.gom:503
 			tmp330 := s.Ch == 95
-//line scanner/scanner.gom:503
+//line scanner.gom:503
 			var ds int64
-//line scanner/scanner.gom:503
+//line scanner.gom:503
 			if tmp330 {
-//line scanner/scanner.gom:503
+//line scanner.gom:503
 				ds = 2
-//line scanner/scanner.gom:503
+//line scanner.gom:503
 			} else {
-//line scanner/scanner.gom:503
+//line scanner.gom:503
 				ds = 1
-//line scanner/scanner.gom:503
+//line scanner.gom:503
 			}
-//line scanner/scanner.gom:504
+//line scanner.gom:504
 			max_ := 48 + base
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			tmp331 := base <= 10
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			var tmp332 bool
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			if tmp331 {
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 				tmp332 = s.Ch != 95
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			} else {
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 				tmp332 = false
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			}
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			var tmp334 bool
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			if tmp332 {
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 				tmp333 := int64(s.Ch)
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 				tmp334 = tmp333 >= max_
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			} else {
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 				tmp334 = false
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			}
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			var tmp335 bool
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			if tmp334 {
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 				tmp335 = invalid < 0
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			} else {
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 				tmp335 = false
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			}
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			var invalid2 int64
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			if tmp335 {
-//line scanner/scanner.gom:506
+//line scanner.gom:506
 				invalid2 = s.Offset
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			} else {
-//line scanner/scanner.gom:507
+//line scanner.gom:507
 				invalid2 = invalid
-//line scanner/scanner.gom:505
+//line scanner.gom:505
 			}
-//line scanner/scanner.gom:508
+//line scanner.gom:508
 			next(sc)
-//line scanner/scanner.gom:509
+//line scanner.gom:509
 			tmp336 := digsep | ds
-//line scanner/scanner.gom:509
+//line scanner.gom:509
 			invalid, digsep = invalid2, tmp336
-//line scanner/scanner.gom:509
+//line scanner.gom:509
 			continue
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 		} else {
-//line scanner/scanner.gom:510
+//line scanner.gom:510
 			return rt.Tuple2[int64, int64]{V0: digsep, V1: invalid}
-//line scanner/scanner.gom:502
+//line scanner.gom:502
 		}
-//line scanner/scanner.gom:499
+//line scanner.gom:499
 	}
-//line scanner/scanner.gom:499
+//line scanner.gom:499
 }
 
-//line scanner/scanner.gom:513
+//line scanner.gom:513
 func litname(prefix int32) string {
-//line scanner/scanner.gom:513
+//line scanner.gom:513
 	tmp340 := prefix == 120
-//line scanner/scanner.gom:513
+//line scanner.gom:513
 	if tmp340 {
-//line scanner/scanner.gom:513
+//line scanner.gom:513
 		return "hexadecimal literal"
-//line scanner/scanner.gom:513
+//line scanner.gom:513
 	} else {
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 		tmp338 := prefix == 111
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 		var tmp339 bool
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 		if tmp338 {
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 			tmp339 = true
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 		} else {
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 			tmp339 = prefix == 48
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 		}
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 		if tmp339 {
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 			return "octal literal"
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 		} else {
-//line scanner/scanner.gom:515
+//line scanner.gom:515
 			tmp337 := prefix == 98
-//line scanner/scanner.gom:515
+//line scanner.gom:515
 			if tmp337 {
-//line scanner/scanner.gom:515
+//line scanner.gom:515
 				return "binary literal"
-//line scanner/scanner.gom:515
+//line scanner.gom:515
 			} else {
-//line scanner/scanner.gom:515
+//line scanner.gom:515
 				return "decimal literal"
-//line scanner/scanner.gom:515
+//line scanner.gom:515
 			}
-//line scanner/scanner.gom:514
+//line scanner.gom:514
 		}
-//line scanner/scanner.gom:513
+//line scanner.gom:513
 	}
-//line scanner/scanner.gom:513
+//line scanner.gom:513
 }
 
-//line scanner/scanner.gom:519
+//line scanner.gom:519
 func invalidSep(x string) int64 {
-//line scanner/scanner.gom:520
+//line scanner.gom:520
 	lenX := str.Length(x)
-//line scanner/scanner.gom:521
+//line scanner.gom:521
 	tmp341 := lenX >= 2
-//line scanner/scanner.gom:521
+//line scanner.gom:521
 	var prefixed bool
-//line scanner/scanner.gom:521
+//line scanner.gom:521
 	if tmp341 {
-//line scanner/scanner.gom:521
+//line scanner.gom:521
 		tmp342 := byteAt(x, 0)
-//line scanner/scanner.gom:521
+//line scanner.gom:521
 		prefixed = tmp342 == 48
-//line scanner/scanner.gom:521
+//line scanner.gom:521
 	} else {
-//line scanner/scanner.gom:521
+//line scanner.gom:521
 		prefixed = false
-//line scanner/scanner.gom:521
+//line scanner.gom:521
 	}
-//line scanner/scanner.gom:522
+//line scanner.gom:522
 	var x1 int32
-//line scanner/scanner.gom:522
+//line scanner.gom:522
 	if prefixed {
-//line scanner/scanner.gom:522
+//line scanner.gom:522
 		tmp343 := byteAt(x, 1)
-//line scanner/scanner.gom:522
+//line scanner.gom:522
 		tmp344 := int32(tmp343)
-//line scanner/scanner.gom:522
+//line scanner.gom:522
 		x1 = lower(tmp344)
-//line scanner/scanner.gom:522
+//line scanner.gom:522
 	} else {
-//line scanner/scanner.gom:522
+//line scanner.gom:522
 		x1 = 32
-//line scanner/scanner.gom:522
+//line scanner.gom:522
 	}
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 	var hasPrefix bool
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 	if prefixed {
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		tmp345 := x1 == 120
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		var tmp346 bool
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		if tmp345 {
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 			tmp346 = true
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		} else {
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 			tmp346 = x1 == 111
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		}
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		if tmp346 {
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 			hasPrefix = true
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		} else {
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 			hasPrefix = x1 == 98
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		}
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 	} else {
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 		hasPrefix = false
-//line scanner/scanner.gom:523
+//line scanner.gom:523
 	}
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	var tmp347 int64
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	if hasPrefix {
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 		tmp347 = 2
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	} else {
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 		tmp347 = 0
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	}
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	var tmp348 int32
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	if hasPrefix {
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 		tmp348 = 48
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	} else {
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 		tmp348 = 46
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	}
-//line scanner/scanner.gom:524
+//line scanner.gom:524
 	return invalidSepLoop(x, tmp347, x1, tmp348)
-//line scanner/scanner.gom:519
+//line scanner.gom:519
 }
 
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 func invalidSepLoop(x string, i int64, x1, d0 int32) int64 {
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 	for {
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 		tmp359 := str.Length(x)
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 		tmp360 := i >= tmp359
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 		if tmp360 {
-//line scanner/scanner.gom:528
+//line scanner.gom:528
 			tmp361 := d0 == 95
-//line scanner/scanner.gom:528
+//line scanner.gom:528
 			if tmp361 {
-//line scanner/scanner.gom:528
+//line scanner.gom:528
 				tmp362 := str.Length(x)
-//line scanner/scanner.gom:528
+//line scanner.gom:528
 				return tmp362 - 1
-//line scanner/scanner.gom:528
+//line scanner.gom:528
 			} else {
-//line scanner/scanner.gom:528
+//line scanner.gom:528
 				return -1
-//line scanner/scanner.gom:528
+//line scanner.gom:528
 			}
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 		} else {
-//line scanner/scanner.gom:530
+//line scanner.gom:530
 			p := d0
-//line scanner/scanner.gom:531
+//line scanner.gom:531
 			tmp349 := byteAt(x, i)
-//line scanner/scanner.gom:531
+//line scanner.gom:531
 			dRaw := int32(tmp349)
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 			tmp356 := dRaw == 95
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 			if tmp356 {
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 				tmp358 := p != 48
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 				if tmp358 {
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 					return i
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 				} else {
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 					tmp357 := i + 1
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 					i, d0 = tmp357, 95
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 					continue
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 				}
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 			} else {
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 				tmp352 := isDecimal(dRaw)
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 				var tmp354 bool
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 				if tmp352 {
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 					tmp354 = true
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 				} else {
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 					tmp353 := x1 == 120
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 					if tmp353 {
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 						tmp354 = isHex(dRaw)
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 					} else {
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 						tmp354 = false
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 					}
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 				}
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 				if tmp354 {
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 					tmp355 := i + 1
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 					i, d0 = tmp355, 48
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 					continue
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 				} else {
-//line scanner/scanner.gom:534
+//line scanner.gom:534
 					tmp351 := p == 95
-//line scanner/scanner.gom:534
+//line scanner.gom:534
 					if tmp351 {
-//line scanner/scanner.gom:534
+//line scanner.gom:534
 						return i - 1
-//line scanner/scanner.gom:534
+//line scanner.gom:534
 					} else {
-//line scanner/scanner.gom:534
+//line scanner.gom:534
 						tmp350 := i + 1
-//line scanner/scanner.gom:534
+//line scanner.gom:534
 						i, d0 = tmp350, 46
-//line scanner/scanner.gom:534
+//line scanner.gom:534
 						continue
-//line scanner/scanner.gom:534
+//line scanner.gom:534
 					}
-//line scanner/scanner.gom:533
+//line scanner.gom:533
 				}
-//line scanner/scanner.gom:532
+//line scanner.gom:532
 			}
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 		}
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 	}
-//line scanner/scanner.gom:527
+//line scanner.gom:527
 }
 
-//line scanner/scanner.gom:539
+//line scanner.gom:539
 func switch2(sc *ScannerState, tok0, tok1 token.Token) token.Token {
-//line scanner/scanner.gom:539
+//line scanner.gom:539
 	tmp363 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:539
+//line scanner.gom:539
 	tmp364 := tmp363.Ch == 61
-//line scanner/scanner.gom:539
+//line scanner.gom:539
 	if tmp364 {
-//line scanner/scanner.gom:541
+//line scanner.gom:541
 		next(sc)
-//line scanner/scanner.gom:541
+//line scanner.gom:541
 		return tok1
-//line scanner/scanner.gom:539
+//line scanner.gom:539
 	} else {
-//line scanner/scanner.gom:541
+//line scanner.gom:541
 		return tok0
-//line scanner/scanner.gom:539
+//line scanner.gom:539
 	}
-//line scanner/scanner.gom:539
+//line scanner.gom:539
 }
 
-//line scanner/scanner.gom:543
+//line scanner.gom:543
 func switch3(sc *ScannerState, tok0, tok1 token.Token, ch2 int32, tok2 token.Token) token.Token {
-//line scanner/scanner.gom:543
+//line scanner.gom:543
 	tmp367 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:543
+//line scanner.gom:543
 	tmp368 := tmp367.Ch == 61
-//line scanner/scanner.gom:543
+//line scanner.gom:543
 	if tmp368 {
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 		next(sc)
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 		return tok1
-//line scanner/scanner.gom:543
+//line scanner.gom:543
 	} else {
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 		tmp365 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 		tmp366 := tmp365.Ch == ch2
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 		if tmp366 {
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 			next(sc)
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 			return tok2
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 		} else {
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 			return tok0
-//line scanner/scanner.gom:545
+//line scanner.gom:545
 		}
-//line scanner/scanner.gom:543
+//line scanner.gom:543
 	}
-//line scanner/scanner.gom:543
+//line scanner.gom:543
 }
 
-//line scanner/scanner.gom:547
+//line scanner.gom:547
 func switch4(sc *ScannerState, tok0, tok1 token.Token, ch2 int32, tok2, tok3 token.Token) token.Token {
-//line scanner/scanner.gom:547
+//line scanner.gom:547
 	tmp373 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:547
+//line scanner.gom:547
 	tmp374 := tmp373.Ch == 61
-//line scanner/scanner.gom:547
+//line scanner.gom:547
 	if tmp374 {
-//line scanner/scanner.gom:549
+//line scanner.gom:549
 		next(sc)
-//line scanner/scanner.gom:549
+//line scanner.gom:549
 		return tok1
-//line scanner/scanner.gom:547
+//line scanner.gom:547
 	} else {
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 		tmp369 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 		tmp370 := tmp369.Ch == ch2
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 		if tmp370 {
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 			next(sc)
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 			tmp371 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 			tmp372 := tmp371.Ch == 61
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 			if tmp372 {
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 				next(sc)
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 				return tok3
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 			} else {
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 				return tok2
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 			}
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 		} else {
-//line scanner/scanner.gom:551
+//line scanner.gom:551
 			return tok0
-//line scanner/scanner.gom:550
+//line scanner.gom:550
 		}
-//line scanner/scanner.gom:547
+//line scanner.gom:547
 	}
-//line scanner/scanner.gom:547
+//line scanner.gom:547
 }
 
-//line scanner/scanner.gom:555
+//line scanner.gom:555
 func End(sc *ScannerState) token.Pos {
-//line scanner/scanner.gom:556
+//line scanner.gom:556
 	s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:557
+//line scanner.gom:557
 	if s.EndPosValid {
-//line scanner/scanner.gom:557
+//line scanner.gom:557
 		return s.EndPos
-//line scanner/scanner.gom:557
+//line scanner.gom:557
 	} else {
-//line scanner/scanner.gom:557
+//line scanner.gom:557
 		tmp375 := int(s.Offset)
-//line scanner/scanner.gom:557
+//line scanner.gom:557
 		return s.File.Pos(tmp375)
-//line scanner/scanner.gom:557
+//line scanner.gom:557
 	}
-//line scanner/scanner.gom:555
+//line scanner.gom:555
 }
 
-//line scanner/scanner.gom:560
+//line scanner.gom:560
 func ErrorCount(sc *ScannerState) int64 {
-//line scanner/scanner.gom:560
+//line scanner.gom:560
 	tmp376 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:560
+//line scanner.gom:560
 	return tmp376.ErrorCount
-//line scanner/scanner.gom:560
+//line scanner.gom:560
 }
 
-//line scanner/scanner.gom:562
+//line scanner.gom:562
 func Errors(sc *ScannerState) list.List[ScanError] {
-//line scanner/scanner.gom:562
+//line scanner.gom:562
 	tmp377 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:562
+//line scanner.gom:562
 	return list.Rev[ScanError](tmp377.ErrorsRev)
-//line scanner/scanner.gom:562
+//line scanner.gom:562
 }
 
-//line scanner/scanner.gom:564
+//line scanner.gom:564
 func Scan(sc *ScannerState) ScanToken {
-//line scanner/scanner.gom:565
+//line scanner.gom:565
 	sreset := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:566
+//line scanner.gom:566
 	var tmp378 ScannerState
-//line scanner/scanner.gom:566
+//line scanner.gom:566
 	u4 := sreset
-//line scanner/scanner.gom:566
+//line scanner.gom:566
 	u4.EndPosValid = false
-//line scanner/scanner.gom:566
+//line scanner.gom:566
 	tmp378 = u4
-//line scanner/scanner.gom:566
+//line scanner.gom:566
 	rt.RefSet[ScannerState](sc, tmp378)
-//line scanner/scanner.gom:567
+//line scanner.gom:567
 	s0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:568
+//line scanner.gom:568
 	tmp388 := s0.NlPos.IsValid()
-//line scanner/scanner.gom:568
+//line scanner.gom:568
 	if tmp388 {
-//line scanner/scanner.gom:569
+//line scanner.gom:569
 		pos := s0.NlPos
-//line scanner/scanner.gom:570
+//line scanner.gom:570
 		tmp389 := pos + token.Pos(1)
-//line scanner/scanner.gom:570
+//line scanner.gom:570
 		var tmp390 ScannerState
-//line scanner/scanner.gom:570
+//line scanner.gom:570
 		u5 := s0
-//line scanner/scanner.gom:570
+//line scanner.gom:570
 		u5.NlPos = token.NoPos
-//line scanner/scanner.gom:570
+//line scanner.gom:570
 		u5.EndPosValid = true
-//line scanner/scanner.gom:570
+//line scanner.gom:570
 		u5.EndPos = tmp389
-//line scanner/scanner.gom:570
+//line scanner.gom:570
 		tmp390 = u5
-//line scanner/scanner.gom:570
+//line scanner.gom:570
 		rt.RefSet[ScannerState](sc, tmp390)
-//line scanner/scanner.gom:571
+//line scanner.gom:571
 		return ScanToken{Pos: pos, Tok: token.SEMICOLON, Lit: "\n"}
-//line scanner/scanner.gom:568
+//line scanner.gom:568
 	} else {
-//line scanner/scanner.gom:573
+//line scanner.gom:573
 		skipWhitespace(sc)
-//line scanner/scanner.gom:574
+//line scanner.gom:574
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:575
+//line scanner.gom:575
 		tmp379 := int(s.Offset)
-//line scanner/scanner.gom:575
+//line scanner.gom:575
 		pos1 := s.File.Pos(tmp379)
-//line scanner/scanner.gom:576
+//line scanner.gom:576
 		ch := s.Ch
-//line scanner/scanner.gom:577
+//line scanner.gom:577
 		tmp386 := isLetter(ch)
-//line scanner/scanner.gom:577
+//line scanner.gom:577
 		if tmp386 {
-//line scanner/scanner.gom:578
+//line scanner.gom:578
 			tmp387 := scanIdentOrKeyword(sc)
-//line scanner/scanner.gom:578
+//line scanner.gom:578
 			tok := tmp387.V0
-//line scanner/scanner.gom:578
+//line scanner.gom:578
 			lit := tmp387.V1
-//line scanner/scanner.gom:578
+//line scanner.gom:578
 			insert := tmp387.V2
-//line scanner/scanner.gom:579
+//line scanner.gom:579
 			return finishScan(sc, pos1, tok, lit, insert)
-//line scanner/scanner.gom:577
+//line scanner.gom:577
 		} else {
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 			tmp380 := isDecimal(ch)
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 			var tmp384 bool
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 			if tmp380 {
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 				tmp384 = true
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 			} else {
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 				tmp381 := ch == 46
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 				if tmp381 {
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 					tmp382 := peek(sc)
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 					tmp383 := int32(tmp382)
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 					tmp384 = isDecimal(tmp383)
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 				} else {
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 					tmp384 = false
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 				}
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 			}
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 			if tmp384 {
-//line scanner/scanner.gom:582
+//line scanner.gom:582
 				tmp385 := scanNumber(sc)
-//line scanner/scanner.gom:582
+//line scanner.gom:582
 				tok1 := tmp385.V0
-//line scanner/scanner.gom:582
+//line scanner.gom:582
 				lit1 := tmp385.V1
-//line scanner/scanner.gom:583
+//line scanner.gom:583
 				return finishScan(sc, pos1, tok1, lit1, true)
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 			} else {
-//line scanner/scanner.gom:584
+//line scanner.gom:584
 				next(sc)
-//line scanner/scanner.gom:584
+//line scanner.gom:584
 				return scanAfterFirst(sc, pos1, ch, s)
-//line scanner/scanner.gom:581
+//line scanner.gom:581
 			}
-//line scanner/scanner.gom:577
+//line scanner.gom:577
 		}
-//line scanner/scanner.gom:568
+//line scanner.gom:568
 	}
-//line scanner/scanner.gom:564
+//line scanner.gom:564
 }
 
-//line scanner/scanner.gom:589
+//line scanner.gom:589
 func scanAfterFirst(sc *ScannerState, pos token.Pos, ch int32, before ScannerState) ScanToken {
-//line scanner/scanner.gom:590
+//line scanner.gom:590
 	switch ch {
-//line scanner/scanner.gom:590
+//line scanner.gom:590
 	case -1:
-//line scanner/scanner.gom:590
+//line scanner.gom:590
 		if before.InsertSemi {
-//line scanner/scanner.gom:591
+//line scanner.gom:591
 			cur := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:592
+//line scanner.gom:592
 			var tmp391 ScannerState
-//line scanner/scanner.gom:592
+//line scanner.gom:592
 			u6 := cur
-//line scanner/scanner.gom:592
+//line scanner.gom:592
 			u6.InsertSemi = false
-//line scanner/scanner.gom:592
+//line scanner.gom:592
 			tmp391 = u6
-//line scanner/scanner.gom:592
+//line scanner.gom:592
 			rt.RefSet[ScannerState](sc, tmp391)
-//line scanner/scanner.gom:593
+//line scanner.gom:593
 			return ScanToken{Pos: pos, Tok: token.SEMICOLON, Lit: "\n"}
-//line scanner/scanner.gom:590
+//line scanner.gom:590
 		} else {
-//line scanner/scanner.gom:594
+//line scanner.gom:594
 			return finishScan(sc, pos, token.EOF, "", false)
-//line scanner/scanner.gom:590
+//line scanner.gom:590
 		}
-//line scanner/scanner.gom:595
+//line scanner.gom:595
 	case 10:
-//line scanner/scanner.gom:596
+//line scanner.gom:596
 		cur1 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:597
+//line scanner.gom:597
 		var tmp392 ScannerState
-//line scanner/scanner.gom:597
+//line scanner.gom:597
 		u7 := cur1
-//line scanner/scanner.gom:597
+//line scanner.gom:597
 		u7.InsertSemi = false
-//line scanner/scanner.gom:597
+//line scanner.gom:597
 		tmp392 = u7
-//line scanner/scanner.gom:597
+//line scanner.gom:597
 		rt.RefSet[ScannerState](sc, tmp392)
-//line scanner/scanner.gom:598
+//line scanner.gom:598
 		return ScanToken{Pos: pos, Tok: token.SEMICOLON, Lit: "\n"}
-//line scanner/scanner.gom:600
+//line scanner.gom:600
 	case 34:
-//line scanner/scanner.gom:600
+//line scanner.gom:600
 		lit := scanString(sc)
-//line scanner/scanner.gom:600
+//line scanner.gom:600
 		return finishScan(sc, pos, token.STRING, lit, true)
-//line scanner/scanner.gom:601
+//line scanner.gom:601
 	case 39:
-//line scanner/scanner.gom:601
+//line scanner.gom:601
 		lit1 := scanRune(sc)
-//line scanner/scanner.gom:601
+//line scanner.gom:601
 		return finishScan(sc, pos, token.CHAR, lit1, true)
-//line scanner/scanner.gom:602
+//line scanner.gom:602
 	case 96:
-//line scanner/scanner.gom:602
+//line scanner.gom:602
 		lit2 := scanRawString(sc)
-//line scanner/scanner.gom:602
+//line scanner.gom:602
 		return finishScan(sc, pos, token.STRING, lit2, true)
-//line scanner/scanner.gom:603
+//line scanner.gom:603
 	case 58:
-//line scanner/scanner.gom:603
+//line scanner.gom:603
 		tmp393 := switch2(sc, token.COLON, token.DEFINE)
-//line scanner/scanner.gom:603
+//line scanner.gom:603
 		return finishScan(sc, pos, tmp393, "", false)
-//line scanner/scanner.gom:604
+//line scanner.gom:604
 	case 46:
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		tmp394 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		tmp395 := tmp394.Ch == 46
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		var tmp397 bool
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		if tmp395 {
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 			tmp396 := peek(sc)
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 			tmp397 = tmp396 == 46
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		} else {
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 			tmp397 = false
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		}
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		if tmp397 {
-//line scanner/scanner.gom:606
+//line scanner.gom:606
 			next(sc)
-//line scanner/scanner.gom:607
+//line scanner.gom:607
 			next(sc)
-//line scanner/scanner.gom:608
+//line scanner.gom:608
 			return finishScan(sc, pos, token.ELLIPSIS, "", false)
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		} else {
-//line scanner/scanner.gom:609
+//line scanner.gom:609
 			return finishScan(sc, pos, token.PERIOD, "", false)
-//line scanner/scanner.gom:605
+//line scanner.gom:605
 		}
-//line scanner/scanner.gom:611
+//line scanner.gom:611
 	case 44:
-//line scanner/scanner.gom:611
+//line scanner.gom:611
 		return finishScan(sc, pos, token.COMMA, "", false)
-//line scanner/scanner.gom:612
+//line scanner.gom:612
 	case 59:
-//line scanner/scanner.gom:612
+//line scanner.gom:612
 		return finishScan(sc, pos, token.SEMICOLON, ";", false)
-//line scanner/scanner.gom:613
+//line scanner.gom:613
 	case 40:
-//line scanner/scanner.gom:613
+//line scanner.gom:613
 		return finishScan(sc, pos, token.LPAREN, "", false)
-//line scanner/scanner.gom:614
+//line scanner.gom:614
 	case 41:
-//line scanner/scanner.gom:614
+//line scanner.gom:614
 		return finishScan(sc, pos, token.RPAREN, "", true)
-//line scanner/scanner.gom:615
+//line scanner.gom:615
 	case 91:
-//line scanner/scanner.gom:615
+//line scanner.gom:615
 		return finishScan(sc, pos, token.LBRACK, "", false)
-//line scanner/scanner.gom:616
+//line scanner.gom:616
 	case 93:
-//line scanner/scanner.gom:616
+//line scanner.gom:616
 		return finishScan(sc, pos, token.RBRACK, "", true)
-//line scanner/scanner.gom:617
+//line scanner.gom:617
 	case 123:
-//line scanner/scanner.gom:617
+//line scanner.gom:617
 		return finishScan(sc, pos, token.LBRACE, "", false)
-//line scanner/scanner.gom:618
+//line scanner.gom:618
 	case 125:
-//line scanner/scanner.gom:618
+//line scanner.gom:618
 		return finishScan(sc, pos, token.RBRACE, "", true)
-//line scanner/scanner.gom:619
+//line scanner.gom:619
 	case 43:
-//line scanner/scanner.gom:620
+//line scanner.gom:620
 		tok := switch3(sc, token.ADD, token.ADD_ASSIGN, 43, token.INC)
-//line scanner/scanner.gom:621
+//line scanner.gom:621
 		tmp398 := tok == token.INC
-//line scanner/scanner.gom:621
+//line scanner.gom:621
 		return finishScan(sc, pos, tok, "", tmp398)
-//line scanner/scanner.gom:623
+//line scanner.gom:623
 	case 45:
-//line scanner/scanner.gom:624
+//line scanner.gom:624
 		tok1 := switch3(sc, token.SUB, token.SUB_ASSIGN, 45, token.DEC)
-//line scanner/scanner.gom:625
+//line scanner.gom:625
 		tmp399 := tok1 == token.DEC
-//line scanner/scanner.gom:625
+//line scanner.gom:625
 		return finishScan(sc, pos, tok1, "", tmp399)
-//line scanner/scanner.gom:627
+//line scanner.gom:627
 	case 42:
-//line scanner/scanner.gom:627
+//line scanner.gom:627
 		tmp400 := switch2(sc, token.MUL, token.MUL_ASSIGN)
-//line scanner/scanner.gom:627
+//line scanner.gom:627
 		return finishScan(sc, pos, tmp400, "", false)
-//line scanner/scanner.gom:628
+//line scanner.gom:628
 	case 47:
-//line scanner/scanner.gom:628
+//line scanner.gom:628
 		return scanSlash(sc, pos)
-//line scanner/scanner.gom:629
+//line scanner.gom:629
 	case 37:
-//line scanner/scanner.gom:629
+//line scanner.gom:629
 		tmp401 := switch2(sc, token.REM, token.REM_ASSIGN)
-//line scanner/scanner.gom:629
+//line scanner.gom:629
 		return finishScan(sc, pos, tmp401, "", false)
-//line scanner/scanner.gom:630
+//line scanner.gom:630
 	case 94:
-//line scanner/scanner.gom:630
+//line scanner.gom:630
 		tmp402 := switch2(sc, token.XOR, token.XOR_ASSIGN)
-//line scanner/scanner.gom:630
+//line scanner.gom:630
 		return finishScan(sc, pos, tmp402, "", false)
-//line scanner/scanner.gom:631
+//line scanner.gom:631
 	case 60:
-//line scanner/scanner.gom:631
+//line scanner.gom:631
 		tmp404 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:631
+//line scanner.gom:631
 		tmp405 := tmp404.Ch == 45
-//line scanner/scanner.gom:631
+//line scanner.gom:631
 		if tmp405 {
-//line scanner/scanner.gom:631
+//line scanner.gom:631
 			next(sc)
-//line scanner/scanner.gom:631
+//line scanner.gom:631
 			return finishScan(sc, pos, token.ARROW, "", false)
-//line scanner/scanner.gom:631
+//line scanner.gom:631
 		} else {
-//line scanner/scanner.gom:632
+//line scanner.gom:632
 			tmp403 := switch4(sc, token.LSS, token.LEQ, 60, token.SHL, token.SHL_ASSIGN)
-//line scanner/scanner.gom:632
+//line scanner.gom:632
 			return finishScan(sc, pos, tmp403, "", false)
-//line scanner/scanner.gom:631
+//line scanner.gom:631
 		}
-//line scanner/scanner.gom:634
+//line scanner.gom:634
 	case 62:
-//line scanner/scanner.gom:634
+//line scanner.gom:634
 		tmp406 := switch4(sc, token.GTR, token.GEQ, 62, token.SHR, token.SHR_ASSIGN)
-//line scanner/scanner.gom:634
+//line scanner.gom:634
 		return finishScan(sc, pos, tmp406, "", false)
-//line scanner/scanner.gom:635
+//line scanner.gom:635
 	case 61:
-//line scanner/scanner.gom:635
+//line scanner.gom:635
 		tmp407 := switch2(sc, token.ASSIGN, token.EQL)
-//line scanner/scanner.gom:635
+//line scanner.gom:635
 		return finishScan(sc, pos, tmp407, "", false)
-//line scanner/scanner.gom:636
+//line scanner.gom:636
 	case 33:
-//line scanner/scanner.gom:636
+//line scanner.gom:636
 		tmp408 := switch2(sc, token.NOT, token.NEQ)
-//line scanner/scanner.gom:636
+//line scanner.gom:636
 		return finishScan(sc, pos, tmp408, "", false)
-//line scanner/scanner.gom:637
+//line scanner.gom:637
 	case 38:
-//line scanner/scanner.gom:637
+//line scanner.gom:637
 		tmp410 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:637
+//line scanner.gom:637
 		tmp411 := tmp410.Ch == 94
-//line scanner/scanner.gom:637
+//line scanner.gom:637
 		if tmp411 {
-//line scanner/scanner.gom:638
+//line scanner.gom:638
 			next(sc)
-//line scanner/scanner.gom:639
+//line scanner.gom:639
 			tmp412 := switch2(sc, token.AND_NOT, token.AND_NOT_ASSIGN)
-//line scanner/scanner.gom:639
+//line scanner.gom:639
 			return finishScan(sc, pos, tmp412, "", false)
-//line scanner/scanner.gom:637
+//line scanner.gom:637
 		} else {
-//line scanner/scanner.gom:640
+//line scanner.gom:640
 			tmp409 := switch3(sc, token.AND, token.AND_ASSIGN, 38, token.LAND)
-//line scanner/scanner.gom:640
+//line scanner.gom:640
 			return finishScan(sc, pos, tmp409, "", false)
-//line scanner/scanner.gom:637
+//line scanner.gom:637
 		}
-//line scanner/scanner.gom:641
+//line scanner.gom:641
 	case 124:
-//line scanner/scanner.gom:641
+//line scanner.gom:641
 		tmp413 := switch3(sc, token.OR, token.OR_ASSIGN, 124, token.LOR)
-//line scanner/scanner.gom:641
+//line scanner.gom:641
 		return finishScan(sc, pos, tmp413, "", false)
-//line scanner/scanner.gom:642
+//line scanner.gom:642
 	case 126:
-//line scanner/scanner.gom:642
+//line scanner.gom:642
 		return finishScan(sc, pos, token.TILDE, "", false)
-//line scanner/scanner.gom:642
+//line scanner.gom:642
 	default:
-//line scanner/scanner.gom:644
+//line scanner.gom:644
 		tmp414 := ch != 65279
-//line scanner/scanner.gom:644
+//line scanner.gom:644
 		if tmp414 {
-//line scanner/scanner.gom:645
+//line scanner.gom:645
 			cur0 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 			tmp420 := ch == 8220
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 			var tmp421 bool
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 			if tmp420 {
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 				tmp421 = true
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 			} else {
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 				tmp421 = ch == 8221
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 			}
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 			if tmp421 {
-//line scanner/scanner.gom:649
+//line scanner.gom:649
 				tmp422 := cur0.File.Offset(pos)
-//line scanner/scanner.gom:649
+//line scanner.gom:649
 				tmp423 := int64(tmp422)
-//line scanner/scanner.gom:650
+//line scanner.gom:650
 				tmp424 := int32(ch)
-//line scanner/scanner.gom:650
+//line scanner.gom:650
 				tmp425 := any(tmp424)
-//line scanner/scanner.gom:650
+//line scanner.gom:650
 				tmp426 := int32(34)
-//line scanner/scanner.gom:650
+//line scanner.gom:650
 				tmp427 := int32(tmp426)
-//line scanner/scanner.gom:650
+//line scanner.gom:650
 				tmp428 := any(tmp427)
-//line scanner/scanner.gom:650
+//line scanner.gom:650
 				tmp429 := fmt.Sprintf("curly quotation mark %q (use neutral %q)", tmp425, tmp428)
-//line scanner/scanner.gom:647
+//line scanner.gom:647
 				addError(sc, tmp423, tmp429)
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 			} else {
-//line scanner/scanner.gom:651
+//line scanner.gom:651
 				tmp415 := cur0.File.Offset(pos)
-//line scanner/scanner.gom:651
+//line scanner.gom:651
 				tmp416 := int64(tmp415)
-//line scanner/scanner.gom:651
+//line scanner.gom:651
 				tmp417 := int32(ch)
-//line scanner/scanner.gom:651
+//line scanner.gom:651
 				tmp418 := any(tmp417)
-//line scanner/scanner.gom:651
+//line scanner.gom:651
 				tmp419 := fmt.Sprintf("illegal character %#U", tmp418)
-//line scanner/scanner.gom:651
+//line scanner.gom:651
 				addError(sc, tmp416, tmp419)
-//line scanner/scanner.gom:646
+//line scanner.gom:646
 			}
-//line scanner/scanner.gom:644
+//line scanner.gom:644
 		} else {
-//line scanner/scanner.gom:652
+//line scanner.gom:652
 			_ = struct{}{}
-//line scanner/scanner.gom:644
+//line scanner.gom:644
 		}
-//line scanner/scanner.gom:653
+//line scanner.gom:653
 		cur2 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:654
+//line scanner.gom:654
 		tmp430 := runeString(ch)
-//line scanner/scanner.gom:654
+//line scanner.gom:654
 		return finishScan(sc, pos, token.ILLEGAL, tmp430, cur2.InsertSemi)
-//line scanner/scanner.gom:590
+//line scanner.gom:590
 	}
-//line scanner/scanner.gom:589
+//line scanner.gom:589
 }
 
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 func scanSlash(sc *ScannerState, pos token.Pos) ScanToken {
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	tmp432 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	tmp433 := tmp432.Ch == 47
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	var tmp435 bool
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	if tmp433 {
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 		tmp435 = true
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	} else {
-//line scanner/scanner.gom:659
+//line scanner.gom:659
 		tmp434 := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:659
+//line scanner.gom:659
 		tmp435 = tmp434.Ch == 42
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	}
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	if tmp435 {
-//line scanner/scanner.gom:660
+//line scanner.gom:660
 		tmp436 := scanComment(sc)
-//line scanner/scanner.gom:660
+//line scanner.gom:660
 		comment := tmp436.V0
-//line scanner/scanner.gom:660
+//line scanner.gom:660
 		nlOffset := tmp436.V1
-//line scanner/scanner.gom:661
+//line scanner.gom:661
 		s := rt.RefGet[ScannerState](sc)
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 		var tmp437 bool
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 		if s.InsertSemi {
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 			tmp437 = nlOffset != 0
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 		} else {
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 			tmp437 = false
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 		}
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 		if tmp437 {
-//line scanner/scanner.gom:663
+//line scanner.gom:663
 			tmp438 := int(nlOffset)
-//line scanner/scanner.gom:663
+//line scanner.gom:663
 			tmp439 := s.File.Pos(tmp438)
-//line scanner/scanner.gom:663
+//line scanner.gom:663
 			var tmp440 ScannerState
-//line scanner/scanner.gom:663
+//line scanner.gom:663
 			u8 := s
-//line scanner/scanner.gom:663
+//line scanner.gom:663
 			u8.InsertSemi = false
-//line scanner/scanner.gom:663
+//line scanner.gom:663
 			u8.NlPos = tmp439
-//line scanner/scanner.gom:663
+//line scanner.gom:663
 			tmp440 = u8
-//line scanner/scanner.gom:663
+//line scanner.gom:663
 			rt.RefSet[ScannerState](sc, tmp440)
-//line scanner/scanner.gom:664
+//line scanner.gom:664
 			if s.ScanComments {
-//line scanner/scanner.gom:664
+//line scanner.gom:664
 				return finishScan(sc, pos, token.COMMENT, comment, false)
-//line scanner/scanner.gom:664
+//line scanner.gom:664
 			} else {
-//line scanner/scanner.gom:664
+//line scanner.gom:664
 				return Scan(sc)
-//line scanner/scanner.gom:664
+//line scanner.gom:664
 			}
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 		} else {
-//line scanner/scanner.gom:666
+//line scanner.gom:666
 			if s.ScanComments {
-//line scanner/scanner.gom:666
+//line scanner.gom:666
 				return finishScan(sc, pos, token.COMMENT, comment, s.InsertSemi)
-//line scanner/scanner.gom:666
+//line scanner.gom:666
 			} else {
-//line scanner/scanner.gom:666
+//line scanner.gom:666
 				return Scan(sc)
-//line scanner/scanner.gom:666
+//line scanner.gom:666
 			}
-//line scanner/scanner.gom:662
+//line scanner.gom:662
 		}
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	} else {
-//line scanner/scanner.gom:668
+//line scanner.gom:668
 		tmp431 := switch2(sc, token.QUO, token.QUO_ASSIGN)
-//line scanner/scanner.gom:668
+//line scanner.gom:668
 		return finishScan(sc, pos, tmp431, "", false)
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 	}
-//line scanner/scanner.gom:658
+//line scanner.gom:658
 }
 
-//line scanner/scanner.gom:670
+//line scanner.gom:670
 func runeString(ch int32) string {
-//line scanner/scanner.gom:670
+//line scanner.gom:670
 	tmp441 := int32(ch)
-//line scanner/scanner.gom:670
+//line scanner.gom:670
 	tmp442 := any(tmp441)
-//line scanner/scanner.gom:670
+//line scanner.gom:670
 	return fmt.Sprintf("%c", tmp442)
-//line scanner/scanner.gom:670
+//line scanner.gom:670
 }

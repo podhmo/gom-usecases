@@ -12,496 +12,496 @@ import (
 	strings "strings"
 )
 
-//line ast/directive.gom:7
+//line directive.gom:7
 func byteIsAlnum(b byte) bool {
-//line ast/directive.gom:8
+//line directive.gom:8
 	n := int64(b)
-//line ast/directive.gom:9
+//line directive.gom:9
 	tmp1 := 97 <= n
-//line ast/directive.gom:9
+//line directive.gom:9
 	var tmp2 bool
-//line ast/directive.gom:9
+//line directive.gom:9
 	if tmp1 {
-//line ast/directive.gom:9
+//line directive.gom:9
 		tmp2 = n <= 122
-//line ast/directive.gom:9
+//line directive.gom:9
 	} else {
-//line ast/directive.gom:9
+//line directive.gom:9
 		tmp2 = false
-//line ast/directive.gom:9
+//line directive.gom:9
 	}
-//line ast/directive.gom:9
+//line directive.gom:9
 	if tmp2 {
-//line ast/directive.gom:9
+//line directive.gom:9
 		return true
-//line ast/directive.gom:9
+//line directive.gom:9
 	} else {
-//line ast/directive.gom:9
+//line directive.gom:9
 		tmp3 := 48 <= n
-//line ast/directive.gom:9
+//line directive.gom:9
 		if tmp3 {
-//line ast/directive.gom:9
+//line directive.gom:9
 			return n <= 57
-//line ast/directive.gom:9
+//line directive.gom:9
 		} else {
-//line ast/directive.gom:9
+//line directive.gom:9
 			return false
-//line ast/directive.gom:9
+//line directive.gom:9
 		}
-//line ast/directive.gom:9
+//line directive.gom:9
 	}
-//line ast/directive.gom:7
+//line directive.gom:7
 }
 
-//line ast/directive.gom:12
+//line directive.gom:12
 func byteAtIsAlnum(s string, i int64) bool {
-//line ast/directive.gom:12
+//line directive.gom:12
 	tmp4 := str.Get(i, s)
-//line ast/directive.gom:13
+//line directive.gom:13
 	switch v1 := tmp4.(type) {
-//line ast/directive.gom:13
+//line directive.gom:13
 	case option.Option_Some[byte]:
-//line ast/directive.gom:13
+//line directive.gom:13
 		return byteIsAlnum(v1.V0)
-//line ast/directive.gom:13
+//line directive.gom:13
 	case option.Option_None[byte]:
-//line ast/directive.gom:14
+//line directive.gom:14
 		return false
-//line ast/directive.gom:14
+//line directive.gom:14
 	default:
-//line ast/directive.gom:12
+//line directive.gom:12
 		panic(rt.InvalidVariant("Option", tmp4))
-//line ast/directive.gom:13
+//line directive.gom:13
 	}
-//line ast/directive.gom:12
+//line directive.gom:12
 }
 
-//line ast/directive.gom:17
+//line directive.gom:17
 func posPlusBytes(p token.Pos, n int64) token.Pos {
-//line ast/directive.gom:17
+//line directive.gom:17
 	tmp7 := token.Pos(n)
-//line ast/directive.gom:17
+//line directive.gom:17
 	return p + tmp7
-//line ast/directive.gom:17
+//line directive.gom:17
 }
 
-//line ast/directive.gom:19
+//line directive.gom:19
 func directivePrefixCharsOk(s string, i, colon int64) bool {
-//line ast/directive.gom:19
+//line directive.gom:19
 	for {
-//line ast/directive.gom:19
+//line directive.gom:19
 		tmp12 := colon + 1
-//line ast/directive.gom:19
+//line directive.gom:19
 		tmp13 := i > tmp12
-//line ast/directive.gom:19
+//line directive.gom:19
 		if tmp13 {
-//line ast/directive.gom:19
+//line directive.gom:19
 			return true
-//line ast/directive.gom:19
+//line directive.gom:19
 		} else {
-//line ast/directive.gom:20
+//line directive.gom:20
 			tmp10 := i == colon
-//line ast/directive.gom:20
+//line directive.gom:20
 			if tmp10 {
-//line ast/directive.gom:20
+//line directive.gom:20
 				tmp11 := i + 1
-//line ast/directive.gom:20
+//line directive.gom:20
 				i = tmp11
-//line ast/directive.gom:20
+//line directive.gom:20
 				continue
-//line ast/directive.gom:20
+//line directive.gom:20
 			} else {
-//line ast/directive.gom:21
+//line directive.gom:21
 				tmp8 := byteAtIsAlnum(s, i)
-//line ast/directive.gom:21
+//line directive.gom:21
 				if tmp8 {
-//line ast/directive.gom:21
+//line directive.gom:21
 					tmp9 := i + 1
-//line ast/directive.gom:21
+//line directive.gom:21
 					return directivePrefixCharsOk(s, tmp9, colon)
-//line ast/directive.gom:21
+//line directive.gom:21
 				} else {
-//line ast/directive.gom:21
+//line directive.gom:21
 					return false
-//line ast/directive.gom:21
+//line directive.gom:21
 				}
-//line ast/directive.gom:20
+//line directive.gom:20
 			}
-//line ast/directive.gom:19
+//line directive.gom:19
 		}
-//line ast/directive.gom:19
+//line directive.gom:19
 	}
-//line ast/directive.gom:19
+//line directive.gom:19
 }
 
-//line ast/directive.gom:25
+//line directive.gom:25
 func parseDirectiveImpl(pos token.Pos, c string) option.Option[Directive] {
-//line ast/directive.gom:26
+//line directive.gom:26
 	lenC := str.Length(c)
-//line ast/directive.gom:27
+//line directive.gom:27
 	tmp32 := lenC < 3
-//line ast/directive.gom:27
+//line directive.gom:27
 	var tmp34 bool
-//line ast/directive.gom:27
+//line directive.gom:27
 	if tmp32 {
-//line ast/directive.gom:27
+//line directive.gom:27
 		tmp34 = true
-//line ast/directive.gom:27
+//line directive.gom:27
 	} else {
-//line ast/directive.gom:27
+//line directive.gom:27
 		tmp33 := strings.HasPrefix(c, "//")
-//line ast/directive.gom:27
+//line directive.gom:27
 		tmp34 = !tmp33
-//line ast/directive.gom:27
+//line directive.gom:27
 	}
-//line ast/directive.gom:27
+//line directive.gom:27
 	var tmp36 bool
-//line ast/directive.gom:27
+//line directive.gom:27
 	if tmp34 {
-//line ast/directive.gom:27
+//line directive.gom:27
 		tmp36 = true
-//line ast/directive.gom:27
+//line directive.gom:27
 	} else {
-//line ast/directive.gom:27
+//line directive.gom:27
 		tmp35 := byteAtIsAlnum(c, 2)
-//line ast/directive.gom:27
+//line directive.gom:27
 		tmp36 = !tmp35
-//line ast/directive.gom:27
+//line directive.gom:27
 	}
-//line ast/directive.gom:27
+//line directive.gom:27
 	if tmp36 {
-//line ast/directive.gom:27
+//line directive.gom:27
 		return option.Option_None[Directive]{}
-//line ast/directive.gom:27
+//line directive.gom:27
 	} else {
-//line ast/directive.gom:28
+//line directive.gom:28
 		rest := str.Slice(2, lenC, c)
-//line ast/directive.gom:29
+//line directive.gom:29
 		tmp14 := strings.Index(rest, ":")
-//line ast/directive.gom:29
+//line directive.gom:29
 		colon := int64(tmp14)
-//line ast/directive.gom:30
+//line directive.gom:30
 		tmp26 := colon <= 0
-//line ast/directive.gom:30
+//line directive.gom:30
 		var tmp29 bool
-//line ast/directive.gom:30
+//line directive.gom:30
 		if tmp26 {
-//line ast/directive.gom:30
+//line directive.gom:30
 			tmp29 = true
-//line ast/directive.gom:30
+//line directive.gom:30
 		} else {
-//line ast/directive.gom:30
+//line directive.gom:30
 			tmp27 := colon + 1
-//line ast/directive.gom:30
+//line directive.gom:30
 			tmp28 := str.Length(rest)
-//line ast/directive.gom:30
+//line directive.gom:30
 			tmp29 = tmp27 >= tmp28
-//line ast/directive.gom:30
+//line directive.gom:30
 		}
-//line ast/directive.gom:30
+//line directive.gom:30
 		var tmp31 bool
-//line ast/directive.gom:30
+//line directive.gom:30
 		if tmp29 {
-//line ast/directive.gom:30
+//line directive.gom:30
 			tmp31 = true
-//line ast/directive.gom:30
+//line directive.gom:30
 		} else {
-//line ast/directive.gom:30
+//line directive.gom:30
 			tmp30 := directivePrefixCharsOk(rest, 0, colon)
-//line ast/directive.gom:30
+//line directive.gom:30
 			tmp31 = !tmp30
-//line ast/directive.gom:30
+//line directive.gom:30
 		}
-//line ast/directive.gom:30
+//line directive.gom:30
 		if tmp31 {
-//line ast/directive.gom:31
+//line directive.gom:31
 			return option.Option_None[Directive]{}
-//line ast/directive.gom:30
+//line directive.gom:30
 		} else {
-//line ast/directive.gom:33
+//line directive.gom:33
 			tool := str.Slice(0, colon, rest)
-//line ast/directive.gom:34
+//line directive.gom:34
 			tmp15 := colon + 1
-//line ast/directive.gom:34
+//line directive.gom:34
 			tmp16 := str.Length(rest)
-//line ast/directive.gom:34
+//line directive.gom:34
 			afterColon := str.Slice(tmp15, tmp16, rest)
-//line ast/directive.gom:35
+//line directive.gom:35
 			nameLen0 := indexSpace(afterColon)
-//line ast/directive.gom:36
+//line directive.gom:36
 			tmp17 := nameLen0 < 0
-//line ast/directive.gom:36
+//line directive.gom:36
 			var nameLen int64
-//line ast/directive.gom:36
+//line directive.gom:36
 			if tmp17 {
-//line ast/directive.gom:36
+//line directive.gom:36
 				nameLen = str.Length(afterColon)
-//line ast/directive.gom:36
+//line directive.gom:36
 			} else {
-//line ast/directive.gom:36
+//line directive.gom:36
 				nameLen = nameLen0
-//line ast/directive.gom:36
+//line directive.gom:36
 			}
-//line ast/directive.gom:37
+//line directive.gom:37
 			name := str.Slice(0, nameLen, afterColon)
-//line ast/directive.gom:38
+//line directive.gom:38
 			tmp18 := str.Length(afterColon)
-//line ast/directive.gom:38
+//line directive.gom:38
 			afterName0 := str.Slice(nameLen, tmp18, afterColon)
-//line ast/directive.gom:39
+//line directive.gom:39
 			afterName := trimLeftSpace(afterName0)
-//line ast/directive.gom:40
+//line directive.gom:40
 			tmp19 := str.Length(afterName0)
-//line ast/directive.gom:40
+//line directive.gom:40
 			tmp20 := str.Length(afterName)
-//line ast/directive.gom:40
+//line directive.gom:40
 			skipped := tmp19 - tmp20
-//line ast/directive.gom:41
+//line directive.gom:41
 			tmp21 := 2 + colon
-//line ast/directive.gom:41
+//line directive.gom:41
 			tmp22 := tmp21 + 1
-//line ast/directive.gom:41
+//line directive.gom:41
 			tmp23 := tmp22 + nameLen
-//line ast/directive.gom:41
+//line directive.gom:41
 			tmp24 := tmp23 + skipped
-//line ast/directive.gom:41
+//line directive.gom:41
 			argsPos := posPlusBytes(pos, tmp24)
-//line ast/directive.gom:42
+//line directive.gom:42
 			args := trimRightSpace(afterName)
-//line ast/directive.gom:43
+//line directive.gom:43
 			tmp25 := Directive{Tool: tool, Name: name, Args: args, Slash: pos, ArgsPos: argsPos}
-//line ast/directive.gom:43
+//line directive.gom:43
 			return option.Option_Some[Directive]{V0: tmp25}
-//line ast/directive.gom:30
+//line directive.gom:30
 		}
-//line ast/directive.gom:27
+//line directive.gom:27
 	}
-//line ast/directive.gom:25
+//line directive.gom:25
 }
 
-//line ast/directive.gom:49
+//line directive.gom:49
 func directivePos(d *Directive, _ struct{}) token.Pos {
-//line ast/directive.gom:49
+//line directive.gom:49
 	tmp37 := rt.PtrGet[Directive](d)
-//line ast/directive.gom:49
+//line directive.gom:49
 	return tmp37.Slash
-//line ast/directive.gom:49
+//line directive.gom:49
 }
 
-//line ast/directive.gom:49
+//line directive.gom:49
 func (d *Directive) Pos() token.Pos {
-//line ast/directive.gom:49
+//line directive.gom:49
 	return directivePos(d, struct{}{})
-//line ast/directive.gom:49
+//line directive.gom:49
 }
 
-//line ast/directive.gom:52
+//line directive.gom:52
 func directiveEnd(d *Directive, _ struct{}) token.Pos {
-//line ast/directive.gom:53
+//line directive.gom:53
 	v := rt.PtrGet[Directive](d)
-//line ast/directive.gom:54
+//line directive.gom:54
 	return posPlusLen(v.ArgsPos, v.Args)
-//line ast/directive.gom:52
+//line directive.gom:52
 }
 
-//line ast/directive.gom:52
+//line directive.gom:52
 func (d *Directive) End() token.Pos {
-//line ast/directive.gom:52
+//line directive.gom:52
 	return directiveEnd(d, struct{}{})
-//line ast/directive.gom:52
+//line directive.gom:52
 }
 
-//line ast/directive.gom:57
+//line directive.gom:57
 func invalidQuoteError(tool, name, rest string) string {
-//line ast/directive.gom:58
+//line directive.gom:58
 	tmp38 := tool
-//line ast/directive.gom:58
+//line directive.gom:58
 	tmp39 := name
-//line ast/directive.gom:58
+//line directive.gom:58
 	tmp40 := rest
-//line ast/directive.gom:58
+//line directive.gom:58
 	return "invalid quoted string in //" + tmp38 + ":" + tmp39 + ": " + tmp40
-//line ast/directive.gom:57
+//line directive.gom:57
 }
 
-//line ast/directive.gom:60
+//line directive.gom:60
 func parseArgsRec(tool, name, input string, pos token.Pos, acc list.List[DirectiveArg]) result.Result[list.List[DirectiveArg], string] {
-//line ast/directive.gom:60
+//line directive.gom:60
 	for {
-//line ast/directive.gom:61
+//line directive.gom:61
 		trimmed := trimLeftSpace(input)
-//line ast/directive.gom:62
+//line directive.gom:62
 		tmp41 := str.Length(input)
-//line ast/directive.gom:62
+//line directive.gom:62
 		tmp42 := str.Length(trimmed)
-//line ast/directive.gom:62
+//line directive.gom:62
 		tmp43 := tmp41 - tmp42
-//line ast/directive.gom:62
+//line directive.gom:62
 		pos2 := posPlusBytes(pos, tmp43)
-//line ast/directive.gom:63
+//line directive.gom:63
 		tmp66 := str.Length(trimmed)
-//line ast/directive.gom:63
+//line directive.gom:63
 		tmp67 := tmp66 == 0
-//line ast/directive.gom:63
+//line directive.gom:63
 		if tmp67 {
-//line ast/directive.gom:63
+//line directive.gom:63
 			tmp68 := list.Rev[DirectiveArg](acc)
-//line ast/directive.gom:63
+//line directive.gom:63
 			return result.Ok[list.List[DirectiveArg], string](tmp68)
-//line ast/directive.gom:63
+//line directive.gom:63
 		} else {
-//line ast/directive.gom:64
+//line directive.gom:64
 			tmp44 := str.Get(0, trimmed)
-//line ast/directive.gom:65
+//line directive.gom:65
 			switch v2 := tmp44.(type) {
-//line ast/directive.gom:65
+//line directive.gom:65
 			case option.Option_Some[byte]:
-//line ast/directive.gom:67
+//line directive.gom:67
 				n := int64(v2.V0)
-//line ast/directive.gom:68
+//line directive.gom:68
 				tmp51 := n == 96
-//line ast/directive.gom:68
+//line directive.gom:68
 				var tmp52 bool
-//line ast/directive.gom:68
+//line directive.gom:68
 				if tmp51 {
-//line ast/directive.gom:68
+//line directive.gom:68
 					tmp52 = true
-//line ast/directive.gom:68
+//line directive.gom:68
 				} else {
-//line ast/directive.gom:68
+//line directive.gom:68
 					tmp52 = n == 34
-//line ast/directive.gom:68
+//line directive.gom:68
 				}
-//line ast/directive.gom:68
+//line directive.gom:68
 				if tmp52 {
-//line ast/directive.gom:69
+//line directive.gom:69
 					tmp53 := quotedPrefix(trimmed)
-//line ast/directive.gom:69
+//line directive.gom:69
 					q := tmp53.V0
-//line ast/directive.gom:69
+//line directive.gom:69
 					ok := tmp53.V1
-//line ast/directive.gom:70
+//line directive.gom:70
 					tmp63 := !ok
-//line ast/directive.gom:70
+//line directive.gom:70
 					if tmp63 {
-//line ast/directive.gom:70
+//line directive.gom:70
 						tmp64 := invalidQuoteError(tool, name, trimmed)
-//line ast/directive.gom:70
+//line directive.gom:70
 						return result.Err[list.List[DirectiveArg], string](tmp64)
-//line ast/directive.gom:70
+//line directive.gom:70
 					} else {
-//line ast/directive.gom:71
+//line directive.gom:71
 						qlen := str.Length(q)
-//line ast/directive.gom:72
+//line directive.gom:72
 						tmp54 := str.Slice(0, qlen, trimmed)
-//line ast/directive.gom:72
+//line directive.gom:72
 						arg := unquote(tmp54)
-//line ast/directive.gom:73
+//line directive.gom:73
 						tmp55 := str.Length(trimmed)
-//line ast/directive.gom:73
+//line directive.gom:73
 						rest := str.Slice(qlen, tmp55, trimmed)
-//line ast/directive.gom:74
+//line directive.gom:74
 						tmp58 := str.Length(rest)
-//line ast/directive.gom:74
+//line directive.gom:74
 						tmp59 := tmp58 > 0
-//line ast/directive.gom:74
+//line directive.gom:74
 						var tmp61 bool
-//line ast/directive.gom:74
+//line directive.gom:74
 						if tmp59 {
-//line ast/directive.gom:74
+//line directive.gom:74
 							tmp60 := startsUnicodeSpace(rest)
-//line ast/directive.gom:74
+//line directive.gom:74
 							tmp61 = !tmp60
-//line ast/directive.gom:74
+//line directive.gom:74
 						} else {
-//line ast/directive.gom:74
+//line directive.gom:74
 							tmp61 = false
-//line ast/directive.gom:74
+//line directive.gom:74
 						}
-//line ast/directive.gom:74
+//line directive.gom:74
 						if tmp61 {
-//line ast/directive.gom:75
+//line directive.gom:75
 							tmp62 := invalidQuoteError(tool, name, rest)
-//line ast/directive.gom:75
+//line directive.gom:75
 							return result.Err[list.List[DirectiveArg], string](tmp62)
-//line ast/directive.gom:74
+//line directive.gom:74
 						} else {
-//line ast/directive.gom:77
+//line directive.gom:77
 							item := DirectiveArg{Arg: arg, Pos: pos2}
-//line ast/directive.gom:78
+//line directive.gom:78
 							tmp56 := posPlusBytes(pos2, qlen)
-//line ast/directive.gom:78
+//line directive.gom:78
 							tmp57 := append(list.List[DirectiveArg]{item}, acc...)
-//line ast/directive.gom:78
+//line directive.gom:78
 							input, pos, acc = rest, tmp56, tmp57
-//line ast/directive.gom:78
+//line directive.gom:78
 							continue
-//line ast/directive.gom:74
+//line directive.gom:74
 						}
-//line ast/directive.gom:70
+//line directive.gom:70
 					}
-//line ast/directive.gom:68
+//line directive.gom:68
 				} else {
-//line ast/directive.gom:82
+//line directive.gom:82
 					i0 := indexSpace(trimmed)
-//line ast/directive.gom:83
+//line directive.gom:83
 					tmp47 := i0 < 0
-//line ast/directive.gom:83
+//line directive.gom:83
 					var i int64
-//line ast/directive.gom:83
+//line directive.gom:83
 					if tmp47 {
-//line ast/directive.gom:83
+//line directive.gom:83
 						i = str.Length(trimmed)
-//line ast/directive.gom:83
+//line directive.gom:83
 					} else {
-//line ast/directive.gom:83
+//line directive.gom:83
 						i = i0
-//line ast/directive.gom:83
+//line directive.gom:83
 					}
-//line ast/directive.gom:84
+//line directive.gom:84
 					arg1 := str.Slice(0, i, trimmed)
-//line ast/directive.gom:85
+//line directive.gom:85
 					tmp48 := str.Length(trimmed)
-//line ast/directive.gom:85
+//line directive.gom:85
 					rest1 := str.Slice(i, tmp48, trimmed)
-//line ast/directive.gom:86
+//line directive.gom:86
 					item1 := DirectiveArg{Arg: arg1, Pos: pos2}
-//line ast/directive.gom:87
+//line directive.gom:87
 					tmp49 := posPlusBytes(pos2, i)
-//line ast/directive.gom:87
+//line directive.gom:87
 					tmp50 := append(list.List[DirectiveArg]{item1}, acc...)
-//line ast/directive.gom:87
+//line directive.gom:87
 					input, pos, acc = rest1, tmp49, tmp50
-//line ast/directive.gom:87
+//line directive.gom:87
 					continue
-//line ast/directive.gom:68
+//line directive.gom:68
 				}
-//line ast/directive.gom:65
+//line directive.gom:65
 			case option.Option_None[byte]:
-//line ast/directive.gom:65
+//line directive.gom:65
 				tmp65 := list.Rev[DirectiveArg](acc)
-//line ast/directive.gom:65
+//line directive.gom:65
 				return result.Ok[list.List[DirectiveArg], string](tmp65)
-//line ast/directive.gom:65
+//line directive.gom:65
 			default:
-//line ast/directive.gom:64
+//line directive.gom:64
 				panic(rt.InvalidVariant("Option", tmp44))
-//line ast/directive.gom:65
+//line directive.gom:65
 			}
-//line ast/directive.gom:63
+//line directive.gom:63
 		}
-//line ast/directive.gom:60
+//line directive.gom:60
 	}
-//line ast/directive.gom:60
+//line directive.gom:60
 }
 
-//line ast/directive.gom:94
+//line directive.gom:94
 func parseDirectiveArgs(d *Directive) result.Result[list.List[DirectiveArg], string] {
-//line ast/directive.gom:95
+//line directive.gom:95
 	v := rt.PtrGet[Directive](d)
-//line ast/directive.gom:96
+//line directive.gom:96
 	tmp69 := list.List[DirectiveArg]{}
-//line ast/directive.gom:96
+//line directive.gom:96
 	return parseArgsRec(v.Tool, v.Name, v.Args, v.ArgsPos, tmp69)
-//line ast/directive.gom:94
+//line directive.gom:94
 }

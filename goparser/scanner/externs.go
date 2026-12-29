@@ -6,14 +6,14 @@ import (
 	rt "github.com/podhmo/gom/rt"
 )
 
-//line scanner/externs.gom:4
+//line externs.gom:4
 var _ func(int64, int64) struct{} = scannerPanicSize
 
-//line scanner/externs.gom:7
+//line externs.gom:7
 var _ func(string, bool) string = stripCr
 
-//line scanner/externs.gom:10
+//line externs.gom:10
 var _ func(string, byte) int64 = lastIndexByte
 
-//line scanner/externs.gom:13
+//line externs.gom:13
 var _ func(string) rt.Tuple2[int64, bool] = parseUint10

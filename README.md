@@ -17,6 +17,9 @@ Go artifacts, and expects the checkout to remain clean.
 - [`goparser/`](goparser/) — a Go scanner / AST / parser rewrite in Gom, with
   the Go standard library as the oracle. Fit notes and reproductions are in
   [`docs/sketch/ja`](docs/sketch/ja).
+- [`mygo/`](mygo/) — native UI examples using [mygo](https://mygo.egoist.dev/)
+  from Gom: a minimal counter and a todo list with input, dynamic rows, and
+  reactive summaries.
 
 ## Development
 
@@ -24,13 +27,15 @@ Run the latest-toolchain sync and checks from the repository root:
 
 ```sh
 sh scripts/check-goparser.sh
+sh scripts/check-mygo.sh
 ```
 
-The script clones and builds `podhmo/gom` at current `main` unless `GOM_BIN`
-points at an existing compiler binary. It updates the runtime pseudo-version in
-`goparser/go.mod`, copies the embedded `gom-agent-guide` / `idiomatic-gom`
-skills into `.devin/skills`, formats `.gom` sources, regenerates generated Go,
-and runs both Gom and Go tests. Commit all resulting changes together.
+Each script clones and builds `podhmo/gom` at current `main` unless `GOM_BIN`
+points at an existing compiler binary. They update the runtime pseudo-version
+in the project `go.mod`, format `.gom` sources, regenerate generated Go, and
+run both Gom and Go tests. `check-goparser.sh` also copies the embedded
+`gom-agent-guide` / `idiomatic-gom` skills into `.devin/skills`. Commit all
+resulting changes together.
 
 For a read-only stale check before running the full sync, use:
 
