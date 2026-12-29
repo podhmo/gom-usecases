@@ -3,10 +3,10 @@
 [mygo](https://mygo.egoist.dev/) を Gom から使う例。`counter/` は最小例、
 `todo/` は入力・リスト描画・チェックボックス・集計を含む例です。
 
-Gom 側は UI の構造と状態遷移を書き、mygo の instantiated generic type
-（`ui.Signal[T]` / `ui.Memo[T]`）だけを `bridge/` の普通の Go 型に隠しています。
-これは最新 gom が generic named type を返す Go 関数や generic method をまだ
-import できないための迂回策です。
+Gom 側は UI の構造と状態遷移に加えて、mygo の instantiated generic type
+（`ui.Signal[T]` / `ui.Memo[T]`）、generic method、`ui.For` を直接使います。
+`bridge/` に残るのは Go struct literal を直接書けない境界の item model と
+constructor だけです。
 
 ```sh
 go test ./...

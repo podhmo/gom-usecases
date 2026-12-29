@@ -3,17 +3,21 @@ package main
 import go "github.com/egoist/mygo"
 import go s "github.com/egoist/mygo/style"
 import go "github.com/egoist/mygo/ui"
-import go "github.com/podhmo/gom-usecases/mygo/bridge"
 import go "log"
 
 fn next_count (v: Int) (d: Int) -> Int = v + d
 
 fn view () -> Unit = {
-  let n = bridge.NewIntSignal 0
+  let n = ui.NewSignal 0
   let increment = fn (d: Int) -> n.Update (Go.func1 (fn v -> next_count v d))
-  ignore ((ui.Column ()).Style (s.Size s.Fill, s.Align s.Center, s.Justify s.Center, s.Gap 12.0)).Children (Go.func0 (fn () -> {
+  ignore ((ui.Column ()).Style (
+    s.Size s.Fill,
+    s.Align s.Center,
+    s.Justify s.Center,
+    s.Gap (Go.conv 12 : Go.Int),
+  )).Children (Go.func0 (fn () -> {
     ignore (ui.Textf ("%d", n)).Style (s.FontSize 48.0, s.FontWeight s.Bold)
-    ignore ((ui.Row ()).Style (s.Gap 8.0)).Children (Go.func0 (fn () -> {
+    ignore ((ui.Row ()).Style (s.Gap (Go.conv 8 : Go.Int))).Children (Go.func0 (fn () -> {
       ignore ((ui.Button "-1").OnClick (Go.func0 (fn () -> increment (0 - 1)))).Key "dec"
       ignore ((ui.PrimaryButton "+1").OnClick (Go.func0 (fn () -> increment 1))).Key "inc"
       ()

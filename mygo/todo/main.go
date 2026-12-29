@@ -17,9 +17,9 @@ import (
 //line main.gom:10
 type todoApp struct {
 //line main.gom:11
-	Input *bridge.StringSignal
+	Input *ui.Signal[string]
 //line main.gom:12
-	Items *bridge.ItemListSignal
+	Items *ui.Signal[[]*bridge.Item]
 //line main.gom:13
 	NextId *int64
 //line main.gom:10
@@ -38,22 +38,26 @@ var _ = func() bool { gomShowInit_todoApp(); return true }()
 //line main.gom:16
 func newApp(_ struct{}) todoApp {
 //line main.gom:17
-	tmp1 := bridge.NewStringSignal("")
+	tmp1 := ui.NewSignal[string]("")
 //line main.gom:18
-	tmp2 := bridge.NewItemListSignal()
+	tmp2 := rt.Nil[[]*bridge.Item]()
+//line main.gom:18
+	tmp3 := rt.Nil[func([]*bridge.Item, []*bridge.Item) bool]()
+//line main.gom:18
+	tmp4 := ui.NewSignalFunc[[]*bridge.Item](tmp2, tmp3)
 //line main.gom:19
-	tmp3 := rt.RefNew[int64](0)
+	tmp5 := rt.RefNew[int64](0)
 //line main.gom:16
-	return todoApp{Input: tmp1, Items: tmp2, NextId: tmp3}
+	return todoApp{Input: tmp1, Items: tmp4, NextId: tmp5}
 //line main.gom:16
 }
 
 //line main.gom:22
 func trimmedInput(app todoApp) string {
 //line main.gom:22
-	tmp4 := app.Input.Peek()
+	tmp6 := app.Input.Peek()
 //line main.gom:22
-	return strings.TrimSpace(tmp4)
+	return strings.TrimSpace(tmp6)
 //line main.gom:22
 }
 
@@ -62,35 +66,35 @@ func addItem(app todoApp) struct{} {
 //line main.gom:28
 	title := trimmedInput(app)
 //line main.gom:29
-	tmp13 := title == ""
+	tmp15 := title == ""
 //line main.gom:29
-	if tmp13 {
+	if tmp15 {
 //line main.gom:29
 		return struct{}{}
 //line main.gom:29
 	} else {
 //line main.gom:30
-		tmp5 := rt.RefGet[int64](app.NextId)
-//line main.gom:30
-		tmp6 := tmp5 + 1
-//line main.gom:30
-		rt.RefSet[int64](app.NextId, tmp6)
-//line main.gom:31
 		tmp7 := rt.RefGet[int64](app.NextId)
+//line main.gom:30
+		tmp8 := tmp7 + 1
+//line main.gom:30
+		rt.RefSet[int64](app.NextId, tmp8)
 //line main.gom:31
-		item := bridge.NewItem(tmp7, title)
+		tmp9 := rt.RefGet[int64](app.NextId)
+//line main.gom:31
+		item := bridge.NewItem(tmp9, title)
 //line main.gom:32
-		tmp8 := app.Items.Peek()
+		tmp10 := app.Items.Peek()
 //line main.gom:32
-		tmp9 := list.FromSlice(tmp8)
+		tmp11 := list.FromSlice(tmp10)
 //line main.gom:32
-		tmp10 := list.List[*bridge.Item]{item}
+		tmp12 := list.List[*bridge.Item]{item}
 //line main.gom:32
-		tmp11 := list.Append[*bridge.Item](tmp9, tmp10)
+		tmp13 := list.Append[*bridge.Item](tmp11, tmp12)
 //line main.gom:32
-		tmp12 := tmp11.ToSlice()
+		tmp14 := tmp13.ToSlice()
 //line main.gom:32
-		app.Items.Set(tmp12)
+		app.Items.Set(tmp14)
 //line main.gom:33
 		app.Input.Set("")
 //line main.gom:34
@@ -103,25 +107,25 @@ func addItem(app todoApp) struct{} {
 //line main.gom:40
 func removeItem(app todoApp, target *bridge.Item) struct{} {
 //line main.gom:41
-	tmp16 := func(it *bridge.Item) bool {
+	tmp18 := func(it *bridge.Item) bool {
 //line main.gom:41
-		tmp14 := it.ID
+		tmp16 := it.ID
 //line main.gom:41
-		tmp15 := target.ID
+		tmp17 := target.ID
 //line main.gom:41
-		return tmp14 != tmp15
+		return tmp16 != tmp17
 //line main.gom:41
 	}
 //line main.gom:41
-	tmp17 := app.Items.Peek()
+	tmp19 := app.Items.Peek()
 //line main.gom:41
-	tmp18 := list.FromSlice(tmp17)
+	tmp20 := list.FromSlice(tmp19)
 //line main.gom:41
-	tmp19 := list.Filter[*bridge.Item](tmp16, tmp18)
+	tmp21 := list.Filter[*bridge.Item](tmp18, tmp20)
 //line main.gom:41
-	tmp20 := tmp19.ToSlice()
+	tmp22 := tmp21.ToSlice()
 //line main.gom:41
-	app.Items.Set(tmp20)
+	app.Items.Set(tmp22)
 //line main.gom:42
 	return struct{}{}
 //line main.gom:40
@@ -130,13 +134,13 @@ func removeItem(app todoApp, target *bridge.Item) struct{} {
 //line main.gom:45
 func countRemaining(items list.List[*bridge.Item]) int64 {
 //line main.gom:46
-	tmp23 := func(acc int64, it *bridge.Item) int64 {
+	tmp25 := func(acc int64, it *bridge.Item) int64 {
 //line main.gom:46
-		tmp21 := it.Done
+		tmp23 := it.Done
 //line main.gom:46
-		tmp22 := tmp21.Get()
+		tmp24 := tmp23.Get()
 //line main.gom:46
-		if tmp22 {
+		if tmp24 {
 //line main.gom:46
 			return acc
 //line main.gom:46
@@ -148,302 +152,320 @@ func countRemaining(items list.List[*bridge.Item]) int64 {
 //line main.gom:46
 	}
 //line main.gom:46
-	return list.Fold[int64, *bridge.Item](tmp23, 0, items)
+	return list.Fold[int64, *bridge.Item](tmp25, 0, items)
 //line main.gom:45
 }
 
 //line main.gom:48
 func todoView(app todoApp) struct{} {
 //line main.gom:49
-	tmp26 := func(_ struct{}) int64 {
+	tmp28 := func(_ struct{}) int64 {
 //line main.gom:49
-		tmp24 := app.Items.Get()
+		tmp26 := app.Items.Get()
 //line main.gom:49
-		tmp25 := list.FromSlice(tmp24)
+		tmp27 := list.FromSlice(tmp26)
 //line main.gom:49
-		return list.Length[*bridge.Item](tmp25)
-//line main.gom:49
-	}
-//line main.gom:49
-	tmp27 := func() int64 {
-//line main.gom:49
-		return tmp26(struct{}{})
+		return list.Length[*bridge.Item](tmp27)
 //line main.gom:49
 	}
 //line main.gom:49
-	total := bridge.NewIntMemo(tmp27)
+	tmp29 := func() int64 {
+//line main.gom:49
+		return tmp28(struct{}{})
+//line main.gom:49
+	}
+//line main.gom:49
+	total := ui.NewMemo[int64](tmp29)
 //line main.gom:50
-	tmp30 := func(_ struct{}) int64 {
+	tmp32 := func(_ struct{}) int64 {
 //line main.gom:50
-		tmp28 := app.Items.Get()
+		tmp30 := app.Items.Get()
 //line main.gom:50
-		tmp29 := list.FromSlice(tmp28)
+		tmp31 := list.FromSlice(tmp30)
 //line main.gom:50
-		return countRemaining(tmp29)
+		return countRemaining(tmp31)
 //line main.gom:50
 	}
 //line main.gom:50
-	tmp31 := func() int64 {
+	tmp33 := func() int64 {
 //line main.gom:50
-		return tmp30(struct{}{})
+		return tmp32(struct{}{})
 //line main.gom:50
 	}
 //line main.gom:50
-	remaining := bridge.NewIntMemo(tmp31)
+	remaining := ui.NewMemo[int64](tmp33)
 //line main.gom:51
-	tmp32 := ui.Column()
+	tmp34 := ui.Column()
 //line main.gom:51
-	tmp33 := s.Size[s.Length](s.Fill)
+	tmp35 := s.Size[s.Length](s.Fill)
 //line main.gom:51
-	tmp34 := s.PaddingX[float64](16.0)
+	tmp36 := s.Padding[float64](16.0, float32(16.0))
 //line main.gom:51
-	tmp35 := s.PaddingY[float64](16.0)
+	tmp37 := int(12)
 //line main.gom:51
-	tmp36 := s.Gap[float64](12.0)
+	tmp38 := s.Gap[int](tmp37)
 //line main.gom:51
-	tmp37 := tmp32.Style(tmp33, tmp34, tmp35, tmp36)
+	tmp39 := tmp34.Style(tmp35, tmp36, tmp38)
 //line main.gom:51
-	tmp101 := func(_ struct{}) struct{} {
+	tmp109 := func(_ struct{}) struct{} {
 //line main.gom:52
-		tmp38 := ui.Text[string]("Todo")
+		tmp40 := ui.Text[string]("Todo")
 //line main.gom:52
-		tmp39 := s.FontSize[float64](22.0)
+		tmp41 := s.FontSize[float64](22.0)
 //line main.gom:52
-		tmp40 := s.FontWeight[s.Weight](s.Bold)
+		tmp42 := s.FontWeight[s.Weight](s.Bold)
 //line main.gom:52
-		tmp38.Style(tmp39, tmp40)
+		tmp40.Style(tmp41, tmp42)
 //line main.gom:53
-		tmp41 := ui.Row()
+		tmp43 := ui.Row()
 //line main.gom:53
-		tmp42 := s.Gap[float64](8.0)
+		tmp44 := int(8)
 //line main.gom:53
-		tmp43 := tmp41.Style(tmp42)
+		tmp45 := s.Gap[int](tmp44)
 //line main.gom:53
-		tmp54 := func(_ struct{}) struct{} {
+		tmp46 := tmp43.Style(tmp45)
+//line main.gom:53
+		tmp57 := func(_ struct{}) struct{} {
 //line main.gom:54
-			tmp44 := bridge.TextInput(app.Input)
+			tmp47 := ui.TextInput(app.Input)
 //line main.gom:54
-			tmp45 := bridge.Placeholder(tmp44, "What needs to be done?")
+			tmp48 := tmp47.Placeholder[string]("What needs to be done?")
 //line main.gom:54
-			tmp46 := func(_ struct{}) struct{} {
+			tmp49 := func(_ struct{}) struct{} {
 //line main.gom:55
 				return addItem(app)
 //line main.gom:54
 			}
 //line main.gom:54
-			tmp47 := func() {
+			tmp50 := func() {
 //line main.gom:54
-				tmp46(struct{}{})
+				tmp49(struct{}{})
 //line main.gom:54
 			}
 //line main.gom:54
-			tmp48 := tmp45.OnSubmit(tmp47)
+			tmp51 := tmp48.OnSubmit(tmp50)
 //line main.gom:54
-			tmp49 := tmp48.AutoFocus()
+			tmp52 := tmp51.AutoFocus()
 //line main.gom:55
-			tmp50 := s.Grow[float64](1.0)
+			tmp53 := s.Grow[float64](1.0)
 //line main.gom:54
-			tmp49.Style(tmp50)
+			tmp52.Style(tmp53)
 //line main.gom:56
-			tmp51 := ui.PrimaryButton[string]("Add")
+			tmp54 := ui.PrimaryButton[string]("Add")
 //line main.gom:56
-			tmp52 := func(_ struct{}) struct{} {
+			tmp55 := func(_ struct{}) struct{} {
 //line main.gom:56
 				return addItem(app)
 //line main.gom:56
 			}
 //line main.gom:56
-			tmp53 := func() {
+			tmp56 := func() {
 //line main.gom:56
-				tmp52(struct{}{})
+				tmp55(struct{}{})
 //line main.gom:56
 			}
 //line main.gom:56
-			tmp51.OnClick(tmp53)
+			tmp54.OnClick(tmp56)
 //line main.gom:57
 			return struct{}{}
 //line main.gom:53
 		}
 //line main.gom:53
-		tmp55 := func() {
+		tmp58 := func() {
 //line main.gom:53
-			tmp54(struct{}{})
+			tmp57(struct{}{})
 //line main.gom:53
 		}
 //line main.gom:53
-		tmp43.Children(tmp55)
+		tmp46.Children(tmp58)
 //line main.gom:59
-		tmp56 := ui.ScrollView()
+		tmp59 := ui.ScrollView()
 //line main.gom:59
-		tmp57 := s.Grow[float64](1.0)
+		tmp60 := s.Grow[float64](1.0)
 //line main.gom:59
-		tmp58 := tmp56.Style(tmp57)
+		tmp61 := tmp59.Style(tmp60)
 //line main.gom:59
-		tmp96 := func(_ struct{}) struct{} {
+		tmp104 := func(_ struct{}) struct{} {
 //line main.gom:60
-			tmp59 := ui.Column()
+			tmp62 := ui.Column()
 //line main.gom:60
-			tmp60 := s.Gap[float64](6.0)
+			tmp63 := int(6)
 //line main.gom:60
-			tmp61 := tmp59.Style(tmp60)
+			tmp64 := s.Gap[int](tmp63)
 //line main.gom:60
-			tmp94 := func(_ struct{}) struct{} {
+			tmp65 := tmp62.Style(tmp64)
+//line main.gom:60
+			tmp102 := func(_ struct{}) struct{} {
 //line main.gom:63
-				tmp63 := func(it *bridge.Item) int64 {
+				tmp67 := func(it *bridge.Item) int64 {
 //line main.gom:63
-					tmp62 := it.ID
+					tmp66 := it.ID
 //line main.gom:63
-					return tmp62
+					return tmp66
 //line main.gom:63
 				}
 //line main.gom:63
-				tmp65 := func(tmp64 *bridge.Item) int64 {
+				tmp69 := func(tmp68 *bridge.Item) int64 {
 //line main.gom:63
-					return tmp63(tmp64)
+					return tmp67(tmp68)
 //line main.gom:63
 				}
 //line main.gom:64
-				tmp91 := func(it1 *bridge.Item) struct{} {
+				tmp99 := func(it1 *bridge.Item) struct{} {
 //line main.gom:65
-					tmp66 := ui.Row()
+					tmp70 := ui.Row()
 //line main.gom:65
-					tmp67 := s.Gap[float64](8.0)
+					tmp71 := int(8)
 //line main.gom:65
-					tmp68 := s.Align[s.Alignment](s.Center)
+					tmp72 := s.Gap[int](tmp71)
 //line main.gom:65
-					tmp69 := tmp66.Style(tmp67, tmp68)
+					tmp73 := s.Align[s.Alignment](s.Center)
 //line main.gom:65
-					tmp89 := func(_ struct{}) struct{} {
+					tmp74 := tmp70.Style(tmp72, tmp73)
+//line main.gom:65
+					tmp97 := func(_ struct{}) struct{} {
 //line main.gom:66
-						tmp70 := it1.Done
+						tmp75 := it1.Done
 //line main.gom:66
-						tmp71 := bridge.Checkbox(tmp70, "")
+						tmp76 := ui.Checkbox(tmp75, "")
 //line main.gom:66
-						tmp72 := it1.Title
+						tmp77 := it1.Title
 //line main.gom:66
-						bridge.Label(tmp71, tmp72)
+						tmp76.Label[string](tmp77)
 //line main.gom:67
-						tmp73 := it1.Title
+						tmp78 := it1.Title
 //line main.gom:67
-						tmp74 := ui.Text[string](tmp73)
+						tmp79 := ui.Text[string](tmp78)
 //line main.gom:67
-						tmp75 := s.Grow[float64](1.0)
+						tmp80 := s.Grow[float64](1.0)
 //line main.gom:67
-						tmp76 := s.Shrink[float64](1.0)
+						tmp81 := s.Shrink[float64](1.0)
 //line main.gom:67
-						tmp77 := s.SingleLine[bool](true)
+						tmp82 := s.SingleLine[bool](true)
 //line main.gom:67
-						tmp78 := tmp74.Style(tmp75, tmp76, tmp77)
+						tmp83 := tmp79.Style(tmp80, tmp81, tmp82)
 //line main.gom:67
-						tmp80 := func(_ struct{}) struct{} {
+						tmp88 := func(_ struct{}) struct{} {
 //line main.gom:68
-							tmp79 := it1.Done
+							tmp84 := it1.Done
 //line main.gom:68
-							tmp79.Toggle()
+							tmp85 := func(v bool) bool {
+//line main.gom:68
+								return !v
+//line main.gom:68
+							}
+//line main.gom:68
+							tmp87 := func(tmp86 bool) bool {
+//line main.gom:68
+								return tmp85(tmp86)
+//line main.gom:68
+							}
+//line main.gom:68
+							tmp84.Update(tmp87)
 //line main.gom:68
 							return struct{}{}
 //line main.gom:67
 						}
 //line main.gom:67
-						tmp81 := func() {
+						tmp89 := func() {
 //line main.gom:67
-							tmp80(struct{}{})
+							tmp88(struct{}{})
 //line main.gom:67
 						}
 //line main.gom:67
-						tmp78.OnClick(tmp81)
+						tmp83.OnClick(tmp89)
 //line main.gom:69
-						tmp82 := ui.Button[string]("Delete")
+						tmp90 := ui.Button[string]("Delete")
 //line main.gom:69
-						tmp83 := it1.Title
+						tmp91 := it1.Title
 //line main.gom:69
-						tmp84 := tmp83
+						tmp92 := tmp91
 //line main.gom:69
-						tmp85 := "Delete " + tmp84
+						tmp93 := "Delete " + tmp92
 //line main.gom:69
-						tmp86 := bridge.Label(tmp82, tmp85)
+						tmp94 := tmp90.Label[string](tmp93)
 //line main.gom:69
-						tmp87 := func(_ struct{}) struct{} {
+						tmp95 := func(_ struct{}) struct{} {
 //line main.gom:70
 							return removeItem(app, it1)
 //line main.gom:69
 						}
 //line main.gom:69
-						tmp88 := func() {
+						tmp96 := func() {
 //line main.gom:69
-							tmp87(struct{}{})
+							tmp95(struct{}{})
 //line main.gom:69
 						}
 //line main.gom:69
-						tmp86.OnClick(tmp88)
+						tmp94.OnClick(tmp96)
 //line main.gom:71
 						return struct{}{}
 //line main.gom:65
 					}
 //line main.gom:65
-					tmp90 := func() {
+					tmp98 := func() {
 //line main.gom:65
-						tmp89(struct{}{})
+						tmp97(struct{}{})
 //line main.gom:65
 					}
 //line main.gom:65
-					tmp69.Children(tmp90)
+					tmp74.Children(tmp98)
 //line main.gom:73
 					return struct{}{}
 //line main.gom:64
 				}
 //line main.gom:64
-				tmp93 := func(tmp92 *bridge.Item) {
+				tmp101 := func(tmp100 *bridge.Item) {
 //line main.gom:64
-					tmp91(tmp92)
+					tmp99(tmp100)
 //line main.gom:64
 				}
 //line main.gom:61
-				bridge.ForItems(app.Items, tmp65, tmp93)
+				ui.For[*bridge.Item, int64, *ui.Signal[[]*bridge.Item]](app.Items, tmp69, tmp101)
 //line main.gom:75
 				return struct{}{}
 //line main.gom:60
 			}
 //line main.gom:60
-			tmp95 := func() {
+			tmp103 := func() {
 //line main.gom:60
-				tmp94(struct{}{})
+				tmp102(struct{}{})
 //line main.gom:60
 			}
 //line main.gom:60
-			tmp61.Children(tmp95)
+			tmp65.Children(tmp103)
 //line main.gom:77
 			return struct{}{}
 //line main.gom:59
 		}
 //line main.gom:59
-		tmp97 := func() {
+		tmp105 := func() {
 //line main.gom:59
-			tmp96(struct{}{})
+			tmp104(struct{}{})
 //line main.gom:59
 		}
 //line main.gom:59
-		tmp58.Children(tmp97)
+		tmp61.Children(tmp105)
 //line main.gom:79
-		tmp98 := ui.Textf("%d / %d remaining", remaining, total)
+		tmp106 := ui.Textf("%d / %d remaining", remaining, total)
 //line main.gom:79
-		tmp99 := s.Palette.TextMuted
+		tmp107 := s.Palette.TextMuted
 //line main.gom:79
-		tmp100 := s.TextColor[s.Color](tmp99)
+		tmp108 := s.TextColor[s.Color](tmp107)
 //line main.gom:79
-		tmp98.Style(tmp100)
+		tmp106.Style(tmp108)
 //line main.gom:80
 		return struct{}{}
 //line main.gom:51
 	}
 //line main.gom:51
-	tmp102 := func() {
+	tmp110 := func() {
 //line main.gom:51
-		tmp101(struct{}{})
+		tmp109(struct{}{})
 //line main.gom:51
 	}
 //line main.gom:51
-	tmp37.Children(tmp102)
+	tmp39.Children(tmp110)
 //line main.gom:82
 	return struct{}{}
 //line main.gom:48
@@ -454,61 +476,61 @@ func main() {
 //line main.gom:86
 	app := newApp(struct{}{})
 //line main.gom:87
-	tmp110 := func(_ struct{}) struct{} {
+	tmp118 := func(_ struct{}) struct{} {
 //line main.gom:88
 		opts := rt.PtrNew[mygo.WindowOptions]()
 //line main.gom:89
 		opts.Title = "Todo"
 //line main.gom:90
-		tmp103 := int(420)
+		tmp111 := int(420)
 //line main.gom:90
-		opts.Width = tmp103
+		opts.Width = tmp111
 //line main.gom:91
-		tmp104 := int(480)
+		tmp112 := int(480)
 //line main.gom:91
-		opts.Height = tmp104
+		opts.Height = tmp112
 //line main.gom:92
-		tmp105 := func(_ struct{}) struct{} {
+		tmp113 := func(_ struct{}) struct{} {
 //line main.gom:92
 			return todoView(app)
 //line main.gom:92
 		}
 //line main.gom:92
-		tmp106 := func() {
+		tmp114 := func() {
 //line main.gom:92
-			tmp105(struct{}{})
+			tmp113(struct{}{})
 //line main.gom:92
 		}
 //line main.gom:92
-		tmp107 := ui.View(tmp106)
+		tmp115 := ui.View(tmp114)
 //line main.gom:92
-		tmp108 := mygo.Content(tmp107)
+		tmp116 := mygo.Content(tmp115)
 //line main.gom:92
-		opts.Content = tmp108
+		opts.Content = tmp116
 //line main.gom:93
-		tmp109 := rt.PtrGet[mygo.WindowOptions](opts)
+		tmp117 := rt.PtrGet[mygo.WindowOptions](opts)
 //line main.gom:93
-		mygo.NewWindow(tmp109)
+		mygo.NewWindow(tmp117)
 //line main.gom:94
 		return struct{}{}
 //line main.gom:87
 	}
 //line main.gom:87
-	tmp111 := func() {
+	tmp119 := func() {
 //line main.gom:87
-		tmp110(struct{}{})
+		tmp118(struct{}{})
 //line main.gom:87
 	}
 //line main.gom:87
-	mygo.App.WhenReady(tmp111)
+	mygo.App.WhenReady(tmp119)
 //line main.gom:96
-	var tmp112 result.Result[struct{}, error]
+	var tmp120 result.Result[struct{}, error]
 //line main.gom:96
 	err := mygo.App.Run()
 //line main.gom:96
-	tmp112 = result.FromErr(err)
+	tmp120 = result.FromErr(err)
 //line main.gom:97
-	switch tmp112.Tag() {
+	switch tmp120.Tag() {
 //line main.gom:97
 	case result.ResultTagOk:
 //line main.gom:97
@@ -516,17 +538,17 @@ func main() {
 //line main.gom:97
 	case result.ResultTagErr:
 //line main.gom:97
-		tmp114 := tmp112.Error
+		tmp122 := tmp120.Error
 //line main.gom:97
-		tmp115 := tmp114
+		tmp123 := tmp122
 //line main.gom:98
-		log.Fatal(tmp115)
+		log.Fatal(tmp123)
 //line main.gom:98
 		_ = struct{}{}
 //line main.gom:98
 	default:
 //line main.gom:96
-		panic(rt.InvalidVariant("Result", tmp112))
+		panic(rt.InvalidVariant("Result", tmp120))
 //line main.gom:97
 	}
 //line main.gom:85
