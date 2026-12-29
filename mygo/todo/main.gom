@@ -62,8 +62,10 @@ fn todo_view (app: TodoApp) -> Unit = {
           app.items
           (Go.func1 (fn it -> it.ID))
           (Go.func1 (fn it -> {
-            ignore ((ui.Row ()).Style (s.Gap 8.0)).Children (Go.func0 (fn () -> {
-              ignore (bridge.Checkbox it.Done it.Title).Style (s.Grow 1.0)
+            ignore ((ui.Row ()).Style (s.Gap 8.0, s.Align s.Center)).Children (Go.func0 (fn () -> {
+              ignore bridge.Label (bridge.Checkbox it.Done "") it.Title
+              ignore ((ui.Text it.Title).Style (s.Grow 1.0, s.Shrink 1.0, s.SingleLine true)).OnClick (Go.func0 (fn () ->
+                it.Done.Toggle ()))
               ignore (bridge.Label (ui.Button "Delete") "Delete ${it.Title}").OnClick (Go.func0 (fn () ->
                 remove_item app it))
               ()

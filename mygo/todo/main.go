@@ -203,7 +203,7 @@ func todoView(app todoApp) struct{} {
 //line main.gom:51
 	tmp37 := tmp32.Style(tmp33, tmp34, tmp35, tmp36)
 //line main.gom:51
-	tmp92 := func(_ struct{}) struct{} {
+	tmp101 := func(_ struct{}) struct{} {
 //line main.gom:52
 		tmp38 := ui.Text[string]("Todo")
 //line main.gom:52
@@ -279,7 +279,7 @@ func todoView(app todoApp) struct{} {
 //line main.gom:59
 		tmp58 := tmp56.Style(tmp57)
 //line main.gom:59
-		tmp87 := func(_ struct{}) struct{} {
+		tmp96 := func(_ struct{}) struct{} {
 //line main.gom:60
 			tmp59 := ui.Column()
 //line main.gom:60
@@ -287,7 +287,7 @@ func todoView(app todoApp) struct{} {
 //line main.gom:60
 			tmp61 := tmp59.Style(tmp60)
 //line main.gom:60
-			tmp85 := func(_ struct{}) struct{} {
+			tmp94 := func(_ struct{}) struct{} {
 //line main.gom:63
 				tmp63 := func(it *bridge.Item) int64 {
 //line main.gom:63
@@ -303,201 +303,231 @@ func todoView(app todoApp) struct{} {
 //line main.gom:63
 				}
 //line main.gom:64
-				tmp82 := func(it1 *bridge.Item) struct{} {
+				tmp91 := func(it1 *bridge.Item) struct{} {
 //line main.gom:65
 					tmp66 := ui.Row()
 //line main.gom:65
 					tmp67 := s.Gap[float64](8.0)
 //line main.gom:65
-					tmp68 := tmp66.Style(tmp67)
+					tmp68 := s.Align[s.Alignment](s.Center)
 //line main.gom:65
-					tmp80 := func(_ struct{}) struct{} {
+					tmp69 := tmp66.Style(tmp67, tmp68)
+//line main.gom:65
+					tmp89 := func(_ struct{}) struct{} {
 //line main.gom:66
-						tmp69 := it1.Done
+						tmp70 := it1.Done
 //line main.gom:66
-						tmp70 := it1.Title
+						tmp71 := bridge.Checkbox(tmp70, "")
 //line main.gom:66
-						tmp71 := bridge.Checkbox(tmp69, tmp70)
+						tmp72 := it1.Title
 //line main.gom:66
-						tmp72 := s.Grow[float64](1.0)
-//line main.gom:66
-						tmp71.Style(tmp72)
+						bridge.Label(tmp71, tmp72)
 //line main.gom:67
-						tmp73 := ui.Button[string]("Delete")
+						tmp73 := it1.Title
 //line main.gom:67
-						tmp74 := it1.Title
+						tmp74 := ui.Text[string](tmp73)
 //line main.gom:67
-						tmp75 := tmp74
+						tmp75 := s.Grow[float64](1.0)
 //line main.gom:67
-						tmp76 := "Delete " + tmp75
+						tmp76 := s.Shrink[float64](1.0)
 //line main.gom:67
-						tmp77 := bridge.Label(tmp73, tmp76)
+						tmp77 := s.SingleLine[bool](true)
 //line main.gom:67
-						tmp78 := func(_ struct{}) struct{} {
+						tmp78 := tmp74.Style(tmp75, tmp76, tmp77)
+//line main.gom:67
+						tmp80 := func(_ struct{}) struct{} {
 //line main.gom:68
-							return removeItem(app, it1)
+							tmp79 := it1.Done
+//line main.gom:68
+							tmp79.Toggle()
+//line main.gom:68
+							return struct{}{}
 //line main.gom:67
 						}
 //line main.gom:67
-						tmp79 := func() {
+						tmp81 := func() {
 //line main.gom:67
-							tmp78(struct{}{})
+							tmp80(struct{}{})
 //line main.gom:67
 						}
 //line main.gom:67
-						tmp77.OnClick(tmp79)
+						tmp78.OnClick(tmp81)
 //line main.gom:69
+						tmp82 := ui.Button[string]("Delete")
+//line main.gom:69
+						tmp83 := it1.Title
+//line main.gom:69
+						tmp84 := tmp83
+//line main.gom:69
+						tmp85 := "Delete " + tmp84
+//line main.gom:69
+						tmp86 := bridge.Label(tmp82, tmp85)
+//line main.gom:69
+						tmp87 := func(_ struct{}) struct{} {
+//line main.gom:70
+							return removeItem(app, it1)
+//line main.gom:69
+						}
+//line main.gom:69
+						tmp88 := func() {
+//line main.gom:69
+							tmp87(struct{}{})
+//line main.gom:69
+						}
+//line main.gom:69
+						tmp86.OnClick(tmp88)
+//line main.gom:71
 						return struct{}{}
 //line main.gom:65
 					}
 //line main.gom:65
-					tmp81 := func() {
+					tmp90 := func() {
 //line main.gom:65
-						tmp80(struct{}{})
+						tmp89(struct{}{})
 //line main.gom:65
 					}
 //line main.gom:65
-					tmp68.Children(tmp81)
-//line main.gom:71
+					tmp69.Children(tmp90)
+//line main.gom:73
 					return struct{}{}
 //line main.gom:64
 				}
 //line main.gom:64
-				tmp84 := func(tmp83 *bridge.Item) {
+				tmp93 := func(tmp92 *bridge.Item) {
 //line main.gom:64
-					tmp82(tmp83)
+					tmp91(tmp92)
 //line main.gom:64
 				}
 //line main.gom:61
-				bridge.ForItems(app.Items, tmp65, tmp84)
-//line main.gom:73
+				bridge.ForItems(app.Items, tmp65, tmp93)
+//line main.gom:75
 				return struct{}{}
 //line main.gom:60
 			}
 //line main.gom:60
-			tmp86 := func() {
+			tmp95 := func() {
 //line main.gom:60
-				tmp85(struct{}{})
+				tmp94(struct{}{})
 //line main.gom:60
 			}
 //line main.gom:60
-			tmp61.Children(tmp86)
-//line main.gom:75
+			tmp61.Children(tmp95)
+//line main.gom:77
 			return struct{}{}
 //line main.gom:59
 		}
 //line main.gom:59
-		tmp88 := func() {
+		tmp97 := func() {
 //line main.gom:59
-			tmp87(struct{}{})
+			tmp96(struct{}{})
 //line main.gom:59
 		}
 //line main.gom:59
-		tmp58.Children(tmp88)
-//line main.gom:77
-		tmp89 := ui.Textf("%d / %d remaining", remaining, total)
-//line main.gom:77
-		tmp90 := s.Palette.TextMuted
-//line main.gom:77
-		tmp91 := s.TextColor[s.Color](tmp90)
-//line main.gom:77
-		tmp89.Style(tmp91)
-//line main.gom:78
+		tmp58.Children(tmp97)
+//line main.gom:79
+		tmp98 := ui.Textf("%d / %d remaining", remaining, total)
+//line main.gom:79
+		tmp99 := s.Palette.TextMuted
+//line main.gom:79
+		tmp100 := s.TextColor[s.Color](tmp99)
+//line main.gom:79
+		tmp98.Style(tmp100)
+//line main.gom:80
 		return struct{}{}
 //line main.gom:51
 	}
 //line main.gom:51
-	tmp93 := func() {
+	tmp102 := func() {
 //line main.gom:51
-		tmp92(struct{}{})
+		tmp101(struct{}{})
 //line main.gom:51
 	}
 //line main.gom:51
-	tmp37.Children(tmp93)
-//line main.gom:80
+	tmp37.Children(tmp102)
+//line main.gom:82
 	return struct{}{}
 //line main.gom:48
 }
 
-//line main.gom:83
+//line main.gom:85
 func main() {
-//line main.gom:84
-	app := newApp(struct{}{})
-//line main.gom:85
-	tmp101 := func(_ struct{}) struct{} {
 //line main.gom:86
-		opts := rt.PtrNew[mygo.WindowOptions]()
+	app := newApp(struct{}{})
 //line main.gom:87
+	tmp110 := func(_ struct{}) struct{} {
+//line main.gom:88
+		opts := rt.PtrNew[mygo.WindowOptions]()
+//line main.gom:89
 		opts.Title = "Todo"
-//line main.gom:88
-		tmp94 := int(420)
-//line main.gom:88
-		opts.Width = tmp94
-//line main.gom:89
-		tmp95 := int(480)
-//line main.gom:89
-		opts.Height = tmp95
 //line main.gom:90
-		tmp96 := func(_ struct{}) struct{} {
+		tmp103 := int(420)
 //line main.gom:90
-			return todoView(app)
-//line main.gom:90
-		}
-//line main.gom:90
-		tmp97 := func() {
-//line main.gom:90
-			tmp96(struct{}{})
-//line main.gom:90
-		}
-//line main.gom:90
-		tmp98 := ui.View(tmp97)
-//line main.gom:90
-		tmp99 := mygo.Content(tmp98)
-//line main.gom:90
-		opts.Content = tmp99
+		opts.Width = tmp103
 //line main.gom:91
-		tmp100 := rt.PtrGet[mygo.WindowOptions](opts)
+		tmp104 := int(480)
 //line main.gom:91
-		mygo.NewWindow(tmp100)
+		opts.Height = tmp104
 //line main.gom:92
+		tmp105 := func(_ struct{}) struct{} {
+//line main.gom:92
+			return todoView(app)
+//line main.gom:92
+		}
+//line main.gom:92
+		tmp106 := func() {
+//line main.gom:92
+			tmp105(struct{}{})
+//line main.gom:92
+		}
+//line main.gom:92
+		tmp107 := ui.View(tmp106)
+//line main.gom:92
+		tmp108 := mygo.Content(tmp107)
+//line main.gom:92
+		opts.Content = tmp108
+//line main.gom:93
+		tmp109 := rt.PtrGet[mygo.WindowOptions](opts)
+//line main.gom:93
+		mygo.NewWindow(tmp109)
+//line main.gom:94
 		return struct{}{}
-//line main.gom:85
+//line main.gom:87
 	}
-//line main.gom:85
-	tmp102 := func() {
-//line main.gom:85
-		tmp101(struct{}{})
-//line main.gom:85
+//line main.gom:87
+	tmp111 := func() {
+//line main.gom:87
+		tmp110(struct{}{})
+//line main.gom:87
 	}
-//line main.gom:85
-	mygo.App.WhenReady(tmp102)
-//line main.gom:94
-	var tmp103 result.Result[struct{}, error]
-//line main.gom:94
+//line main.gom:87
+	mygo.App.WhenReady(tmp111)
+//line main.gom:96
+	var tmp112 result.Result[struct{}, error]
+//line main.gom:96
 	err := mygo.App.Run()
-//line main.gom:94
-	tmp103 = result.FromErr(err)
-//line main.gom:95
-	switch tmp103.Tag() {
-//line main.gom:95
+//line main.gom:96
+	tmp112 = result.FromErr(err)
+//line main.gom:97
+	switch tmp112.Tag() {
+//line main.gom:97
 	case result.ResultTagOk:
-//line main.gom:95
+//line main.gom:97
 		_ = struct{}{}
-//line main.gom:95
+//line main.gom:97
 	case result.ResultTagErr:
-//line main.gom:95
-		tmp105 := tmp103.Error
-//line main.gom:95
-		tmp106 := tmp105
-//line main.gom:96
-		log.Fatal(tmp106)
-//line main.gom:96
+//line main.gom:97
+		tmp114 := tmp112.Error
+//line main.gom:97
+		tmp115 := tmp114
+//line main.gom:98
+		log.Fatal(tmp115)
+//line main.gom:98
 		_ = struct{}{}
-//line main.gom:96
+//line main.gom:98
 	default:
-//line main.gom:94
-		panic(rt.InvalidVariant("Result", tmp103))
-//line main.gom:95
+//line main.gom:96
+		panic(rt.InvalidVariant("Result", tmp112))
+//line main.gom:97
 	}
-//line main.gom:83
+//line main.gom:85
 }

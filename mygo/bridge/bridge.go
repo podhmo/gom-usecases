@@ -80,6 +80,10 @@ func (s *BoolSignal) Peek() bool {
 	return s.sig.Peek()
 }
 
+func (s *BoolSignal) Toggle() {
+	s.sig.Update(func(v bool) bool { return !v })
+}
+
 func (s *BoolSignal) Any() any {
 	return s.sig.Any()
 }
