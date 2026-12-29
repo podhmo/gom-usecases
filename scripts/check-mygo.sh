@@ -2,6 +2,15 @@
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+
+# Build gom with the same Go toolchain selected for this module. Otherwise a
+# locally older toolchain can produce a gom binary that cannot read mygo's
+# newer export data.
+if [ -z "${GOTOOLCHAIN:-}" ]; then
+  SELECTED_GO=$(cd "$ROOT/mygo" && GOTOOLCHAIN=auto go env GOVERSION)
+  export GOTOOLCHAIN="$SELECTED_GO"
+fi
+
 . "$ROOT/scripts/lib-latest-gom.sh"
 prepare_latest_gom "$ROOT" 1
 
