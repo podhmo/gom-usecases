@@ -129,9 +129,17 @@ wrap; Gom values still box as before.
   Go convention (`string` → `String`) — for names ExportName
   cannot produce (initialisms like `ServeHTTP`, `URL`, `ID`), pin
   the emitted name verbatim: `@method(ServeHTTP) fn (h: Handler)
-  serve_http ...`. `Unit` params drop out of
-  the method; `Ptr T` receivers land on the pointer only.
-  Constraints (E0420): the receiver must be a record of the same
+  serve_http ...`. A lowercase verbatim argument such as
+  `@method(serve)` emits an unexported Go method. This only changes the
+  physical Go surface: it does not add receiver-method call syntax or a
+  cross-package method contract. Use it for a same-package handwritten
+  Go interface with unexported methods, or for helper methods that
+  should stay out of the exported Go API; an interface in another
+  package remains unimplementable when it requires an unexported
+  method. If method shape is unnecessary, a private package-level
+  function is still simpler. `Unit` params drop out of the method;
+  `Ptr T` receivers land on the pointer only. Constraints (E0420):
+  the receiver must be a record of the same
   package (generic receiver types are outside the current
   emission surface), no `@extern`. A one-field record whose Go emission is a defined type
   with an interface underlying type is rejected at check time (Go
@@ -142,11 +150,19 @@ wrap; Gom values still box as before.
   does not get receiver-method syntax for the emitted Go method, and the
   method is not automatically part of the `.gomi` call surface. When the
   operation itself may be public, declare the `@method` fn's ordinary
-  signature in `.gomi`; consumers then call `pkg.file_path c name`. Use
-  a thin exported wrapper only when the public name/signature should
-  differ or the method body should stay private (receiver-method syntax
-  and automatic method export remain open questions, gom#673). Keep the
-  wrapper narrow rather than duplicating the method implementation.
+  signature in `.gomi`; consumers then call `pkg.file_path c name`. When
+  only the receiver method contract is needed for Go interface
+  satisfaction, declare it with `//gom:role-method <name> [note]` in the
+  contiguous comment run directly above `@method` — for example
+  `//gom:role-method marshal_text as encoding.TextMarshaler or a
+  similar role`. The consumer cannot call the package-level function,
+  but the imported record still satisfies the Go interface. The note is
+  human documentation, not a nominal interface constraint. This does not hide
+  the generated Go function or method. Use a thin exported wrapper
+  only when the public name/signature should differ or the method body
+  should stay private (receiver-method syntax and automatic method export
+  remain open questions, gom#673). Keep the wrapper narrow rather than
+  duplicating the method implementation.
   `Result _ GoError` returns are allowed and unwrap —
   `Result T GoError` emits `(T, error)`, `Result Unit GoError` /
   `Result (Option T) GoError` emit `error`/`(T, error)`, covering
@@ -177,7 +193,10 @@ wrap; Gom values still box as before.
   Go-derived func value; pass a Gom fn via `Go.funcN f` (explicit
   adapter, E0510 on non-fn/wrong-arity input). The reverse
   direction is `Go.fnN f` — it turns a `Go.FuncN` value (e.g. a
-  callback returned by a Go API) into an ordinary curried Gom fn:
+  callback returned by a Go API) into an ordinary curried Gom fn.
+  `gom info Go` indexes this namespace, while `gom info Go.Func1` /
+  `gom info Go.func1` / `gom info Go.fn1` show the minimal synthetic
+  rows for one arity. In detail:
   `func() error` reads as `Result Unit GoError`,
   `func(A) (T, error)` as `Result T GoError`, and a nil-able
   interface payload wraps in `Option` (`(nil, nil)` → `Ok None`).
@@ -273,6 +292,9 @@ wrap; Gom values still box as before.
     spelling in generated code and `.gomi` output; the unimportable
     internal target is not emitted. Direct use of an exported public
     alias keeps that spelling for generic and non-generic aliases.
+    Import order does not change the emitted spelling: once the alias
+    package is part of the compile unit's imports, later emission uses
+    the public alias even if the target handle was seen first.
   - A `List` type arg cannot satisfy a slice/map union term
     (`~[]byte`, `[]byte | string`) → E0508 — the output is named
     `list.List[T]` outside the term; write `Go.Slice Byte` where
@@ -283,7 +305,14 @@ wrap; Gom values still box as before.
     pointers, non-variadic non-generic func signatures, instantiated
     named types, and generic aliases — for example `[]T`,
     `func() []T`, or `*pkg.Signal[[]T]`. Validation happens after
-    call-site inference substitutes the type arguments. `List` is a
+    call-site inference substitutes the type arguments. When every
+    union term is an exact type-parameter shape, a concrete items/source
+    argument can also feed the element type forward: for the
+    `*pkg.Signal[[]T]` shape, `*pkg.Signal[[]Item]` determines
+    `T = Item`, so a later `Go.func1 (fn item -> ...)` callback does
+    not need a parameter annotation. This is forward-only in argument
+    check order; keep the annotation when the conversion appears before
+    the determining argument. `List` is a
     named `list.List` at type-argument positions, so it does not fit
     an anonymous exact `[]T` term; use `Go.Slice`, a callback, or a
     signal/reactive holder shape.
@@ -459,7 +488,11 @@ parameters still warn, and the copy itself does not disappear. The
 compiler scans only the non-test Go files `go list` selected for the
 compile (`GoFiles` plus `CgoFiles`), so custom build tags and GOFLAGS
 follow the real file selection and directives in inactive files are not
-read. Unknown or malformed parameter names fail closed back to the warning. For
+read. The contract is implementation-side only: `.gomi` files and Go
+interface method declarations do not propagate it, and interface-valued
+calls still warn because dynamic dispatch cannot prove the selected
+implementation is non-mutating. Unknown or malformed parameter names
+fail closed back to the warning. For
 third-party callees, or a callee that intentionally mutates its own
 copy, use caller-side `//gom:allow W0501` as before. The same warning
 applies when a `List` chains into a

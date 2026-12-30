@@ -43,8 +43,10 @@ runtime_version=$(awk '$1 == "github.com/podhmo/gom" { print $2; exit }' "$ROOT/
 printf 'upstream main: %s\n' "$upstream_commit"
 
 if [ -z "$runtime_version" ]; then
-  printf 'runtime pseudo-version: missing github.com/podhmo/gom requirement (stale)\n'
+  printf 'runtime version: missing github.com/podhmo/gom requirement (stale)\n'
   status=1
+elif git -C "$TMP_ROOT/gom-src" tag --points-at "$upstream_commit" | grep -qx "$runtime_version"; then
+  printf 'runtime version: %s (current release tag)\n' "$runtime_version"
 else
   runtime_suffix=${runtime_version##*-}
   runtime_shape_ok=1
@@ -56,15 +58,15 @@ else
   esac
 
   if [ "$runtime_shape_ok" != 1 ]; then
-    printf 'runtime pseudo-version: %s (unrecognized; stale)\n' "$runtime_version"
+    printf 'runtime version: %s (unrecognized; stale)\n' "$runtime_version"
     status=1
   else
     case $upstream_commit in
       "$runtime_suffix"*)
-        printf 'runtime pseudo-version: %s (current)\n' "$runtime_version"
+        printf 'runtime version: %s (current pseudo-version)\n' "$runtime_version"
         ;;
       *)
-        printf 'runtime pseudo-version: %s (stale; upstream is %s)\n' "$runtime_version" "$upstream_commit"
+        printf 'runtime version: %s (stale; upstream is %s)\n' "$runtime_version" "$upstream_commit"
         status=1
         ;;
     esac
