@@ -93,10 +93,10 @@ Generated `.go` and `externs.go` files are committed. Regenerate from the
 `goparser/` module directory through the script rather than invoking the
 compiler from another working directory.
 
-`.gomi` files are interface boundaries. Internal implementation types should
-use durable `//gom:private type T` claims; functions and values still require
-exact private claims and must be regenerated with `gom info` when signatures
-change.
+`.gomi` files are positive-only interface boundaries. Make an implementation
+member public by declaring it in the `.gomi`; hide one by omitting or removing
+that declaration. Do not add new `//gom:private` claims. Regenerate public
+signatures with `gom info` when they change, using Gom v0.2.0 or newer.
 
 ## Documentation
 
