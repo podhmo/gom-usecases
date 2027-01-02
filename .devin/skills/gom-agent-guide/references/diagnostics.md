@@ -6,17 +6,21 @@ error-code table).
 
 ## Stream shape
 
-Every `gom` command writes **JSON Lines** to stdout by default — one
-JSON object per line:
+Diagnostic-producing commands such as `gom check` / `gom build` /
+`gom test` write **JSON Lines** to stdout by default — one JSON object
+per line. Artifact and inspection commands reserve stdout for their own
+payload (`gom dump` IR, `gom inspect` JSON Lines, `gom surface`
+inventory JSON) and write diagnostics to stderr instead:
 
 ```json
 {"kind":"diagnostic","code":"E0301","severity":"error","message":"non-exhaustive match on `Shape`","span":{"file":"badmatch.gom","start":{"line":9,"col":3,"offset":145},"end":{"line":12,"col":4,"offset":199}},"data":{"scrutinee_type":"Shape","missing_patterns":["Empty"]},"details":[{"label":"patterns not covered","lines":["Empty"]}],"notes":[],"fixes":[{"title":"add the missing arms","applicability":"placeholder","edits":[{"file":"badmatch.gom","start":{"line":12,"col":3,"offset":198},"end":{"line":12,"col":3,"offset":198},"text":"Empty -> todo ()\n  "}]}]}
 {"kind":"summary","ok":false,"errors":1,"warnings":0,"files":["badmatch.gom"],"outputs":[]}
 ```
 
-- The last line is always `kind: "summary"`. Exit codes: `0` clean,
-  `1` error diagnostics, `2` usage error / internal failure /
-  unreadable input.
+- On diagnostic-message commands the last line is always
+  `kind: "summary"`. Artifact/inspection stdout payloads do not carry
+  that summary. Exit codes: `0` clean, `1` error diagnostics, `2` usage
+  error / internal failure / unreadable input.
 - `-format text` renders the same diagnostics for humans
   (`error[E0301]: ...` with source snippets and notes). On commands with
   `-format`, `GOM_REPORT_FORMAT=json|text` changes the default when the flag
@@ -149,7 +153,7 @@ marked).
 | `01xx` | syntax | E0101 generic parse error, E0102 unterminated string, E0103 unterminated block comment, E0104 bad escape, E0105 bad literal byte, E0106 reserved word used as a name |
 | `02xx` | resolve (number range) | E0201 undefined name, E0202 duplicate, E0203 bad import, E0204 unknown `@attr` (emitted in syntax phase) |
 | `03xx` | patterns | E0301 non-exhaustive, E0302 unreachable arm, E0303 refutable let, E0304 or-pattern binds, E0305 (retired) |
-| `04xx` | typing | E0401 mismatch, E0402 non-Unit mid-block, E0403 missing else, E0404/5/6 label args, E0407 annotation needed, E0408 labeled call on unknown type, E0409 `==` on fn type, E0410/11 `try` boundary/type, E0412 unbound type var, E0413 record self-by-value, E0414 div by const 0, E0415 builtin shadowed, E0416 generic instantiation cycle, E0417 literal overflows its type |
+| `04xx` | typing | E0401 mismatch, E0402 non-Unit mid-block, E0403 missing else, E0404/5/6 label args, E0407 annotation needed, E0408 labeled call on unknown type, E0409 `==` on fn type, E0410/11 `try` boundary/type, E0412 unbound type var, E0413 record self-by-value, E0414 div by const 0, E0415 builtin shadowed, E0416 generic instantiation cycle, E0417 literal overflows its type, E0420 invalid `@method`, E0421 type members collide in Go |
 | `05xx` | Go interop | E0501 unrepresentable symbol, E0502 method on Gom value, E0504 misplaced `_`, E0505 misplaced `..`, E0506 generic constraint, E0507 bad `Go.conv`, E0508 unsatisfied Go constraint, E0509 extern signature mismatch, E0510 bad `Go.funcN` input; W0501 copied-`List` into a mutating Go param, W0502 `errors.As` target fails Go's contract |
 | `06xx` | packages/.gomi | E0601 missing `.gomi`, E0602 disallowed decl in `.gomi`, E0603 impl↔iface mismatch, E0604 stray `.gomi`, E0605 package-name conflict, E0606 import cycle, E0607 emitted-name collision |
 | `07xx` | concurrency | E0701 `go` non-Unit, E0702 `try` across `go`, E0703 double default, E0704 recv-arm pattern, E0705 empty select; W0701/2 mutable sharing |
@@ -168,7 +172,11 @@ silent — the diagnostic still prints). Relaxable codes: E0301,
 E0302. Naming a warning code drops that warning from the report
 entirely — e.g. `//gom:allow W0901` silences the discard lint when
 dropping a function value is intentional. Unknown, non-relaxable,
-or malformed directives warn W0003. Spec appendix A indexes every
+or malformed directives warn W0003. Misplaced or ineffective known
+directives warn W0009, malformed known-directive payloads W0010, and an
+unusable `//gom:role-method` claim W0011 in the main module or explicit
+input; external dependency `.gomi` files ignore those metadata warnings
+for forward compatibility. Spec appendix A indexes every
 `//gom:` directive with its arguments and attachment rules.
 
 `gom check|build|test --strict` exits non-zero when any warning

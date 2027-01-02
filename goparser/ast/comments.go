@@ -262,33 +262,33 @@ func commentContent(text string) option.Option[string] {
 			}
 //line comments.gom:32
 		} else {
-//line comments.gom:39
+//line comments.gom:40
 			tmp22 := marker == "*"
-//line comments.gom:39
+//line comments.gom:40
 			var tmp23 bool
-//line comments.gom:39
+//line comments.gom:40
 			if tmp22 {
-//line comments.gom:39
+//line comments.gom:40
 				tmp23 = n >= 4
-//line comments.gom:39
+//line comments.gom:40
 			} else {
-//line comments.gom:39
+//line comments.gom:40
 				tmp23 = false
-//line comments.gom:39
+//line comments.gom:40
 			}
-//line comments.gom:39
+//line comments.gom:40
 			if tmp23 {
-//line comments.gom:39
+//line comments.gom:40
 				tmp24 := n - 2
-//line comments.gom:39
+//line comments.gom:40
 				tmp25 := str.Slice(2, tmp24, text)
-//line comments.gom:39
+//line comments.gom:40
 				return option.Option_Some[string]{V0: tmp25}
-//line comments.gom:39
+//line comments.gom:40
 			} else {
-//line comments.gom:39
+//line comments.gom:40
 				return option.Option_Some[string]{V0: text}
-//line comments.gom:39
+//line comments.gom:40
 			}
 //line comments.gom:32
 		}
@@ -297,198 +297,198 @@ func commentContent(text string) option.Option[string] {
 //line comments.gom:28
 }
 
-//line comments.gom:43
+//line comments.gom:45
 func commentLines(comment *Comment) list.List[string] {
-//line comments.gom:43
+//line comments.gom:45
 	tmp35 := rt.PtrGet[Comment](comment)
-//line comments.gom:43
+//line comments.gom:45
 	tmp36 := commentContent(tmp35.Text)
-//line comments.gom:44
+//line comments.gom:46
 	switch v := tmp36.(type) {
-//line comments.gom:44
-	case option.Option_Some[string]:
 //line comments.gom:46
+	case option.Option_Some[string]:
+//line comments.gom:48
 		tmp39 := strings.Split(v.V0, "\n")
-//line comments.gom:46
+//line comments.gom:48
 		lines := list.FromSlice(tmp39)
-//line comments.gom:47
+//line comments.gom:49
 		return list.Map[string, string](stripTrailingWhitespace, lines)
-//line comments.gom:44
+//line comments.gom:46
 	case option.Option_None[string]:
-//line comments.gom:44
+//line comments.gom:46
 		return list.List[string]{}
-//line comments.gom:44
+//line comments.gom:46
 	default:
-//line comments.gom:43
+//line comments.gom:45
 		panic(rt.InvalidVariant("Option", tmp36))
-//line comments.gom:44
+//line comments.gom:46
 	}
-//line comments.gom:43
+//line comments.gom:45
 }
 
-//line comments.gom:51
+//line comments.gom:53
 func compactCommentLines(input, revAcc list.List[string]) list.List[string] {
-//line comments.gom:51
+//line comments.gom:53
 	for {
-//line comments.gom:52
-		switch {
-//line comments.gom:52
-		case len(input) == 0:
-//line comments.gom:52
-			return list.Rev[string](revAcc)
-//line comments.gom:52
-		case len(input) != 0:
-//line comments.gom:52
-			tmp40 := input[0]
-//line comments.gom:52
-			tmp41 := input[1:]
-//line comments.gom:52
-			tmp42 := tmp40
-//line comments.gom:52
-			tmp43 := tmp41
-//line comments.gom:53
-			tmp49 := tmp42 != ""
-//line comments.gom:53
-			if tmp49 {
-//line comments.gom:53
-				tmp50 := append(list.List[string]{tmp42}, revAcc...)
-//line comments.gom:53
-				input, revAcc = tmp43, tmp50
-//line comments.gom:53
-				continue
-//line comments.gom:53
-			} else {
-//line comments.gom:55
-				switch {
-//line comments.gom:55
-				case len(revAcc) == 0:
-//line comments.gom:55
-					input = tmp43
-//line comments.gom:55
-					continue
-//line comments.gom:55
-				case len(revAcc) != 0:
-//line comments.gom:55
-					tmp44 := revAcc[0]
-//line comments.gom:55
-					tmp46 := tmp44
-//line comments.gom:56
-					tmp47 := tmp46 != ""
-//line comments.gom:56
-					if tmp47 {
-//line comments.gom:56
-						tmp48 := append(list.List[string]{tmp42}, revAcc...)
-//line comments.gom:56
-						input, revAcc = tmp43, tmp48
-//line comments.gom:56
-						continue
-//line comments.gom:56
-					} else {
-//line comments.gom:57
-						input = tmp43
-//line comments.gom:57
-						continue
-//line comments.gom:56
-					}
-//line comments.gom:56
-				default:
 //line comments.gom:54
-					panic(rt.InvalidVariant("List", revAcc))
+		switch {
+//line comments.gom:54
+		case len(input) == 0:
+//line comments.gom:54
+			return list.Rev[string](revAcc)
+//line comments.gom:54
+		case len(input) != 0:
+//line comments.gom:54
+			tmp40 := input[0]
+//line comments.gom:54
+			tmp41 := input[1:]
+//line comments.gom:54
+			tmp42 := tmp40
+//line comments.gom:54
+			tmp43 := tmp41
 //line comments.gom:55
+			tmp49 := tmp42 != ""
+//line comments.gom:55
+			if tmp49 {
+//line comments.gom:55
+				tmp50 := append(list.List[string]{tmp42}, revAcc...)
+//line comments.gom:55
+				input, revAcc = tmp43, tmp50
+//line comments.gom:55
+				continue
+//line comments.gom:55
+			} else {
+//line comments.gom:57
+				switch {
+//line comments.gom:57
+				case len(revAcc) == 0:
+//line comments.gom:57
+					input = tmp43
+//line comments.gom:57
+					continue
+//line comments.gom:57
+				case len(revAcc) != 0:
+//line comments.gom:57
+					tmp44 := revAcc[0]
+//line comments.gom:57
+					tmp46 := tmp44
+//line comments.gom:58
+					tmp47 := tmp46 != ""
+//line comments.gom:58
+					if tmp47 {
+//line comments.gom:58
+						tmp48 := append(list.List[string]{tmp42}, revAcc...)
+//line comments.gom:58
+						input, revAcc = tmp43, tmp48
+//line comments.gom:58
+						continue
+//line comments.gom:58
+					} else {
+//line comments.gom:59
+						input = tmp43
+//line comments.gom:59
+						continue
+//line comments.gom:58
+					}
+//line comments.gom:58
+				default:
+//line comments.gom:56
+					panic(rt.InvalidVariant("List", revAcc))
+//line comments.gom:57
 				}
-//line comments.gom:53
+//line comments.gom:55
 			}
-//line comments.gom:53
+//line comments.gom:55
 		default:
-//line comments.gom:51
+//line comments.gom:53
 			panic(rt.InvalidVariant("List", input))
-//line comments.gom:52
+//line comments.gom:54
 		}
-//line comments.gom:51
+//line comments.gom:53
 	}
-//line comments.gom:51
+//line comments.gom:53
 }
 
-//line comments.gom:63
+//line comments.gom:65
 func commentGroupTextBody(g CommentGroup) string {
-//line comments.gom:64
+//line comments.gom:66
 	tmp51 := rt.SliceToList[*Comment](g.List)
-//line comments.gom:64
+//line comments.gom:66
 	tmp52 := list.FromSlice(tmp51)
-//line comments.gom:64
+//line comments.gom:66
 	tmp53 := list.Map[*Comment, list.List[string]](commentLines, tmp52)
-//line comments.gom:64
+//line comments.gom:66
 	grouped := list.Concat[string](tmp53)
-//line comments.gom:65
+//line comments.gom:67
 	tmp54 := list.List[string]{}
-//line comments.gom:65
+//line comments.gom:67
 	lines := compactCommentLines(grouped, tmp54)
-//line comments.gom:66
+//line comments.gom:68
 	tmp55 := list.Last[string](lines)
-//line comments.gom:66
+//line comments.gom:68
 	var withEnd list.List[string]
-//line comments.gom:67
+//line comments.gom:69
 	switch v1 := tmp55.(type) {
-//line comments.gom:67
+//line comments.gom:69
 	case option.Option_Some[string]:
-//line comments.gom:67
+//line comments.gom:69
 		tmp59 := v1.V0 == ""
-//line comments.gom:67
+//line comments.gom:69
 		if tmp59 {
-//line comments.gom:67
+//line comments.gom:69
 			withEnd = lines
-//line comments.gom:67
+//line comments.gom:69
 		} else {
-//line comments.gom:67
+//line comments.gom:69
 			tmp58 := list.List[string]{""}
-//line comments.gom:67
+//line comments.gom:69
 			withEnd = list.Append[string](lines, tmp58)
-//line comments.gom:67
+//line comments.gom:69
 		}
-//line comments.gom:67
+//line comments.gom:69
 	case option.Option_None[string]:
-//line comments.gom:68
+//line comments.gom:70
 		withEnd = list.List[string]{}
-//line comments.gom:68
+//line comments.gom:70
 	default:
-//line comments.gom:66
+//line comments.gom:68
 		panic(rt.InvalidVariant("Option", tmp55))
-//line comments.gom:67
+//line comments.gom:69
 	}
-//line comments.gom:70
+//line comments.gom:72
 	tmp60 := withEnd.ToSlice()
-//line comments.gom:70
+//line comments.gom:72
 	return strings.Join(tmp60, "\n")
-//line comments.gom:63
+//line comments.gom:65
 }
 
-//line comments.gom:74
+//line comments.gom:76
 func commentGroupText(x *CommentGroup, _ struct{}) string {
-//line comments.gom:74
+//line comments.gom:76
 	tmp62 := rt.PtrIsNil[CommentGroup](x)
-//line comments.gom:74
+//line comments.gom:76
 	if tmp62 {
-//line comments.gom:74
+//line comments.gom:76
 		return ""
-//line comments.gom:74
+//line comments.gom:76
 	} else {
-//line comments.gom:75
+//line comments.gom:77
 		tmp61 := rt.PtrGet[CommentGroup](x)
-//line comments.gom:75
+//line comments.gom:77
 		return commentGroupTextBody(tmp61)
-//line comments.gom:74
+//line comments.gom:76
 	}
-//line comments.gom:74
+//line comments.gom:76
 }
 
-//line comments.gom:74
+//line comments.gom:76
 func (x *CommentGroup) Text() string {
-//line comments.gom:74
+//line comments.gom:76
 	return commentGroupText(x, struct{}{})
-//line comments.gom:74
+//line comments.gom:76
 }
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[*Ident]](),
 	rt.ADTConstructor{
@@ -510,7 +510,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[Decl]](),
 	rt.ADTConstructor{
@@ -532,7 +532,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[Directive]](),
 	rt.ADTConstructor{
@@ -554,7 +554,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[Expr]](),
 	rt.ADTConstructor{
@@ -576,7 +576,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[Node]](),
 	rt.ADTConstructor{
@@ -598,7 +598,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[ObjectDecl]](),
 	rt.ADTConstructor{
@@ -620,7 +620,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[Stmt]](),
 	rt.ADTConstructor{
@@ -642,7 +642,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[string]](),
 	rt.ADTConstructor{
@@ -664,7 +664,7 @@ var _ = rt.RegisterADTConstructors(
 	},
 )
 
-//line comments.gom:74
+//line comments.gom:76
 var _ = rt.RegisterADTConstructors(
 	rt.TypeOf[option.Option[Visitor]](),
 	rt.ADTConstructor{

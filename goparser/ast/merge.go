@@ -30,27 +30,27 @@ func gomShowInit_MergeOptions() {
 //line merge.gom:5
 var _ = func() bool { gomShowInit_MergeOptions(); return true }()
 
-//line merge.gom:80
-type MergeDeclState struct {
-//line merge.gom:81
-	Decls list.List[option.Option[Decl]]
-//line merge.gom:82
-	Funcs map[string]int64
 //line merge.gom:83
-	Index int64
+type MergeDeclState struct {
 //line merge.gom:84
+	Decls list.List[option.Option[Decl]]
+//line merge.gom:85
+	Funcs map[string]int64
+//line merge.gom:86
+	Index int64
+//line merge.gom:87
 	Filtered int64
-//line merge.gom:80
+//line merge.gom:83
 }
 
-//line merge.gom:80
+//line merge.gom:83
 func gomShowInit_MergeDeclState() {
-//line merge.gom:80
+//line merge.gom:83
 	_ = rt.RegisterShowRecord(rt.TypeOf[MergeDeclState](), false, "decls", "funcs", "index", "filtered")
-//line merge.gom:80
+//line merge.gom:83
 }
 
-//line merge.gom:80
+//line merge.gom:83
 var _ = func() bool { gomShowInit_MergeDeclState(); return true }()
 
 //line merge.gom:11
@@ -173,31 +173,31 @@ func collectMergeDocs(names list.List[string], files map[string]*File, acc list.
 					sep = list.List[*Comment]{tmp10}
 //line merge.gom:29
 				}
-//line merge.gom:30
+//line merge.gom:33
 				tmp12 := rt.SliceToList[*Comment](doc.List)
-//line merge.gom:30
+//line merge.gom:33
 				tmp13 := list.FromSlice(tmp12)
-//line merge.gom:30
+//line merge.gom:33
 				tmp14 := list.Append[*Comment](sep, tmp13)
-//line merge.gom:30
+//line merge.gom:31
 				acc2 := list.Append[*Comment](acc, tmp14)
-//line merge.gom:31
+//line merge.gom:34
 				tmp15 := fv.Package > pos
-//line merge.gom:31
+//line merge.gom:34
 				var pos2 token.Pos
-//line merge.gom:31
+//line merge.gom:34
 				if tmp15 {
-//line merge.gom:31
+//line merge.gom:34
 					pos2 = fv.Package
-//line merge.gom:31
+//line merge.gom:34
 				} else {
-//line merge.gom:31
+//line merge.gom:34
 					pos2 = pos
-//line merge.gom:31
+//line merge.gom:34
 				}
-//line merge.gom:32
+//line merge.gom:35
 				names, acc, pos = tmp9, acc2, pos2
-//line merge.gom:32
+//line merge.gom:35
 				continue
 //line merge.gom:26
 			}
@@ -212,1102 +212,1102 @@ func collectMergeDocs(names list.List[string], files map[string]*File, acc list.
 //line merge.gom:19
 }
 
-//line merge.gom:37
-func mergePositionBounds(names list.List[string], files map[string]*File, first bool, minPos, maxPos token.Pos) rt.Tuple2[token.Pos, token.Pos] {
-//line merge.gom:37
-	for {
-//line merge.gom:41
-		switch {
-//line merge.gom:41
-		case len(names) == 0:
-//line merge.gom:41
-			return rt.Tuple2[token.Pos, token.Pos]{V0: minPos, V1: maxPos}
-//line merge.gom:41
-		case len(names) != 0:
-//line merge.gom:41
-			tmp19 := names[0]
-//line merge.gom:41
-			tmp20 := names[1:]
-//line merge.gom:41
-			tmp21 := tmp19
-//line merge.gom:41
-			tmp22 := tmp20
-//line merge.gom:43
-			file := packageFile(files, tmp21)
-//line merge.gom:44
-			tmp25 := rt.PtrIsNil[File](file)
-//line merge.gom:44
-			if tmp25 {
-//line merge.gom:44
-				names = tmp22
-//line merge.gom:44
-				continue
-//line merge.gom:44
-			} else {
-//line merge.gom:45
-				fv := rt.PtrGet[File](file)
-//line merge.gom:46
-				var tmp23 bool
-//line merge.gom:46
-				if first {
-//line merge.gom:46
-					tmp23 = true
-//line merge.gom:46
-				} else {
-//line merge.gom:46
-					tmp23 = fv.FileStart < minPos
-//line merge.gom:46
-				}
-//line merge.gom:46
-				var min2 token.Pos
-//line merge.gom:46
-				if tmp23 {
-//line merge.gom:46
-					min2 = fv.FileStart
-//line merge.gom:46
-				} else {
-//line merge.gom:46
-					min2 = minPos
-//line merge.gom:46
-				}
-//line merge.gom:47
-				var tmp24 bool
-//line merge.gom:47
-				if first {
-//line merge.gom:47
-					tmp24 = true
-//line merge.gom:47
-				} else {
-//line merge.gom:47
-					tmp24 = fv.FileEnd > maxPos
-//line merge.gom:47
-				}
-//line merge.gom:47
-				var max2 token.Pos
-//line merge.gom:47
-				if tmp24 {
-//line merge.gom:47
-					max2 = fv.FileEnd
-//line merge.gom:47
-				} else {
-//line merge.gom:47
-					max2 = maxPos
-//line merge.gom:47
-				}
-//line merge.gom:48
-				names, first, minPos, maxPos = tmp22, false, min2, max2
-//line merge.gom:48
-				continue
-//line merge.gom:44
-			}
-//line merge.gom:44
-		default:
 //line merge.gom:40
+func mergePositionBounds(names list.List[string], files map[string]*File, first bool, minPos, maxPos token.Pos) rt.Tuple2[token.Pos, token.Pos] {
+//line merge.gom:40
+	for {
+//line merge.gom:44
+		switch {
+//line merge.gom:44
+		case len(names) == 0:
+//line merge.gom:44
+			return rt.Tuple2[token.Pos, token.Pos]{V0: minPos, V1: maxPos}
+//line merge.gom:44
+		case len(names) != 0:
+//line merge.gom:44
+			tmp19 := names[0]
+//line merge.gom:44
+			tmp20 := names[1:]
+//line merge.gom:44
+			tmp21 := tmp19
+//line merge.gom:44
+			tmp22 := tmp20
+//line merge.gom:46
+			file := packageFile(files, tmp21)
+//line merge.gom:47
+			tmp25 := rt.PtrIsNil[File](file)
+//line merge.gom:47
+			if tmp25 {
+//line merge.gom:47
+				names = tmp22
+//line merge.gom:47
+				continue
+//line merge.gom:47
+			} else {
+//line merge.gom:48
+				fv := rt.PtrGet[File](file)
+//line merge.gom:49
+				var tmp23 bool
+//line merge.gom:49
+				if first {
+//line merge.gom:49
+					tmp23 = true
+//line merge.gom:49
+				} else {
+//line merge.gom:49
+					tmp23 = fv.FileStart < minPos
+//line merge.gom:49
+				}
+//line merge.gom:49
+				var min2 token.Pos
+//line merge.gom:49
+				if tmp23 {
+//line merge.gom:49
+					min2 = fv.FileStart
+//line merge.gom:49
+				} else {
+//line merge.gom:49
+					min2 = minPos
+//line merge.gom:49
+				}
+//line merge.gom:50
+				var tmp24 bool
+//line merge.gom:50
+				if first {
+//line merge.gom:50
+					tmp24 = true
+//line merge.gom:50
+				} else {
+//line merge.gom:50
+					tmp24 = fv.FileEnd > maxPos
+//line merge.gom:50
+				}
+//line merge.gom:50
+				var max2 token.Pos
+//line merge.gom:50
+				if tmp24 {
+//line merge.gom:50
+					max2 = fv.FileEnd
+//line merge.gom:50
+				} else {
+//line merge.gom:50
+					max2 = maxPos
+//line merge.gom:50
+				}
+//line merge.gom:51
+				names, first, minPos, maxPos = tmp22, false, min2, max2
+//line merge.gom:51
+				continue
+//line merge.gom:47
+			}
+//line merge.gom:47
+		default:
+//line merge.gom:43
 			panic(rt.InvalidVariant("List", names))
-//line merge.gom:41
+//line merge.gom:44
 		}
-//line merge.gom:37
+//line merge.gom:40
 	}
-//line merge.gom:37
+//line merge.gom:40
 }
 
-//line merge.gom:53
+//line merge.gom:56
 func mergeNameOf(f *FuncDecl) string {
-//line merge.gom:54
+//line merge.gom:57
 	fv := rt.PtrGet[FuncDecl](f)
-//line merge.gom:55
+//line merge.gom:58
 	tmp27 := rt.PtrIsNil[FieldList](fv.Recv)
-//line merge.gom:55
+//line merge.gom:58
 	tmp28 := !tmp27
-//line merge.gom:55
+//line merge.gom:58
 	var tmp31 bool
-//line merge.gom:55
+//line merge.gom:58
 	if tmp28 {
-//line merge.gom:55
+//line merge.gom:58
 		tmp29 := rt.PtrGet[FieldList](fv.Recv)
-//line merge.gom:55
+//line merge.gom:58
 		tmp30 := rt.SliceLen[*Field](tmp29.List)
-//line merge.gom:55
+//line merge.gom:58
 		tmp31 = tmp30 == 1
-//line merge.gom:55
+//line merge.gom:58
 	} else {
-//line merge.gom:55
+//line merge.gom:58
 		tmp31 = false
-//line merge.gom:55
+//line merge.gom:58
 	}
-//line merge.gom:55
+//line merge.gom:58
 	if tmp31 {
-//line merge.gom:56
+//line merge.gom:59
 		tmp32 := rt.PtrGet[FieldList](fv.Recv)
-//line merge.gom:56
+//line merge.gom:59
 		var tmp33 option.Option[*Field]
-//line merge.gom:56
+//line merge.gom:59
 		v, ok := rt.SliceGet[*Field](tmp32.List, 0)
-//line merge.gom:56
+//line merge.gom:59
 		tmp33 = option.FromGo(v, ok)
-//line merge.gom:57
+//line merge.gom:60
 		switch v1 := tmp33.(type) {
-//line merge.gom:57
+//line merge.gom:60
 		case option.Option_Some[*Field]:
-//line merge.gom:58
+//line merge.gom:61
 			tmp36 := rt.PtrGet[Field](v1.V0)
-//line merge.gom:58
+//line merge.gom:61
 			recvType0 := tmp36.Type
-//line merge.gom:59
+//line merge.gom:62
 			var recvType Expr
-//line merge.gom:60
-			switch v2 := recvType0.(type) {
-//line merge.gom:60
-			case Expr_ExprBad:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprIdent:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprEllipsis:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprBasicLit:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprFuncLit:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprCompositeLit:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprParen:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprSelector:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprIndex:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprIndexList:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprSlice:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprTypeAssert:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprCall:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprStar:
-//line merge.gom:60
-				tmp39 := rt.PtrGet[StarExpr](v2.V0)
-//line merge.gom:60
-				recvType = tmp39.X
-//line merge.gom:60
-			case Expr_ExprUnary:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprBinary:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprKeyValue:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprArrayType:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprStructType:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprFuncType:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprInterfaceType:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprMapType:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:60
-			case Expr_ExprChanType:
-//line merge.gom:61
-				recvType = recvType0
-//line merge.gom:61
-			default:
-//line merge.gom:59
-				panic(rt.InvalidVariant("Expr", recvType0))
-//line merge.gom:60
-			}
-//line merge.gom:64
-			switch v3 := recvType.(type) {
-//line merge.gom:64
-			case Expr_ExprBad:
-//line merge.gom:65
-				tmp40 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp40.Name
-//line merge.gom:64
-			case Expr_ExprIdent:
-//line merge.gom:64
-				tmp43 := rt.PtrGet[Ident](v3.V0)
-//line merge.gom:64
-				tmp44 := tmp43.Name
-//line merge.gom:64
-				tmp45 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:64
-				tmp46 := tmp45.Name
-//line merge.gom:64
-				return tmp44 + "." + tmp46
-//line merge.gom:64
-			case Expr_ExprEllipsis:
-//line merge.gom:65
-				tmp47 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp47.Name
-//line merge.gom:64
-			case Expr_ExprBasicLit:
-//line merge.gom:65
-				tmp48 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp48.Name
-//line merge.gom:64
-			case Expr_ExprFuncLit:
-//line merge.gom:65
-				tmp49 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp49.Name
-//line merge.gom:64
-			case Expr_ExprCompositeLit:
-//line merge.gom:65
-				tmp50 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp50.Name
-//line merge.gom:64
-			case Expr_ExprParen:
-//line merge.gom:65
-				tmp51 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp51.Name
-//line merge.gom:64
-			case Expr_ExprSelector:
-//line merge.gom:65
-				tmp52 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp52.Name
-//line merge.gom:64
-			case Expr_ExprIndex:
-//line merge.gom:65
-				tmp53 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp53.Name
-//line merge.gom:64
-			case Expr_ExprIndexList:
-//line merge.gom:65
-				tmp54 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp54.Name
-//line merge.gom:64
-			case Expr_ExprSlice:
-//line merge.gom:65
-				tmp55 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp55.Name
-//line merge.gom:64
-			case Expr_ExprTypeAssert:
-//line merge.gom:65
-				tmp56 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp56.Name
-//line merge.gom:64
-			case Expr_ExprCall:
-//line merge.gom:65
-				tmp57 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp57.Name
-//line merge.gom:64
-			case Expr_ExprStar:
-//line merge.gom:65
-				tmp58 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp58.Name
-//line merge.gom:64
-			case Expr_ExprUnary:
-//line merge.gom:65
-				tmp59 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp59.Name
-//line merge.gom:64
-			case Expr_ExprBinary:
-//line merge.gom:65
-				tmp60 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp60.Name
-//line merge.gom:64
-			case Expr_ExprKeyValue:
-//line merge.gom:65
-				tmp61 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp61.Name
-//line merge.gom:64
-			case Expr_ExprArrayType:
-//line merge.gom:65
-				tmp62 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp62.Name
-//line merge.gom:64
-			case Expr_ExprStructType:
-//line merge.gom:65
-				tmp63 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp63.Name
-//line merge.gom:64
-			case Expr_ExprFuncType:
-//line merge.gom:65
-				tmp64 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp64.Name
-//line merge.gom:64
-			case Expr_ExprInterfaceType:
-//line merge.gom:65
-				tmp65 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp65.Name
-//line merge.gom:64
-			case Expr_ExprMapType:
-//line merge.gom:65
-				tmp66 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp66.Name
-//line merge.gom:64
-			case Expr_ExprChanType:
-//line merge.gom:65
-				tmp67 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:65
-				return tmp67.Name
-//line merge.gom:65
-			default:
 //line merge.gom:63
-				panic(rt.InvalidVariant("Expr", recvType))
+			switch v2 := recvType0.(type) {
+//line merge.gom:63
+			case Expr_ExprBad:
 //line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprIdent:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprEllipsis:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprBasicLit:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprFuncLit:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprCompositeLit:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprParen:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprSelector:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprIndex:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprIndexList:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprSlice:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprTypeAssert:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprCall:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprStar:
+//line merge.gom:63
+				tmp39 := rt.PtrGet[StarExpr](v2.V0)
+//line merge.gom:63
+				recvType = tmp39.X
+//line merge.gom:63
+			case Expr_ExprUnary:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprBinary:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprKeyValue:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprArrayType:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprStructType:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprFuncType:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprInterfaceType:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprMapType:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:63
+			case Expr_ExprChanType:
+//line merge.gom:64
+				recvType = recvType0
+//line merge.gom:64
+			default:
+//line merge.gom:62
+				panic(rt.InvalidVariant("Expr", recvType0))
+//line merge.gom:63
 			}
-//line merge.gom:57
+//line merge.gom:67
+			switch v3 := recvType.(type) {
+//line merge.gom:67
+			case Expr_ExprBad:
+//line merge.gom:68
+				tmp40 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp40.Name
+//line merge.gom:67
+			case Expr_ExprIdent:
+//line merge.gom:67
+				tmp43 := rt.PtrGet[Ident](v3.V0)
+//line merge.gom:67
+				tmp44 := tmp43.Name
+//line merge.gom:67
+				tmp45 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:67
+				tmp46 := tmp45.Name
+//line merge.gom:67
+				return tmp44 + "." + tmp46
+//line merge.gom:67
+			case Expr_ExprEllipsis:
+//line merge.gom:68
+				tmp47 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp47.Name
+//line merge.gom:67
+			case Expr_ExprBasicLit:
+//line merge.gom:68
+				tmp48 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp48.Name
+//line merge.gom:67
+			case Expr_ExprFuncLit:
+//line merge.gom:68
+				tmp49 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp49.Name
+//line merge.gom:67
+			case Expr_ExprCompositeLit:
+//line merge.gom:68
+				tmp50 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp50.Name
+//line merge.gom:67
+			case Expr_ExprParen:
+//line merge.gom:68
+				tmp51 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp51.Name
+//line merge.gom:67
+			case Expr_ExprSelector:
+//line merge.gom:68
+				tmp52 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp52.Name
+//line merge.gom:67
+			case Expr_ExprIndex:
+//line merge.gom:68
+				tmp53 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp53.Name
+//line merge.gom:67
+			case Expr_ExprIndexList:
+//line merge.gom:68
+				tmp54 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp54.Name
+//line merge.gom:67
+			case Expr_ExprSlice:
+//line merge.gom:68
+				tmp55 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp55.Name
+//line merge.gom:67
+			case Expr_ExprTypeAssert:
+//line merge.gom:68
+				tmp56 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp56.Name
+//line merge.gom:67
+			case Expr_ExprCall:
+//line merge.gom:68
+				tmp57 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp57.Name
+//line merge.gom:67
+			case Expr_ExprStar:
+//line merge.gom:68
+				tmp58 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp58.Name
+//line merge.gom:67
+			case Expr_ExprUnary:
+//line merge.gom:68
+				tmp59 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp59.Name
+//line merge.gom:67
+			case Expr_ExprBinary:
+//line merge.gom:68
+				tmp60 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp60.Name
+//line merge.gom:67
+			case Expr_ExprKeyValue:
+//line merge.gom:68
+				tmp61 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp61.Name
+//line merge.gom:67
+			case Expr_ExprArrayType:
+//line merge.gom:68
+				tmp62 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp62.Name
+//line merge.gom:67
+			case Expr_ExprStructType:
+//line merge.gom:68
+				tmp63 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp63.Name
+//line merge.gom:67
+			case Expr_ExprFuncType:
+//line merge.gom:68
+				tmp64 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp64.Name
+//line merge.gom:67
+			case Expr_ExprInterfaceType:
+//line merge.gom:68
+				tmp65 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp65.Name
+//line merge.gom:67
+			case Expr_ExprMapType:
+//line merge.gom:68
+				tmp66 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp66.Name
+//line merge.gom:67
+			case Expr_ExprChanType:
+//line merge.gom:68
+				tmp67 := rt.PtrGet[Ident](fv.Name)
+//line merge.gom:68
+				return tmp67.Name
+//line merge.gom:68
+			default:
+//line merge.gom:66
+				panic(rt.InvalidVariant("Expr", recvType))
+//line merge.gom:67
+			}
+//line merge.gom:60
 		case option.Option_None[*Field]:
-//line merge.gom:68
+//line merge.gom:71
 			tmp68 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:68
+//line merge.gom:71
 			return tmp68.Name
-//line merge.gom:68
+//line merge.gom:71
 		default:
-//line merge.gom:56
+//line merge.gom:59
 			panic(rt.InvalidVariant("Option", tmp33))
-//line merge.gom:57
+//line merge.gom:60
 		}
-//line merge.gom:55
+//line merge.gom:58
 	} else {
-//line merge.gom:70
+//line merge.gom:73
 		tmp26 := rt.PtrGet[Ident](fv.Name)
-//line merge.gom:70
+//line merge.gom:73
 		return tmp26.Name
-//line merge.gom:55
+//line merge.gom:58
 	}
-//line merge.gom:53
+//line merge.gom:56
 }
 
-//line merge.gom:73
+//line merge.gom:76
 func listReplaceAt[A any](index int64, value A, xs list.List[A]) list.List[A] {
-//line merge.gom:73
+//line merge.gom:76
 	var cons list.List[A]
-//line merge.gom:73
+//line merge.gom:76
 	for {
-//line merge.gom:74
+//line merge.gom:77
 		switch {
-//line merge.gom:74
+//line merge.gom:77
 		case len(xs) == 0:
-//line merge.gom:74
+//line merge.gom:77
 			cons = append(cons, list.List[A]{}...)
-//line merge.gom:74
+//line merge.gom:77
 		case len(xs) != 0:
-//line merge.gom:74
+//line merge.gom:77
 			tmp69 := xs[0]
-//line merge.gom:74
+//line merge.gom:77
 			tmp70 := xs[1:]
-//line merge.gom:74
+//line merge.gom:77
 			tmp71 := tmp69
-//line merge.gom:74
+//line merge.gom:77
 			tmp72 := tmp70
-//line merge.gom:75
+//line merge.gom:78
 			tmp75 := index == 0
-//line merge.gom:75
+//line merge.gom:78
 			if tmp75 {
-//line merge.gom:75
+//line merge.gom:78
 				cons = append(cons, append(list.List[A]{value}, tmp72...)...)
-//line merge.gom:75
+//line merge.gom:78
 			} else {
-//line merge.gom:76
+//line merge.gom:79
 				tmp73 := index - 1
-//line merge.gom:76
+//line merge.gom:79
 				cons = append(cons, tmp71)
-//line merge.gom:76
+//line merge.gom:79
 				index, xs = tmp73, tmp72
+//line merge.gom:79
+				continue
+//line merge.gom:78
+			}
+//line merge.gom:78
+		default:
 //line merge.gom:76
-				continue
-//line merge.gom:75
-			}
-//line merge.gom:75
-		default:
-//line merge.gom:73
 			panic(rt.InvalidVariant("List", xs))
-//line merge.gom:74
+//line merge.gom:77
 		}
-//line merge.gom:74
+//line merge.gom:77
 		return cons
-//line merge.gom:73
+//line merge.gom:76
 	}
-//line merge.gom:73
+//line merge.gom:76
 }
 
-//line merge.gom:87
-func mergePushDecl(state MergeDeclState, decl option.Option[Decl]) MergeDeclState {
-//line merge.gom:88
-	tmp76 := list.List[option.Option[Decl]]{decl}
-//line merge.gom:88
-	tmp77 := list.Append[option.Option[Decl]](state.Decls, tmp76)
 //line merge.gom:90
+func mergePushDecl(state MergeDeclState, decl option.Option[Decl]) MergeDeclState {
+//line merge.gom:91
+	tmp76 := list.List[option.Option[Decl]]{decl}
+//line merge.gom:91
+	tmp77 := list.Append[option.Option[Decl]](state.Decls, tmp76)
+//line merge.gom:93
 	tmp78 := state.Index + 1
-//line merge.gom:87
+//line merge.gom:90
 	return MergeDeclState{Decls: tmp77, Funcs: state.Funcs, Index: tmp78, Filtered: state.Filtered}
-//line merge.gom:87
+//line merge.gom:90
 }
 
-//line merge.gom:94
-func mergeProcessDecl(state MergeDeclState, decl Decl, mode int64) MergeDeclState {
-//line merge.gom:94
-	tmp114 := mode & 1
-//line merge.gom:94
-	tmp115 := tmp114 == 0
-//line merge.gom:94
-	if tmp115 {
-//line merge.gom:96
-		tmp116 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
-//line merge.gom:96
-		return mergePushDecl(state, tmp116)
-//line merge.gom:94
-	} else {
-//line merge.gom:98
-		switch v4 := decl.(type) {
-//line merge.gom:98
-		case Decl_DeclBad:
-//line merge.gom:144
-			tmp79 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
-//line merge.gom:144
-			return mergePushDecl(state, tmp79)
-//line merge.gom:98
-		case Decl_DeclGen:
-//line merge.gom:144
-			tmp80 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
-//line merge.gom:144
-			return mergePushDecl(state, tmp80)
-//line merge.gom:98
-		case Decl_DeclFunc:
-//line merge.gom:99
-			name := mergeNameOf(v4.V0)
-//line merge.gom:100
-			var tmp83 option.Option[int64]
-//line merge.gom:100
-			v5, ok1 := rt.MapGet[string, int64](state.Funcs, name)
-//line merge.gom:100
-			tmp83 = option.FromGo(v5, ok1)
-//line merge.gom:101
-			switch v6 := tmp83.(type) {
-//line merge.gom:101
-			case option.Option_Some[int64]:
-//line merge.gom:101
-				tmp85 := v6.V0
-//line merge.gom:101
-				tmp86 := list.Get[option.Option[Decl]](tmp85, state.Decls)
-//line merge.gom:102
-				switch v7 := tmp86.(type) {
-//line merge.gom:102
-				case option.Option_Some[option.Option[Decl]]:
-//line merge.gom:102
-					tmp88 := v7.V0
-//line merge.gom:103
-					switch v8 := tmp88.(type) {
-//line merge.gom:103
-					case option.Option_Some[Decl]:
-//line merge.gom:103
-						switch v9 := v8.V0.(type) {
-//line merge.gom:103
-						case Decl_DeclBad:
-//line merge.gom:128
-							tmp90 := state.Filtered + 1
-//line merge.gom:124
-							tmp91 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp90}
-//line merge.gom:130
-							tmp92 := option.Option[Decl](option.Option_None[Decl]{})
-//line merge.gom:123
-							return mergePushDecl(tmp91, tmp92)
-//line merge.gom:103
-						case Decl_DeclGen:
-//line merge.gom:128
-							tmp93 := state.Filtered + 1
-//line merge.gom:124
-							tmp94 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp93}
-//line merge.gom:130
-							tmp95 := option.Option[Decl](option.Option_None[Decl]{})
-//line merge.gom:123
-							return mergePushDecl(tmp94, tmp95)
-//line merge.gom:103
-						case Decl_DeclFunc:
-//line merge.gom:103
-							tmp101 := rt.PtrGet[FuncDecl](v9.V0)
-//line merge.gom:103
-							tmp102 := rt.PtrIsNil[CommentGroup](tmp101.Doc)
-//line merge.gom:103
-							if tmp102 {
-//line merge.gom:104
-								tmp103 := option.Option[Decl](option.Option_None[Decl]{})
-//line merge.gom:104
-								decls2 := listReplaceAt[option.Option[Decl]](tmp85, tmp103, state.Decls)
-//line merge.gom:110
-								tmp104 := state.Filtered + 1
-//line merge.gom:106
-								tmp105 := MergeDeclState{Decls: decls2, Funcs: state.Funcs, Index: state.Index, Filtered: tmp104}
-//line merge.gom:112
-								tmp106 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
-//line merge.gom:105
-								return mergePushDecl(tmp105, tmp106)
-//line merge.gom:103
-							} else {
-//line merge.gom:119
-								tmp98 := state.Filtered + 1
-//line merge.gom:115
-								tmp99 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp98}
-//line merge.gom:121
-								tmp100 := option.Option[Decl](option.Option_None[Decl]{})
-//line merge.gom:114
-								return mergePushDecl(tmp99, tmp100)
-//line merge.gom:103
-							}
-//line merge.gom:103
-						default:
-//line merge.gom:103
-							panic(rt.InvalidVariant("Decl", v8.V0))
-//line merge.gom:103
-						}
-//line merge.gom:103
-					case option.Option_None[Decl]:
-//line merge.gom:128
-						tmp107 := state.Filtered + 1
-//line merge.gom:124
-						tmp108 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp107}
-//line merge.gom:130
-						tmp109 := option.Option[Decl](option.Option_None[Decl]{})
-//line merge.gom:123
-						return mergePushDecl(tmp108, tmp109)
-//line merge.gom:123
-					default:
-//line merge.gom:102
-						panic(rt.InvalidVariant("Option", tmp88))
-//line merge.gom:103
-					}
-//line merge.gom:102
-				case option.Option_None[option.Option[Decl]]:
-//line merge.gom:137
-					tmp110 := state.Filtered + 1
-//line merge.gom:133
-					tmp111 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp110}
-//line merge.gom:139
-					tmp112 := option.Option[Decl](option.Option_None[Decl]{})
-//line merge.gom:132
-					return mergePushDecl(tmp111, tmp112)
-//line merge.gom:132
-				default:
-//line merge.gom:101
-					panic(rt.InvalidVariant("Option", tmp86))
-//line merge.gom:102
-				}
-//line merge.gom:101
-			case option.Option_None[int64]:
-//line merge.gom:141
-				rt.MapSet[string, int64](state.Funcs, name, state.Index)
-//line merge.gom:141
-				tmp113 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
-//line merge.gom:141
-				return mergePushDecl(state, tmp113)
-//line merge.gom:141
-			default:
-//line merge.gom:100
-				panic(rt.InvalidVariant("Option", tmp83))
-//line merge.gom:101
-			}
-//line merge.gom:101
-		default:
 //line merge.gom:97
-			panic(rt.InvalidVariant("Decl", decl))
-//line merge.gom:98
-		}
-//line merge.gom:94
-	}
-//line merge.gom:94
-}
-
-//line merge.gom:148
-func collectMergeFileDecls(state MergeDeclState, file *File, mode int64) MergeDeclState {
-//line merge.gom:148
-	tmp119 := rt.PtrIsNil[File](file)
-//line merge.gom:148
-	if tmp119 {
-//line merge.gom:149
-		return state
-//line merge.gom:148
+func mergeProcessDecl(state MergeDeclState, decl Decl, mode int64) MergeDeclState {
+//line merge.gom:97
+	tmp114 := mode & 1
+//line merge.gom:97
+	tmp115 := tmp114 == 0
+//line merge.gom:97
+	if tmp115 {
+//line merge.gom:99
+		tmp116 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
+//line merge.gom:99
+		return mergePushDecl(state, tmp116)
+//line merge.gom:97
 	} else {
-//line merge.gom:150
-		tmp117 := rt.PtrGet[File](file)
-//line merge.gom:150
-		tmp118 := func(acc MergeDeclState, decl Decl) MergeDeclState {
-//line merge.gom:150
-			return mergeProcessDecl(acc, decl, mode)
-//line merge.gom:150
-		}
-//line merge.gom:150
-		return rt.SliceFold[Decl, MergeDeclState](tmp117.Decls, tmp118, state)
-//line merge.gom:148
-	}
-//line merge.gom:148
-}
-
-//line merge.gom:153
-func collectMergeDecls(names list.List[string], files map[string]*File, mode int64, state MergeDeclState) MergeDeclState {
-//line merge.gom:153
-	for {
-//line merge.gom:154
-		switch {
-//line merge.gom:154
-		case len(names) == 0:
-//line merge.gom:154
-			return state
-//line merge.gom:154
-		case len(names) != 0:
-//line merge.gom:154
-			tmp120 := names[0]
-//line merge.gom:154
-			tmp121 := names[1:]
-//line merge.gom:154
-			tmp122 := tmp120
-//line merge.gom:154
-			tmp123 := tmp121
-//line merge.gom:160
-			tmp124 := packageFile(files, tmp122)
-//line merge.gom:160
-			tmp125 := collectMergeFileDecls(state, tmp124, mode)
-//line merge.gom:156
-			names, state = tmp123, tmp125
-//line merge.gom:156
-			continue
-//line merge.gom:156
-		default:
-//line merge.gom:153
-			panic(rt.InvalidVariant("List", names))
-//line merge.gom:154
-		}
-//line merge.gom:153
-	}
-//line merge.gom:153
-}
-
-//line merge.gom:163
-func keepSomeDecl(x option.Option[Decl]) bool {
-//line merge.gom:164
-	switch x.(type) {
-//line merge.gom:164
-	case option.Option_Some[Decl]:
-//line merge.gom:164
-		return true
-//line merge.gom:164
-	case option.Option_None[Decl]:
-//line merge.gom:165
-		return false
-//line merge.gom:165
-	default:
-//line merge.gom:163
-		panic(rt.InvalidVariant("Option", x))
-//line merge.gom:164
-	}
-//line merge.gom:163
-}
-
-//line merge.gom:168
-func unwrapSomeDecls(xs list.List[option.Option[Decl]], acc list.List[Decl]) list.List[Decl] {
-//line merge.gom:168
-	for {
-//line merge.gom:169
-		switch {
-//line merge.gom:169
-		case len(xs) == 0:
-//line merge.gom:169
-			return acc
-//line merge.gom:169
-		case len(xs) != 0:
-//line merge.gom:169
-			tmp127 := xs[0]
-//line merge.gom:169
-			tmp128 := xs[1:]
-//line merge.gom:169
-			tmp129 := tmp127
-//line merge.gom:169
-			tmp130 := tmp128
-//line merge.gom:171
-			switch v10 := tmp129.(type) {
-//line merge.gom:171
-			case option.Option_Some[Decl]:
-//line merge.gom:171
-				tmp133 := list.List[Decl]{v10.V0}
-//line merge.gom:171
-				tmp134 := list.Append[Decl](acc, tmp133)
-//line merge.gom:171
-				xs, acc = tmp130, tmp134
-//line merge.gom:171
-				continue
-//line merge.gom:171
-			case option.Option_None[Decl]:
-//line merge.gom:172
-				xs = tmp130
-//line merge.gom:172
-				continue
-//line merge.gom:172
-			default:
-//line merge.gom:170
-				panic(rt.InvalidVariant("Option", tmp129))
-//line merge.gom:171
-			}
-//line merge.gom:171
-		default:
-//line merge.gom:168
-			panic(rt.InvalidVariant("List", xs))
-//line merge.gom:169
-		}
-//line merge.gom:168
-	}
-//line merge.gom:168
-}
-
-//line merge.gom:176
-func collectMergeImportList(imports list.List[*ImportSpec], mode int64, seen map[string]bool, acc list.List[*ImportSpec]) list.List[*ImportSpec] {
-//line merge.gom:176
-	for {
-//line merge.gom:177
-		switch {
-//line merge.gom:177
-		case len(imports) == 0:
-//line merge.gom:177
-			return acc
-//line merge.gom:177
-		case len(imports) != 0:
-//line merge.gom:177
-			tmp135 := imports[0]
-//line merge.gom:177
-			tmp136 := imports[1:]
-//line merge.gom:177
-			tmp137 := tmp135
-//line merge.gom:177
-			tmp138 := tmp136
-//line merge.gom:178
-			tmp143 := mode & 4
-//line merge.gom:178
-			tmp144 := tmp143 == 0
-//line merge.gom:178
-			if tmp144 {
-//line merge.gom:179
-				tmp145 := list.List[*ImportSpec]{tmp137}
-//line merge.gom:179
-				tmp146 := list.Append[*ImportSpec](acc, tmp145)
-//line merge.gom:179
-				imports, acc = tmp138, tmp146
-//line merge.gom:179
-				continue
-//line merge.gom:178
-			} else {
-//line merge.gom:181
-				iv := rt.PtrGet[ImportSpec](tmp137)
-//line merge.gom:182
-				pathv := rt.PtrGet[BasicLit](iv.Path)
-//line merge.gom:183
-				var tmp139 option.Option[bool]
-//line merge.gom:183
-				v11, ok2 := rt.MapGet[string, bool](seen, pathv.Value)
-//line merge.gom:183
-				tmp139 = option.FromGo(v11, ok2)
-//line merge.gom:184
-				switch tmp139.(type) {
-//line merge.gom:184
-				case option.Option_Some[bool]:
-//line merge.gom:184
-					imports = tmp138
-//line merge.gom:184
-					continue
-//line merge.gom:184
-				case option.Option_None[bool]:
-//line merge.gom:186
-					rt.MapSet[string, bool](seen, pathv.Value, true)
-//line merge.gom:187
-					tmp141 := list.List[*ImportSpec]{tmp137}
-//line merge.gom:187
-					tmp142 := list.Append[*ImportSpec](acc, tmp141)
-//line merge.gom:187
-					imports, acc = tmp138, tmp142
-//line merge.gom:187
-					continue
-//line merge.gom:187
+//line merge.gom:101
+		switch v4 := decl.(type) {
+//line merge.gom:101
+		case Decl_DeclBad:
+//line merge.gom:147
+			tmp79 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
+//line merge.gom:147
+			return mergePushDecl(state, tmp79)
+//line merge.gom:101
+		case Decl_DeclGen:
+//line merge.gom:147
+			tmp80 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
+//line merge.gom:147
+			return mergePushDecl(state, tmp80)
+//line merge.gom:101
+		case Decl_DeclFunc:
+//line merge.gom:102
+			name := mergeNameOf(v4.V0)
+//line merge.gom:103
+			var tmp83 option.Option[int64]
+//line merge.gom:103
+			v5, ok1 := rt.MapGet[string, int64](state.Funcs, name)
+//line merge.gom:103
+			tmp83 = option.FromGo(v5, ok1)
+//line merge.gom:104
+			switch v6 := tmp83.(type) {
+//line merge.gom:104
+			case option.Option_Some[int64]:
+//line merge.gom:104
+				tmp85 := v6.V0
+//line merge.gom:104
+				tmp86 := list.Get[option.Option[Decl]](tmp85, state.Decls)
+//line merge.gom:105
+				switch v7 := tmp86.(type) {
+//line merge.gom:105
+				case option.Option_Some[option.Option[Decl]]:
+//line merge.gom:105
+					tmp88 := v7.V0
+//line merge.gom:106
+					switch v8 := tmp88.(type) {
+//line merge.gom:106
+					case option.Option_Some[Decl]:
+//line merge.gom:106
+						switch v9 := v8.V0.(type) {
+//line merge.gom:106
+						case Decl_DeclBad:
+//line merge.gom:131
+							tmp90 := state.Filtered + 1
+//line merge.gom:127
+							tmp91 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp90}
+//line merge.gom:133
+							tmp92 := option.Option[Decl](option.Option_None[Decl]{})
+//line merge.gom:126
+							return mergePushDecl(tmp91, tmp92)
+//line merge.gom:106
+						case Decl_DeclGen:
+//line merge.gom:131
+							tmp93 := state.Filtered + 1
+//line merge.gom:127
+							tmp94 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp93}
+//line merge.gom:133
+							tmp95 := option.Option[Decl](option.Option_None[Decl]{})
+//line merge.gom:126
+							return mergePushDecl(tmp94, tmp95)
+//line merge.gom:106
+						case Decl_DeclFunc:
+//line merge.gom:106
+							tmp101 := rt.PtrGet[FuncDecl](v9.V0)
+//line merge.gom:106
+							tmp102 := rt.PtrIsNil[CommentGroup](tmp101.Doc)
+//line merge.gom:106
+							if tmp102 {
+//line merge.gom:107
+								tmp103 := option.Option[Decl](option.Option_None[Decl]{})
+//line merge.gom:107
+								decls2 := listReplaceAt[option.Option[Decl]](tmp85, tmp103, state.Decls)
+//line merge.gom:113
+								tmp104 := state.Filtered + 1
+//line merge.gom:109
+								tmp105 := MergeDeclState{Decls: decls2, Funcs: state.Funcs, Index: state.Index, Filtered: tmp104}
+//line merge.gom:115
+								tmp106 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
+//line merge.gom:108
+								return mergePushDecl(tmp105, tmp106)
+//line merge.gom:106
+							} else {
+//line merge.gom:122
+								tmp98 := state.Filtered + 1
+//line merge.gom:118
+								tmp99 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp98}
+//line merge.gom:124
+								tmp100 := option.Option[Decl](option.Option_None[Decl]{})
+//line merge.gom:117
+								return mergePushDecl(tmp99, tmp100)
+//line merge.gom:106
+							}
+//line merge.gom:106
+						default:
+//line merge.gom:106
+							panic(rt.InvalidVariant("Decl", v8.V0))
+//line merge.gom:106
+						}
+//line merge.gom:106
+					case option.Option_None[Decl]:
+//line merge.gom:131
+						tmp107 := state.Filtered + 1
+//line merge.gom:127
+						tmp108 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp107}
+//line merge.gom:133
+						tmp109 := option.Option[Decl](option.Option_None[Decl]{})
+//line merge.gom:126
+						return mergePushDecl(tmp108, tmp109)
+//line merge.gom:126
+					default:
+//line merge.gom:105
+						panic(rt.InvalidVariant("Option", tmp88))
+//line merge.gom:106
+					}
+//line merge.gom:105
+				case option.Option_None[option.Option[Decl]]:
+//line merge.gom:140
+					tmp110 := state.Filtered + 1
+//line merge.gom:136
+					tmp111 := MergeDeclState{Decls: state.Decls, Funcs: state.Funcs, Index: state.Index, Filtered: tmp110}
+//line merge.gom:142
+					tmp112 := option.Option[Decl](option.Option_None[Decl]{})
+//line merge.gom:135
+					return mergePushDecl(tmp111, tmp112)
+//line merge.gom:135
 				default:
-//line merge.gom:183
-					panic(rt.InvalidVariant("Option", tmp139))
-//line merge.gom:184
+//line merge.gom:104
+					panic(rt.InvalidVariant("Option", tmp86))
+//line merge.gom:105
 				}
-//line merge.gom:178
+//line merge.gom:104
+			case option.Option_None[int64]:
+//line merge.gom:144
+				rt.MapSet[string, int64](state.Funcs, name, state.Index)
+//line merge.gom:144
+				tmp113 := option.Option[Decl](option.Option_Some[Decl]{V0: decl})
+//line merge.gom:144
+				return mergePushDecl(state, tmp113)
+//line merge.gom:144
+			default:
+//line merge.gom:103
+				panic(rt.InvalidVariant("Option", tmp83))
+//line merge.gom:104
 			}
-//line merge.gom:178
+//line merge.gom:104
 		default:
-//line merge.gom:176
-			panic(rt.InvalidVariant("List", imports))
-//line merge.gom:177
+//line merge.gom:100
+			panic(rt.InvalidVariant("Decl", decl))
+//line merge.gom:101
 		}
-//line merge.gom:176
+//line merge.gom:97
 	}
-//line merge.gom:176
+//line merge.gom:97
 }
 
-//line merge.gom:193
-func collectMergeImports(names list.List[string], files map[string]*File, mode int64, seen map[string]bool, acc list.List[*ImportSpec]) list.List[*ImportSpec] {
-//line merge.gom:193
-	for {
-//line merge.gom:194
-		switch {
-//line merge.gom:194
-		case len(names) == 0:
-//line merge.gom:194
-			return acc
-//line merge.gom:194
-		case len(names) != 0:
-//line merge.gom:194
-			tmp147 := names[0]
-//line merge.gom:194
-			tmp148 := names[1:]
-//line merge.gom:194
-			tmp149 := tmp147
-//line merge.gom:194
-			tmp150 := tmp148
-//line merge.gom:196
-			file := packageFile(files, tmp149)
-//line merge.gom:197
-			tmp154 := rt.PtrIsNil[File](file)
-//line merge.gom:197
-			if tmp154 {
-//line merge.gom:197
-				names = tmp150
-//line merge.gom:197
-				continue
-//line merge.gom:197
-			} else {
-//line merge.gom:198
-				tmp151 := rt.PtrGet[File](file)
-//line merge.gom:198
-				tmp152 := rt.SliceToList[*ImportSpec](tmp151.Imports)
-//line merge.gom:198
-				imports := list.FromSlice(tmp152)
-//line merge.gom:199
-				tmp153 := collectMergeImportList(imports, mode, seen, acc)
-//line merge.gom:199
-				names, acc = tmp150, tmp153
-//line merge.gom:199
-				continue
-//line merge.gom:197
-			}
-//line merge.gom:197
-		default:
-//line merge.gom:193
-			panic(rt.InvalidVariant("List", names))
-//line merge.gom:194
-		}
-//line merge.gom:193
-	}
-//line merge.gom:193
-}
-
-//line merge.gom:204
-func collectMergeComments(names list.List[string], files map[string]*File, mode int64, acc list.List[*CommentGroup]) list.List[*CommentGroup] {
-//line merge.gom:204
-	for {
-//line merge.gom:205
-		switch {
-//line merge.gom:205
-		case len(names) == 0:
-//line merge.gom:205
-			return acc
-//line merge.gom:205
-		case len(names) != 0:
-//line merge.gom:205
-			tmp155 := names[0]
-//line merge.gom:205
-			tmp156 := names[1:]
-//line merge.gom:205
-			tmp157 := tmp155
-//line merge.gom:205
-			tmp158 := tmp156
-//line merge.gom:207
-			file := packageFile(files, tmp157)
-//line merge.gom:208
-			tmp163 := rt.PtrIsNil[File](file)
-//line merge.gom:208
-			var tmp165 bool
-//line merge.gom:208
-			if tmp163 {
-//line merge.gom:208
-				tmp165 = true
-//line merge.gom:208
-			} else {
-//line merge.gom:208
-				tmp164 := mode & 2
-//line merge.gom:208
-				tmp165 = tmp164 != 0
-//line merge.gom:208
-			}
-//line merge.gom:208
-			if tmp165 {
-//line merge.gom:208
-				names = tmp158
-//line merge.gom:208
-				continue
-//line merge.gom:208
-			} else {
-//line merge.gom:213
-				tmp159 := rt.PtrGet[File](file)
-//line merge.gom:213
-				tmp160 := rt.SliceToList[*CommentGroup](tmp159.Comments)
-//line merge.gom:213
-				tmp161 := list.FromSlice(tmp160)
-//line merge.gom:213
-				tmp162 := list.Append[*CommentGroup](acc, tmp161)
-//line merge.gom:209
-				names, acc = tmp158, tmp162
-//line merge.gom:209
-				continue
-//line merge.gom:208
-			}
-//line merge.gom:208
-		default:
-//line merge.gom:204
-			panic(rt.InvalidVariant("List", names))
-//line merge.gom:205
-		}
-//line merge.gom:204
-	}
-//line merge.gom:204
-}
-
-//line merge.gom:218
-func mergePackageFilesImpl(pkg *Package, mode int64) *File {
-//line merge.gom:219
-	pv := rt.PtrGet[Package](pkg)
-//line merge.gom:220
-	names := sortedFilenames(pv.Files)
-//line merge.gom:221
-	tmp166 := list.List[*Comment]{}
-//line merge.gom:221
-	tmp167 := collectMergeDocs(names, pv.Files, tmp166, token.NoPos)
-//line merge.gom:221
-	docComments := tmp167.V0
-//line merge.gom:221
-	packagePos1 := tmp167.V1
-//line merge.gom:222
-	tmp168 := mergePositionBounds(names, pv.Files, true, token.NoPos, token.NoPos)
-//line merge.gom:222
-	minPos := tmp168.V0
-//line merge.gom:222
-	maxPos := tmp168.V1
-//line merge.gom:223
-	funcs := rt.MapMake[string, int64]()
-//line merge.gom:224
-	tmp169 := list.List[option.Option[Decl]]{}
-//line merge.gom:224
-	initial := MergeDeclState{Decls: tmp169, Funcs: funcs, Index: 0, Filtered: 0}
-//line merge.gom:225
-	declState := collectMergeDecls(names, pv.Files, mode, initial)
-//line merge.gom:226
-	tmp170 := list.Filter[option.Option[Decl]](keepSomeDecl, declState.Decls)
-//line merge.gom:226
-	tmp171 := list.List[Decl]{}
-//line merge.gom:226
-	decls := unwrapSomeDecls(tmp170, tmp171)
-//line merge.gom:227
-	seen := rt.MapMake[string, bool]()
-//line merge.gom:228
-	tmp172 := list.List[*ImportSpec]{}
-//line merge.gom:228
-	imports := collectMergeImports(names, pv.Files, mode, seen, tmp172)
-//line merge.gom:229
-	tmp173 := list.List[*CommentGroup]{}
-//line merge.gom:229
-	comments := collectMergeComments(names, pv.Files, mode, tmp173)
-//line merge.gom:230
-	tmp176 := list.IsEmpty[*Comment](docComments)
-//line merge.gom:230
-	var doc *CommentGroup
-//line merge.gom:230
-	if tmp176 {
-//line merge.gom:230
-		doc = rt.Nil[*CommentGroup]()
-//line merge.gom:230
+//line merge.gom:151
+func collectMergeFileDecls(state MergeDeclState, file *File, mode int64) MergeDeclState {
+//line merge.gom:151
+	tmp119 := rt.PtrIsNil[File](file)
+//line merge.gom:151
+	if tmp119 {
+//line merge.gom:152
+		return state
+//line merge.gom:151
 	} else {
-//line merge.gom:231
-		tmp174 := sliceOfList[*Comment](docComments)
-//line merge.gom:231
-		tmp175 := CommentGroup{List: tmp174, GomNode: false}
-//line merge.gom:231
-		doc = rt.PtrMake[CommentGroup](tmp175)
-//line merge.gom:230
+//line merge.gom:153
+		tmp117 := rt.PtrGet[File](file)
+//line merge.gom:153
+		tmp118 := func(acc MergeDeclState, decl Decl) MergeDeclState {
+//line merge.gom:153
+			return mergeProcessDecl(acc, decl, mode)
+//line merge.gom:153
+		}
+//line merge.gom:153
+		return rt.SliceFold[Decl, MergeDeclState](tmp117.Decls, tmp118, state)
+//line merge.gom:151
 	}
-//line merge.gom:236
-	tmp177 := newIdent(pv.Name)
-//line merge.gom:237
-	tmp178 := sliceOfList[Decl](decls)
-//line merge.gom:241
-	tmp179 := sliceOfList[*ImportSpec](imports)
-//line merge.gom:242
-	tmp180 := rt.Nil[[]*Ident]()
-//line merge.gom:243
-	tmp181 := sliceOfList[*CommentGroup](comments)
-//line merge.gom:233
-	tmp182 := File{Doc: doc, Package: packagePos1, Name: tmp177, Decls: tmp178, FileStart: minPos, FileEnd: maxPos, Scope: pv.Scope, Imports: tmp179, Unresolved: tmp180, Comments: tmp181, GoVersion: ""}
-//line merge.gom:233
-	return rt.PtrMake[File](tmp182)
-//line merge.gom:218
+//line merge.gom:151
 }
 
-//line merge.gom:248
+//line merge.gom:156
+func collectMergeDecls(names list.List[string], files map[string]*File, mode int64, state MergeDeclState) MergeDeclState {
+//line merge.gom:156
+	for {
+//line merge.gom:157
+		switch {
+//line merge.gom:157
+		case len(names) == 0:
+//line merge.gom:157
+			return state
+//line merge.gom:157
+		case len(names) != 0:
+//line merge.gom:157
+			tmp120 := names[0]
+//line merge.gom:157
+			tmp121 := names[1:]
+//line merge.gom:157
+			tmp122 := tmp120
+//line merge.gom:157
+			tmp123 := tmp121
+//line merge.gom:163
+			tmp124 := packageFile(files, tmp122)
+//line merge.gom:163
+			tmp125 := collectMergeFileDecls(state, tmp124, mode)
+//line merge.gom:159
+			names, state = tmp123, tmp125
+//line merge.gom:159
+			continue
+//line merge.gom:159
+		default:
+//line merge.gom:156
+			panic(rt.InvalidVariant("List", names))
+//line merge.gom:157
+		}
+//line merge.gom:156
+	}
+//line merge.gom:156
+}
+
+//line merge.gom:166
+func keepSomeDecl(x option.Option[Decl]) bool {
+//line merge.gom:167
+	switch x.(type) {
+//line merge.gom:167
+	case option.Option_Some[Decl]:
+//line merge.gom:167
+		return true
+//line merge.gom:167
+	case option.Option_None[Decl]:
+//line merge.gom:168
+		return false
+//line merge.gom:168
+	default:
+//line merge.gom:166
+		panic(rt.InvalidVariant("Option", x))
+//line merge.gom:167
+	}
+//line merge.gom:166
+}
+
+//line merge.gom:171
+func unwrapSomeDecls(xs list.List[option.Option[Decl]], acc list.List[Decl]) list.List[Decl] {
+//line merge.gom:171
+	for {
+//line merge.gom:172
+		switch {
+//line merge.gom:172
+		case len(xs) == 0:
+//line merge.gom:172
+			return acc
+//line merge.gom:172
+		case len(xs) != 0:
+//line merge.gom:172
+			tmp127 := xs[0]
+//line merge.gom:172
+			tmp128 := xs[1:]
+//line merge.gom:172
+			tmp129 := tmp127
+//line merge.gom:172
+			tmp130 := tmp128
+//line merge.gom:174
+			switch v10 := tmp129.(type) {
+//line merge.gom:174
+			case option.Option_Some[Decl]:
+//line merge.gom:174
+				tmp133 := list.List[Decl]{v10.V0}
+//line merge.gom:174
+				tmp134 := list.Append[Decl](acc, tmp133)
+//line merge.gom:174
+				xs, acc = tmp130, tmp134
+//line merge.gom:174
+				continue
+//line merge.gom:174
+			case option.Option_None[Decl]:
+//line merge.gom:175
+				xs = tmp130
+//line merge.gom:175
+				continue
+//line merge.gom:175
+			default:
+//line merge.gom:173
+				panic(rt.InvalidVariant("Option", tmp129))
+//line merge.gom:174
+			}
+//line merge.gom:174
+		default:
+//line merge.gom:171
+			panic(rt.InvalidVariant("List", xs))
+//line merge.gom:172
+		}
+//line merge.gom:171
+	}
+//line merge.gom:171
+}
+
+//line merge.gom:179
+func collectMergeImportList(imports list.List[*ImportSpec], mode int64, seen map[string]bool, acc list.List[*ImportSpec]) list.List[*ImportSpec] {
+//line merge.gom:179
+	for {
+//line merge.gom:180
+		switch {
+//line merge.gom:180
+		case len(imports) == 0:
+//line merge.gom:180
+			return acc
+//line merge.gom:180
+		case len(imports) != 0:
+//line merge.gom:180
+			tmp135 := imports[0]
+//line merge.gom:180
+			tmp136 := imports[1:]
+//line merge.gom:180
+			tmp137 := tmp135
+//line merge.gom:180
+			tmp138 := tmp136
+//line merge.gom:181
+			tmp143 := mode & 4
+//line merge.gom:181
+			tmp144 := tmp143 == 0
+//line merge.gom:181
+			if tmp144 {
+//line merge.gom:182
+				tmp145 := list.List[*ImportSpec]{tmp137}
+//line merge.gom:182
+				tmp146 := list.Append[*ImportSpec](acc, tmp145)
+//line merge.gom:182
+				imports, acc = tmp138, tmp146
+//line merge.gom:182
+				continue
+//line merge.gom:181
+			} else {
+//line merge.gom:184
+				iv := rt.PtrGet[ImportSpec](tmp137)
+//line merge.gom:185
+				pathv := rt.PtrGet[BasicLit](iv.Path)
+//line merge.gom:186
+				var tmp139 option.Option[bool]
+//line merge.gom:186
+				v11, ok2 := rt.MapGet[string, bool](seen, pathv.Value)
+//line merge.gom:186
+				tmp139 = option.FromGo(v11, ok2)
+//line merge.gom:187
+				switch tmp139.(type) {
+//line merge.gom:187
+				case option.Option_Some[bool]:
+//line merge.gom:187
+					imports = tmp138
+//line merge.gom:187
+					continue
+//line merge.gom:187
+				case option.Option_None[bool]:
+//line merge.gom:189
+					rt.MapSet[string, bool](seen, pathv.Value, true)
+//line merge.gom:190
+					tmp141 := list.List[*ImportSpec]{tmp137}
+//line merge.gom:190
+					tmp142 := list.Append[*ImportSpec](acc, tmp141)
+//line merge.gom:190
+					imports, acc = tmp138, tmp142
+//line merge.gom:190
+					continue
+//line merge.gom:190
+				default:
+//line merge.gom:186
+					panic(rt.InvalidVariant("Option", tmp139))
+//line merge.gom:187
+				}
+//line merge.gom:181
+			}
+//line merge.gom:181
+		default:
+//line merge.gom:179
+			panic(rt.InvalidVariant("List", imports))
+//line merge.gom:180
+		}
+//line merge.gom:179
+	}
+//line merge.gom:179
+}
+
+//line merge.gom:196
+func collectMergeImports(names list.List[string], files map[string]*File, mode int64, seen map[string]bool, acc list.List[*ImportSpec]) list.List[*ImportSpec] {
+//line merge.gom:196
+	for {
+//line merge.gom:197
+		switch {
+//line merge.gom:197
+		case len(names) == 0:
+//line merge.gom:197
+			return acc
+//line merge.gom:197
+		case len(names) != 0:
+//line merge.gom:197
+			tmp147 := names[0]
+//line merge.gom:197
+			tmp148 := names[1:]
+//line merge.gom:197
+			tmp149 := tmp147
+//line merge.gom:197
+			tmp150 := tmp148
+//line merge.gom:199
+			file := packageFile(files, tmp149)
+//line merge.gom:200
+			tmp154 := rt.PtrIsNil[File](file)
+//line merge.gom:200
+			if tmp154 {
+//line merge.gom:200
+				names = tmp150
+//line merge.gom:200
+				continue
+//line merge.gom:200
+			} else {
+//line merge.gom:201
+				tmp151 := rt.PtrGet[File](file)
+//line merge.gom:201
+				tmp152 := rt.SliceToList[*ImportSpec](tmp151.Imports)
+//line merge.gom:201
+				imports := list.FromSlice(tmp152)
+//line merge.gom:202
+				tmp153 := collectMergeImportList(imports, mode, seen, acc)
+//line merge.gom:202
+				names, acc = tmp150, tmp153
+//line merge.gom:202
+				continue
+//line merge.gom:200
+			}
+//line merge.gom:200
+		default:
+//line merge.gom:196
+			panic(rt.InvalidVariant("List", names))
+//line merge.gom:197
+		}
+//line merge.gom:196
+	}
+//line merge.gom:196
+}
+
+//line merge.gom:207
+func collectMergeComments(names list.List[string], files map[string]*File, mode int64, acc list.List[*CommentGroup]) list.List[*CommentGroup] {
+//line merge.gom:207
+	for {
+//line merge.gom:208
+		switch {
+//line merge.gom:208
+		case len(names) == 0:
+//line merge.gom:208
+			return acc
+//line merge.gom:208
+		case len(names) != 0:
+//line merge.gom:208
+			tmp155 := names[0]
+//line merge.gom:208
+			tmp156 := names[1:]
+//line merge.gom:208
+			tmp157 := tmp155
+//line merge.gom:208
+			tmp158 := tmp156
+//line merge.gom:210
+			file := packageFile(files, tmp157)
+//line merge.gom:211
+			tmp163 := rt.PtrIsNil[File](file)
+//line merge.gom:211
+			var tmp165 bool
+//line merge.gom:211
+			if tmp163 {
+//line merge.gom:211
+				tmp165 = true
+//line merge.gom:211
+			} else {
+//line merge.gom:211
+				tmp164 := mode & 2
+//line merge.gom:211
+				tmp165 = tmp164 != 0
+//line merge.gom:211
+			}
+//line merge.gom:211
+			if tmp165 {
+//line merge.gom:211
+				names = tmp158
+//line merge.gom:211
+				continue
+//line merge.gom:211
+			} else {
+//line merge.gom:216
+				tmp159 := rt.PtrGet[File](file)
+//line merge.gom:216
+				tmp160 := rt.SliceToList[*CommentGroup](tmp159.Comments)
+//line merge.gom:216
+				tmp161 := list.FromSlice(tmp160)
+//line merge.gom:216
+				tmp162 := list.Append[*CommentGroup](acc, tmp161)
+//line merge.gom:212
+				names, acc = tmp158, tmp162
+//line merge.gom:212
+				continue
+//line merge.gom:211
+			}
+//line merge.gom:211
+		default:
+//line merge.gom:207
+			panic(rt.InvalidVariant("List", names))
+//line merge.gom:208
+		}
+//line merge.gom:207
+	}
+//line merge.gom:207
+}
+
+//line merge.gom:221
+func mergePackageFilesImpl(pkg *Package, mode int64) *File {
+//line merge.gom:222
+	pv := rt.PtrGet[Package](pkg)
+//line merge.gom:223
+	names := sortedFilenames(pv.Files)
+//line merge.gom:224
+	tmp166 := list.List[*Comment]{}
+//line merge.gom:224
+	tmp167 := collectMergeDocs(names, pv.Files, tmp166, token.NoPos)
+//line merge.gom:224
+	docComments := tmp167.V0
+//line merge.gom:224
+	packagePos1 := tmp167.V1
+//line merge.gom:225
+	tmp168 := mergePositionBounds(names, pv.Files, true, token.NoPos, token.NoPos)
+//line merge.gom:225
+	minPos := tmp168.V0
+//line merge.gom:225
+	maxPos := tmp168.V1
+//line merge.gom:226
+	funcs := rt.MapMake[string, int64]()
+//line merge.gom:227
+	tmp169 := list.List[option.Option[Decl]]{}
+//line merge.gom:227
+	initial := MergeDeclState{Decls: tmp169, Funcs: funcs, Index: 0, Filtered: 0}
+//line merge.gom:228
+	declState := collectMergeDecls(names, pv.Files, mode, initial)
+//line merge.gom:229
+	tmp170 := list.Filter[option.Option[Decl]](keepSomeDecl, declState.Decls)
+//line merge.gom:229
+	tmp171 := list.List[Decl]{}
+//line merge.gom:229
+	decls := unwrapSomeDecls(tmp170, tmp171)
+//line merge.gom:230
+	seen := rt.MapMake[string, bool]()
+//line merge.gom:231
+	tmp172 := list.List[*ImportSpec]{}
+//line merge.gom:231
+	imports := collectMergeImports(names, pv.Files, mode, seen, tmp172)
+//line merge.gom:232
+	tmp173 := list.List[*CommentGroup]{}
+//line merge.gom:232
+	comments := collectMergeComments(names, pv.Files, mode, tmp173)
+//line merge.gom:233
+	tmp176 := list.IsEmpty[*Comment](docComments)
+//line merge.gom:233
+	var doc *CommentGroup
+//line merge.gom:233
+	if tmp176 {
+//line merge.gom:233
+		doc = rt.Nil[*CommentGroup]()
+//line merge.gom:233
+	} else {
+//line merge.gom:234
+		tmp174 := sliceOfList[*Comment](docComments)
+//line merge.gom:234
+		tmp175 := CommentGroup{List: tmp174, GomNode: false}
+//line merge.gom:234
+		doc = rt.PtrMake[CommentGroup](tmp175)
+//line merge.gom:233
+	}
+//line merge.gom:239
+	tmp177 := newIdent(pv.Name)
+//line merge.gom:240
+	tmp178 := sliceOfList[Decl](decls)
+//line merge.gom:244
+	tmp179 := sliceOfList[*ImportSpec](imports)
+//line merge.gom:245
+	tmp180 := rt.Nil[[]*Ident]()
+//line merge.gom:246
+	tmp181 := sliceOfList[*CommentGroup](comments)
+//line merge.gom:236
+	tmp182 := File{Doc: doc, Package: packagePos1, Name: tmp177, Decls: tmp178, FileStart: minPos, FileEnd: maxPos, Scope: pv.Scope, Imports: tmp179, Unresolved: tmp180, Comments: tmp181, GoVersion: ""}
+//line merge.gom:236
+	return rt.PtrMake[File](tmp182)
+//line merge.gom:221
+}
+
+//line merge.gom:251
 func MergePackageFiles(pkg *Package, options MergeOptions) *File {
-//line merge.gom:249
+//line merge.gom:252
 	tmp183 := mergeOptionsMode(options)
-//line merge.gom:249
+//line merge.gom:252
 	return mergePackageFilesImpl(pkg, tmp183)
-//line merge.gom:248
+//line merge.gom:251
 }

@@ -40,7 +40,15 @@ Key rules:
   (E0505). A variadic call through `|>`/`<|` passes one element, not
   the argument list.
 - Methods: `x.M(args)` on Go-typed values only (Gom types have no
-  methods — E0502/E0401). Receiver comes from the Go value.
+  methods — E0502/E0401). Receiver comes from the Go value. A
+  Unit-result pointer method called on a temporary value receiver —
+  `counter.New ().Inc ()` — warns W0503 because receiver mutation is
+  discarded with the temporary; bind the receiver first when the
+  mutation is the point. A method value captured from a temporary
+  receiver warns too when called through a simple `let` alias chain
+  (`let inc = counter.New ().Inc; inc ()`). Result-returning calls,
+  `Ptr T` receivers, bound variables, package variables, and field
+  chains rooted in them stay silent.
 - Go package vars/consts resolve too: `math.Pi`, `os.Args` —
   untyped constants adopt the expected Gom type. `os.Args` surfaces
   as `List String` — element access is `List.get n os.Args`.
@@ -78,7 +86,7 @@ wrap; Gom values still box as before.
 | --- | --- |
 | `int` / `int64` / `int32` / `float64` / `float32` | `Int` / `Int` / `Int32` / `Float` / `Float32` |
 | `uint` / `uint64` | `Uint` / `Uint` |
-| `byte` / `uint8` | `Byte` — `List Byte` is `[]byte` (byte I/O); no literals or arithmetic, `==`/`!=` only, convert with `Go.conv` |
+| `byte` / `uint8` | `Byte` — `List Byte` is `[]byte` (byte I/O); no literals or arithmetic, `==`/`!=` only, convert with `Go.conv`; named ASCII/control constants live in `import "ascii"` |
 | `string` / `bool` / `rune` | `String` / `Bool` / `Char` |
 | `*T` | `Ptr T` (nil deref panics, as in Go; ops in the `Ptr` module) |
 | `[]T` | `List T` at a signature boundary (param/result/member type — copied both ways); `Go.Slice T` when nested inside another type |
@@ -139,40 +147,59 @@ wrap; Gom values still box as before.
   method. If method shape is unnecessary, a private package-level
   function is still simpler. `Unit` params drop out of the method;
   `Ptr T` receivers land on the pointer only. Constraints (E0420):
-  the receiver must be a record of the same
+  in an implementation the receiver must be a record of the same
   package (generic receiver types are outside the current
-  emission surface), no `@extern`. A one-field record whose Go emission is a defined type
-  with an interface underlying type is rejected at check time (Go
-  methods cannot use that receiver base type); use a multi-field
-  record wrapper there.
+  emission surface), no `@extern`. A one-field record whose Go emission
+  is a defined type with an interface or pointer underlying type is
+  rejected at check time (Go methods cannot use either receiver base
+  type); use a multi-field record wrapper there — a real second field
+  when one exists, otherwise a documented marker field. The pointer
+  check follows one-field chains and transparent aliases, and rejects a
+  named Go type only when the Go type oracle proves pointer underlying;
+  instantiated generic named types are judged at their generic origin.
+  A foreign abstract underlying is rejected too because even the
+  implementation compile cannot prove that the hidden type is not an
+  interface. In a `.gomi`, the receiver may instead be a bare abstract
+  type: the declaration keeps the representation hidden
+  while requiring the implementation to be a record carrying that
+  method contract.
   Inside the same package, call the emitted plain Gom function
   (`file_path c name`), not method syntax. A cross-package Gom caller
-  does not get receiver-method syntax for the emitted Go method, and the
-  method is not automatically part of the `.gomi` call surface. When the
-  operation itself may be public, declare the `@method` fn's ordinary
-  signature in `.gomi`; consumers then call `pkg.file_path c name`. When
-  only the receiver method contract is needed for Go interface
-  satisfaction, declare it with `//gom:role-method <name> [note]` in the
-  contiguous comment run directly above `@method` — for example
+  does not get receiver-method syntax for the emitted Go method. The
+  canonical cross-package call surface is the positive `@method`
+  declaration in `.gomi`: consumers call the ordinary package-level
+  function as `pkg.file_path c name`. When only the receiver method
+  contract is needed for Go interface satisfaction, declare it with
+  `//gom:role-method <name> [note]` in the contiguous comment run
+  directly above `@method` — for example
   `//gom:role-method marshal_text as encoding.TextMarshaler or a
   similar role`. The consumer cannot call the package-level function,
   but the imported record still satisfies the Go interface. The note is
-  human documentation, not a nominal interface constraint. This does not hide
+  human documentation, not a nominal interface constraint. A missing or
+  mismatched guard, or placement on a non-`@method`, warns W0011 in the
+  main module instead of silently keeping the package-level function
+  public. This does not hide
   the generated Go function or method. Use a thin exported wrapper
   only when the public name/signature should differ or the method body
-  should stay private (receiver-method syntax and automatic method export
-  remain open questions, gom#673). Keep the wrapper narrow rather than
+  should stay private; do not write one merely to make a method
+  cross-package callable. Keep the wrapper narrow rather than
   duplicating the method implementation.
   `Result _ GoError` returns are allowed and unwrap —
   `Result T GoError` emits `(T, error)`, `Result Unit GoError` /
   `Result (Option T) GoError` emit `error`/`(T, error)`, covering
   interfaces like `io.Writer` or `UnmarshalText([]byte) error`;
-  a non-`GoError` payload is still E0420.
+  a non-`GoError` payload is still E0420. So is an `Option T` payload
+  whose `T` cannot hold nil in its raw Go view — `None` would have no
+  generated Go representation.
   Width matters at the boundary: the conformance check compares
   against the interface's raw Go signature, so positions the Go
   side spells `int`/`uint` want gom `Int`/`Uint` and positions spelled `int64`/`uint64`
   want `Int64`/`Uint64` — `io.Seeker`'s `Seek(int64, int)` is
-  `(offset: Int64) (whence: Int)`. Writing `Int` at an `int64`
+  `(offset: Int64) (whence: Int)`. A root `Int`/`Uint` result crosses
+  the wrapper through Go's `int(v)`/`uint(v)` conversion; on a 32-bit
+  target that conversion may narrow a 64-bit value. Use `Int64`/`Uint64`
+  in both the method and the Go interface when fixed width is required.
+  Writing `Int` at an `int64`
   position fails E0401 instead of passing a method set the
   generated Go would not carry. The width rule mirrors the emit:
   inside containers the element emits through goType, so a nested
@@ -185,7 +212,13 @@ wrap; Gom values still box as before.
   which with `Ptr.new ()` covers construction like
   `http.Client{Timeout: ...}`; composite literals still don't exist
   (decisions/2026-11-19-struct-field-write).
-- Not representable → hidden + reason on use (E0501): `uint16`/`uint32`/`uintptr`, `int8`/`int16`,
+- Exactly `os.File.Fd` is a narrow exception to the `uintptr` rule:
+  it is exposed as `-> Int` so the fd can feed Go APIs whose fd
+  parameters are ordinary ints. The result is a borrowed descriptor /
+  handle — do not close it, and do not use it after the `File` closes or
+  its finalizer runs. This does not expose general `uintptr` or unsafe
+  pointer arithmetic.
+- Not representable → hidden + reason on use (E0501): `uint16`/`uint32`, other `uintptr`, `int8`/`int16`,
   complex, `[N]T` arrays, `unsafe.Pointer`, constrained generic type constructors, instantiated generic types whose type arguments cannot be represented, funcs
   with arity > 3 or labeled params, anonymous interfaces with
   methods, 3+ return values. Func params/returns of arity 0–3

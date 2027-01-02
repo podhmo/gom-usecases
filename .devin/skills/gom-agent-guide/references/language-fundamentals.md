@@ -105,8 +105,12 @@ fn sign (n: Int) -> Int = {
   reserved/limited — prefer `let` annotations.
 - Strings have no indexing syntax. Import `str` for the minimal byte
   surface: `str.length` is byte length, `str.get` returns `Option Byte`
-  at a byte index, `str.slice` takes a byte range (panics out of range
-  like Go), and `str.runes` explicitly decodes UTF-8 to `List Char`.
+  at a byte index, `str.slice lo ~hi: hi s` takes a byte range (panics
+  out of range like Go), and `str.runes` explicitly decodes UTF-8 to
+  `List Char`. Import `ascii` for named ASCII/control byte constants
+  such as `ascii.carriage_return`, `ascii.end_of_text`, `ascii.space`,
+  and `ascii.delete`; `Byte` still has no literals, ordering, or
+  arithmetic.
 
 ## String assembly and fmt
 
@@ -165,7 +169,9 @@ fn apply () -> Int = twice (fn n -> n + 1) 10
 - `@tailrec` on a `fn` requires all self-calls in tail position
   (block tail / if/match arm results / outermost `|>`/`<|`
   application); violations are E0902–E0905, checked at `gom build`
-  (lowering), not `gom check`.
+  (lowering), not `gom check`. Inside the marked function body, using
+  the function as a first-class value is E0903; outside the body it may
+  be passed as a value, but that call is outside the constant-stack proof.
 - Unused `let` bindings are legal (no unused-variable error yet —
   undecided), but write `ignore e`/`let _ = e` to show intent.
 

@@ -27,7 +27,10 @@ fn collect_merge_docs (names: List String) (files: Go.Map String (Ptr File)) (ac
       let fv = Ptr.get file
       let doc = Ptr.get fv.doc
       let sep = if List.is_empty acc { [] } else { [merge_separator_comment ()] }
-      let acc2 = List.append acc (List.append sep (Go.Slice.to_list doc.list))
+      let acc2 =
+        (List.append
+          ~prefix: acc
+          ~suffix: (List.append ~prefix: sep ~suffix: (Go.Slice.to_list doc.list)))
       let pos2 = if fv.package_ > pos { fv.package_ } else { pos }
       collect_merge_docs rest files acc2 pos2
     }
@@ -85,7 +88,7 @@ type MergeDeclState = {
 }
 
 fn merge_push_decl (state: MergeDeclState) (decl: Option Decl) -> MergeDeclState = {
-  decls = List.append state.decls [decl],
+  decls = List.append ~prefix: state.decls ~suffix: [decl],
   funcs = state.funcs,
   index = state.index + 1,
   filtered = state.filtered,
@@ -168,7 +171,7 @@ fn keep_some_decl (x: Option Decl) -> Bool = match x {
 fn unwrap_some_decls (xs: List (Option Decl)) (acc: List Decl) -> List Decl = match xs {
   [] -> acc
   [x, ..rest] -> match x {
-    Some decl -> unwrap_some_decls rest (List.append acc [decl])
+    Some decl -> unwrap_some_decls rest (List.append ~prefix: acc ~suffix: [decl])
     None -> unwrap_some_decls rest acc
   }
 }
@@ -176,7 +179,7 @@ fn unwrap_some_decls (xs: List (Option Decl)) (acc: List Decl) -> List Decl = ma
 fn collect_merge_import_list (imports: List (Ptr ImportSpec)) (mode: Int) (seen: Go.Map String Bool) (acc: List (Ptr ImportSpec)) -> List (Ptr ImportSpec) = match imports {
   [] -> acc
   [imp, ..rest] -> if mode &&& 4 == 0 {
-    collect_merge_import_list rest mode seen (List.append acc [imp])
+    collect_merge_import_list rest mode seen (List.append ~prefix: acc ~suffix: [imp])
   } else {
     let iv = Ptr.get imp
     let pathv = Ptr.get iv.path
@@ -184,7 +187,7 @@ fn collect_merge_import_list (imports: List (Ptr ImportSpec)) (mode: Int) (seen:
       Some _ -> collect_merge_import_list rest mode seen acc
       None -> {
         Go.Map.set seen pathv.value true
-        collect_merge_import_list rest mode seen (List.append acc [imp])
+        collect_merge_import_list rest mode seen (List.append ~prefix: acc ~suffix: [imp])
       }
     }
   }
@@ -210,7 +213,7 @@ fn collect_merge_comments (names: List String) (files: Go.Map String (Ptr File))
         rest
         files
         mode
-        (List.append acc (Go.Slice.to_list ((Ptr.get file).comments))))
+        (List.append ~prefix: acc ~suffix: (Go.Slice.to_list ((Ptr.get file).comments))))
     }
   }
 }

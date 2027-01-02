@@ -28,15 +28,17 @@ fn is_directive (c: String) -> Bool = if strings.HasPrefix (c, "line ")
 fn comment_content (text: String) -> Option String = {
   let n = str.length text
   if n < 2 { Some "" } else {
-    let marker = str.slice 1 2 text
+    let marker = str.slice 1 ~hi: 2 text
     if marker == "/" {
-      let body0 = str.slice 2 n text
+      let body0 = str.slice 2 ~hi: n text
       if str.length body0 == 0 { Some "" } else {
-        if str.slice 0 1 body0 == " " { Some (str.slice 1 (str.length body0) body0) } else {
+        if str.slice 0 ~hi: 1 body0 == " " { Some (str.slice 1 ~hi: (str.length body0) body0) } else {
           if is_directive body0 { None } else { Some body0 }
         }
       }
-    } else { if marker == "*" && n >= 4 { Some (str.slice 2 (n - 2) text) } else { Some text } }
+    } else {
+      if marker == "*" && n >= 4 { Some (str.slice 2 ~hi: (n - 2) text) } else { Some text }
+    }
   }
 }
 
@@ -64,7 +66,7 @@ fn comment_group_text_body (g: CommentGroup) -> String = {
   let grouped = Go.Slice.to_list g.list |> List.map comment_lines |> List.concat
   let lines = compact_comment_lines grouped []
   let with_end = match List.last lines {
-    Some last -> if last == "" { lines } else { List.append lines [""] }
+    Some last -> if last == "" { lines } else { List.append ~prefix: lines ~suffix: [""] }
     None -> []
   }
   strings.Join (with_end, "\n")
