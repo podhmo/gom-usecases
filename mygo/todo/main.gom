@@ -29,7 +29,7 @@ fn add_item (app: TodoApp) -> Unit = {
   if title == "" { () } else {
     Ref.set app.next_id (Ref.get app.next_id + 1)
     let item = bridge.NewItem (Ref.get app.next_id) title
-    app.items.Set (List.append (app.items.Peek ()) [item])
+    app.items.Set (List.append ~prefix: (app.items.Peek ()) ~suffix: [item])
     app.input.Set ""
     ()
   }
@@ -43,7 +43,7 @@ fn remove_item (app: TodoApp) (target: Ptr bridge.Item) -> Unit = {
 }
 
 fn count_remaining (items: List (Ptr bridge.Item)) -> Int =
-  List.fold (fn acc it -> if it.Done.Get () { acc } else { acc + 1 }) 0 items
+  List.fold (fn acc it -> if it.Done.Get () { acc } else { acc + 1 }) ~acc: 0 items
 
 fn todo_view (app: TodoApp) -> Unit = {
   let total = ui.NewMemo (Go.func0 (fn () -> List.length (app.items.Get ())))
