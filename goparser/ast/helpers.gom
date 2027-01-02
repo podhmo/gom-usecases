@@ -21,7 +21,7 @@ fn generated_line_has_marker (line: String) -> Bool = {
 
 fn comment_has_generated_marker (text: String) -> Bool = {
   let lines: List String = strings.Split (text, "\n")
-  List.fold (fn acc line -> acc || generated_line_has_marker line) false lines
+  List.fold (fn acc line -> acc || generated_line_has_marker line) ~acc: false lines
 }
 
 fn is_generated_file (file: File) -> Bool = (Go.Slice.fold

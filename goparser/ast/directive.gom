@@ -25,17 +25,17 @@ fn directive_prefix_chars_ok (s: String) (i: Int) (colon: Int) -> Bool = if i > 
 fn parse_directive_impl (pos: token.Pos) (c: String) -> Option Directive = {
   let len_c = str.length c
   if len_c < 3 || not (strings.HasPrefix (c, "//")) || not (byte_at_is_alnum c 2) { None } else {
-    let rest = str.slice 2 len_c c
+    let rest = str.slice 2 ~hi: len_c c
     let colon = strings.Index (rest, ":")
     if colon <= 0 || colon + 1 >= str.length rest || not (directive_prefix_chars_ok rest 0 colon) {
       None
     } else {
-      let tool = str.slice 0 colon rest
-      let after_colon = str.slice (colon + 1) (str.length rest) rest
+      let tool = str.slice 0 ~hi: colon rest
+      let after_colon = str.slice (colon + 1) ~hi: (str.length rest) rest
       let name_len0 = index_space after_colon
       let name_len = if name_len0 < 0 { str.length after_colon } else { name_len0 }
-      let name = str.slice 0 name_len after_colon
-      let after_name0 = str.slice name_len (str.length after_colon) after_colon
+      let name = str.slice 0 ~hi: name_len after_colon
+      let after_name0 = str.slice name_len ~hi: (str.length after_colon) after_colon
       let after_name = trim_left_space after_name0
       let skipped = str.length after_name0 - str.length after_name
       let args_pos = pos_plus_bytes pos (2 + colon + 1 + name_len + skipped)
@@ -69,8 +69,8 @@ fn parse_args_rec (tool: String) (name: String) (input: String) (pos: token.Pos)
           let (q, ok) = quoted_prefix trimmed
           if not ok { Err (invalid_quote_error tool name trimmed) } else {
             let qlen = str.length q
-            let arg = unquote (str.slice 0 qlen trimmed)
-            let rest = str.slice qlen (str.length trimmed) trimmed
+            let arg = unquote (str.slice 0 ~hi: qlen trimmed)
+            let rest = str.slice qlen ~hi: (str.length trimmed) trimmed
             if str.length rest > 0 && not (starts_unicode_space rest) {
               Err (invalid_quote_error tool name rest)
             } else {
@@ -81,8 +81,8 @@ fn parse_args_rec (tool: String) (name: String) (input: String) (pos: token.Pos)
         } else {
           let i0 = index_space trimmed
           let i = if i0 < 0 { str.length trimmed } else { i0 }
-          let arg = str.slice 0 i trimmed
-          let rest = str.slice i (str.length trimmed) trimmed
+          let arg = str.slice 0 ~hi: i trimmed
+          let rest = str.slice i ~hi: (str.length trimmed) trimmed
           let item = DirectiveArg { arg = arg, pos = pos2 }
           parse_args_rec tool name rest (pos_plus_bytes pos2 i) [item, ..acc]
         }

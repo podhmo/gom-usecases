@@ -162,7 +162,7 @@ fn drain_scan_errors (p: Ref ParserState) -> Unit = {
 
 fn comment_go_version (s: ParserState) (lit: String) -> String = if s.top
 && str.length lit >= 10
-&& str.slice 0 10 lit == "//go:build" { go_build_version lit } else { s.go_version }
+&& str.slice 0 ~hi: 10 lit == "//go:build" { go_build_version lit } else { s.go_version }
 
 fn scan_non_comment (p: Ref ParserState) -> scanner.ScanToken = {
   let s0 = Ref.get p

@@ -8,7 +8,6 @@ type ScanError = { pos: token.Position, message: String }
 
 type ScanToken = { pos: token.Pos, tok: token.Token, lit: String }
 
-//gom:abstract ScannerState
 type ScannerState
 
 fn init_scanner (file: Ptr token.File) (src: String) (options: ScanOptions) -> Ref ScannerState
