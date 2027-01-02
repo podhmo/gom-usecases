@@ -49,26 +49,19 @@ CI; blocks marked `fail` are verified to produce a diagnostic.
    merely to inspect one: on an implementation directory it drafts or
    rewrites the interface (`gom info -o -` prints a draft without
    writing). Regenerating an existing interface is positive-only by
-   default: a member absent from the prior public surface and legacy
-   private claims is omitted entirely rather than published or written
-   as a new claim; make a member public by moving its declaration into
-   the `.gomi` surface. `--positive-only` remains accepted for script
-   compatibility and means the same thing. `gom info
-   --drop-private-claims` is the one-time migration that removes legacy
-   claims after proving the compiled public API is unchanged; use bare
-   positive-only regeneration after it. To hide a member in a migrated
-   package, remove its declaration from the `.gomi`; do not add a new
-   private claim. v0.2.0 is the toolchain floor for this positive-only
-   and migration behavior; do not regenerate a migrated package with
-   v0.1.1 or older. If regeneration warns W0005, a legacy exact private
-   claim no longer matches; positive-only regeneration keeps the member
-   hidden and carries the stale claim for review. Multi-name implementation `let` claims
-   are per expanded interface member. W0006 means a public declaration
-   and a private claim contradict each other; remove one side rather than
-   assuming the claim won. E0006 means an existing public member now
-   references a hidden type; regeneration stops without rewriting the
-   `.gomi` until visibility is made explicit. The repair playbook is
-   `references/interface-files.md#legacy-private-claim-operations`. Do not rely on
+   default: a member absent from the prior public surface is omitted
+   entirely rather than published; make a member public by moving its
+   declaration into the `.gomi` surface, and hide one by removing that
+   declaration. `--positive-only` remains accepted for script
+   compatibility and means the same thing. v0.2.0 is the toolchain floor
+   for positive-only regeneration; do not regenerate a positive-only
+   package with v0.1.1 or older. Legacy `//gom:abstract` and
+   `//gom:private` lines are retired: they have no effect, warn once per
+   main-module `.gomi` as W0013, and ordinary regeneration drops them.
+   E0006 means an existing public member now references a hidden type;
+   regeneration stops without rewriting the `.gomi` until visibility is
+   made explicit. The repair playbook is
+   `references/interface-files.md#interface-repair-playbook`. Do not rely on
    memorized or copied member inventories — they go stale first.
 3. **Read before writing.** New syntax? Check the matching
    `references/` file here and copy a working pattern from the
@@ -81,7 +74,7 @@ CI; blocks marked `fail` are verified to produce a diagnostic.
    messages often vanish once the first is fixed.
 6. **Build:** `gom build file.gom` writes `file.go`; run it with the
    real Go toolchain (`go run .` in a module, or `go build`).
-   **Run:** `gom run file.gom -- args...` compiles to a temp binary
+   **Run:** `gom run . -- args...` compiles the package directory to a temp binary
    and executes it directly — child argv/exit codes pass through
    (signal kills report 128+signal). On success the program owns
    stdout/stderr; on compile or link failure gom emits the usual
@@ -119,7 +112,7 @@ fn main () -> Unit = {
 - A block's value is its last expression: `()` (Unit) ends a
   `-> Unit` function.
 
-Then `gom run main.gom`. Outside a Go module it synthesizes a temporary
+Then `gom run .`. Outside a Go module it synthesizes a temporary
 scratch module for that one run; for a real project, `gom init` creates
 the `go.mod`/`main.gom` pair and never overwrites existing files.
 
@@ -296,7 +289,7 @@ Go defined function type; construct with `{ visit = ... }` and call
   `Result _ e`. `r |?> f` chains `Result` steps; on `GoError` it
   auto-wraps each failure in a `*rt.StepError` frame — text
   `<step>: <message>`, `Unwrap()` keeps `errors.Is`/`As` working.
-  No exceptions; Go panics propagate (no `recover`). Gom-created `go`/`Task.spawn` goroutines can install an observer-only `Panic` policy for structured reporting, but the original panic is rethrown.
+  No exceptions; Go panics propagate (no `recover`). Gom-created `go`/`Task.spawn` goroutines can install an observer-only `Panic` policy for structured reporting, but the original panic is rethrown. Install it before starting any `go`/`Task.spawn` worker; it does not apply retroactively to already-running goroutines.
 - **Go interop is direct:** `import go "strconv"` then
   `strconv.Atoi s`. `(T, error)` → `Result T GoError`, `(T, bool)` →
   `(T, Bool)`, `error` → `Result Unit GoError`. 3+ results map onto
@@ -314,7 +307,9 @@ Go defined function type; construct with `{ visit = ... }` and call
   iterates `List`, `Go.Slice`, `View`, or `Chan`).
   Self-tail-recursion
   lowers to a Go loop; `@tailrec` on a `fn` *requires* it and
-  errors otherwise.
+  errors otherwise. Inside the marked function body, using the function
+  as a first-class value is E0903; outside the body it can be passed as
+  a value, but that call is not part of the constant-stack proof.
 - **Tests live in the same file:** `test "name" { ... }` body is
   `Unit` or `Result Unit e`; `assert`/`assert_eq` work inside `test`
   and test-only helper functions (the caller's test context is passed
@@ -396,7 +391,7 @@ fits):
 ```gom
 let r =
   [1, 2, 3]
-  |> List.fold (fn acc x -> acc + x) 0
+  |> List.fold (fn acc x -> acc + x) ~acc: 0
 ```
 
 or wrap the whole application in `( )`:
@@ -404,7 +399,7 @@ or wrap the whole application in `( )`:
 ```gom
 let r = (List.fold
   (fn acc x -> acc + x)
-  0
+  ~acc: 0
   [1, 2, 3])
 ```
 
@@ -648,6 +643,10 @@ residual type still follow the normal call/conformance rules. If no
 statically known record type names the shape, declare a named record type;
 there is no anonymous/structural record type.
 
+Exported record fields, variant payload fields, and `@method` names are
+not silently renamed when they collapse to the same Go member name —
+for example `foo_bar` and `fooBar` both emit `FooBar` and are E0421.
+
 A trailing raw-string literal on a record *type* field is the Go
 struct tag, verbatim: `{ name: String `json:"name"` }`
 emits `Name string `json:"name"``.
@@ -721,7 +720,11 @@ No `xs[i]`, no `::`, no `h::t`, no `[]` access — destructure with
 List *literals* are `[a, b, c]` or
 `[x, ..xs]` (a spread tail splices a whole list; `..rest` must be
 the last element). `List.cons`, `List.append`, `List.rev_append`
-and the other `List.*` stdlib functions cover the rest.
+and the other `List.*` stdlib functions cover the rest. `List.append`
+is all-labeled because both operands are lists: write
+`List.append ~prefix: xs ~suffix: ys`; it intentionally does not
+compose with `|>`. `List.rev_append xs onto` keeps its accumulator
+last.
 
 Building a list costs O(n) per cons or `List.append` step — a
 `match`-cons self-recursion compiles to a buffer loop, but
@@ -820,7 +823,7 @@ values: write `area s`. Conversely, Go values only expose their own
 Go methods — you cannot add methods to them.
 
 `List` has no members either: `xs.fold` / `xs.map` are E0401.
-Use the module functions — `List.fold (fn acc v -> ...) acc xs`,
+Use the module functions — `List.fold (fn acc v -> ...) ~acc: acc xs`,
 `List.map f xs` — or the pipe: `xs |> List.map f`.
 
 ## Missing labels are partial application, not an error
@@ -984,7 +987,9 @@ fn main () -> Unit = ignore (work true)
   drafts it from bodies and, on regeneration, carries the prior line
   for an extern `fn`/function-typed extern `let` in the same package directory
   whose canonical signature is unchanged — a rewritten signature
-  invalidates the old positional claim. No directive means
+  invalidates the old positional claim. Indices are zero-based over the
+  flattened positional parameters; for `@method`, the receiver is index 0.
+  No directive means
   "assume escaping". The directive
   attaches to a `let` member name too, not only `fn`. The mirror
   `//gom:result-notaint <name> <index>...` lists the parameters
@@ -1133,13 +1138,14 @@ prints the pointer and exits 2).
 | `gom build [-o out] FILE\|DIR...` | Full pipeline; writes one `.go` per `.gom` next to the input (or under `-o` dir/file). `-go` additionally runs `go build` on the written package and folds its errors back to `.gom` spans. |
 | `gom dump -phase=syntax\|resolve\|check\|core\|emit FILE` | Print one phase's IR — sibling `.gom` files compile along so package members resolve; only the named file's IR prints (diagnostics go to stderr; stdout is the artifact). `emit` lists the generated Go names (`kind`, Gom name, emitted name — `(base X)` marks a suffix eviction). |
 | `gom test FILE\|DIR... [-- FLAGS]` | Also writes `_test.go` beside the `.go` and runs the package's `go test -json` — FLAGS after `--` pass through (`-race`, `-run`). Library packages need `<pkg>.gomi` (the conformance gate runs here too); `-q`/`--quiet` drops the raw half of panic stacks. |
-| `gom run FILE\|DIR... [-- ARGS]` | Compile one `package main` directory, link a temp binary, and execute it; ARGS after `--` and the child exit code pass through. Without an enclosing `go.mod`, a temporary `gom.local/scratch` module is synthesized for that invocation only; it is a bootstrap path and does not manage external dependencies — use `gom init` and the real module for those. |
+| `gom run FILE\|DIR... [-- ARGS]` | Compile one `package main` directory, link a temp binary, and execute it. A file input names one member of the run package, but sibling `.gom` files in that directory still compile and link as the same package — it is not Go-style file-list mode, so independent probes belong in their own directories. ARGS after `--` and the child exit code pass through. Without an enclosing `go.mod`, a temporary `gom.local/scratch` module is synthesized for that invocation only; it is a bootstrap path and does not manage external dependencies — use `gom init` and the real module for those. |
 | `gom init [-dir DIR] [MODULE-PATH]` | Create `go.mod` and a runnable `main.gom` template. Existing files are not overwritten; an existing Go module gets only the additive Gom dependency it needs. If init fails, files it created or edited are rolled back, while pre-existing user files stay untouched; the directory itself and concurrent external rewrites are outside that guarantee. |
 | `gom fmt [-w\|-d\|-l\|--check] FILE...` | Canonical formatter; `-` reads stdin. stdout carries the artifact; message stream to stderr. |
-| `gom fix FILE...` | Apply the `safe` fixes diagnostics carry, including canonical insertion of a missing stdlib short-name import when the compiler proves that edit safe. |
-| `gom info [-o OUT] [--positive-only|--drop-private-claims] FILE\|DIR...` | Draft `.gomi` interfaces from implementations; `-o -` prints to stdout. Existing-interface regeneration is positive-only by default; `--positive-only` is retained for script compatibility. `--drop-private-claims` is the explicit one-time legacy claim-removal migration and verifies public API identity. `gom info <stdlib-short-name>` instead prints that stdlib package's existing `.gomi` read-only — the canonical way to inspect current stdlib `.gomi` members. `gom info <CapitalizedName>` prints a synthetic compiler-registered member inspection (`Chan`, `Task`, `Ptr`, `Array`, `Go`, `Go.Map`, `Go.FuncN`, `Go.funcN`, `Go.fnN`, ...); it is read-only and not a valid `.gomi` seed. Name forms apply only when no same-named file/dir exists in the working directory. |
+| `gom fix FILE...` | Apply the `safe` fixes diagnostics carry, including canonical insertion of a missing stdlib short-name import when the compiler proves that edit safe. `-migration=stdlib-labels` additionally applies the finite wave118 stdlib label migration rewrite set and reports those edits as W0012. |
+| `gom info [-o OUT] [--positive-only] FILE\|DIR...` | Draft `.gomi` interfaces from implementations; `-o -` prints to stdout. Existing-interface regeneration is positive-only by default; `--positive-only` is retained for script compatibility. `gom info <stdlib-short-name>` instead prints that stdlib package's existing `.gomi` read-only — the canonical way to inspect current stdlib `.gomi` members. `gom info <CapitalizedName>` prints a synthetic compiler-registered member inspection (`Chan`, `Task`, `Ptr`, `Array`, `Go`, `Go.Map`, `Go.FuncN`, `Go.funcN`, `Go.fnN`, ...); it is read-only and not a valid `.gomi` seed. Name forms apply only when no same-named file/dir exists in the working directory. |
 | `gom guide [-o DIR] [FILE]` | List or print the `gom-agent-guide` / `idiomatic-gom` files embedded in this exact binary, or copy them into DIR for an agent-specific installation. Works offline and matches the installed toolchain version. Copies write `.gom-guide-manifest.json`; use `--update` for manifest-confirmed generated-copy updates and `--update --adopt` only for the one-time pre-manifest migration. |
 | `gom explain [CODE]` | Error-code explanations; no argument lists them all. `--concepts` lists the concept index, `--concept NAME` prints one concept card, and `--search QUERY` searches concepts by keyword/alias/related code. |
+| `gom surface FILE\|DIR` | Print the compiler-owned generated-Go surface inventory as one deterministic `gom.surface.v1` JSON document on stdout (diagnostics on stderr). File input expands to direct package siblings; rows classify types, variants, record fields, variant payloads, package members, `@method` implementations, and generated-internal symbols. `-check-generated` reparses fresh generated Go as an integration oracle and minimally reports exported package-level handwritten additive symbols as `origin=handwritten`. `gom surface diff BASELINE.json CURRENT.json` compares two inventory snapshots and emits `gom.surface.diff.v1`; use it as a review/CI gate for surface facts, not as a semantic breaking-change verdict. |
 | `gom inspect hover\|peek-def --loc FILE:LINE:COL --json` | Exact-position compiler-aware inspection as one JSON object per position; repeat `--loc` for a batch within one package unit, compiling once and returning input-ordered JSON Lines (type/doc/hit span and a same-package or dependency definition span). Hits include value expressions/binders, type/constructor declaration names, type annotations, the written constructor name in constructor patterns, and non-punned field names in record literals/patterns (jumping to the field definition; imported fields jump through their owner type when the name is unique inside that owner; named variant payload slots also use their declaring constructor so same-named slots of sibling variants jump to the exact variant, falling back to `.gomi` when ambiguous). Builtin `Option`/`Result` constructors resolve to the compiler-owned `stdlib/prelude.gom` logical declarations; declarationless builtin types such as `Int`/`List` show a short spec 3.1 hover doc but no definition, and qualified builtin types `Go.Slice`/`Go.Map`/`Go.Any`/`Go.FuncN` show short spec 8.3/8.8 hover docs but no definition. Dependency definitions jump to a matching `.gom` implementation declaration (including function-valued `let`) when available and fall back to `.gomi`; references, rename, and workspace search are out of scope. |
 | `gom schema` | JSON Schema of the diagnostic stream. |
 | `gom version` | Print the compiler binary's main module version. Release-installed binaries print the release version; source-checkout builds print `(devel)` or an unpublished VCS pseudo-version, with full VCS/build settings left to `go version -m BINARY`. |

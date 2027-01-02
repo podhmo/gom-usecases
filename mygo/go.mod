@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/egoist/mygo v1.0.0-beta.16
-	github.com/podhmo/gom v0.2.0
+	github.com/podhmo/gom v0.2.1-0.20270102090127-1d8b1718b9df
 )
 
 require (
